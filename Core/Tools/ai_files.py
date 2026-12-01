@@ -180,7 +180,16 @@ def z_sub(z: str, sub: str) -> str | None:
         names = []
     exact = [n for n in names if n.lower() == sub.lower()]
     key = Z_SUB_KEYS.get(sub)
-    loose = [n for n in names if key and key in _fold(n) and not re.search(r" \(\d+\)$", n)]
+    # Thư mục mang mã hồ sơ khác (vd "Q326D139367  - TBKQ" trong hồ sơ 148883) là form người dùng
+    # để làm mẫu (AGENTS mục 13) — không bao giờ là đích chép (người dùng chốt 01/12/2026).
+    m = re.search(r"(?<!\d)(\d{6})(?!\d)", os.path.basename(os.path.normpath(z)))
+    own = m.group(1) if m else None
+    other = [n for n in names if own and any(c != own for c in re.findall(r"(?<!\d)(\d{6})(?!\d)", n))]
+    loose = [n for n in names if key and key in _fold(n) and not re.search(r" \(\d+\)$", n)
+             and n not in other]
+    skipped = [n for n in names if key and key in _fold(n) and n in other]
+    if skipped and not exact:
+        print(f"  [Z Folder] {sub}: bỏ qua thư mục mang mã hồ sơ khác (form): {'; '.join(skipped)}")
     if exact:
         res = exact[0]
     elif len(loose) == 1:
