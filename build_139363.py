@@ -19,6 +19,10 @@ Nguồn (Input/139363 — chép từ Z 16/11/2026, chỉ đọc):
   KN1.png — ảnh vị trí người dùng đã đánh dấu KN1.
 
 Quyết định của người dùng (16/11/2026, trả lời hỏi gộp):
+  - 01/12/2026 (người dùng sửa tay BCKQ trên Z, đưa vào script): ngày gửi mẫu 12/11/2026; ngày yêu cầu cấp KQTN =
+    ngày từng phiếu KQTN.
+  - 01/12/2026 (khách góp ý bản nháp, người dùng chuyển): tên vị trí EN "Wet granulation tech area 2 - Index run POU"
+    (giữ mã phòng / mã điểm).
   - 01/12/2026 (khách hàng góp ý bản nháp, người dùng chuyển): bỏ "Có/không có lọc than hoạt tính" khỏi tên vị trí.
   - 01/12/2026 (người dùng sửa tay TBKQ trên Z, đưa vào script): ngày ban hành 01/12/2026; "nhà sấy 2" -> "nhào sấy 2"
     (EN "Kneading and drying technical Area 2"); Ghi chú thêm "Phương pháp thực hiện theo ISO 8573 - 2 và ISO 8573 - 5.".
@@ -63,7 +67,7 @@ CASE = Case(
     sym="KN1",
     name_vn="Khu vực kỹ thuật nhào sấy 2 - Điểm xa nhất hệ thống khí nén - "
             "Mã phòng: P1140, mã điểm: CA-P1140-01-I",
-    name_en="Kneading and drying technical Area 2 - Farthest point of the compressed air system - Room code: P1140, point code: CA-P1140-01-I",
+    name_en="Wet granulation tech area 2 - Index run POU - Room code: P1140, point code: CA-P1140-01-I",
     cert_date="01/12/2026", method_note=True,     # người dùng sửa tay trên Z 01/12/2026
     reg_date="02/11/2026", sample_date="12/11/2026", start="10:30", end="15:30",
     oil_from="10:30", oil_to="14:30", gas_temp=24.87,
@@ -72,7 +76,8 @@ CASE = Case(
     scan_khac=os.path.join(INP, "Scan", "Q326D139363 - Quí Long - scan.pdf"),
     kqtn={"aerosol": "< 10", "vapor": "< 5",        # HDTN26015045 KPH (LOD 0,01 mg); MTTN26022265 KPH (LOD 5 µg)
           "so_hat": "HDTN26015045", "so_hoi": "MTTN26022265",
-          "ngay": "30/11/2026", "ngay_nhan_mau": "16/11/2026"},   # chưa có biên bản gửi mẫu -> ngày nhận mẫu KQTN
+          "ngay": "30/11/2026", "ngay_nhan_mau": "16/11/2026",
+          "ngay_gui": "12/11/2026", "yc_theo_kqtn": True},   # chưa có biên bản gửi mẫu -> ngày nhận mẫu KQTN
 )
 
 if __name__ == "__main__":

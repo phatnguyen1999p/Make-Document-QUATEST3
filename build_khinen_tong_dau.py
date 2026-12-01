@@ -321,8 +321,12 @@ def make_dossier(c: Case, xlsx: str, cert_date: str):
     yc = _yc_date(c)
     if k:
         # mỗi phiếu ngày riêng ("ngay_hoi" / "ngay_hat"); không khai thì dùng "ngay" (muộn nhất)
-        ent = lambda so, ng: {"so": so, "ngay": ng, "ngay_gui": k["ngay_nhan_mau"], "ngay_nhan": ng,
-                              "ngay_yc": yc, "tre_han": tre_han_text(ng, k["ngay_nhan_mau"], yc, PLACEHOLDER)}
+        # "ngay_gui": ngày gửi mẫu (biên bản gửi mẫu / người dùng sửa), không có -> ngày nhận mẫu trên KQTN;
+        # "yc_theo_kqtn": ngày yêu cầu cấp KQTN = ngày từng phiếu (người dùng sửa tay BCKQ trên Z 01/12/2026)
+        gui = k.get("ngay_gui") or k["ngay_nhan_mau"]
+        ycf = (lambda ng: ng) if k.get("yc_theo_kqtn") else (lambda ng: yc)
+        ent = lambda so, ng: {"so": so, "ngay": ng, "ngay_gui": gui, "ngay_nhan": ng,
+                              "ngay_yc": ycf(ng), "tre_han": tre_han_text(ng, gui, ycf(ng), PLACEHOLDER)}
         rd["kqtn"] = [ent(so_hoi, k.get("ngay_hoi", k["ngay"])), ent(so_hat, k.get("ngay_hat", k["ngay"]))]
     else:
         rd["kqtn"] = [{"so": PLACEHOLDER, "ngay": PLACEHOLDER, "ngay_gui": PLACEHOLDER, "ngay_nhan": PLACEHOLDER,
