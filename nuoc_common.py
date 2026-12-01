@@ -642,7 +642,7 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
                     run.font.size = Pt(13)
     trs = t._tbl.findall(qn("w:tr"))
     mcol = cols.index("method") + 1                 # hàng chung ô phương pháp gộp dọc không tách trang
-    follow = sample.get("table_follow")             # bảng nằm ngay sau ảnh, được ngắt trang (người dùng 01/12/2026, 139329)
+    follow = sample.get("table_follow", True)       # bảng nằm ngay sau ảnh, được ngắt trang — mặc định (AGENTS mục 3, 01/12/2026)
     for i in range(1, len(trs) - 1):
         nxt = trs[i + 1].findall(qn("w:tc"))
         vm = nxt[mcol].find(qn("w:tcPr") + "/" + qn("w:vMerge")) if len(nxt) > mcol else None
