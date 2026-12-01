@@ -67,6 +67,7 @@ class Case:
     factory_status_en: str = "Not in operation"
     kqtn: Optional[dict] = None       # {"aerosol": "< 10", "vapor": "< 5", "so_hat": "HDTN…", "so_hoi": "MTTN…",
     #                                    "ngay": "dd/mm/yyyy", "ngay_nhan_mau": "dd/mm/yyyy"}
+    photo_width_cm: float = 8.0       # ảnh vị trí (1 ảnh, căn giữa)
     ngay_yc_kqtn: str = ""            # PYC trống "Ngày dự kiến trả kết quả" -> ngày lấy mẫu + 8 (AGENTS 13)
     system_chain_vn: list = field(default_factory=list)
     system_chain_en: list = field(default_factory=list)
@@ -317,13 +318,16 @@ def make_dossier(c: Case, xlsx: str, cert_date: str):
     rd["kqtn_by_location"] = {c.sym: f"- Dầu hơi: xem tại phiếu {so_hoi}\n- Dầu hạt: xem tại phiếu {so_hat}"}
     yc = _yc_date(c)
     if k:
-        ent = lambda so: {"so": so, "ngay": k["ngay"], "ngay_gui": k["ngay_nhan_mau"], "ngay_nhan": k["ngay"],
-                          "ngay_yc": yc, "tre_han": tre_han_text(k["ngay"], k["ngay_nhan_mau"], yc, PLACEHOLDER)}
-        rd["kqtn"] = [ent(so_hoi), ent(so_hat)]
+        # mỗi phiếu ngày riêng ("ngay_hoi" / "ngay_hat"); không khai thì dùng "ngay" (muộn nhất)
+        ent = lambda so, ng: {"so": so, "ngay": ng, "ngay_gui": k["ngay_nhan_mau"], "ngay_nhan": ng,
+                              "ngay_yc": yc, "tre_han": tre_han_text(ng, k["ngay_nhan_mau"], yc, PLACEHOLDER)}
+        rd["kqtn"] = [ent(so_hoi, k.get("ngay_hoi", k["ngay"])), ent(so_hat, k.get("ngay_hat", k["ngay"]))]
     else:
         rd["kqtn"] = [{"so": PLACEHOLDER, "ngay": PLACEHOLDER, "ngay_gui": PLACEHOLDER, "ngay_nhan": PLACEHOLDER,
                        "ngay_yc": yc, "tre_han": PLACEHOLDER}] * 2
     rd["bckq_label"] = "khi nen"
+    # ảnh 13 cm đẩy bảng Ghi chú sang trang 3 một mình (01/12/2026) -> thu ảnh (AGENTS mục 3: bỏ trang thừa bằng cỡ ảnh)
+    rd["photo_single_width_cm"] = c.photo_width_cm
     d.input_dir, d.output_dir, d.network_dir = c.input_dir, "", ""
     d.thuchien_dir = os.path.join(c.input_dir, "ThucHien")
     d.tbkq_dir = os.path.join(c.input_dir, "TBKQ")

@@ -30,6 +30,8 @@ Suy luận của AI (cần người dùng xác nhận):
   - Tên EN theo MST ("PHENIKAA PHARMACEUTICALS JOINT STOCK COMPANY").
   - Báo giá: BBLM QONV26016982, PYC QONV26016728.
   - Chưa có KQTN -> ………; ngày yêu cầu cấp KQTN = 20/11/2026.
+  - KQTN (01/12/2026): HDTN26015046 dầu hạt KN2 KPH (LOD 0,01 mg), MTTN26022266 dầu hơi KPH (LOD 5 µg), cùng 30/11 ->
+    "< 0,01" Class 1; ban hành 30/11/2026; ngày gửi mẫu = ngày nhận mẫu KQTN 16/11 (chưa có biên bản gửi mẫu).
 
 Chạy:  python build_139353.py [--pdf]
 Chép Z: python Core/Tools/ai_files.py chep 139353 --ghi
@@ -61,7 +63,9 @@ CASE = Case(
     photo=os.path.join(INP, "KN2.png"),
     scan_new=os.path.join(INP, "20261116172250646.pdf"),
     scan_khac=os.path.join(INP, "Scan", "Q326D139353 - Phenikaa - scan.pdf"),
-    kqtn=None,
+    kqtn={"aerosol": "< 10", "vapor": "< 5",        # HDTN26015046 KPH (LOD 0,01 mg); MTTN26022266 KPH (LOD 5 µg)
+          "so_hat": "HDTN26015046", "so_hoi": "MTTN26022266",
+          "ngay": "30/11/2026", "ngay_nhan_mau": "16/11/2026"},   # chưa có biên bản gửi mẫu -> ngày nhận mẫu KQTN
 )
 
 if __name__ == "__main__":
