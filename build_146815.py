@@ -33,7 +33,11 @@ Suy luận của AI (người dùng đã đồng ý 18/11/2026):
   (4) Diện tích theo báo giá; tên EN khách theo tên quốc tế MST "Saigon Cosmetics Corporation"; tên khu EN do AI dịch.
   (5) Nội dung yêu cầu theo BBLM "Đo nồng độ hạt bụi trong khu vực phòng sạch".
   (6) Thời gian theo BBLM 09:15 – 09:50 (đồng hồ máy đếm hạt 09:01 – 09:26).
-  (7) Sơ đồ người dùng vẽ chữ tiếng Việt -> dùng cho cả TBKQ EN.
+  (7) Sơ đồ người dùng vẽ chữ tiếng Việt -> dùng cho cả TBKQ EN. [01/12/2026 người dùng: "bản en sửa lại hình thành
+      tiếng anh … bản tiếng việt khu vực khoanh đỏ chèn thêm chữ air lock" -> `0. Layout - vn.png` (thêm "Airlock"),
+      `0. Layout - en.png` (Glass bottle drying area / Clean bottle storage area / Airlock), thay ảnh word/media/image7.png
+      thẳng trong 2 TBKQ trên Z (bản người dùng đã sửa tay) — script này chưa dựng TBKQ theo 2 ảnh riêng; dựng lại
+      thì phải thay ảnh EN tương tự.]
 
 Không có KQTN -> ngày ban hành = ngày dựng (AGENTS mục 2).
 
