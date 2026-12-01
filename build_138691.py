@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 r"""
 Q326D138691 — Công ty Cổ phần Nhà máy Thủy sản Việt Úc (Cà Mau, MST 1900698808) — nước thải tại mương quan trắc,
-1 chứng thư (mã trần), tiếng Việt. BẢN KHUNG: CHƯA CÓ KQTN. Khuôn chung + nguồn chung: xem docstring `build_138689.py`.
+1 chứng thư (mã trần), tiếng Việt. KQTN MTTN26020867 ngày 29/11/2026. Khuôn chung + nguồn chung: xem docstring `build_138689.py`.
 
 Nguồn riêng:
   - BBLM 18/11/2026, 09:20 – 10:00; "theo QCVN 11:2015/BTNMT, (Cột B, Kq = 0,9; Kf = 1)"; địa điểm viết tay "Khu xử lý
@@ -26,21 +26,22 @@ from nuoc_common import run, WORKSPACE
 from build_138689 import make
 
 # QCVN 11-MT:2015 cột B không có dầu mỡ khoáng (chỉ "tổng dầu, mỡ động thực vật" 20 mg/L) -> dầu mỡ khoáng mức "-"
-Q11B = {"pH": "5,5 – 9", "clo": 2, "col": 5000, "nh4": 20, "dmk": "-", "tn": 60, "tss": 100, "cod": 150, "bod": 50,
+# KQTN MTTN26020867 (29/11/2026) ghi "dầu mỡ động thực vật" -> theo KQTN (AGENTS 13: chỉ ghi chỉ tiêu có trong KQTN), mức 20
+Q11B = {"pH": "5,5 – 9", "clo": 2, "col": 5000, "nh4": 20, "dtv": 20, "tn": 60, "tss": 100, "cod": 150, "bod": 50,
         "tp": 20}
 CONFIG = make(
     "138691", "Công ty Cổ phần Nhà máy Thủy sản Việt Úc", "Ấp Giồng Nhãn, phường Hiệp Thành, tỉnh Cà Mau",
     "Khu xử lý nước thải của Công ty Cổ phần Nhà máy Thủy sản Việt Úc, Ấp Giồng Nhãn, phường Hiệp Thành, tỉnh Cà Mau",
     "Nước thải tại mương quan trắc", "138691 - CM", "CM", "18/11/2026", "09:20", "10:00", "09:30", "7,85", "< 0,1",
     "QCVN 11-MT:2015/BTNMT", "Quy chuẩn kỹ thuật quốc gia về nước thải chế biến thủy sản",
-    Q11B, 0.9, 1.0, ["col", "nh4", "dmk", "tn", "tss", "cod", "bod", "tp"],
+    Q11B, 0.9, 1.0, ["col", "nh4", "dtv", "tn", "tss", "cod", "bod", "tp"],
     os.path.join(WORKSPACE, "Input", "138691", "Q326D138691 - Photo", "0. Photo", "Vị trí lấy mẫu.jpg"),
     notes=["- Nhiệt độ nước thải đo tại hiện trường: 30,4 °C.",
            "- Clo dư đọc trên máy 0,07 mg/L -> ghi \"< 0,1\".",
            "- Hiện trạng (BBLM): nước chảy chậm, nước trong không màu; trời nắng.",
-           "- Dầu mỡ: PYC khách hàng ghi \"tổng dầu mỡ khoáng\", phiếu YCTN ghi \"dầu mỡ động thực vật\" — ghi theo PYC khách hàng."],
+           "- Dầu mỡ: PYC khách hàng ghi \"tổng dầu mỡ khoáng\"; YCTN và KQTN ghi \"dầu mỡ động thực vật\" — ghi theo KQTN."],
     highlight=["QCVN 11-MT:2015/BTNMT"],               # tên quy chuẩn AI ghi đủ (BBLM "QCVN 11:2015") — tô vàng
-    hl_names=["Dầu mỡ khoáng"])  # theo PYC KH (YCTN: động thực vật) — tô vàng
+    hl_names=["Dầu mỡ động thực vật"])  # theo KQTN (PYC KH: dầu mỡ khoáng) — người dùng 30/11: "oke, tô vàng đi"
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

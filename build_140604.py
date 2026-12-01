@@ -15,7 +15,9 @@ Nguồn (chép từ Z `0.VIMCERTS078\Q326D140604 - Nước sạch Sài Gòn - NM
     nước thô của khách hàng `Bang chi tieu gioi han ve nguon nuoc tho.pdf`).
   - Ảnh `Q326D140604 - Photo\0. Photo\Vị trí lấy mẫu.jpg`.
 
-Quyết định của người dùng: (chưa có)
+Quyết định của người dùng (27/11/2026): "dựng hồ sơ … 140604"; có form làm sẵn thì làm theo form, chỉ điền kết quả +
+phương pháp (AGENTS 13) -> khuôn bảng kết quả = chứng thư 131874 ở gốc thư mục (giữ dòng có trong KQTN / đo hiện trường).
+KQTN MTTN26022164 .01 (NM, 8 chỉ tiêu) + .02 (QC) ngày 26/11/2026.
 
 Suy luận của AI (cần người dùng xác nhận):
   1. Chỉ tiêu theo PYC thử nghiệm (8 chỉ tiêu + pH, DO đo hiện trường) — chứng thư 131874 có 49 chỉ tiêu.
@@ -51,6 +53,7 @@ LIMITS = {"pH": "6,5 – 8,5", "Oxy hòa tan (DO)": "≥ 6,0", "Nhu cầu oxy si
 
 CONFIG = dict(
     code6="140604", loai="nuoc mat", kind="nt",
+    cert_date=None,                                  # có KQTN MTTN26022164 (26/11/2026) -> ngày KQTN (AGENTS mục 2)
     client_vn="Công ty Cổ phần Đầu tư và Kinh doanh Nước sạch Sài Gòn",
     address_vn="Số 2A1 Lê Văn Chí, phường Linh Xuân, Thành phố Hồ Chí Minh",
     reg_date="04/11/2026", dates=["12/11/2026"], time_bckq="Ngày 12/11/2026 từ 11:45 đến 12:10",
@@ -64,7 +67,7 @@ CONFIG = dict(
     bckq_notes=["- Hiện trạng: nước trong hầm thu, nước đục có cặn lơ lửng; trời nắng, nước chảy chậm (theo BBLM)."],
     samples=[
         dict(ky_hieu="140604-NM", kqtn_key="NM", time="11:45 – 12:10", vi_tri="Nước thô trạm bơm Hóa An",
-             params=PARAMS, limits=LIMITS, hl_limits=True, standard_vn=STD,
+             params=PARAMS, limits=LIMITS, standard_vn=STD,
              field={"pH": "6,99", "Nhiệt độ": "30,4", "DO": "4,7"}, field_tbkq=["pH", "DO"],
              limit_head="Giới hạn ^(1)", limit_note=NOTE,
              intro="So sánh kết quả thử nghiệm các thông số của mẫu nước mặt nêu trên với mức giới hạn tương ứng:",
@@ -76,4 +79,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", action="store_true")
     a = ap.parse_args()
-    run(CONFIG, pdf=a.pdf)
+    # người dùng 27/11/2026: có form làm sẵn thì làm theo form (AGENTS 13) -> bảng kết quả theo `3. TBKQ - Q326D131874.docx`
+    from fill_form_ketqua import run_with_form
+    run_with_form(CONFIG, {"*": os.path.join(IN, "3. TBKQ - Q326D131874.docx")}, pdf=a.pdf)

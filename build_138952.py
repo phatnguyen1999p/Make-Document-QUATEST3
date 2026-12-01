@@ -2,7 +2,9 @@
 r"""
 Q326D138952 — Công ty TNHH MTV Phát triển Đô thị và Khu công nghiệp IDICO — nước dưới đất tháng 11 (QCVN 09:2023/BTNMT),
 32 giếng: N1 – N18 (02/11/2026) và M1 – M14 (03/11/2026), 32 chứng thư (/1 – /18 = N1 – N18, /19 – /32 = M1 – M14).
-CHƯA CÓ KQTN -> bản khung, kết quả phòng thí nghiệm "………" tô vàng.
+KQTN (25/11/2026): MTTN26020754.01 – .18 = N1 – N18, .19 – .20 = QC; MTTN26020850.01 – .14 = M1 – M14, .15 – .16 = QC;
+ngày KQTN 23/11/2026. Ghép theo tên mẫu "138952 - Nn/Mn" + ngày lấy mẫu (phiếu không ghi số niêm). M13 có trong KQTN
+-> giếng KT18 = M13 (đã khớp, bỏ tô vàng). Chép từ Z `TBKQ\Edoc\KQ-*.pdf` về Input\138952\KQTN.
 
 Nguồn (chép từ Z `0.VIMCERTS078\Q326D138952 - IDICO Tuy Hạ - Nước dưới đất tháng 11` về Input\138952, chỉ đọc):
   - `0. BBLM\0. BBLM nhóm 1 ngày 02.11.pdf` (Nguyễn Hoàng Việt): PYC Q326D138952 ngày 30/10/2026, 08:30 – 11:20; "Lấy mẫu,
@@ -25,10 +27,13 @@ Nguồn (chép từ Z `0.VIMCERTS078\Q326D138952 - IDICO Tuy Hạ - Nước dư�
 Quyết định của người dùng (16/11/2026):
   - 41 chỉ tiêu (giữ); BBLM "ghi đúng hết", khoan sửa — chỉ tô vàng (KT18 = M13 giữ, tô vàng).
   - Tên giếng ghi theo khách: 45-3A, 45-2. Giữ nguyên địa điểm như BBLM, không sửa chữ "Tuy Hạ".
-  - Ảnh chưa đặt tên thì để trống, không thêm; ghi chú "ảnh chưa đặt tên nên chưa thêm".
+  - Ảnh chưa đặt tên thì để trống, không thêm; ghi chú "ảnh chưa đặt tên nên chưa thêm" (25/11/2026: ảnh nhóm Việt đã
+    đặt tên đủ -> chèn ảnh cả 32 giếng, bỏ ghi chú).
+Quyết định 25/11/2026: "chạy hồ sơ Q326D138952, có KQTN rồi".
 
 Suy luận của AI (cần người dùng xác nhận):
-  1. 41 thông số, phương pháp, mức QCVN 09:2023/BTNMT theo khung Q326D100302 (tô vàng cột mức); TDS theo PYC (phòng thí
+  1. 41 thông số, mức QCVN 09:2023/BTNMT theo khung Q326D100302 của người dùng (bản hoàn tất bỏ tô vàng cột mức, 25/11);
+     tên / phương pháp theo KQTN; TDS theo PYC (phòng thí
      nghiệm, SMEWW 2540C:2023) thay vì đo hiện trường.
   2. Giếng KT18 = M13 (BBLM ghi "M14" hai lần; ảnh có M13) — tô vàng.
   4. Địa điểm theo BBLM: ngày 02/11 KCN Nhơn Trạch 1, ngày 03/11 KCN Nhơn Trạch 5 (thư mục Z ghi "Tuy Hạ").
@@ -47,24 +52,43 @@ STD = "QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lư�
 NT1 = "Khu công nghiệp Nhơn Trạch 1, phường Nhơn Trạch, Thành phố Đồng Nai"
 NT5 = "Khu công nghiệp Nhơn Trạch 5, phường Nhơn Trạch, Thành phố Đồng Nai"
 PARAMS = [(n, u, "SMEWW 2540C:2023" if "TDS" in n else m) for n, u, m in params_from_draft(DR)]
-LIMITS = limits_from_draft(DR)
+# Mức QCVN 09:2023/BTNMT theo khung 100302 của người dùng, khai theo đúng tên chỉ tiêu trên KQTN (tên khung khác tên
+# KQTN -> trước đây ra "-"); thuốc BVTV KQTN ghi µg/L, khung ghi mg/L -> đổi × 1000 (25/11/2026)
+LIMITS = {
+    "pH": "5,8 – 8,5", "Chỉ số permanganate": "4", "Escherichia coli": "Không phát hiện",
+    "Hàm lượng amoni (NH₄⁺ tính theo N)": "1", "Hàm lượng asen (As)": "0,05", "Hàm lượng cadmi (Cd)": "0,005",
+    "Hàm lượng chì (Pb)": "0,01", "Hàm lượng clorua (Cl⁻)": "250", "Hàm lượng florua (F⁻)": "1",
+    "Hàm lượng kẽm (Zn)": "3", "Hàm lượng mangan (Mn)": "0,5", "Hàm lượng niken (Ni)": "0,02",
+    "Hàm lượng nitrat (NO₃⁻ tính theo N)": "15", "Hàm lượng nitrit (NO₂⁻ tính theo N)": "1",
+    "Hàm lượng selen (Se)": "0,01", "Hàm lượng sulfate (SO₄²⁻)": "400", "Hàm lượng sắt (Fe)": "5",
+    "Hàm lượng thủy ngân (Hg)": "0,001", "Hàm lượng tổng crom (Cr)": "0,05", "Hàm lượng xyanua tổng (CN⁻)": "0,01",
+    "Hàm lượng đồng (Cu)": "1", "Phenol": "0,001", "Tổng hàm lượng cặn hòa tan (TDS)": "1500",
+    "Độ cứng tổng số (tính theo CaCO₃)": "500",
+    "Hàm lượng aldrin": "0,1", "Hàm lượng dichloro diphenyl trichloroethane (DDTs)": "1", "Hàm lượng dieldrin": "0,1",
+    "Hàm lượng heptachlor và heptachlor epoxide": "1", "Hàm lượng γ-HCH (lindan)": "0,02", "Diazinon": "20",
+    "Parathion ethyl (parathion)": "60",
+    "Hoạt độ phóng xạ alpha tổng": "0,1", "Hoạt độ phóng xạ beta tổng": "1",
+    "Hàm lượng 1,1,1-triclo etan": "0,15", "Hàm lượng tetrachloroethylene (PCE)": "0,01",
+    "Hàm lượng trichloroethylene": "0,03", "Hàm lượng benzen": "0,015", "Hàm lượng ethylbenzen": "0,45",
+    "Hàm lượng toluen": "1", "Hàm lượng xylen": "0,75", "Coliforms": "3",
+}
+_DRAFT_LIMITS = limits_from_draft(DR)   # đối chiếu: mọi giá trị trên phải có trong khung
 
 
 def photo(key, group, well):
-    # chỉ ảnh đã đặt tên "… - Vị trí lấy mẫu"; ảnh chưa đặt tên (nhóm Việt) không thêm (người dùng chốt 16/11/2026)
-    f = glob.glob(os.path.join(PHD, group, f"{key} - Vị trí lấy m*.jpg"))
+    # chỉ ảnh đã đặt tên "… - Vị trí lấy mẫu" (25/11/2026: nhóm Việt đã đặt tên đủ 16 giếng)
+    f = glob.glob(os.path.join(PHD, group, "**", f"{key} - Vị trí lấy m*.jpg"), recursive=True)   # nhóm Việt: thư mục con theo giếng
     return f[0] if f else None
 
 
 def g(key, well, time, ph, t, date, group, site):
     return dict(ky_hieu=f"138952-{key}", kqtn_key=key, time=time, vi_tri=f"Giếng {well}", date=date, site_vn=site,
-                params=PARAMS, limits=LIMITS, hl_limits=True, standard_vn=STD,
+                params=PARAMS, limits=LIMITS, standard_vn=STD,
                 limit_head="Giá trị giới hạn ^(1)", limit_note="Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.",
                 intro="So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng "
                       "nêu tại QCVN 09:2023/BTNMT:",
                 chi_tieu="41 thông số tại bảng 1, QCVN 09:2023/BTNMT",
-                field={"pH": ph, "Nhiệt độ": t}, photo=photo(key, group, well),
-                photo_note="ảnh chưa đặt tên nên chưa thêm")
+                field={"pH": ph, "Nhiệt độ": t}, photo=photo(key, group, well))
 
 
 D1, D2 = "02/11/2026", "03/11/2026"
@@ -83,7 +107,7 @@ MH = [("M8", "KT14", "09:10", "3,76", "30,4"), ("M9", "KT15", "09:20", "5,06", "
       ("M14", "KT3", "10:10", "4,28", "29,8")]
 
 CONFIG = dict(
-    code6="138952", loai="nuoc duoi dat", kind="nt",
+    code6="138952", loai="nuoc duoi dat", kind="nt", kqtn_drop_groups=r"^Dư lượng thuốc bảo vệ thực vật",
     client_vn="Công ty TNHH MTV Phát triển Đô thị và Khu công nghiệp IDICO",
     address_vn="Đường Tôn Đức Thắng, Khu công nghiệp Nhơn Trạch 1, phường Nhơn Trạch, Thành phố Đồng Nai",
     reg_date="30/10/2026", dates=[D1, D2],
@@ -94,7 +118,6 @@ CONFIG = dict(
     equip=["mettler_s2"], executor="Huy + Việt",
     witness_vn="chị Bùi Thị Thủy – nhân viên",
     req_date="16/11/2026",
-    highlight=["Giếng KT18", "ảnh chưa đặt tên nên chưa thêm"],
     field_devices={"pH": "Mettler Toledo Seven2Go S2", "Nhiệt độ": "Mettler Toledo Seven2Go S2"},
     bckq_notes=["- Hiện trạng ngày 03/11/2026: trời nắng, nước của các giếng trong, không màu, miệng giếng có nắp đậy "
                 "(theo BBLM)."],

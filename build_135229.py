@@ -82,7 +82,7 @@ CONFIG = dict(
     witness_vn="anh Trần Huỳnh Chiêu – chuyên viên",
     req_date=" ",                                   # người dùng 20/11/2026: "để trống ngày yêu cầu nhận kq"
     tre_han="[  ] có		[  ] không",               # không có ngày yêu cầu -> không đánh ô trễ hạn (như 131873)
-    highlight=["< 0,1"],
+    no_highlight=True,                              # người dùng 21/11/2026: tắt mọi tô vàng
     field_devices={"pH": "Mettler Toledo Seven2Go S2", "Nhiệt độ": "Mettler Toledo Seven2Go S2", "Clo dư": "Hach DR900",
                    "Clo dư tự do": "Hach DR900", "Mùi": "-"},
     bckq_notes=["- Clo dư tự do của mẫu N7 đo theo yêu cầu của khách hàng (theo BBLM)."],

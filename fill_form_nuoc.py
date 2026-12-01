@@ -157,10 +157,16 @@ def lim_ok(v, lim):
     m = re.match(r"^<\s*([\d,]+)$", v)
     if m and len(nums) == 2:                       # "< 0,1" với khoảng (0,2 – 1,0): mọi giá trị đều dưới cận dưới -> không đạt
         return float(m.group(1).replace(",", ".")) > float(nums[0].replace(" ", "").replace(",", "."))
+    sup = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")
+    e = re.match(r"^([\d,]+)\s*[×x]\s*10([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)$", v)   # "8,0 × 10⁰" (vi sinh, 138702)
+    if e:
+        v = f"{float(e.group(1).replace(',', '.')) * 10 ** int(e.group(2).translate(sup)):g}".replace(".", ",")
     if v.startswith("<") or not nums or not re.match(r"^[\d,]+$", v):
         return True
     x = float(v.replace(",", "."))
     vals = [float(n.replace(" ", "").replace(",", ".")) for n in nums]
+    if lim.strip().startswith("<") and len(vals) == 1:          # mức "< 1": phát hiện được (≥ 1) là không đạt
+        return x < vals[0]
     return vals[0] <= x <= vals[1] if len(vals) == 2 else x <= vals[0]
 
 

@@ -51,7 +51,7 @@ def s(key, time, vi_tri, ph, t, clo):
 
 CONFIG = dict(
     code6="142430", loai="nuoc thai", kind="nt",
-    cert_date=datetime.date.today().strftime("%d/%m/%Y"),   # chưa KQTN -> ngày dựng (AGENTS mục 2, 16/11/2026)
+    cert_date=None,                                  # có KQTN MTTN26022102 (26/11/2026) -> ngày KQTN (AGENTS mục 2)
     client_vn="Công ty TNHH Giấy Lee & Man Việt Nam",
     address_vn="Cụm Công nghiệp tập trung Phú Hữu A - giai đoạn 1, xã Châu Thành, Thành phố Cần Thơ",
     reg_date="06/11/2026", dates=["16/11/2026"], time_bckq="Ngày 16/11/2026 từ 10:05 đến 10:50",
@@ -60,7 +60,7 @@ CONFIG = dict(
     procedure="QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.06",
     equip=["mettler_s2", "hach_dr300"], executor="Việt",
     witness_vn="anh Võ Duy Phương – Kỹ sư vận hành",
-    req_date="27/11/2026",
+    req_date="26/11/2026",          # ngày yêu cầu cấp = ngày KQTN (người dùng 26–27/11/2026)
     field_devices={"pH": "Mettler Toledo Seven2Go S2", "Nhiệt độ": "Mettler Toledo Seven2Go S2", "Clo dư": "Hach DR300"},
     bckq_notes=["- Số đo hiện trường ghi là trung bình 2 lần đo trên BBLM (NT1: pH 7,741 / 7,748, nhiệt độ 35,0 / 35,1 °C, "
                 "clo dư 0,6 / 0,6 mg/L; NT2: pH 7,795 / 7,797, nhiệt độ 32,9 / 32,9 °C, clo dư 0,6 / 0,6 mg/L)."],

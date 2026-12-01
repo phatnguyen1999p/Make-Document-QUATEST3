@@ -64,7 +64,7 @@ CONFIG = dict(
     code6="145103", loai="nuoc sinh hoat", kind="nsh", gui_mau=True,
     client_vn="Công ty Cổ phần Kỹ nghệ Đô Thành",
     address_vn="59-65 Huỳnh Mẫn Đạt, phường An Đông, Thành phố Hồ Chí Minh",
-    cert_date=datetime.date.today().strftime("%d/%m/%Y"),   # chưa KQTN -> ngày dựng (AGENTS mục 2, 16/11/2026)
+    cert_date="20/11/2026",                          # có KQTN MTTN26021960 (20/11/2026) -> ngày KQTN (AGENTS mục 2)
     reg_date="12/11/2026", dates=["12/11/2026"], time_bckq="Ngày 12/11/2026",
     site_vn="Trung tâm Kỹ thuật Tiêu chuẩn Đo lường Chất lượng 3, 49 Pasteur, phường Sài Gòn, Thành phố Hồ Chí Minh",
     site_bckq="49 Pasteur, phường Sài Gòn, Thành phố Hồ Chí Minh (mẫu do khách hàng mang trực tiếp đến Trung tâm Kỹ "
@@ -74,6 +74,7 @@ CONFIG = dict(
     equip=[], executor="Nghĩa", witness_vn="-",
     ngay_nhan_mau="12/11/2026", nguoi_gui="Lê Thị Khánh Vân",
     req_date="20/11/2026",
+    send_date="12/11/2026",                         # mẫu khách mang đến, không có biên bản gửi mẫu -> ngày nhận mẫu KQTN (AGENTS 13)
     highlight=["Mẫu nước sạch sử dụng cho mục đích sinh hoạt – X. PET",
                "Mẫu nước sạch sử dụng cho mục đích sinh hoạt – X. Khuôn"],
     samples=[mau(1, "X. PET", "NSH (X. PET)", "MAU XUONG PET  .jpg"),

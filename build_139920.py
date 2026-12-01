@@ -24,6 +24,13 @@ Suy luận của AI (cần người dùng xác nhận):
   4. Clo dư đọc dưới 0,1 mg/L (N4 0,08; N6 0,09; N14 0,00) -> "< 0,1".
   5. Nước thải: chỉ tiêu theo PYC, không đánh giá (không có cột / hệ số QCVN 40:2011).
 
+26/11/2026: KQTN MTTN26021087 .01 – .13 (N1 – N13) + QC1, QC2 ngày 26/11/2026 về -> dựng bản có kết quả; KQTN
+MTTN26021475 (N14, 19/11/2026) cũng về nhưng người dùng đã chốt không có chứng thư /14 -> không dùng (báo lại).
+
+27/11/2026: người dùng "dựng hồ sơ … 139920" + quy tắc form (AGENTS 13) -> bảng kết quả theo form `3. TBKQ - n.docx`.
+
+27/11/2026: người dùng sửa tên N8 "Công ty Cổ phần MTK Hữu Thành" (BBLM / bản cũ ghi "Hữu Thạnh").
+
 Chạy:  python build_139920.py [--pdf] [--only 1,3]
 """
 import argparse
@@ -35,7 +42,7 @@ PH = lambda k: os.path.join(IN, "0. vi tri", f"{k} - Vị trí lấy mẫu.jpg")
 PYC, _ = pyc_index(os.path.join(IN, "PYC-Q326D139920.N2.1.pdf"))
 PYC["N6"] = [p for p in PYC["N6"] if not p[0].lower().startswith("coliform")]
 KCN = "KCN Hựu Thạnh"
-NSHP = "QUATEST 3 3030:2025, " + PLACEHOLDER
+NSHP = "QUATEST 3 3030:2025, N2.TC.N.01"                 # nước sinh hoạt luôn N2.TC.N.01 (AGENTS 8C, 20/11/2026)
 
 
 def nsh(n, time, vi_tri, ph, t, c):
@@ -44,7 +51,7 @@ def nsh(n, time, vi_tri, ph, t, c):
                 field={"pH": ph, "Nhiệt độ": t, "Clo dư tự do": clo(c), "Clo dư": clo(c), "Mùi": "Không có mùi lạ"})
 
 
-def nt(n, time, vi_tri, ph, t, tbkq=("pH",), equip=("mettler_s2",), **extra):
+def nt(n, time, vi_tri, ph, t, tbkq=("Nhiệt độ", "pH"), equip=("mettler_s2",), **extra):   # 27/11: form có nhiệt độ
     f = {"pH": ph, "Nhiệt độ": t}
     f.update(extra)
     return pyc_sample("139920", f"N{n}", PYC, time, vi_tri, f, tbkq, equip, photo=PH(f"N{n}"), kind="nt")
@@ -60,11 +67,10 @@ CONFIG = dict(
     scope_vn="Lấy mẫu và giám định chất lượng nước thải",
     scope_bckq="Lấy mẫu và giám định chất lượng nước sinh hoạt, nước thải",
     procedure="QUATEST 3 3030:2025, N2.TC.N.06",
-    procedure_bckq="QUATEST 3 3030:2025, " + PLACEHOLDER + ", N2.TC.N.06",
+    procedure_bckq="QUATEST 3 3030:2025, N2.TC.N.01, N2.TC.N.06",
     equip=["mettler_s2", "hach_dr900"], executor="Huy + Việt",
     witness_vn="anh Võ Văn Chí Công – quản đốc nhà máy",
     req_date="20/11/2026",
-    highlight=["< 0,1"],
     field_devices={"pH": "Mettler Toledo Seven2Go S2", "Nhiệt độ": "Mettler Toledo Seven2Go S2", "Clo dư": "Hach DR900",
                    "Clo dư tự do": "Hach DR900", "Mùi": "-"},
     bckq_notes=["- Clo dư tự do của mẫu N5 đo theo yêu cầu của khách hàng; mẫu N6 không thực hiện chỉ tiêu Coliform "
@@ -75,13 +81,13 @@ CONFIG = dict(
         nsh(3, "10:20", f"Mẫu nước sinh hoạt: Đường D6, {KCN} (vị trí cấp nước Công ty TNHH Nước giải khát Suntory "
                         "PepsiCo Việt Nam - CN LA)", "6,93", "31,9", "0,79"),
         nt(4, "11:20", f"Mẫu nước thải đầu vào Nhà máy XLNT TT {KCN}", "7,48", "32,8", ("Nhiệt độ", "pH", "Clo dư"), DR,
-           **{"Clo dư": clo("0,08")}),
+           **{"Clo dư": clo("0,08")}) | {"highlight": ["< 0,1"]},   # clo dư đọc dưới 0,1 (người dùng 16/11: tô vàng)
         nt(5, "11:05", f"Mẫu nước thải đầu ra Nhà máy XLNT TT {KCN}", "7,98", "31,7", ("Nhiệt độ", "pH", "Clo dư"), DR,
            **{"Clo dư": clo("0,46"), "Clo dư tự do": clo("0,38")}),
         nt(6, "13:50", "Mẫu nước thải Công ty TNHH Nước giải khát Suntory PepsiCo Việt Nam - CN LA", "7,49", "32,2",
-           ("pH", "Clo dư"), DR, **{"Clo dư": clo("0,09")}),
+           ("Nhiệt độ", "pH", "Clo dư"), DR, **{"Clo dư": clo("0,09")}) | {"highlight": ["< 0,1"]},
         nt(7, "09:55", "Mẫu nước thải Công ty TNHH Greencans Industries (Việt Nam)", "8,86", "32,6"),
-        nt(8, "10:10", "Mẫu nước thải Công ty Cổ phần MTK Hữu Thạnh", "9,19", "31,1"),
+        nt(8, "10:10", "Mẫu nước thải Công ty Cổ phần MTK Hữu Thành", "9,19", "31,1"),
         nt(9, "10:35", "Mẫu nước thải Công ty TNHH HD Long An", "8,42", "30,7"),
         nt(10, "10:50", "Mẫu nước thải Công ty TNHH TDCH Plastic & Hardware", "7,32", "31,7"),
         nt(11, "11:10", "Mẫu nước thải Công ty TNHH Vật liệu mới Quan Feng", "6,82", "30,9"),
@@ -95,4 +101,9 @@ if __name__ == "__main__":
     ap.add_argument("--pdf", action="store_true")
     ap.add_argument("--only", default="")
     a = ap.parse_args()
-    run(CONFIG, pdf=a.pdf, only={int(x) for x in a.only.split(",") if x.strip()} or None)
+    # người dùng 27/11/2026: có form làm sẵn thì làm theo form (AGENTS 13) -> form `3. TBKQ - n.docx` ở gốc thư mục hồ sơ
+    # (khung 134486): /1 – /3 theo form 1 (NSH), /4 – /5 form 4, /6 form 6, /7 – /10 form 7, /11 – /13 form 11
+    from fill_form_ketqua import run_with_form
+    FORM = {1: 1, 2: 1, 3: 1, 4: 4, 5: 4, 6: 6, 7: 7, 8: 7, 9: 7, 10: 7, 11: 11, 12: 11, 13: 11}
+    run_with_form(CONFIG, lambda n: os.path.join(IN, f"3. TBKQ - {FORM[n]}.docx"), pdf=a.pdf,
+                  only={int(x) for x in a.only.split(",") if x.strip()} or None)

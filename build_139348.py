@@ -22,6 +22,8 @@ Quyết định của người dùng (16/11/2026, trả lời hỏi gộp):
   - Ảnh DP510: "Giữ chỉ tổng dầu" (chỉ lấy nhiệt độ khí cho N*, không mục điểm sương, thiết bị chỉ bộ lấy mẫu dầu).
   - Tên vị trí: "Giữ có mã" (mã phòng / mã điểm như BBLM tr. 2).
   - Chép Z: "Chờ KQTN".
+  - 28/11/2026: "Điền dầu hơi trước" -> điền MTTN26022214 (dầu hơi KPH), dầu hạt + tổng dầu ………, ngày ban hành = ngày dựng;
+    ngày gửi mẫu theo BBLM 12/11/2026; chép Z.
 
 Suy luận của AI (cần người dùng xác nhận):
   - Chỉ tiêu tổng dầu; thiết bị chỉ bộ lấy mẫu tổng dầu; DP510 chỉ để lấy nhiệt độ khí cho N*.
@@ -60,7 +62,10 @@ CASE = Case(
     photo=os.path.join(INP, "KN3.png"),
     scan_new=os.path.join(INP, "20261116172223146.pdf"),
     scan_khac=os.path.join(INP, "Scan", "Q326D139348 - PSI Việt Nam - scan.pdf"),
-    kqtn=None,
+    # KQTN dầu hơi MTTN26022214 (27/11/2026): .01 KN3 KPH (LOD 5 µg/ống), .02 Blank KPH; dầu hạt (HDTN) chưa về
+    kqtn={"vapor": "< 5", "so_hoi": "MTTN26022214.01", "ngay": "27/11/2026", "ngay_nhan_mau": "12/11/2026",
+          "blank": "dầu hơi (phiếu MTTN26022214.02) KPH (giới hạn phát hiện 5 µg/ống than) → môi trường lấy mẫu đảm bảo kết quả."},
+    ngay_yc_kqtn="27/11/2026",     # ngày yêu cầu cấp = ngày KQTN (người dùng 27/11/2026, 136244)
 )
 
 if __name__ == "__main__":

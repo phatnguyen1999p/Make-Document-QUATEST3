@@ -39,6 +39,8 @@ Suy luận của AI (cần người dùng xác nhận):
   3. Ngày yêu cầu cấp KQTN tạm = 12/11 + 8 = 20/11/2026 (chưa có PYC thử nghiệm).
   4. Ảnh NSH1.jpg dùng cho NSH1A và NSH1B, NSH2.jpg cho NSH2A và NSH2B.
   5. Máy đo độ đục Hanna HI 93703 thêm vào danh mục (`hanna_hi93703`).
+  6. (25/11/2026) KQTN MTTN26021836.15 – .34 tên "Nước uống 15 … 34" -> NU15 – NU34 (cùng số). (26/11/2026) .01 – .14 về
+     (NU1 – NU14, ghép cùng cách); bộ .15 – .34 trên Z được thay bản mới 16:27 -> dựng lại theo bản mới; NSH, NT chưa về.
 
 Chạy:  python build_141523.py [--pdf] [--only 1,35,39]
 """
@@ -147,7 +149,10 @@ def nt(m, n):
 
 CONFIG = dict(
     code6="141523", loai="nuoc", kind="nu",
-    cert_date=__import__("datetime").date.today().strftime("%d/%m/%Y"),   # chưa KQTN -> ngày dựng (AGENTS mục 2)
+    cert_date=__import__("datetime").date.today().strftime("%d/%m/%Y"),   # chứng thư chờ KQTN -> ngày dựng (AGENTS mục 2)
+    # 25/11/2026: KQTN MTTN26021836.15 – .34 (25/11/2026) về, tên mẫu "Nước uống 15" … "Nước uống 34" (không ký hiệu NU)
+    # -> ghép .n = NUn (suy luận 6); chứng thư có KQTN lấy ngày KQTN (nuoc_common), /1 – /14, /35 – /41 vẫn chờ
+    kqtn_map={f"MTTN26021836.{n:02d}": f"NU{n}" for n in range(1, 35)},   # 26/11/2026: .01 – .14 (NU1 – NU14) về
     client_vn="Công ty TNHH Giấy Lee & Man Việt Nam", address_vn=SITE,
     reg_date="05/11/2026", dates=["12/11/2026"], time_bckq="Ngày 12/11/2026 từ 09:30 đến 16:30",
     site_vn=SITE,
@@ -158,7 +163,7 @@ CONFIG = dict(
     equip=["mettler_s2", "hanna_hi93703", "hanna_hi98192", "hach_dr300"], executor="Quý",
     witness_vn="chị Huỳnh Thị Thoa – Tổ trưởng hóa nghiệm",
     req_date="20/11/2026",
-    highlight=["< 0,1", "Không xác định"],
+    highlight_bckq=["< 0,1", "Không xác định"],           # 25/11: tô vàng clo dư chỉ ở mẫu NSH / NT (dưới), không trúng nitrat NU
     field_devices={"pH": "Mettler Toledo Seven2Go S2", "Nhiệt độ": "Mettler Toledo Seven2Go S2",
                    "Clo dư": "Hach DR300", "TDS": "Hanna HI 98192", "Mùi": "-"},
     bckq_notes=["- Độ đục (đo hiện trường, Hanna HI 93703): NSH1A 0,35 NTU; NSH2A 0,12 NTU (theo BBLM).",
@@ -175,6 +180,13 @@ CONFIG = dict(
         nsh("NSH2B", 38, "Nước sinh hoạt 2 – Nhóm B", {"TDS": "80"}, ["TDS"], ["hanna_hi98192"], "NSH2"),
     ] + [nt(m, 39 + i) for i, m in enumerate(NT_MEMBERS)],
 )
+
+for _s in CONFIG["samples"]:
+    if _s["kind"] != "nu":
+        _s["highlight"] = ["< 0,1", "Không xác định"]
+for _s in CONFIG["samples"]:                                 # có KQTN -> ô Chỉ tiêu thử nghiệm ghi đủ theo bảng kết quả
+    if _s["kqtn_key"] in CONFIG["kqtn_map"].values():        # (AGENTS 8C, 21/11/2026); mẫu chờ KQTN giữ "………"
+        _s["chi_tieu"] = None
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

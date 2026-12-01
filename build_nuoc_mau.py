@@ -230,7 +230,13 @@ def _num(s):
     m = re.match(r"^([<>≤≥])?\s*([\d ]+(?:,\d+)?)", s)
     if not m:
         return None, None
-    return m.group(1), float(m.group(2).replace(" ", "").replace(",", "."))
+    v = float(m.group(2).replace(" ", "").replace(",", "."))
+    # kết quả vi sinh ghi như KQTN "1,1 × 10⁴" / "2,0 x 10⁰" (139584, 25/11/2026: trước đọc thành 1,1 -> Coliforms
+    # 11 000 bị xếp "đạt" so với mức 5 000)
+    e = re.match(r"\s*[×xX]\s*10\s*([⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+|\^?-?\d+)", s[m.end():])
+    if e:
+        v *= 10 ** int(e.group(1).translate(str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")).lstrip("^"))
+    return m.group(1), v
 
 
 def evaluate(result, limit):

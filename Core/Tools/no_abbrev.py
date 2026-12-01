@@ -34,6 +34,7 @@ ABBREV_VN = [
     (r"\bCCN\b", "Cụm công nghiệp", "CCN"),
     (r"\bKDC\b", "Khu dân cư", "KDC"),
     (r"\bBV\b\.?", "Bệnh viện", "BV"),
+    (r"\bKV\b", "Khu vực", "KV"),                        # người dùng 20/11/2026 (142705): "KV Căn tin" -> "Khu vực Căn tin"
     (r"\b(?:TP|Tp)\.?\s*HCM\b", "Thành phố Hồ Chí Minh", "TP.HCM"),
     (r"\bHCM\b", "Hồ Chí Minh", "HCM"),
     (r"\bVN\b", "Việt Nam", "VN"),

@@ -55,7 +55,7 @@ MEMBERS = [dict(ky_hieu=k, kqtn_key=k, time=t, vi_tri="Nước thải sau hệ t
 
 CONFIG = dict(
     code6="138139", loai="nuoc thai", kind="nt",
-    cert_date=None,                                 # có KQTN -> ngày KQTN (AGENTS mục 2)
+    cert_date="20/11/2026",                         # người dùng sửa trên Z 20/11/2026 (ngày KQTN 13/11)
     client_vn=NEW_NAME,                             # người dùng 20/11/2026: đổi tên theo đề nghị trên BBLM
     address_vn="535/32 Quốc Lộ 13, phường Hiệp Bình, Thành phố Hồ Chí Minh",
     reg_date="29/10/2026", dates=["04/11/2026"], time_bckq="Ngày 04/11/2026 từ 10:15 đến 11:10",
@@ -64,7 +64,6 @@ CONFIG = dict(
     procedure="QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.06",
     equip=["hanna_hi98190"], executor="Quân",
     witness_vn="anh Nguyễn Anh Tuấn – nhân viên",
-    kph_lod=True,                                   # KPH -> giới hạn phát hiện, không "<" (AGENTS mục 13, 19/11/2026)
     req_date="20/11/2026",                          # người dùng 20/11/2026
     kqtn_map={f"MTTN26020975.0{i}": f"NT{i}" for i in range(1, 7)},
     field_devices={"pH": "Hanna HI 98190", "Nhiệt độ": "Hanna HI 98190"},

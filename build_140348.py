@@ -52,7 +52,7 @@ CONFIG = dict(
     procedure="QUATEST 3 3030:2025, N2.TC.N.06",
     equip=["mettler_s2", "hanna_hi98192"], executor="Huy",
     witness_vn="anh Đào Trung Trí – nhân viên",
-    req_date="30/11/2026",
+    req_date=None,                                   # = ngày KQTN (người dùng 26–27/11/2026)
     field_devices={"pH": "Mettler Toledo Seven2Go S2", "Nhiệt độ": "Mettler Toledo Seven2Go S2"},
     bckq_notes=["- Hiện trạng (theo BBLM): NT1 nước có màu nâu nhạt, nhiều cặn bẩn, có mùi hôi; NT2 nước đục, có cặn "
                 "lơ lửng."],
@@ -67,4 +67,6 @@ if __name__ == "__main__":
     ap.add_argument("--pdf", action="store_true")
     ap.add_argument("--only", default="")
     a = ap.parse_args()
-    run(CONFIG, pdf=a.pdf, only={int(x) for x in a.only.split(",") if x.strip()} or None)
+    # KQTN về (27/11/2026) + quy tắc form (AGENTS 13): bảng kết quả theo form `3. TBKQ - n - <mã>.docx` của người dùng
+    from fill_form_ketqua import run_with_form
+    run_with_form(CONFIG, DR, pdf=a.pdf, only={int(x) for x in a.only.split(",") if x.strip()} or None)

@@ -90,7 +90,7 @@ def trung_binh(vals):
     lod = max(lods) if lods else None
     avg = sum(nums) / 3
     if lod is not None and avg < lod:
-        return f"{lod:g}".replace(".", ","), True
+        return "< " + f"{lod:g}".replace(".", ","), True       # người dùng 20/11/2026: KPH / dưới LOD -> "< LOD"
     if exp is not None:                                      # giữ dạng a x 10ⁿ như KQTN
         return f"{avg / 10 ** exp:.{dec}f}".replace(".", ",") + " x 10" + str(exp).translate(SUP_R), False
     return f"{avg:.{dec}f}".replace(".", ","), False

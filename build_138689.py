@@ -49,6 +49,8 @@ NAMES = {  # khóa ngắn -> (tên thông số, đơn vị) theo form 120476 (ng
     "tp": ("Tổng phốt pho", "mg/L")}
 CT = {"pH": "pH", "clo": "clo dư", "tss": "TSS", "bod": "BOD₅", "cod": "COD", "nh4": "amoni", "tn": "tổng nitơ",
       "tp": "tổng phốt pho", "dmk": "dầu mỡ khoáng", "dtv": "dầu mỡ động thực vật", "col": "tổng coliforms"}
+KQ_KEY = {"tss": "lơ lửng", "bod": "sinh hóa", "cod": "oxy hóa học", "nh4": "amoni", "tn": "nitơ tổng", "tp": "phospho",
+          "dmk": "dầu mỡ khoáng", "dtv": "dầu mỡ động", "col": "coliform"}   # chữ trong tên KQTN -> khóa
 ORDER = ["tss", "bod", "cod", "nh4", "tn", "tp", "dmk", "dtv", "col"]   # thứ tự thông số như form 120476
 EXEMPT = {"pH", "col"}                               # không nhân Kq, Kf
 
@@ -73,14 +75,14 @@ def make(code6, client, address, site, vi_tri, ky, kq_key, date, t0, t1, tsample
     kqs, kfs = vn(kq), vn(kf)
     return dict(
         code6=code6, loai="nuoc thai", kind="nt",
-        cert_date=datetime.date.today().strftime("%d/%m/%Y"),     # chưa KQTN -> ngày dựng (AGENTS mục 2)
+        cert_date=None,                                  # có KQTN -> ngày KQTN (AGENTS mục 2)
         client_vn=client, address_vn=address,
         reg_date="30/10/2026", dates=[date], time_bckq=f"Ngày {date} từ {t0} đến {t1}",
         site_vn=site, scope_vn="Lấy mẫu và giám định chất lượng nước thải",
         procedure="QUATEST 3 3030:2025, N2.TC.N.06",
         equip=["mettler_s2", "hach_dr900"], executor="Huy",
         witness_vn="anh Trần Thanh Liêm – chuyên viên kỹ thuật",
-        req_date="30/11/2026",
+        req_date=None,                                   # = ngày KQTN (người dùng 26–27/11/2026), đặt khi chạy
         field_devices={"pH": "Mettler Toledo Seven2Go S2", "Nhiệt độ": "Mettler Toledo Seven2Go S2", "Clo dư": "Hach DR900"},
         chi_dinh=True,                                  # "được chỉ định bởi" như form 120476
         bckq_notes=list(notes),
@@ -96,6 +98,9 @@ def make(code6, client, address, site, vi_tri, ky, kq_key, date, t0, t1, tsample
                   f"ứng tại {std_code}, cột B (Kq = {kqs}; Kf = {kfs}):",
             chi_tieu=", ".join(CT[k] for k in ["pH", "clo"] + keys),   # kiểu liệt kê như form 120476
             field={"pH": ph, "Clo dư": clo}, photo=photo,
+            # KQTN về: tên + thứ tự thông số theo form 120476 (người dùng 19/11 + 27/11/2026)
+            rename=[(KQ_KEY[k], NAMES[k][0]) for k in ORDER if k in KQ_KEY],
+            order=[NAMES["pH"][0], NAMES["clo"][0]] + [NAMES[k][0] for k in keys],
             hl_limits=hl_limits,                       # mức tính Cmax chờ người dùng soát (người dùng 19/11/2026: tô vàng)
             highlight=list(hl_names))],
     )

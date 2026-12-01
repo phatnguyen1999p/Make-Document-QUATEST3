@@ -629,6 +629,25 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
                         issues.append(f"[Point Term] còn {bad_terms} — gọi 'vị trí đo' / 'vị trí', độ sáng ghi "
                                       f"'Cường độ sáng trung bình' không kèm số lượng (Core/Tools/wording.py)")
 
+                # Ô "Chỉ tiêu thử nghiệm" ghi đủ tên từng thông số, không gộp "n thông số" / "… nhóm A" — mẫu nước
+                # thải, nước cấp / sinh hoạt / uống, bùn thải (người dùng chốt 21/11/2026, 135225; AGENTS mục 8C)
+                if ent == "word/document.xml" and not is_tem:
+                    for tbl in root.iter(f"{{{W_NS}}}tbl"):
+                        trs = tbl.findall(f"{{{W_NS}}}tr")
+                        if not trs:
+                            continue
+                        heads = [to_nfc("".join(tc.itertext())).strip() for tc in trs[0].findall(f"{{{W_NS}}}tc")]
+                        col = next((i for i, h_ in enumerate(heads) if h_.startswith(("Chỉ tiêu thử nghiệm", "Test parameter"))), None)
+                        if col is None:
+                            continue
+                        for tr in trs[1:]:
+                            tcs = tr.findall(f"{{{W_NS}}}tc")
+                            if col < len(tcs):
+                                v = to_nfc("".join(tcs[col].itertext())).strip()
+                                if re.search(r"\b\d+\s*(thông số|chỉ tiêu|parameters?)\b", v, re.IGNORECASE):
+                                    issues.append(f"[Chi Tieu Gop] ô Chỉ tiêu thử nghiệm ghi gộp '{v[:60]}' -> ghi đủ tên "
+                                                  "từng thông số như bảng kết quả (AGENTS mục 8C)")
+
                 # Check standard QUATEST 3 ending double line (thinThick, 4.5pt, centered) - TBKQ only, not required for BCKQ or tem tu
                 if is_bckq or is_tem:
                     # Rule: BCKQ is created BEFORE TBKQ / Chứng thư giám định.
