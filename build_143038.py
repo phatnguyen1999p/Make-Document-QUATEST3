@@ -90,12 +90,13 @@ CODE6 = "143038"
 REG_DATE = "09/11/2026"            # PYC / BBLM mục 1
 SAMPLE_DATE = "17/11/2026"         # BBLM, ghi chép
 START, END = "10:00", "11:30"      # BBLM mục 6 (ghi chép ghi kết thúc 14:30 — chờ người dùng)
-CERT_DATE = PLACEHOLDER            # chưa có KQTN -> ngày KQTN muộn nhất khi có (AGENTS mục 2)
+from datetime import date as _date
+CERT_DATE = _date.today().strftime("%d/%m/%Y")   # ngày ban hành = ngày dựng (AGENTS mục 2, 01/12/2026)
 INPUT_DIR = os.path.join(WORKSPACE, "Input", CODE6)
 PHOTO_DIR = os.path.join(INPUT_DIR, "Photos-1-001 (7)", "Use")
 SCAN_FIELD = os.path.join(INPUT_DIR, "20261117173611826.pdf")          # tr. 1–2 BBLM, 3–6 ghi chép
 SCAN_PYC = os.path.join(INPUT_DIR, "Scan", "Q326D143038 - Opella Healthcare Việt Nam - Scan PYC.pdf")
-NGAY_YC_KQTN = "25/11/2026"        # TẠM: ngày lấy mẫu + 8 (PYC trống "Ngày dự kiến trả kết quả" — AGENTS mục 13)
+NGAY_YC_KQTN = "30/11/2026"        # = ngày KQTN (người dùng chốt 26–27/11/2026)
 
 CLIENT = ClientInfo(
     name_vn="Công ty Cổ phần Opella Healthcare Việt Nam",
@@ -116,32 +117,36 @@ ROOMS = {"DC 10": ("Phòng pha chế hóa chất DC 10", "Chemical preparation r
 VS_FLOW_LPM, VS_MINUTES, BUCK_HOLES = 100, 2, 380    # ghi chép; bảng Conversion Buck B30120 (như 135843)
 VS_LIT = VS_FLOW_LPM * VS_MINUTES                    # 200 L
 AIR_LOD = round(1000 / VS_LIT)                       # KQTN '< 1' CFU/đĩa -> '< 5' CFU/m³
-KQTN_VSKK = {"so": PLACEHOLDER, "ngay": PLACEHOLDER, "ngay_nhan_mau": PLACEHOLDER}
-KQTN_VSBM = {"so": PLACEHOLDER, "ngay": PLACEHOLDER, "ngay_nhan_mau": PLACEHOLDER}
+# KQTN VSTN26030266.01–.17 (30/11/2026): .01–.10 "Vi sinh không khí" (đĩa thạch), .11–.17 "Vi sinh bề mặt" (đĩa
+# rodac); phiếu không ghi số mẫu -> ghép theo thứ tự = mẫu BBLM 1–17 (suy luận; loại mẫu khớp, .10/.17 = blank < 1).
+# "Ngày gửi mẫu": chưa có biên bản gửi mẫu; phiếu ghi ngày nhận mẫu 16/11/2026 (trước ngày lấy mẫu 17/11) -> tạm 17/11/2026.
+KQTN_VSKK = {"so": "VSTN26030266.01~.10", "ngay": "30/11/2026", "ngay_nhan_mau": "17/11/2026"}
+KQTN_VSBM = {"so": "VSTN26030266.11~.17", "ngay": "30/11/2026", "ngay_nhan_mau": "17/11/2026"}
+BLANK_AIR, BLANK_BM = "< 1 CFU/ đĩa", "< 1 CFU/ đĩa"
 # (ký hiệu TBKQ, số mẫu BBLM, phòng, vị trí VN, vị trí EN, KQTN CFU/đĩa — None = chưa có)
 AIR = [
-    ("K1", 1, "DC 10", "Vị trí 1", "Location 1", None),
-    ("K2", 2, "DC 10", "Vị trí 2", "Location 2", None),
-    ("K3", 3, "DC 10", "Vị trí 3", "Location 3", None),
-    ("K4", 4, "DC 35", "Vị trí 1", "Location 1", None),
-    ("K5", 5, "DC 35", "Vị trí 2", "Location 2", None),
-    ("K6", 6, "DC 35", "Vị trí 3", "Location 3", None),
-    ("K7", 7, "DC 38", "Vị trí 1", "Location 1", None),
-    ("K8", 8, "DC 38", "Vị trí 2", "Location 2", None),
-    ("K9", 9, "DC 38", "Vị trí 3", "Location 3", None),
+    ("K1", 1, "DC 10", "Vị trí 1", "Location 1", 2),
+    ("K2", 2, "DC 10", "Vị trí 2", "Location 2", 3),
+    ("K3", 3, "DC 10", "Vị trí 3", "Location 3", 3),
+    ("K4", 4, "DC 35", "Vị trí 1", "Location 1", 4),
+    ("K5", 5, "DC 35", "Vị trí 2", "Location 2", 1),
+    ("K6", 6, "DC 35", "Vị trí 3", "Location 3", '< 1'),
+    ("K7", 7, "DC 38", "Vị trí 1", "Location 1", 4),
+    ("K8", 8, "DC 38", "Vị trí 2", "Location 2", '< 1'),
+    ("K9", 9, "DC 38", "Vị trí 3", "Location 3", 5),
 ]
 AIR_BLANK = 10
 SWAB = [  # kết quả ghi như KQTN (AGENTS mục 13)
-    ("BM1", 11, "DC 10", "Vách trái", "Left wall", None),
-    ("BM2", 12, "DC 10", "Vách phải", "Right wall", None),
-    ("BM3", 13, "DC 35", "Vách trước", "Front wall", None),
-    ("BM4", 14, "DC 35", "Vách sau", "Rear wall", None),
-    ("BM5", 15, "DC 38", "Vách ngay cửa ra vào", "Wall next to the door", None),
-    ("BM6", 16, "DC 38", "Vách đối diện cửa ra vào", "Wall opposite the door", None),
+    ("BM1", 11, "DC 10", "Vách trái", "Left wall", '4,0 × 10⁰'),
+    ("BM2", 12, "DC 10", "Vách phải", "Right wall", '< 1'),
+    ("BM3", 13, "DC 35", "Vách trước", "Front wall", '< 1'),
+    ("BM4", 14, "DC 35", "Vách sau", "Rear wall", '< 1'),
+    ("BM5", 15, "DC 38", "Vách ngay cửa ra vào", "Wall next to the door", '2,0 × 10⁰'),
+    ("BM6", 16, "DC 38", "Vách đối diện cửa ra vào", "Wall opposite the door", '< 1'),
 ]
 SWAB_BLANK = 17
-UNIT_BM, UNIT_BM_EN = "CFU/ đĩa", "CFU/ plate"         # TẠM — đĩa tiếp xúc Rodac; chờ KQTN
-BM_LOD = "1"                                          # TẠM — LOD theo KQTN
+UNIT_BM, UNIT_BM_EN = "CFU/ đĩa", "CFU/ plate"         # KQTN: CFU/Đĩa (đĩa rodac)
+BM_LOD = "1"                                          # KQTN "< 1"
 ITEM_VN, ITEM_EN = "Tổng số vi sinh vật hiếu khí", "Total aerobic plate count"
 CONTENT = {"air": ("Lấy mẫu và xác định tổng số vi sinh vật hiếu khí trong không khí",
                    "Sampling and determining total aerobic plate count in workplace air"),
@@ -632,7 +637,7 @@ def build_dossier() -> Dossier:
         procedure_vn="QUATEST 3 3030:2025, N2.TC.09", procedure_en="QUATEST 3 3030:2025, N2.TC.09",
         standards_vn="-", standards_en="-",                         # không có mức quy định
         client=CLIENT, personnel=PersonnelInfo(executor=EXECUTOR),
-        equipments=[eq("buck_b30120"), Equipment(name_vn=EQUIP_BM_VN, name_en=EQUIP_BM_EN)],
+        equipments=[eq("buck_b30120"), eq("dia_rodac")],   # tên chuẩn đĩa Rodac (AGENTS mục 14, 30/11/2026)
         locations=[], photos=[], results_data={"bckq_label": "vi sinh"},
         input_dir=INPUT_DIR, output_dir="", network_dir="",
     )
@@ -778,7 +783,7 @@ def build_bckq(d: Dossier) -> str:
            f"tích không khí được lấy mẫu ({VS_LIT} lít).", space_before=6)
     b.para("- KQTN được biểu thị < 1 CFU/ đĩa → không phát hiện vi sinh vật mục tiêu trong thể tích không khí được "
            f"lấy mẫu ({VS_LIT} lít) ~ < {AIR_LOD} CFU/ m³.")
-    b.para(f"- KQTN của mẫu Blank (đĩa {AIR_BLANK}): {PLACEHOLDER}")
+    b.para(f"- KQTN của mẫu Blank (đĩa {AIR_BLANK}): {BLANK_AIR}")
     b.para("4.6.2 Kết quả lấy mẫu vi sinh trên bề mặt", bold=True, keep_next=True, space_before=6)
     t = b.table(3, 3, [34, 26, 40], header_rows=1, size=13)
     for j, h in enumerate(["Nội dung", "Ký hiệu mẫu", f"KQTN ({UNIT_BM})"]):
@@ -790,7 +795,7 @@ def build_bckq(d: Dossier) -> str:
     cell_text(t, t.rows[1].cells[2].merge(t.rows[2].cells[2]),
               f"Xem tại phiếu KQTN số {KQTN_VSBM['so']} ngày {KQTN_VSBM['ngay']}")
     _keep_rows(t._tbl.findall(qn("w:tr")))
-    b.para(f"- KQTN của mẫu Blank (đĩa {SWAB_BLANK}): {PLACEHOLDER}", space_before=6)
+    b.para(f"- KQTN của mẫu Blank (đĩa {SWAB_BLANK}): {BLANK_BM}", space_before=6)
     b.para("Gửi mẫu thử nghiệm:", bold=True, keep_next=True, space_before=6)
     for stt, k in zip("ab", (KQTN_VSKK, KQTN_VSBM)):
         b.para(f"{stt}. Phiếu KQTN số {k['so']} ngày {k['ngay']}", keep_next=True)
