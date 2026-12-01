@@ -42,6 +42,7 @@ from .tag_context import (
     save_outputs,
     render,
     superscript_note_markers,
+    justify_body_text,
 )
 
 
@@ -536,6 +537,7 @@ class BCKQBuilder:
                 for c in r.cells:
                     _tnr13(c.paragraphs)
         superscript_note_markers(doc)   # '(1) … Thông số …' của bảng Ghi chú -> '(1)' chỉ số trên (AGENTS mục 3)
+        justify_body_text(doc)          # đoạn văn thân trang căn đều, Ghi chú căn trái (AGENTS mục 3, 30/11/2026)
         strip_image_crops(doc)
 
         # BCKQ KHÔNG có đường kết thúc (AGENTS.md mục 5)

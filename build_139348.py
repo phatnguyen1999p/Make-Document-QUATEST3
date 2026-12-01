@@ -29,6 +29,9 @@ Suy luận của AI (cần người dùng xác nhận):
     — giữ nguyên như chữ viết tay.
   - Tên EN theo MST ("PSI VIET NAM INDUSTRY JOINT STOCK COMPANY").
   - Chưa có KQTN -> ………; ngày yêu cầu cấp KQTN = 20/11/2026.
+  - KQTN (01/12/2026): MTTN26022214.01 dầu hơi KN3 KPH (LOD 5 µg) ngày 27/11; .02 Blank KPH; HDTN26015034.01 dầu hạt KN3
+    0,02 mg ngày 30/11 -> tổng dầu 0,0024 mg/m³ -> "< 0,01" Class 1; ban hành 30/11/2026; ngày gửi mẫu = ngày nhận mẫu
+    KQTN 16/11 (chưa có biên bản gửi mẫu).
 
 Chạy:  python build_139348.py [--pdf]
 Chép Z: python Core/Tools/ai_files.py chep 139348 --ghi
@@ -60,7 +63,10 @@ CASE = Case(
     photo=os.path.join(INP, "KN3.png"),
     scan_new=os.path.join(INP, "20261116172223146.pdf"),
     scan_khac=os.path.join(INP, "Scan", "Q326D139348 - PSI Việt Nam - scan.pdf"),
-    kqtn=None,
+    kqtn={"aerosol": 20, "vapor": "< 5",            # HDTN26015034.01 KN3 0,02 mg (phát hiện); MTTN26022214.01 KPH (LOD 5 µg)
+          "so_hat": "HDTN26015034.01", "so_hoi": "MTTN26022214.01",
+          "ngay": "30/11/2026", "ngay_hat": "30/11/2026", "ngay_hoi": "27/11/2026",
+          "ngay_nhan_mau": "16/11/2026"},     # chưa có biên bản gửi mẫu -> ngày nhận mẫu trên KQTN (AGENTS 13)
 )
 
 if __name__ == "__main__":

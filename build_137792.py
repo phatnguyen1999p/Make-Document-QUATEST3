@@ -18,7 +18,14 @@ Nguồn (Input/137792 — chép từ thư mục hồ sơ trên Z 16/11/2026, ch�
   THUC HIEN/1000 - TBKQ - V / E.docx (= "- TBKQ - V/E - 2025") — TBKQ 2025: 8 chỉ tiêu (tổng số VSV hiếu khí, nấm men,
       nấm mốc, E. coli, Coliforms, S. aureus, B. cereus, Salmonella), tên vị trí, cách trình bày.
   THUC HIEN/137792 - PHOTO — KN1.jpg, KN2.jpg, KN3.jpg (người dùng chọn) + 4 ảnh khác.
-  Chưa có KQTN vi sinh.
+  KQTN/KQ-Q326D137792-VSTN26028700.01 … .04.pdf (chép từ Z TBKQ/Edoc 23/11/2026, file người dùng đặt) — phiếu KQTN
+      ngày 20/11/2026, nhận mẫu 12/11/2026, thử nghiệm 12–19/11/2026, CFU/đĩa (7 đĩa/mẫu): .01 = "Q326D137792 - KN1",
+      .02 = KN2, .03 = KN3, .04 = "KN4 (BLANK)". 8 chỉ tiêu: Bacillus cereus giả định, Coliforms, Escherichia coli,
+      Salmonella spp. (KPH), Staphylococci có phản ứng dương tính coagulase (Staphylococcus aureus và các loài khác),
+      Tổng số nấm men, Tổng số nấm mốc, Tổng số vi sinh vật hiếu khí. Mọi kết quả "< 1" / KPH, trừ KN3 tổng số VSV hiếu
+      khí "1,0 x 10⁰" CFU/đĩa (-> Feller 218 lỗ: 1,002 -> /0,5 m³ = 2 CFU/m³). Blank: mọi chỉ tiêu < 1 / KPH.
+      Phiếu KQTN không ghi số niêm; ghép mẫu theo tên mẫu KN1–KN3 (khớp BBLM).
+  MST: không có PYC / GCN / PO trong thư mục hồ sơ -> chưa đối chiếu MST (AGENTS mục 15).
 
 Quyết định của người dùng (16/11/2026):
   1. 8 chỉ tiêu như 2025: "oke, đúng rồi".
@@ -35,6 +42,9 @@ Suy luận của AI (cần người dùng xác nhận):
   - Thiết bị: SAS Pinocchio + DP510 (đo nhiệt độ khí).
   - Tên tiếng Anh khách hàng theo TBKQ EN 2025: "Crown Beverage Cans (Dong Nai) Limited" (chưa có MST / GCN).
   - Ngày yêu cầu cấp KQTN = ngày lấy mẫu + 8 = 20/11/2026 (không có PYC).
+  - Ngày gửi mẫu = "Ngày nhận mẫu" trên KQTN 12/11/2026 (không có biên bản gửi mẫu — AGENTS mục 13); ngày nhận KQTN
+    = ngày phiếu 20/11/2026.
+  - Tên chỉ tiêu ghi theo phiếu KQTN (thứ tự giữ như 2025); EN tự dịch.
 
 Chạy:  python build_137792.py [--pdf]
 Không đồng bộ ổ mạng Z: trong code (network_dir để trống) — chép lên Z theo AGENTS mục 0.
@@ -74,8 +84,11 @@ CODE6 = "137792"
 REG_DATE = "29/10/2026"            # BBLM mục 1 (PYC)
 SAMPLE_DATE = "12/11/2026"         # BBLM
 START, END = "08:45", "11:45"      # BBLM mục 6
-CERT_DATE = date.today().strftime("%d/%m/%Y")   # người dùng 16/11/2026: ngày ban hành = ngày dựng (kể cả khi chờ KQTN)
+CERT_DATE = "20/11/2026"           # ngày phiếu KQTN VSTN26028700 (AGENTS mục 2)
 NGAY_YC_KQTN = "20/11/2026"        # TẠM: ngày lấy mẫu + 8 ngày (không có PYC — AGENTS mục 13)
+KQTN = {"so": "VSTN26028700", "ngay": "20/11/2026", "ngay_gui": "12/11/2026", "ngay_nhan": "20/11/2026",
+        "phieu": {"KN1": "VSTN26028700.01", "KN2": "VSTN26028700.02", "KN3": "VSTN26028700.03"},
+        "blank": "VSTN26028700.04"}
 INPUT_DIR = os.path.join(WORKSPACE, "Input", CODE6)
 SRC_TH = os.path.join(INPUT_DIR, "THUC HIEN")
 SCAN_BBLM = os.path.join(INPUT_DIR, "0. BBLM .pdf")
@@ -101,15 +114,29 @@ POINTS = [
      "name_en": "Compressed air pipeline at End line 1-2-6-7", "gas_temp": 33, "photo": "KN3 .jpg"},
 ]
 VS_HOLES, VS_LIT = 218, 500
-# (chỉ tiêu VN, chỉ tiêu EN) — theo TBKQ 2025; kết quả chờ KQTN
-MICRO = [("Tổng số vi sinh vật hiếu khí", "Total aerobic microorganisms"),
-         ("Tổng số nấm men", "Total yeasts"),
-         ("Tổng số nấm mốc", "Total molds"),
-         ("Escherichia coli", "Escherichia coli"),
-         ("Coliforms", "Coliforms"),
-         ("Staphylococcus aureus", "Staphylococcus aureus"),
-         ("Bacillus cereus", "Bacillus cereus"),
-         ("Salmonella", "Salmonella")]
+# (chỉ tiêu VN theo KQTN, chỉ tiêu EN, nhãn cột phiếu Excel) — thứ tự như TBKQ 2025
+MICRO = [("Tổng số vi sinh vật hiếu khí", "Total aerobic microorganisms", "Tổng số"),
+         ("Tổng số nấm men", "Total yeasts", "Men"),
+         ("Tổng số nấm mốc", "Total molds", "Mốc"),
+         ("Escherichia coli", "Escherichia coli", "E. coli"),
+         ("Coliforms", "Coliforms", "Coliform"),
+         ("Staphylococci có phản ứng dương tính coagulase (Staphylococcus aureus và các loài khác)",
+          "Coagulase-positive staphylococci (Staphylococcus aureus and other species)", "S. aureus"),
+         ("Bacillus cereus giả định", "Presumptive Bacillus cereus", "B. cereus"),
+         ("Salmonella spp.", "Salmonella spp.", "Salmonella")]
+# Kết quả KQTN (CFU/đĩa; Salmonella định tính) theo thứ tự MICRO
+KQ_RAW = {"KN1": ["< 1"] * 7 + ["KPH"],
+          "KN2": ["< 1"] * 7 + ["KPH"],
+          "KN3": [1] + ["< 1"] * 6 + ["KPH"]}
+
+
+def micro_cfu_m3(raw):
+    """Quy đổi như phiếu Excel (C82/C83): Feller Pr = N·(-ln(1 - r/N)), CFU/m³ = Pr / (V/1000), làm tròn số nguyên."""
+    import math
+    if raw in ("< 1", "KPH"):
+        return None                      # "Không có chỉ thị"
+    pr = VS_HOLES * (-math.log(1 - raw / VS_HOLES))
+    return round(pr / (VS_LIT / 1000))
 SYSTEM_VN = ["16 máy nén khí: 11 máy Ingersoll Rand, 5 máy Atlas Copco (có sử dụng dầu)", "Ống dẫn khí nén (KN1, KN2, KN3)"]
 SYSTEM_EN = ["16 air compressors: 11 Ingersoll Rand, 5 Atlas Copco (oil-lubricated)", "Compressed air pipeline (KN1, KN2, KN3)"]
 
@@ -375,11 +402,28 @@ def prepare_workbook(path: str, p: dict):
                 "I43", "J43", "I44", "J44"):
         ws[ref].value = "-"
     ws["C77"].value, ws["C78"].value = VS_HOLES, VS_LIT
-    for c in "CDEFG":
-        ws[f"{c}81"].value = PLACEHOLDER          # chờ KQTN vi sinh
-    for r in range(11, 16):
-        ws[f"D{r}"].value = PLACEHOLDER
-    ws["I77"].value = PLACEHOLDER
+    # Vi sinh 8 chỉ tiêu (template chỉ có 5 cột C..G) -> mở rộng sang H..J, cùng công thức Feller (AGENTS mục 11)
+    from openpyxl.worksheet.cell_range import CellRange
+    for mr in list(ws.merged_cells.ranges):
+        if CellRange(mr.coord).min_row >= 79 and CellRange(mr.coord).max_row <= 83 and CellRange(mr.coord).max_col >= 3:
+            ws.unmerge_cells(mr.coord)
+    ws["C79"].value, ws["J79"].value = "Mẫu định lượng (CFU/mẫu)", "Mẫu định tính"
+    for c in "DEFGHI":
+        ws[f"{c}79"].value = None
+    ws["H79"].value = None
+    ws.merge_cells("C79:I79")
+    for i, (vn, _en, lab) in enumerate(MICRO):
+        col = "CDEFGHIJ"[i]
+        for r in (79, 80, 81, 82, 83):
+            if col in "HIJ":
+                ws[f"{col}{r}"]._style = copy.copy(ws[f"G{r}"]._style)
+        ws[f"{col}80"].value = lab
+        ws[f"{col}81"].value = KQ_RAW[p["sym"]][i]
+        ws[f"{col}82"].value = (f'=IF(OR({col}81="-",{col}81=""),"-",IF(OR({col}81=0,{col}81="< 1",{col}81="KPH"),0,'
+                                f'$C$77*(-LN(1-({col}81/$C$77)))))')
+        ws[f"{col}83"].value = (f'=IF({col}82="-","-",IF(OR({col}81="< 1",{col}81="KPH"),"Không có chỉ thị",'
+                                f'ROUND(IF({col}82=0,0,({col}82/($C$78/1000))),0)))')
+    ws["I77"].value = KQTN["phieu"][p["sym"]]
     from openpyxl.styles import Alignment
     a = ws["H2"].alignment
     ws["H2"].alignment = Alignment(horizontal=a.horizontal, vertical=a.vertical, shrink_to_fit=True, wrap_text=True)
@@ -402,7 +446,23 @@ def prepare_workbook(path: str, p: dict):
         xl.DisplayAlerts = False
         try:
             x = xl.Workbooks.Open(os.path.abspath(path))
+            s = x.Worksheets("Tinh_Toan_Khi_Co_Ap_V6")
+            # Bảng tổng hợp vi sinh: 5 dòng (11–15) -> 8 dòng; chèn 3 dòng trong khối (dòng 80/83 dời thành 83/86)
+            s.Rows("15:17").Insert()
+            s.Rows(14).Copy()
+            s.Rows("15:17").PasteSpecial(-4122)          # xlPasteFormats
+            xl.CutCopyMode = False
+            for i in range(len(MICRO)):
+                col = "CDEFGHIJ"[i]
+                s.Range(f"C{11 + i}").Formula = f"={col}83"
+                s.Range(f"D{11 + i}").Formula = f"={col}86"
+                s.Range(f"E{11 + i}").Value = "CFU/m³"
             xl.CalculateFull()
+            got = [s.Range(f"D{11 + i}").Value for i in range(len(MICRO))]
+            want = [micro_cfu_m3(v) for v in KQ_RAW[p["sym"]]]
+            want = ["Không có chỉ thị" if v is None else v for v in want]
+            if [str(g).replace(".0", "") for g in got] != [str(w) for w in want]:
+                print(f"[CRITICAL WARNING] [Data Mismatch] {p['sym']} vi sinh Excel {got} != {want}")
             x.Save()
             x.Close()
         finally:
@@ -439,9 +499,11 @@ def make_dossier(xlsx: dict):
     rd["dewpoint"] = {"rows": []}
     for r in rd["oil"]["rows"]:      # giữ khung mục dầu để dựng mục vi sinh rồi xóa (template không có mục vi sinh)
         r["val"], r["class"] = PLACEHOLDER, PLACEHOLDER
-    rd["kqtn_by_location"] = {p["sym"]: f"- Vi sinh: chờ KQTN {PLACEHOLDER}" for p in POINTS}
-    rd["kqtn"] = [{"so": f"Vi sinh {PLACEHOLDER}", "ngay": PLACEHOLDER, "ngay_gui": PLACEHOLDER,
-                   "ngay_nhan": PLACEHOLDER, "ngay_yc": NGAY_YC_KQTN, "tre_han": PLACEHOLDER}]
+    rd["kqtn_by_location"] = {p["sym"]: f"- Vi sinh: xem tại phiếu KQTN số {KQTN['phieu'][p['sym']]} ngày {KQTN['ngay']}"
+                              for p in POINTS}
+    rd["kqtn"] = [{"so": f"{KQTN['so']}.01 – .04 (vi sinh; .04 mẫu Blank)", "ngay": KQTN["ngay"],
+                   "ngay_gui": KQTN["ngay_gui"], "ngay_nhan": KQTN["ngay_nhan"], "ngay_yc": NGAY_YC_KQTN,
+                   "tre_han": tre_han_text(KQTN["ngay"], KQTN["ngay_gui"], NGAY_YC_KQTN)}]
     rd["bckq_label"] = "khi nen"
     d.input_dir, d.output_dir, d.network_dir = INPUT_DIR, "", ""
     d.thuchien_dir = os.path.join(INPUT_DIR, "ThucHien")
@@ -473,33 +535,66 @@ def _micro_from_oil(doc, is_en):
     data_proto = rows[1]
     for r in rows[1:]:
         oil.remove(r)
-    tcs = rows[0].findall(qn("w:tc"))
-    _set_cell(tcs[0], "Location" if is_en else "Vị trí thực hiện")
-    _set_cell(tcs[1], "Parameter" if is_en else "Chỉ tiêu")
-    _set_cell(tcs[2], "Colony-forming units in compressed air, CFU/m³ " if is_en else
-              "Số khuẩn lạc trong khí nén, CFU/m³ ", "(1)")
-    for p in POINTS:
-        for i, (vn, en) in enumerate(MICRO):
-            tr = copy.deepcopy(data_proto)
-            oil.append(tr)
-            c = tr.findall(qn("w:tc"))
-            _set_cell(c[0], p["sym"] if i == 0 else "")
-            _vmerge(c[0], restart=(i == 0))
-            _set_cell(c[1], en if is_en else vn)
-            _set_cell(c[2], PLACEHOLDER)
-    grid = oil.find(qn("w:tblGrid")).findall(qn("w:gridCol"))
+    # Bảng ngang: dòng = chỉ tiêu, cột = KN1 | KN2 | KN3 (bảng dọc 24 dòng chẻ ô vị trí qua trang, để nửa trang trắng)
+    n = len(POINTS)
+    grid_el = oil.find(qn("w:tblGrid"))
+    grid = grid_el.findall(qn("w:gridCol"))
     total = sum(int(g.get(qn("w:w"))) for g in grid)
-    widths = [round(total * w) for w in (0.18, 0.40, 0.42)]
-    for g, w in zip(grid, widths):
-        g.set(qn("w:w"), str(w))
-    for tr in oil.findall(qn("w:tr")):
-        for tc, w in zip(tr.findall(qn("w:tc")), widths):
+    for g in grid[1:]:
+        grid_el.remove(g)
+    w_name = round(total * 0.37)        # cột vị trí ~21 %: "Không có chỉ thị" 13pt nằm 1 dòng
+    w_pt = (total - w_name) // n
+    widths = [w_name] + [w_pt] * n
+    grid[0].set(qn("w:w"), str(w_name))
+    for _ in range(n):
+        g = OxmlElement("w:gridCol")
+        g.set(qn("w:w"), str(w_pt))
+        grid_el.append(g)
+
+    def _row(proto, texts):
+        tr = copy.deepcopy(proto)
+        tcs = tr.findall(qn("w:tc"))
+        for extra in tcs[2:]:
+            tr.remove(extra)
+        while len(tr.findall(qn("w:tc"))) < len(texts):
+            tr.append(copy.deepcopy(tr.findall(qn("w:tc"))[-1]))
+        for tc, t, w in zip(tr.findall(qn("w:tc")), texts, widths):
+            _set_cell(tc, t)
             tcW = tc.get_or_add_tcPr().find(qn("w:tcW"))
             if tcW is not None:
                 tcW.set(qn("w:w"), str(w))
                 tcW.set(qn("w:type"), "dxa")
+        return tr
+
+    head_proto = rows[0]
+    h1 = _row(head_proto, ["Parameter" if is_en else "Chỉ tiêu", ""])
+    c = h1.findall(qn("w:tc"))
+    _vmerge(c[0], restart=True)
+    _set_cell(c[1], "Colony-forming units in compressed air, CFU/m³ " if is_en else
+              "Số khuẩn lạc trong khí nén, CFU/m³ ", "(1)")
+    tcPr = c[1].get_or_add_tcPr()
+    span = OxmlElement("w:gridSpan")
+    span.set(qn("w:val"), str(n))
+    tcPr.insert(1 if tcPr.find(qn("w:tcW")) is not None else 0, span)
+    tcPr.find(qn("w:tcW")).set(qn("w:w"), str(w_pt * n))
+    h2 = _row(head_proto, [""] + [p["sym"] for p in POINTS])
+    _vmerge(h2.findall(qn("w:tc"))[0], restart=False)
+    oil.remove(head_proto)
+    for h in (h1, h2):
+        oil.append(h)
+        trPr = h.get_or_add_trPr()
+        if trPr.find(qn("w:tblHeader")) is None:
+            trPr.append(OxmlElement("w:tblHeader"))
+    nd = "No indication" if is_en else "Không có chỉ thị"
+    for i, (vn, en, _lab) in enumerate(MICRO):
+        vals = [micro_cfu_m3(KQ_RAW[p["sym"]][i]) for p in POINTS]
+        oil.append(_row(data_proto, [en if is_en else vn] + [nd if v is None else str(v) for v in vals]))
+    for tr in oil.findall(qn("w:tr")):
+        trPr = tr.get_or_add_trPr()
+        if trPr.find(qn("w:cantSplit")) is None:
+            trPr.append(OxmlElement("w:cantSplit"))
     lines = [
-        ("(1) …", "Result converted to reference conditions of absolute pressure of 1 bar and temperature of 20 °C "
+        ("(1)", "Result converted to reference conditions of absolute pressure of 1 bar and temperature of 20 °C "
                   "according to ISO 8573-7:2003." if is_en else
                   "Kết quả quy về điều kiện áp suất tuyệt đối 1 bar, nhiệt độ 20 °C theo ISO 8573-7:2003."),
         ("●", "The result is expressed as “No indication” when no target organism is detected in the sampled "
@@ -508,6 +603,11 @@ def _micro_from_oil(doc, is_en):
         ("●", "The performance field is accredited to ISO 17020 - VIAS 004." if is_en else
               "Lĩnh vực thực hiện được công nhận ISO 17020 - VIAS 004."),
     ]
+    # Bảng không vừa phần còn lại của trang ảnh -> cho ngắt trong bảng (lặp tiêu đề) thay vì để trống ~40 % trang
+    # (AGENTS mục 3, chừa trắng < 20 %): giữ tiêu đề + 3 dòng đầu; 2 dòng cuối + Ghi chú liền nhau.
+    trs = oil.findall(qn("w:tr"))
+    _keep_rows(trs[:5])
+    _keep_rows(trs[-3:])            # 3 dòng cuối (S. aureus … Salmonella): VN = EN ngắt cùng chỗ (AGENTS mục 9)
     new_note = note_rows(oil_note, lines)
     oil_note.addnext(new_note)
     oil_note.getparent().remove(oil_note)
@@ -539,6 +639,29 @@ def build_bckq(d) -> str:
     body = doc.element.body
     _replace_in_paragraphs(body, {"Hàm lượng tổng dầu.": "Độ nhiễm bẩn vi sinh vật.",
                                   "Hàm lượng tổng dầu": "Vi sinh trong khí nén"})
+    # Sau bảng KQTN vi sinh: cách biểu thị kết quả + KQTN mẫu Blank (AGENTS mục 13)
+    kids = list(body.iterchildren())
+    head = next(e for e in kids if e.tag == qn("w:p") and _ptext(e).strip() == "Vi sinh trong khí nén")
+    tbl = head.getnext()
+    while tbl is not None and tbl.tag != qn("w:tbl"):
+        tbl = tbl.getnext()
+    proto = next(e for e in kids if e.tag == qn("w:p") and _ptext(e).strip().startswith("- Tại thời điểm thực hiện"))
+    kn3 = micro_cfu_m3(KQ_RAW["KN3"][0])
+    lines = [
+        f"- Pinocchio Super II {VS_HOLES} lỗ, {VS_LIT} lít/mẫu; kết quả CFU/đĩa quy đổi CFU/m³ có hiệu chỉnh Feller. "
+        "KQ được biểu thị < 1 CFU/đĩa (Salmonella spp.: KPH) → không phát hiện vi sinh vật mục tiêu trong thể tích "
+        "khí nén được lấy mẫu ~ Không có chỉ thị.",
+        f"- KN3: tổng số vi sinh vật hiếu khí 1,0 × 10⁰ CFU/đĩa → {kn3} CFU/m³; các chỉ tiêu còn lại của KN1, KN2, "
+        "KN3 Không có chỉ thị.",
+        f"- KQTN của mẫu Blank (phiếu {KQTN['blank']} ngày {KQTN['ngay']}, mẫu KN4 (BLANK)): 7 chỉ tiêu < 1 CFU/đĩa, "
+        "Salmonella spp. KPH → môi trường lấy mẫu đảm bảo kết quả.",
+    ]
+    anchor = tbl
+    for line in lines:
+        para = copy.deepcopy(proto)
+        anchor.addnext(para)
+        _set_text(para, line)
+        anchor = para
     _keep_headings_with_tables(doc)
     for t in doc.tables[1:]:
         if len(t.rows) > 1 and t.rows[0].cells[0].text.strip().startswith("Vị trí"):

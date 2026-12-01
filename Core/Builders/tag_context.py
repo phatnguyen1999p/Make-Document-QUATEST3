@@ -761,6 +761,8 @@ def save_outputs(doc, d: Dossier, folder: str, file_name: str, net_sub: str = ""
     import shutil
     d.ensure_output_directories()
     target = os.path.join(folder, file_name)
+    if not os.path.basename(file_name).lower().startswith(("tem tu", f"{d.code[-6:]} - tem")):
+        justify_body_text(doc)          # đoạn văn thân trang căn đều (AGENTS mục 3, 30/11/2026)
     doc.save(target)
     if d.output_dir:
         try:
@@ -1320,4 +1322,141 @@ def style_note_tables(doc, size_pt: int = NOTE_PT, italic: bool = True) -> int:
                     rpr = OxmlElement("w:rPr")
                     r.insert(0, rpr)
                 _set(rpr)
+    justify_body_text(doc)              # đoạn văn thân trang căn đều, Ghi chú / Note căn trái (30/11/2026)
+    return n
+
+
+_NOTE_START = ("ghi chú", "ghi chu", "note")
+
+
+def _effective_jc(p_el, styles_el):
+    """Căn lề hiệu lực của đoạn: w:jc trực tiếp, không có thì theo chuỗi style (basedOn) -> giá trị chữ hoặc None."""
+    from docx.oxml.ns import qn as _qn
+    ppr = p_el.find(_qn("w:pPr"))
+    if ppr is not None:
+        jc = ppr.find(_qn("w:jc"))
+        if jc is not None:
+            return jc.get(_qn("w:val"))
+        ps = ppr.find(_qn("w:pStyle"))
+        sid = ps.get(_qn("w:val")) if ps is not None else None
+    else:
+        sid = None
+    if styles_el is None:
+        return None
+    by_id = {s.get(_qn("w:styleId")): s for s in styles_el.findall(_qn("w:style"))}
+    if sid is None:
+        sid = next((k for k, s in by_id.items() if s.get(_qn("w:type")) == "paragraph"
+                    and s.get(_qn("w:default")) in ("1", "true")), None)
+    seen = set()
+    while sid and sid not in seen:
+        seen.add(sid)
+        st = by_id.get(sid)
+        if st is None:
+            break
+        sppr = st.find(_qn("w:pPr"))
+        jc = sppr.find(_qn("w:jc")) if sppr is not None else None
+        if jc is not None:
+            return jc.get(_qn("w:val"))
+        b = st.find(_qn("w:basedOn"))
+        sid = b.get(_qn("w:val")) if b is not None else None
+    return None
+
+
+def _set_jc(p_el, val: str) -> None:
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn as _qn
+    ppr = p_el.find(_qn("w:pPr"))
+    if ppr is None:
+        ppr = OxmlElement("w:pPr")
+        p_el.insert(0, ppr)
+    jc = ppr.find(_qn("w:jc"))
+    if jc is None:
+        jc = OxmlElement("w:jc")
+        # w:jc đứng trước w:textDirection / w:textAlignment / w:outlineLvl / w:rPr / w:sectPr / w:pPrChange
+        after = None
+        for tag in ("w:textDirection", "w:textAlignment", "w:textboxTightWrap", "w:outlineLvl",
+                    "w:divId", "w:cnfStyle", "w:rPr", "w:sectPr", "w:pPrChange"):
+            after = ppr.find(_qn(tag))
+            if after is not None:
+                break
+        if after is not None:
+            after.addprevious(jc)
+        else:
+            ppr.append(jc)
+    jc.set(_qn("w:val"), val)
+
+
+def justify_body_text(doc) -> int:
+    """Đoạn văn thân trang (không nằm trong bảng) căn đều hai bên — Justify (người dùng yêu cầu 30/11/2026,
+    mọi hồ sơ, TBKQ VN/EN và BCKQ). Không đụng: đoạn trống / chỉ có ảnh, đoạn căn giữa / phải (chú thích sơ đồ,
+    tiêu đề căn giữa), chữ trong bảng (bảng kết quả, bảng ảnh) — riêng Table 0 trang 1 có căn đều (01/12/2026). Ghi chú / Note **không căn đều**: đoạn
+    trong bảng Ghi chú và đoạn thân trang bắt đầu bằng 'Ghi chú' / 'Note' đặt căn trái để chữ ghi chú luôn bắt
+    đầu sát bên trái ngay sau nhãn. Bật `doNotExpandShiftReturn` để dòng kết thúc bằng ngắt dòng (Shift+Enter)
+    không bị giãn chữ. Gọi lặp lại không sao. Trả số đoạn đã căn đều."""
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn as _qn
+
+    try:
+        styles_el = doc.styles.element
+    except Exception:
+        styles_el = None
+
+    # Ghi chú / Note: căn trái
+    for tbl in doc.element.body.iter(_qn("w:tbl")):
+        if is_note_table(tbl):
+            for p in tbl.iter(_qn("w:p")):
+                if _effective_jc(p, styles_el) not in ("center", "right", "end"):
+                    _set_jc(p, "left")
+
+    n = 0
+    body = doc.element.body
+    # Table 0 (bảng thông tin trang 1 — trang bìa TBKQ, đầu BCKQ) cũng căn đều (người dùng yêu cầu 01/12/2026:
+    # "format cell justify ở trang 1 (trang bìa) để giàn đều trang văn bản"); ô căn giữa / phải (chữ ký) giữ nguyên.
+    t0 = doc.tables[0]._tbl if doc.tables else None
+    for p in body.iter(_qn("w:p")):
+        anc = p.getparent()
+        in_tbl = in_t0 = False
+        while anc is not None and anc is not body:
+            if anc.tag == _qn("w:tbl"):
+                in_tbl = True
+                in_t0 = anc is t0
+                break
+            anc = anc.getparent()
+        if in_tbl and not in_t0:
+            continue
+        text = "".join(t.text or "" for t in p.iter(_qn("w:t"))).strip()
+        if not text:
+            continue
+        jc = _effective_jc(p, styles_el)
+        if jc in ("center", "right", "end"):
+            continue
+        if text.lower().startswith(_NOTE_START):
+            _set_jc(p, "left")
+            continue
+        if jc != "both":
+            _set_jc(p, "both")
+        n += 1
+
+    try:  # không giãn dòng kết thúc bằng Shift+Enter
+        settings = doc.settings.element
+        compat = settings.find(_qn("w:compat"))
+        if compat is None:
+            compat = OxmlElement("w:compat")
+            nxt = None
+            for tag in ("w:docVars", "w:rsids", "m:mathPr", "w:attachedSchema", "w:themeFontLang",
+                        "w:clrSchemeMapping", "w:doNotIncludeSubdocsInStats", "w:doNotAutoCompressPictures",
+                        "w:forceUpgrade", "w:captions", "w:readModeInkLockDown", "w:smartTagType",
+                        "w:schemaLibrary", "w:shapeDefaults", "w:doNotEmbedSmartTags", "w:decimalSymbol",
+                        "w:listSeparator"):
+                nxt = settings.find(_qn(tag))
+                if nxt is not None:
+                    break
+            if nxt is not None:
+                nxt.addprevious(compat)
+            else:
+                settings.append(compat)
+        if compat.find(_qn("w:doNotExpandShiftReturn")) is None:
+            compat.insert(0, OxmlElement("w:doNotExpandShiftReturn"))
+    except Exception:
+        pass
     return n
