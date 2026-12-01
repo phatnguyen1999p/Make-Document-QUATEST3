@@ -327,7 +327,7 @@ def make_dossier(c: Case, xlsx: str, cert_date: str):
         # "yc_theo_kqtn": ngày yêu cầu cấp KQTN = ngày từng phiếu (người dùng sửa tay BCKQ trên Z 01/12/2026)
         gui = k.get("ngay_gui") or k["ngay_nhan_mau"]
         ycf = (lambda ng: ng) if k.get("yc_theo_kqtn") else (lambda ng: yc)
-        ent = lambda so, ng: {"so": re.sub(r"(\d{8})\..*$", r"", so), "ngay": ng, "ngay_gui": gui, "ngay_nhan": ng,
+        ent = lambda so, ng: {"so": re.sub(r"(\d{8})\..*$", r"\1", so), "ngay": ng, "ngay_gui": gui, "ngay_nhan": ng,
                               "ngay_yc": ycf(ng), "tre_han": tre_han_text(ng, gui, ycf(ng), PLACEHOLDER)}
         rd["kqtn"] = [ent(so_hoi, k.get("ngay_hoi", k["ngay"])), ent(so_hat, k.get("ngay_hat", k["ngay"]))]
         if not k.get("so_hat"):                   # mới có KQTN dầu hơi: mục dầu hạt để trống
