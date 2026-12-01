@@ -1,6 +1,6 @@
 # AGENTS.md — Quy tắc bất biến "Làm Kết quả" (Antigravity + Claude)
 
-> **Phiên bản 01/12/2026 09:00** (Claude Code — mục 3: Table 0 trang 1 cũng căn đều Justify, `tag_context.justify_body_text`; người dùng yêu cầu 01/12/2026). Lịch sử phiên bản trước: `2026\Claude - Work\LuuTru\AGENTS-LichSuPhienBan.md` trên Z.
+> **Phiên bản 01/12/2026 10:00** (Claude Code — mục 1: hồ sơ lặp lại trả theo form năm cũ, thông tin chỉ có ở năm cũ tô vàng; mục 8C: khối MTLĐ — bụi ghép theo giờ máy, làm trước khi có số hồ sơ; người dùng yêu cầu 01/12/2026 đưa quyết định phiên trước vào nguyên tắc chung). Lịch sử phiên bản trước: `2026\Claude - Work\LuuTru\AGENTS-LichSuPhienBan.md` trên Z.
 > Bản trên máy (`C:\Users\phat.nt\Desktop\Source\Làm KQ\AGENTS.md`) và bản trong Project (`AGENTS.md` ở **gốc** Project, không nằm trong thư mục `claude/` — từ 05/11/2026) phải **giống hệt**; lệch thì **bản có ngày + giờ phiên bản mới hơn là chuẩn**, nhưng trước khi chép đè phải đọc phần khác nhau — bản cũ có thể chứa quy tắc mới chưa gộp (lỗi đã xảy ra 30/10).
 > **BẮT BUỘC cho mọi AI:** đầu phiên chạy `python Core/Tools/context.py dau-phien` (**kiểm tra phiên bản và tải bản mới nhất từ git trước** — mục 12; in hồ sơ đang mở, lỗi / việc đang mở, điểm cần người dùng quyết, nhãn phiên; tự lưu trữ phần đã xong) — **không** cần đọc `PROJECT_CONTEXT.md` (chỉ còn bản đồ mã nguồn), **không** đọc thư mục lưu trữ. Làm hồ sơ nào thì **khóa hồ sơ đó trước** và chỉ đọc / ghi file context của nó — `<thư mục hồ sơ trên Z>\Claude - Work\<6 số>.md` (`context.py duong-dan <6 số>` in đường dẫn; mục 16). Context nằm trên Z: **mất Z thì không làm hồ sơ**. File này chỉ chứa quy tắc bất biến, không ghi tiến độ.
 > **Giữ nguyên số mục 0–14** (PROJECT_CONTEXT, `QUY-TRINH-NGUONG-DANH-GIA.md` và code đang viện dẫn theo số mục). Mục mới đánh số từ 15.
@@ -51,6 +51,7 @@
 - **Scan gộp nhiều loại giấy:** docstring script hồ sơ liệt kê nội dung từng trang (PKSCV, PYC, báo giá, PO, BBLM, đề cương, mặt bằng, ghi chép, phiếu in, trang trắng). Trang lạ không thuộc hồ sơ (vd hóa đơn YIWU trong scan 136247) → không đưa vào Edoc, nêu trong báo cáo cuối.
 - **Nhãn tủ trong ảnh** (model, serial, năm sản xuất, "Cabinet Airflow Setpoints", hệ số k): đọc và đối chiếu với phiếu ghi chép / BBLM trước khi dựng; lệch → mục 0.
 - **Hồ sơ lặp lại của cùng khách** (Nextern, Cường Thịnh…): được lấy TBKQ cũ cùng khách trên Z làm mẫu cho diện tích, cấp sạch, sơ đồ vị trí, sơ đồ hệ thống khí nén — ghi rõ là **suy luận**, đưa vào danh sách hỏi người dùng (mục 15); **không** lấy số liệu đo, ảnh, ngày từ hồ sơ cũ.
+  - **Người dùng để hồ sơ năm trước trong thư mục hồ sơ và bảo trả theo năm cũ** (Tâm Anh MTLĐ 146748, 149821 — người dùng 23/11/2026: "t có để hồ sơ 2025 bên trong, trả theo form mẫu năm cũ"; 137792 khí nén — 16/11/2026 "8 chỉ tiêu như 2025") → dựng theo **form năm cũ**: bố cục, thứ tự và tên chỉ tiêu, vị trí, giới hạn, cách ghi; số liệu, ảnh, ngày vẫn của hồ sơ mới. Thông tin chỉ có ở hồ sơ năm cũ mà chưa đối chiếu được nguồn năm nay (vd tên EN khách hàng) → dùng nhưng **tô vàng** để người dùng soát (137792: "oke, highlight lại nhé").
 - **Hồ sơ nhiều báo cáo** (vd 132488 — 4 tủ, 4 chứng thư):
   - Scan phiếu ghi chép từng báo cáo: `Input\<hồ sơ>\<n>\<6 số> - <n>.pdf`, kèm phiếu in nhiệt (HEPA, đếm hạt) nếu có.
   - Ảnh từng báo cáo: `Photos\<n>\`; ảnh chọn chèn vào chứng thư: `Photos\<n>\Use\` (132488 tủ 1 dùng `Used\` — thống nhất về `Use\`).
@@ -304,6 +305,10 @@
   - Mẫu bề mặt cùng chỉ tiêu, ký hiệu đánh số liền qua cả thiết bị lẫn tay / đồng phục nhân viên (134179 `BM1…BM14`): để một nhóm `trên bề mặt` hay tách thiết bị / tay công nhân như K Pack → **hỏi người dùng** (chưa chốt, 14/11/2026).
   - **BCKQ:** bảng vị trí và ảnh theo cùng khuôn (thêm tên nhân viên được lấy mẫu, cột `Ký hiệu mẫu (BBLM)` khi ký hiệu TBKQ khác BBLM); mục 4.6.1 / 4.6.2 và "Gửi mẫu thử nghiệm" như cũ (mục 7, 13).
 
+- **Môi trường lao động (MTLĐ)** (rút từ hồ sơ Cát Lái 2026, người dùng chốt 22–23/11/2026; chưa có handler Core, mẫu `build_mtld_catlai_2026.py`, `build_tamanh_mtld_2026.py`):
+  - **Bụi đo bằng máy đếm (Aerocet…) ghép theo giờ hiển thị trên máy**: giờ trên phiếu ghi chép là giờ máy (người dùng: "bụi trong ghi chép t ghi theo thời gian hiển thị trên máy") → ghép bản ghi máy ↔ vị trí theo giờ máy, không chỉnh lệch giờ.
+  - Loại bụi báo cáo và giới hạn theo hồ sơ năm trước của khách / yêu cầu (Cát Lái: `Bụi toàn phần` ≤ 8,0 mg/m³ như 2025); không có tiền lệ thì hỏi.
+  - **Làm trước khi có số hồ sơ** (người dùng yêu cầu): để trống số hồ sơ / số chứng thư (`………` tô vàng), khu vực / địa điểm theo yêu cầu; có số thì dựng lại. Phiếu tính toán MTLĐ giãn đều A4 (mục 11).
 - **Máy đếm hạt — đọc cột vi phân hay cộng dồn** (người dùng chốt 11/11/2026, mọi hồ sơ):
   - **Khí nén** (ISO 8573-1 xếp cấp theo **dải** 0,1–0,5 / 0,5–1 / 1–5 µm) → số **vi phân**: Lasair III cột **Δ (N/m³)**, AeroTrak 9350 cột **Diff**. Phiếu in có cả hai cột — không lấy nhầm cột Σ / Cumul.
   - **Phòng sạch, tủ** (ISO 14644-1, giới hạn **d ≥** cỡ hạt) → số **cộng dồn**: Lasair III 110 cột **Σ (N/m³)** (database `Counts n` là vi phân → cộng từ kênh đó trở lên), AeroTrak 9350 cột **Cumul**.
