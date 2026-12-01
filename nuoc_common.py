@@ -642,12 +642,13 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
                     run.font.size = Pt(13)
     trs = t._tbl.findall(qn("w:tr"))
     mcol = cols.index("method") + 1                 # hàng chung ô phương pháp gộp dọc không tách trang
+    follow = sample.get("table_follow")             # bảng nằm ngay sau ảnh, được ngắt trang (người dùng 01/12/2026, 139329)
     for i in range(1, len(trs) - 1):
         nxt = trs[i + 1].findall(qn("w:tc"))
         vm = nxt[mcol].find(qn("w:tcPr") + "/" + qn("w:vMerge")) if len(nxt) > mcol else None
-        if vm is not None and vm.get(qn("w:val")) in (None, "continue"):
+        if not follow and vm is not None and vm.get(qn("w:val")) in (None, "continue"):
             _keep_rows(t._tbl, [trs[i]])
-    _keep_rows(t._tbl, trs[:5])
+    _keep_rows(t._tbl, trs[:3] if follow else trs[:5])
     _keep_rows(t._tbl, trs[-2:])
     byt = kind in ("nu", "nsh")
     notes = [] if byt else [("●", L("Các thông số được chứng nhận VIMCERTS 078.",
@@ -931,7 +932,8 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
             b.para(f"- Mẫu {sm['ky_hieu']} so với {sm.get('standard_vn', '').split(' - ')[0] or 'mức quy định'}:",
                    keep_next=True)
             for w, kind_, txt in eval_lines(rw, sm):
-                b.para(f"	+ {w} {kind_}	: {txt}", tab_cm=5.5)
+                # thụt 1 cm + tab 6,5 cm (tab đầu dòng cũ nhảy tới 5,5 cm -> dòng lùi sâu, ":" lệch — 139329, 01/12/2026)
+                b.para(f"+ {w} {kind_}\t: {txt}", indent_cm=1.0, tab_cm=6.5)
     else:
         b.para("Đánh giá: -", keep_next=True, space_before=6)
     from Core.Tools.kqtn_late import tre_han_text

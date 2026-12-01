@@ -67,7 +67,7 @@ NU = dict(kind="nu", scope_vn="Lấy mẫu và giám định vi sinh nước u�
                 f"{QC06}, phụ lục II và phụ lục III:",
           chi_tieu="Coliform, Escherichia coli, Pseudomonas aeruginosa, Enterococci (Streptococci faecal), bào tử vi "
                    "khuẩn kỵ khí khử sulfit (Clostridia)",           # như bản Z 27/11
-          field={}, equip=[], photo_cm=8, cert_date="26/11/2026", hl_cert=False)   # ngày KQTN VSTN26030356
+          field={}, equip=[], photo_cm=8, cert_date="26/11/2026", hl_cert=False, table_follow=True)   # ngày KQTN VSTN26030356
 
 NC_LIMITS = {
     "pH": "Trong khoảng\n(6,0 – 8,5)", "Clo dư": "Trong khoảng\n(0,2 – 1,0)",
@@ -87,7 +87,7 @@ NC = dict(kind="nsh", loai="nuoc cap", scope_vn="Lấy mẫu và giám định c
           intro=f"So sánh kết quả thử nghiệm các thông số của mẫu nước nêu trên so với mức quy định tương ứng tại {QC01}:",
           chi_tieu="pH, clo dư (đo tại hiện trường); chỉ số permanganate, Coliform, Escherichia coli, As, Mn, nitrat, "
                    "nitrit, sulfate, Fe, độ màu, độ đục, độ cứng tổng số",
-          photo_cm=8, field_tbkq=["pH", "Clo dư"], equip=["mettler_s2", "hach_dr300"], hl_cert=False)
+          photo_cm=8, table_follow=True, field_tbkq=["pH", "Clo dư"], equip=["mettler_s2", "hach_dr300"], hl_cert=False)
 
 
 def nu(n, vi_tri, time, photo):
