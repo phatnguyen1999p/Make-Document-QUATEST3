@@ -39,9 +39,17 @@ Suy luận của AI (đã được người dùng xem 17/11/2026):
   6. Chỉ dựng TBKQ tiếng Việt (không có PYC giám định để xem mục 15; 124254 chỉ có bản VN).
   7. Nội dung yêu cầu: N1 – N3 "nước uống", N4 – N5 "nước cấp" (theo BBLM).
 
+Bản chuẩn từ 01/12/2026 = bản người dùng sửa tay trên Z (chép về Input, bản AI 30/11 sao lưu ở scratchpad), build_144954.py
+và form_144954.py có chốt `--dung-lai` (người dùng 01/12/2026 "Có, làm luôn"). Chỗ người dùng sửa so với bản AI 30/11:
+  - TBKQ /1 (30/11 14:36), /2 (15:34), /3 (01/12 08:13): bỏ dòng "Tổng chất rắn hòa tan (TDS)" PTN (AI thêm 30/11 theo "thêm dòng
+    TDS đi", tô vàng chờ soát) — giữ TDS đo hiện trường; ô Chỉ tiêu giữ chữ form "- pH, TDS; - 21 chỉ tiêu hóa lý và 05 chỉ tiêu
+    vi sinh nêu tại QCVN 06-1:2010/BYT, phụ lục II và phụ lục III"; Streptococci phương pháp "ISO 7899-2:2000".
+  - TBKQ /4 (30/11 14:26): không có Đánh giá ("Cố ý, giữ nguyên" 26/11), ô chỉ tiêu giữ chữ form; /5 giữ bản 25/11.
+  - BCKQ: người dùng làm file riêng `Q326D144954 - thuc hien\2. BCKQTD.docx` (01/12 08:12) — không dùng BCKQ AI.
 Chạy:  python build_144954.py [--pdf] [--only 1,4]
 """
 import argparse
+import sys
 import datetime
 import os
 from nuoc_common import run, WORKSPACE
@@ -163,5 +171,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", action="store_true")
     ap.add_argument("--only", default="")
+    ap.add_argument("--dung-lai", action="store_true", help="dựng đè bản người dùng sửa trên Z")
     a = ap.parse_args()
+    if not a.dung_lai:   # người dùng 01/12/2026 "Có, làm luôn": bản trên Z (người dùng sửa tay 30/11–01/12) là bản chuẩn
+        print("[CHỐT] 144954: TBKQ/BCKQ là bản người dùng sửa trên Z (đã chép về Input 01/12/2026) — không dựng đè. "
+              "Dựng lại từ đầu (mất chỗ sửa tay): thêm --dung-lai")
+        sys.exit(0)
     run(CONFIG, pdf=a.pdf, only={int(x) for x in a.only.split(",") if x.strip()} or None)

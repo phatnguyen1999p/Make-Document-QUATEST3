@@ -617,7 +617,12 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", action="store_true")
+    ap.add_argument("--dung-lai", action="store_true", help="dựng đè bản người dùng sửa trên Z")
     a = ap.parse_args()
+    if not a.dung_lai:   # người dùng 01/12/2026 "Có, làm luôn": bản trên Z (người dùng sửa tay 30/11–01/12) là bản chuẩn
+        print("[CHỐT] 144954: TBKQ/BCKQ là bản người dùng sửa trên Z (đã chép về Input 01/12/2026) — không dựng đè. "
+              "Dựng lại từ đầu (mất chỗ sửa tay): thêm --dung-lai")
+        sys.exit(0)
     docs = [tbkq(n) for n in range(1, 6)] + [bckq()]
     # /4, /5: bản trên Z người dùng đã sửa (bỏ Đánh giá — "Cố ý, giữ nguyên" 26/11) -> không xuất lại PDF /4, /5
     docs = [p for p in docs if not re.search(r" - [45] - nuoc cap - ", p)]

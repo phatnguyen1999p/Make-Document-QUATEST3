@@ -693,5 +693,11 @@ if __name__ == "__main__":
     ap.add_argument("ho_so")
     ap.add_argument("--pdf", action="store_true")
     ap.add_argument("--only", default="")
+    ap.add_argument("--dung-lai", action="store_true", help="dựng đè bản người dùng sửa trên Z (hồ sơ trong CHOT_BAN_Z)")
     a = ap.parse_args()
+    # Hồ sơ có bản TBKQ người dùng sửa tay trên Z đã chép về Input làm bản chuẩn -> không dựng đè (người dùng 01/12/2026)
+    CHOT_BAN_Z = {"143553"}
+    if a.ho_so in CHOT_BAN_Z and not a.dung_lai:
+        print(f"[CHỐT] {a.ho_so}: TBKQ là bản người dùng sửa trên Z — không dựng đè. Dựng lại từ đầu: thêm --dung-lai")
+        sys.exit(0)
     main(a.ho_so, a.pdf, {int(x) for x in a.only.split(",") if x.strip()})

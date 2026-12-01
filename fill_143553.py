@@ -14,6 +14,12 @@ Suy luận của AI (cần người dùng xác nhận):
   1. Bảng Đánh giá BCKQ form chỉ có dòng NU2 -> thêm dòng NU1 (đạt hết).
   2. Ngày yêu cầu cấp KQTN = ngày KQTN 27/11/2026 (người dùng 26–27/11; form ghi 17/11 theo PYC).
 
+Bản chuẩn từ 01/12/2026 = bản người dùng sửa tay trên Z (chép về Input, bản AI 28/11 sao lưu ở scratchpad), script có chốt
+`--dung-lai` (người dùng 01/12/2026 "Có, làm luôn"). Chỗ người dùng sửa so với bản AI 28/11:
+  - TBKQ VN /1 (30/11 17:15): Nội dung yêu cầu "Lấy mẫu và giám định chất lượng nước" (AI: "… nước uống"); bỏ đoạn Đánh giá.
+  - TBKQ EN /1, /2 (01/12 13:13): người dùng sửa trên Z (bản EN chỉ có trên Z).
+  - BCKQ (30/11 17:09): "Phiếu KQTN số MTTN26021721 ngày 27/11/2026" (bỏ "(.01, .02)"), bảng Đánh giá bỏ dòng NU1, ngày yêu cầu
+    cấp / ngày nhận KQTN 30/11/2026, ngày kết thúc / ngày báo cáo 30/11/2026.
 Chạy:  python fill_form_nhieu.py 143553 && python fill_143553.py [--pdf]
 """
 import argparse
@@ -82,7 +88,12 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", action="store_true")
+    ap.add_argument("--dung-lai", action="store_true", help="dựng đè bản người dùng sửa trên Z")
     a = ap.parse_args()
+    if not a.dung_lai:   # người dùng 01/12/2026 "Có, làm luôn": bản trên Z (người dùng sửa tay 30/11–01/12) là bản chuẩn
+        print("[CHỐT] 143553: TBKQ/BCKQ là bản người dùng sửa trên Z (đã chép về Input 01/12/2026) — không dựng đè. "
+              "Dựng lại từ đầu (mất chỗ sửa tay): thêm --dung-lai")
+        sys.exit(0)
     out = bckq()
     if a.pdf:
         from nuoc_common import make_dossier

@@ -324,7 +324,9 @@ def make_dossier(c: Case, xlsx: str, cert_date: str):
         # số phiếu gốc (bỏ đuôi .01) ở mục Gửi mẫu thử nghiệm
         ent = lambda so, ng: {"so": re.sub(r"(\d{8})\..*$", r"\1", so), "ngay": ng,
                               "ngay_gui": k["ngay_nhan_mau"], "ngay_nhan": ng,
-                              "ngay_yc": yc, "tre_han": tre_han_text(ng, k["ngay_nhan_mau"], yc, PLACEHOLDER)}
+                              # ngày yêu cầu cấp = ngày KQTN của phiếu (người dùng 27/11 — 136244; 01/12/2026 — 139348, 139353)
+                              "ngay_yc": c.ngay_yc_kqtn or ng,
+                              "tre_han": tre_han_text(ng, k["ngay_nhan_mau"], c.ngay_yc_kqtn or ng, PLACEHOLDER)}
         rd["kqtn"] = [ent(so_hoi, k.get("ngay_hoi", k["ngay"])), ent(so_hat, k.get("ngay_hat", k["ngay"]))]
         if not k.get("so_hat"):                   # mới có KQTN dầu hơi: mục dầu hạt để trống
             rd["kqtn"][1] = {"so": f"HDTN{PLACEHOLDER}", "ngay": PLACEHOLDER, "ngay_gui": k["ngay_nhan_mau"],

@@ -69,7 +69,7 @@ CASE = Case(
     scan_khac=os.path.join(INP, "Scan", "Q326D139363 - Quí Long - scan.pdf"),
     kqtn={"aerosol": "< 10", "vapor": "< 5",        # HDTN26015045 KPH (LOD 0,01 mg); MTTN26022265 KPH (LOD 5 µg)
           "so_hat": "HDTN26015045", "so_hoi": "MTTN26022265",
-          "ngay": "30/11/2026", "ngay_nhan_mau": "16/11/2026"},   # chưa có biên bản gửi mẫu -> ngày nhận mẫu KQTN
+          "ngay": "30/11/2026", "ngay_nhan_mau": "12/11/2026"},   # ngày gửi mẫu = ngày BBLM (người dùng 01/12/2026)
 )
 
 if __name__ == "__main__":

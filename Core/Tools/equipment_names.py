@@ -186,6 +186,11 @@ EQUIPMENT: dict[str, tuple[str, str, str]] = {
         "Turbidity meter Hanna HI 93703, USA",
         r"hi\s*93703",
     ),
+    "kitagawa_asp1200": (                 # 146797 (01/12/2026): lấy mẫu kim loại MTLĐ — AI thêm theo BBLM, cần người dùng duyệt tên
+        "Thiết bị lấy mẫu khí Kitagawa ASP-1200, Japan",
+        "Air sampling pump Kitagawa ASP-1200, Japan",
+        r"asp[\s-]*1200",
+    ),
 }
 
 _RX = {k: re.compile(v[2], re.I) for k, v in EQUIPMENT.items()}

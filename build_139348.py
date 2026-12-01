@@ -68,7 +68,7 @@ CASE = Case(
     kqtn={"aerosol": 20, "vapor": "< 5",            # HDTN26015034.01 KN3 0,02 mg (phát hiện); MTTN26022214.01 KPH (LOD 5 µg)
           "so_hat": "HDTN26015034.01", "so_hoi": "MTTN26022214.01",
           "ngay": "30/11/2026", "ngay_hat": "30/11/2026", "ngay_hoi": "27/11/2026",
-          "ngay_nhan_mau": "16/11/2026"},     # chưa có biên bản gửi mẫu -> ngày nhận mẫu trên KQTN (AGENTS 13)
+          "ngay_nhan_mau": "12/11/2026"},     # ngày gửi mẫu = ngày BBLM (người dùng 01/12/2026 "đúng rồi")
 )
 
 if __name__ == "__main__":

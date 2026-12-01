@@ -18,8 +18,8 @@ thập phân), Đánh giá EN theo VN; BCKQ form: ngày KQTN, Đánh giá, ngày
 
 Suy luận của AI (cần người dùng xác nhận):
   1. Kết quả PTN của form là của hồ sơ trước -> thay theo KQTN 141124 (AGENTS 13: số liệu lấy từ KQTN của chính hồ sơ).
-  2. KQTN có thêm thiếc (Sn) KPH, form không có -> người dùng 26/11/2026: "KQTN có thì thêm vào giúp tôi, tô vàng" -> thêm
-     dòng sau sắt (VN + EN), mức "-" (bảng VSIP không có thiếc), tô vàng.
+  2. KQTN có thêm thiếc (Sn) KPH, form không có -> 26/11/2026 thêm dòng tô vàng; người dùng 01/12/2026 "hãy bỏ mục thiếc
+     đi, làm giống như 2 bản pdf" (`Q326D141124 - TBKQ\141124 - MT Kỷ Nguyên - TBKQ\141124 - TBKQ - vn/en.pdf`) -> bỏ dòng thiếc.
   3. Ô "Chỉ tiêu thử nghiệm" bản EN ghi theo tên thông số của bảng kết quả EN.
 
 Chạy:  python fill_141124.py [--pdf]
@@ -212,16 +212,16 @@ def add_tin(d, is_en):
 def en_from_vn():
     fix_header_dates(OUT_VN)
     vn = docx.Document(OUT_VN)
-    add_tin(vn, False)
+    # người dùng 01/12/2026: "hãy bỏ mục thiếc đi, làm giống như 2 bản pdf tôi để trong thư mục 141124 - MT Kỷ Nguyên - TBKQ"
+    # -> không thêm dòng thiếc (thay quyết định 26/11 "thêm vào, tô vàng")
     # người dùng 27/11/2026: ô chỉ tiêu giữ chữ form; thêm thiếc (dòng thêm theo KQTN, tô vàng)
-    _ct_append(vn, "Chỉ tiêu thử nghiệm", "34 thông số của nước thải khi xả vào hệ thống thu gom nước thải của VSIP và thiếc (Sn)")
+    _ct_append(vn, "Chỉ tiêu thử nghiệm", "34 thông số của nước thải khi xả vào hệ thống thu gom nước thải của VSIP")
     clear_stray_hl(vn)
     fit_group_rows(vn)
     photo_7cm(vn)
     vn.save(OUT_VN)
     vn = docx.Document(OUT_VN)
     en = docx.Document(os.path.join(FORM_DIR, "141124 - TBKQ - en.docx"))
-    add_tin(en, True)
     vt, et = result_table(vn)._tbl.findall(qn("w:tr"))[1:], result_table(en)._tbl.findall(qn("w:tr"))[1:]
     assert len(vt) == len(et), (len(vt), len(et))
     for a, b in zip(vt, et):
@@ -286,7 +286,7 @@ def en_from_vn():
         col = next((i for i, h in enumerate(heads) if h.startswith(("parameter", "test parameter"))), None)
         if col is not None and len(trs) > 1:
             hl(set_text(trs[1].findall(qn("w:tc"))[col],
-                        "34 effluent parameters for discharge into the VSIP wastewater collection system and tin (Sn)"))
+                        "34 effluent parameters for discharge into the VSIP wastewater collection system"))
             break
     clear_stray_hl(en)
     fit_group_rows(en)
