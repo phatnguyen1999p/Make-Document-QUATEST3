@@ -83,7 +83,7 @@ RESULTS = {            # thứ tự cột: TSVSVHK, E. coli, Coliforms, S. aureu
     "BM3": (L, L, L, L),
 }
 NGAY_YC_KQTN = KQTN_NGAY       # = ngày KQTN (người dùng 26/11/2026; bản Z 30/11 ghi 30/11/2026)
-CERT_DATE = "01/12/2026"       # người dùng ghi tay trên Z (header TBKQ) — khác ngày KQTN 30/11, xem báo cáo
+CERT_DATE = "01/12/2026"       # người dùng ghi tay trên Z; chốt 01/12/2026 "Giữ 01/12" (khác ngày KQTN 30/11)
 
 NAME_VN = "Công ty TNHH Sản xuất Thương mại Dịch vụ Tân Tường Khang"
 ADDR_VN = "Lô F1 & F2, đường D2 và N5, khu công nghiệp Nam Tân Uyên, phường Tân Hiệp, Thành phố Hồ Chí Minh"
