@@ -19,6 +19,9 @@ Nguồn (Input/139363 — chép từ Z 16/11/2026, chỉ đọc):
   KN1.png — ảnh vị trí người dùng đã đánh dấu KN1.
 
 Quyết định của người dùng (16/11/2026, trả lời hỏi gộp):
+  - 01/12/2026 (khách hàng góp ý bản nháp, người dùng chuyển): bỏ "Có/không có lọc than hoạt tính" khỏi tên vị trí.
+  - 01/12/2026 (người dùng sửa tay TBKQ trên Z, đưa vào script): ngày ban hành 01/12/2026; "nhà sấy 2" -> "nhào sấy 2"
+    (EN "Kneading and drying technical Area 2"); Ghi chú thêm "Phương pháp thực hiện theo ISO 8573 - 2 và ISO 8573 - 5.".
   - Mô tả hệ thống khí nén: "Bỏ mục mô tả" (TBKQ bỏ đoạn; BCKQ ghi "Không có thông tin.").
   - Ảnh DP510: "Giữ chỉ tổng dầu" (chỉ lấy nhiệt độ khí cho N*, không mục điểm sương, thiết bị chỉ bộ lấy mẫu dầu).
   - Tên vị trí: "Giữ có mã" (mã phòng / mã điểm như BBLM tr. 2).
@@ -58,10 +61,10 @@ CASE = Case(
     ),
     location_vn=FACTORY_VN, location_en=FACTORY_EN,
     sym="KN1",
-    name_vn="Khu vực kỹ thuật nhà sấy 2 - Điểm xa nhất hệ thống khí nén (không lọc than hoạt tính) - "
+    name_vn="Khu vực kỹ thuật nhào sấy 2 - Điểm xa nhất hệ thống khí nén - "
             "Mã phòng: P1140, mã điểm: CA-P1140-01-I",
-    name_en="Technical area of drying building 2 - Farthest point of the compressed air system (without activated "
-            "carbon filter) - Room code: P1140, point code: CA-P1140-01-I",
+    name_en="Kneading and drying technical Area 2 - Farthest point of the compressed air system - Room code: P1140, point code: CA-P1140-01-I",
+    cert_date="01/12/2026", method_note=True,     # người dùng sửa tay trên Z 01/12/2026
     reg_date="02/11/2026", sample_date="12/11/2026", start="10:30", end="15:30",
     oil_from="10:30", oil_to="14:30", gas_temp=24.87,
     photo=os.path.join(INP, "KN1.png"),

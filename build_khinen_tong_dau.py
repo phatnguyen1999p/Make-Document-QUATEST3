@@ -68,6 +68,8 @@ class Case:
     kqtn: Optional[dict] = None       # {"aerosol": "< 10", "vapor": "< 5", "so_hat": "HDTN…", "so_hoi": "MTTN…",
     #                                    "ngay": "dd/mm/yyyy", "ngay_nhan_mau": "dd/mm/yyyy"}
     photo_width_cm: float = 8.0       # ảnh vị trí (1 ảnh, căn giữa)
+    cert_date: str = ""               # ngày ban hành người dùng sửa tay trên Z (trống -> ngày KQTN)
+    method_note: bool = False         # thêm ghi chú "Phương pháp thực hiện theo ISO 8573 - 2 và ISO 8573 - 5."
     ngay_yc_kqtn: str = ""            # PYC trống "Ngày dự kiến trả kết quả" -> ngày lấy mẫu + 8 (AGENTS 13)
     system_chain_vn: list = field(default_factory=list)
     system_chain_en: list = field(default_factory=list)
@@ -340,6 +342,32 @@ def make_dossier(c: Case, xlsx: str, cert_date: str):
 # ---------------------------------------------------------------------------
 # TBKQ / BCKQ
 # ---------------------------------------------------------------------------
+def _add_method_note(doc, is_en):
+    """Ghi chú phương pháp, ngay trước câu công nhận VIAS 004 trong bảng Ghi chú (người dùng thêm tay trên Z
+    01/12/2026 ở 139353, 139363 — chép đúng chữ người dùng gõ)."""
+    text = ("The method is performed according to ISO 8573 - 2 and ISO 8573 - 5." if is_en else
+            "Phương pháp thực hiện theo ISO 8573 - 2 và ISO 8573 - 5.")
+    for tbl in doc.element.body.iterchildren(qn("w:tbl")):
+        rows = tbl.findall(qn("w:tr"))
+        acc = next((tr for tr in rows if "VIAS" in _ptext(tr)), None)
+        if acc is None or any("8573 - 2" in _ptext(tr) for tr in rows):
+            continue
+        tr = copy.deepcopy(acc)
+        acc.addprevious(tr)
+        tc = tr.findall(qn("w:tc"))[-1]
+        ps = tc.findall(qn("w:p"))
+        for p in ps[1:]:
+            tc.remove(p)
+        runs = ps[0].findall(qn("w:r"))
+        for r in runs[1:]:
+            ps[0].remove(r)
+        ts = runs[0].findall(qn("w:t"))
+        for t in ts[1:]:
+            runs[0].remove(t)
+        ts[0].text = text
+        return
+
+
 def build_tbkq(c: Case, d, is_en: bool) -> str:
     src = CompressedAirHandler(d).build_tbkq(is_en=is_en)
     doc = Document(src)
@@ -352,6 +380,8 @@ def build_tbkq(c: Case, d, is_en: bool) -> str:
                 body.remove(p)
                 if nxt is not None and nxt.tag == qn("w:p") and _ptext(nxt).strip() == PLACEHOLDER:
                     body.remove(nxt)
+    if c.method_note:
+        _add_method_note(doc, is_en)
     _keep_headings_with_tables(doc)
     # "9.2 Kết quả giám định" + đoạn trống + "9.2.1 Hàm lượng tổng dầu" đi liền bảng (không rớt lẻ cuối trang)
     head = next((p for p in doc.element.body.iterchildren(qn("w:p"))
@@ -432,7 +462,7 @@ def split_edoc(c: Case) -> list:
 
 def run(c: Case, pdf: bool = False):
     k = c.kqtn
-    cert_date = k["ngay"] if k else PLACEHOLDER          # ngày ban hành = ngày KQTN (AGENTS mục 2)
+    cert_date = c.cert_date or (k["ngay"] if k else PLACEHOLDER)   # ngày ban hành = ngày KQTN (AGENTS mục 2)
     xlsx = build_workbook(c, cert_date)
     d = make_dossier(c, xlsx, cert_date)
     assign_cert_numbers([d])
