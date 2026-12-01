@@ -32,7 +32,10 @@ Nguồn (Input/143038 — chép từ Z "Q326D143038 - Opella Healthcare Việt N
 Quyết định của người dùng (17/11/2026):
   - "ngôn ngữ Việt - Anh nha" -> dựng TBKQ VN + EN.
 
-Suy luận của AI (cần người dùng xác nhận):
+Quyết định của người dùng (01/12/2026): "1. oke 2. oke 3. oke" — ghép KQTN theo thứ tự, ngày gửi mẫu
+  17/11/2026, và mọi điểm suy luận dưới đây (ký hiệu, giờ kết thúc, tên EN, số đĩa 15) được chấp nhận.
+
+Suy luận của AI (đã được người dùng chấp nhận 01/12/2026):
   - Ký hiệu TBKQ: không khí K1–K9 (BBLM 1–9), bề mặt BM1–BM6 (BBLM 11–16); BCKQ có cột "Ký hiệu mẫu (BBLM)".
   - Thời gian: BBLM 10:00 – 11:30, ghi chép 10:00 – 14:30 -> BCKQ đang ghi theo BBLM.
   - Tên KH theo BBLM (Opella; PYC in tên cũ Sanofi — đổi tên hiệu lực 09/11/2026, xem 139329); tên EN
