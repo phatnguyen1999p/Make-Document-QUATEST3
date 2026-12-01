@@ -68,21 +68,28 @@ START, END = "08:50", "09:30"
 TODAY = date.today().strftime("%d/%m/%Y")
 
 # --- KQTN: điền khi có rồi chạy lại ---
-KQTN_SO = ""
-KQTN_NGAY = ""
-NGAY_GUI_MAU = ""
-NGAY_NHAN_KQTN = ""
-BLANK = ""             # vd "< 10 CFU/ que"
-LOD = ""               # ngưỡng Ghi chú, vd "10"
-RESULTS = {}           # {"BM1": ("…", "…", "…", "…"), …} theo thứ tự cột của từng bảng
-NGAY_YC_KQTN = (datetime.strptime(SAMPLE_DATE, "%d/%m/%Y") + timedelta(days=8)).strftime("%d/%m/%Y")
-CERT_DATE = KQTN_NGAY or TODAY
+# KQTN VSTN26030545.01–.04 ngày 30/11/2026 (nhận mẫu 21/11): .01 = BM1, .02 = BM2, .03 = BM3, .04 = blank.
+# Số liệu khớp bản người dùng điền tay trên Z 30/11/2026 (đưa vào script theo AGENTS mục 0).
+KQTN_SO = "VSTN26030545.01~.04"
+KQTN_NGAY = "30/11/2026"
+NGAY_GUI_MAU = "21/11/2026"
+NGAY_NHAN_KQTN = "30/11/2026"
+BLANK = "< 10 CFU/ que"
+LOD = "10"
+L = "< 10"
+RESULTS = {            # thứ tự cột: TSVSVHK, E. coli, Coliforms, S. aureus | nấm men - nấm mốc
+    "BM1": ("2,0 x 10^1", L, L, L),
+    "BM2": ("2,3 x 10^3", L, L, L),
+    "BM3": (L, L, L, L),
+}
+NGAY_YC_KQTN = KQTN_NGAY       # = ngày KQTN (người dùng 26/11/2026; bản Z 30/11 ghi 30/11/2026)
+CERT_DATE = "01/12/2026"       # người dùng ghi tay trên Z (header TBKQ) — khác ngày KQTN 30/11, xem báo cáo
 
 NAME_VN = "Công ty TNHH Sản xuất Thương mại Dịch vụ Tân Tường Khang"
 ADDR_VN = "Lô F1 & F2, đường D2 và N5, khu công nghiệp Nam Tân Uyên, phường Tân Hiệp, Thành phố Hồ Chí Minh"
-SITE_VN = (f"Nhà máy của {NAME_VN}, lô F1 & F2, đường D2 và N5, khu công nghiệp Nam Tân Uyên, phường Tân Hiệp, "
+SITE_VN = (f"Nhà máy của {NAME_VN} tại lô F1 & F2, đường D2 và N5, khu công nghiệp Nam Tân Uyên, phường Tân Hiệp, "
            "Thành phố Hồ Chí Minh")
-AREA = "~ 1000 cm²"
+AREA = "~ 100 cm²"             # người dùng sửa trên Z 30/11/2026 (trước đó "1000")
 
 INDS_HAND = ["Tổng số vi sinh vật hiếu khí", "Escherichia coli", "Coliforms", "Staphylococcus aureus"]
 INDS_SURF = ["Tổng số vi sinh vật hiếu khí", "Escherichia coli", "Coliforms", "Tổng số nấm men - nấm mốc"]
@@ -249,10 +256,44 @@ def fill_result_table(tbl, g):
         set_cell(tcs[0], code, False)
         vals = RESULTS.get(code)
         for k, tc in enumerate(tcs[1:]):
-            set_cell(tc, vals[k] if vals else PH, False)
+            if vals and "^" in vals[k]:                     # "2,0 x 10^1" -> 10 + chỉ số trên
+                from fill_148883 import set_value
+                set_value(tc, vals[k])
+            else:
+                set_cell(tc, vals[k] if vals else PH, False)
         tr_prop(tr, "w:cantSplit")
         keep_next(tr)
         tbl.append(tr)
+
+
+def tidy_qa(doc, tbkq):
+    """Chuẩn QA mới (sau bản dựng 23/11): chữ bảng 12,5 -> 13pt (mục 3, 7); TBKQ: đoạn ngăn bảng kết quả /
+    Ghi chú 1pt exact (mục 15), dựng lại đường kết thúc bằng Core (mục 5)."""
+    for tbl in doc.element.body.iter(qn("w:tbl")):
+        for sz in list(tbl.iter(qn("w:sz"))) + list(tbl.iter(qn("w:szCs"))):
+            if sz.getparent().tag == qn("w:rPr") and sz.get(qn("w:val")) == "25":
+                sz.set(qn("w:val"), "26")
+    if not tbkq:
+        return
+    for tbl in list(doc.element.body.iter(qn("w:tbl"))):
+        nxt = tbl.getnext()
+        after = nxt.getnext() if nxt is not None else None
+        if (nxt is not None and nxt.tag == qn("w:p") and not txt(nxt).strip() and after is not None
+                and after.tag == qn("w:tbl") and txt(after).strip().startswith("Ghi chú")):
+            ppr = nxt.find(qn("w:pPr"))
+            if ppr is None:
+                ppr = OxmlElement("w:pPr"); nxt.insert(0, ppr)
+            for s in ppr.findall(qn("w:spacing")):
+                ppr.remove(s)
+            sp = OxmlElement("w:spacing")
+            for k, v in (("w:before", "0"), ("w:after", "0"), ("w:line", "20"), ("w:lineRule", "exact")):
+                sp.set(qn(k), v)
+            ppr.append(sp)
+    for r in list(doc.element.body.iter(qn("w:r"))):
+        if "thinThick" in r.xml or ("<w:pict" in r.xml and "line" in r.xml):
+            r.getparent().remove(r)
+    from Core.Styling.elements import add_document_ending_line
+    add_document_ending_line(doc)
 
 
 def fill_tbkq(dst):
@@ -288,6 +329,7 @@ def fill_tbkq(dst):
     add_photo_labels(doc.tables[2]._tbl)
     build_result_tables(doc)
     highlight_ph(doc)
+    tidy_qa(doc, tbkq=True)
     doc.save(dst)
     print(f"[fill_142880] {os.path.basename(dst)}\n  " + "\n  ".join(log))
     return dst
@@ -357,7 +399,7 @@ def fill_bckq(dst):
     for p in list(doc.element.body.iter(qn("w:p"))):
         s = nfc(txt(p)).strip()
         if s.startswith("- KQ được biểu thị"):
-            while replace_in_paragraph(p, "< 10 CFU", f"< {LOD or PH} CFU"):
+            while LOD != "10" and replace_in_paragraph(p, "< 10 CFU", f"< {LOD or PH} CFU"):
                 pass
         elif s.startswith("- KQTN của mẫu Blank"):
             replace_in_paragraph(p, "< 10 CFU/ que", BLANK or f"< {PH} CFU/ que")
@@ -386,6 +428,7 @@ def fill_bckq(dst):
                     for b in rpr.findall(qn("w:b")) + rpr.findall(qn("w:bCs")):
                         rpr.remove(b)
     highlight_ph(doc)
+    tidy_qa(doc, tbkq=False)
     doc.save(dst)
     print(f"[fill_142880] {os.path.basename(dst)}\n  " + "\n  ".join(log))
     return dst
