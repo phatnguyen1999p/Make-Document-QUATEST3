@@ -68,6 +68,8 @@ class Case:
     kqtn: Optional[dict] = None       # {"aerosol": "< 10", "vapor": "< 5", "so_hat": "HDTN…", "so_hoi": "MTTN…",
     #                                    "ngay": "dd/mm/yyyy", "ngay_nhan_mau": "dd/mm/yyyy"}
     photo_width_cm: float = 8.0       # ảnh vị trí (1 ảnh, căn giữa)
+    cert_date: str = ""               # ngày ban hành người dùng sửa tay trên Z (trống -> ngày KQTN)
+    method_note: bool = False         # thêm ghi chú "Phương pháp thực hiện theo ISO 8573 - 2 và ISO 8573 - 5."
     ngay_yc_kqtn: str = ""            # PYC trống "Ngày dự kiến trả kết quả" -> ngày lấy mẫu + 8 (AGENTS 13)
     system_chain_vn: list = field(default_factory=list)
     system_chain_en: list = field(default_factory=list)
@@ -320,13 +322,13 @@ def make_dossier(c: Case, xlsx: str, cert_date: str):
     rd["kqtn_by_location"] = {c.sym: f"- Dầu hơi: xem tại phiếu {so_hoi}\n- Dầu hạt: xem tại phiếu {so_hat}"}
     yc = _yc_date(c)
     if k:
-        # mỗi phiếu ngày riêng ("ngay_hoi" / "ngay_hat"); không khai thì dùng "ngay" (muộn nhất);
-        # số phiếu gốc (bỏ đuôi .01) ở mục Gửi mẫu thử nghiệm
-        ent = lambda so, ng: {"so": re.sub(r"(\d{8})\..*$", r"\1", so), "ngay": ng,
-                              "ngay_gui": k["ngay_nhan_mau"], "ngay_nhan": ng,
-                              # ngày yêu cầu cấp = ngày KQTN của phiếu (người dùng 27/11 — 136244; 01/12/2026 — 139348, 139353)
-                              "ngay_yc": c.ngay_yc_kqtn or ng,
-                              "tre_han": tre_han_text(ng, k["ngay_nhan_mau"], c.ngay_yc_kqtn or ng, PLACEHOLDER)}
+        # mỗi phiếu ngày riêng ("ngay_hoi" / "ngay_hat"); không khai thì dùng "ngay" (muộn nhất)
+        # "ngay_gui": ngày gửi mẫu (biên bản gửi mẫu / người dùng sửa), không có -> ngày nhận mẫu trên KQTN;
+        # "yc_theo_kqtn": ngày yêu cầu cấp KQTN = ngày từng phiếu (người dùng sửa tay BCKQ trên Z 01/12/2026)
+        gui = k.get("ngay_gui") or k["ngay_nhan_mau"]
+        ycf = (lambda ng: ng) if k.get("yc_theo_kqtn") else (lambda ng: yc)
+        ent = lambda so, ng: {"so": re.sub(r"(\d{8})\..*$", r"", so), "ngay": ng, "ngay_gui": gui, "ngay_nhan": ng,
+                              "ngay_yc": ycf(ng), "tre_han": tre_han_text(ng, gui, ycf(ng), PLACEHOLDER)}
         rd["kqtn"] = [ent(so_hoi, k.get("ngay_hoi", k["ngay"])), ent(so_hat, k.get("ngay_hat", k["ngay"]))]
         if not k.get("so_hat"):                   # mới có KQTN dầu hơi: mục dầu hạt để trống
             rd["kqtn"][1] = {"so": f"HDTN{PLACEHOLDER}", "ngay": PLACEHOLDER, "ngay_gui": k["ngay_nhan_mau"],
@@ -351,26 +353,28 @@ def make_dossier(c: Case, xlsx: str, cert_date: str):
 # TBKQ / BCKQ
 # ---------------------------------------------------------------------------
 def _add_method_note(doc, is_en):
-    """Ghi chú bảng tổng dầu: thêm "● Phương pháp thực hiện theo ISO 8573 - 2 và ISO 8573 - 5." ngay trước câu công
-    nhận VIAS 004 (người dùng 01/12/2026, theo hình mẫu — 139348, 139353, 139363)."""
+    """Ghi chú phương pháp, ngay trước câu công nhận VIAS 004 trong bảng Ghi chú (người dùng thêm tay trên Z
+    01/12/2026 ở 139353, 139363 — chép đúng chữ người dùng gõ)."""
     text = ("The method is performed according to ISO 8573 - 2 and ISO 8573 - 5." if is_en else
             "Phương pháp thực hiện theo ISO 8573 - 2 và ISO 8573 - 5.")
     for tbl in doc.element.body.iterchildren(qn("w:tbl")):
         rows = tbl.findall(qn("w:tr"))
-        if not any(("tổng dầu" in _ptext(tr) or "Total oil" in _ptext(tr)) for tr in rows):
-            continue
-        if any("8573 - 5" in _ptext(tr) for tr in rows):
-            return
         acc = next((tr for tr in rows if "VIAS" in _ptext(tr)), None)
-        if acc is None:
+        if acc is None or any("8573 - 2" in _ptext(tr) for tr in rows):
             continue
         tr = copy.deepcopy(acc)
         acc.addprevious(tr)
-        ts = list(tr.findall(qn("w:tc"))[-1].iter(qn("w:t")))
-        ts[0].text = text
-        ts[0].set(qn("xml:space"), "preserve")
+        tc = tr.findall(qn("w:tc"))[-1]
+        ps = tc.findall(qn("w:p"))
+        for p in ps[1:]:
+            tc.remove(p)
+        runs = ps[0].findall(qn("w:r"))
+        for r in runs[1:]:
+            ps[0].remove(r)
+        ts = runs[0].findall(qn("w:t"))
         for t in ts[1:]:
-            t.text = ""
+            runs[0].remove(t)
+        ts[0].text = text
         return
 
 
@@ -386,6 +390,8 @@ def build_tbkq(c: Case, d, is_en: bool) -> str:
                 body.remove(p)
                 if nxt is not None and nxt.tag == qn("w:p") and _ptext(nxt).strip() == PLACEHOLDER:
                     body.remove(nxt)
+    if c.method_note:
+        _add_method_note(doc, is_en)
     _keep_headings_with_tables(doc)
     # "9.2 Kết quả giám định" + đoạn trống + "9.2.1 Hàm lượng tổng dầu" đi liền bảng (không rớt lẻ cuối trang)
     head = next((p for p in doc.element.body.iterchildren(qn("w:p"))
@@ -479,9 +485,7 @@ def split_edoc(c: Case) -> list:
 
 def run(c: Case, pdf: bool = False):
     k = c.kqtn
-    cert_date = k["ngay"] if k else PLACEHOLDER          # ngày ban hành = ngày KQTN (AGENTS mục 2)
-    if k and not k.get("so_hat"):                        # chưa đủ KQTN -> ngày dựng (AGENTS mục 2)
-        cert_date = datetime.now().strftime("%d/%m/%Y")
+    cert_date = c.cert_date or (k["ngay"] if k else PLACEHOLDER)   # ngày ban hành = ngày KQTN (AGENTS mục 2)
     xlsx = build_workbook(c, cert_date)
     d = make_dossier(c, xlsx, cert_date)
     assign_cert_numbers([d])

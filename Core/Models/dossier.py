@@ -10,6 +10,13 @@ from dataclasses import dataclass, field
 from typing import List, Dict, Optional, Any
 
 
+def issue_date() -> str:
+    """Ngày ban hành TBKQ = ngày dựng hồ sơ, dd/mm/yyyy (AGENTS mục 2, người dùng chốt 01/12/2026 — mọi hồ sơ,
+    kể cả có KQTN, kể cả dựng lại). Script điền form không qua ``Dossier`` cũng gọi hàm này."""
+    import datetime
+    return datetime.date.today().strftime("%d/%m/%Y")
+
+
 # Tiền tố cũ của mục 3 "Nội dung yêu cầu giám định" (form tủ) -> thay bằng "Giám định ..." / "Inspection of ..."
 _OLD_SCOPE_VN = re.compile(r"^\s*(?:Đo\s*/\s*kiểm\s+tra|Đo\s*/\s*Kiểm\s+tra|Đo\s+kiểm\s+tra|Kiểm\s+tra)\s+", re.IGNORECASE)
 _OLD_SCOPE_EN = re.compile(r"^\s*(?:Measuring\s*/\s*validating|Measurement\s*/\s*validation|Inspection\s+of)\s+", re.IGNORECASE)
@@ -226,8 +233,13 @@ class Dossier:
     pdf_dir: str = ""
     output_dir: str = ""
     network_dir: str = ""
+    # Ngày ban hành = ngày dựng (người dùng chốt 01/12/2026: "tự động đổi ngày ban hành kết quả thành ngày hiện tại áp
+    # dụng chung cho các hồ sơ" — kể cả có KQTN, kể cả dựng lại). True chỉ khi người dùng chốt giữ ngày cũ.
+    keep_cert_date: bool = False
 
     def __post_init__(self):
+        if not self.keep_cert_date:
+            self.cert_date = issue_date()
         # Enforce bare code in self.code (Bẫy 5 & AGENTS Section 2)
         if "/" in self.code:
             self.code = self.code.split("/")[0]

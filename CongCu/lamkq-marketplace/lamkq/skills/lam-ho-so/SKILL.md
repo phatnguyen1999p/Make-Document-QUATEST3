@@ -28,7 +28,7 @@ Nguồn quy tắc duy nhất là `AGENTS.md` ở gốc dự án (ưu tiên cao n
 
 Các ý dưới đây trước chỉ nằm trong bộ nhớ Claude của máy N2-PHAT; đưa vào đây để máy khác cũng biết. Đã có trong AGENTS.md thì theo AGENTS.md.
 
-- Không có KQTN → ngày ban hành = ngày hiện tại (`CERT_DATE = date.today()`), tự cập nhật cả khi dựng lại, không hỏi lại (mục 2).
+- Ngày ban hành = ngày hiện tại cho mọi hồ sơ, kể cả có KQTN (`Dossier` tự đặt `issue_date()`), tự cập nhật cả khi dựng lại, không hỏi lại (mục 2, 01/12/2026).
 - Hỏi gộp một lần mọi điểm cần người dùng quyết (mục 15).
 - KQTN vi sinh ghi `< 1` → mọi nơi ghi `< 1`, không ghi `0`, cả cột CFU/đĩa của phiếu tính toán (mục 13).
 - Khách hàng quen: xem `references/khach-quen.md`.

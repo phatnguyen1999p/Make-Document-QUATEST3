@@ -18,6 +18,12 @@ Nguồn (Input/139348 — chép từ Z 16/11/2026, chỉ đọc):
   KN3.png — ảnh vị trí người dùng đánh dấu KN3.
 
 Quyết định của người dùng (16/11/2026, trả lời hỏi gộp):
+  - 01/12/2026 (người dùng sửa tay BCKQ trên Z, đưa vào script): ngày gửi mẫu 12/11/2026; ngày yêu cầu cấp KQTN =
+    ngày từng phiếu KQTN.
+  - 01/12/2026 (người dùng sửa tay TBKQ trên Z): ngày ban hành 01/12/2026; Ghi chú thêm "Phương pháp thực hiện theo
+    ISO 8573 - 2 và ISO 8573 - 5.".
+  - 01/12/2026 (khách góp ý bản nháp): mô tả EN "Desiccant Air Dryer Room - After the final filter - Room code: P1216,
+    point code: CA-P1216-02-I" -> mã phòng P1216 (BBLM viết tay P1148), áp cả bản VN cho VN = EN.
   - Mô tả hệ thống khí nén: "Bỏ mục mô tả" (TBKQ bỏ đoạn; BCKQ ghi "Không có thông tin.").
   - Ảnh DP510: "Giữ chỉ tổng dầu" (chỉ lấy nhiệt độ khí cho N*, không mục điểm sương, thiết bị chỉ bộ lấy mẫu dầu).
   - Tên vị trí: "Giữ có mã" (mã phòng / mã điểm như BBLM tr. 2).
@@ -58,8 +64,9 @@ CASE = Case(
     ),
     location_vn=FACTORY_VN, location_en=FACTORY_EN,
     sym="KN3",
-    name_vn="Phòng máy sấy hấp thụ - Sau bộ lọc cuối - Mã phòng: P1148, mã điểm: CA-P1216-02-I",
-    name_en="Adsorption dryer room - After the final filter - Room code: P1148, point code: CA-P1216-02-I",
+    name_vn="Phòng máy sấy hấp thụ - Sau bộ lọc cuối - Mã phòng: P1216, mã điểm: CA-P1216-02-I",
+    name_en="Desiccant Air Dryer Room - After the final filter - Room code: P1216, point code: CA-P1216-02-I",
+    cert_date="01/12/2026", method_note=True,     # người dùng sửa tay trên Z 01/12/2026
     reg_date="02/11/2026", sample_date="12/11/2026", start="10:30", end="15:30",
     oil_from="11:00", oil_to="15:00", gas_temp=24.16,
     photo=os.path.join(INP, "KN3.png"),
@@ -68,7 +75,8 @@ CASE = Case(
     kqtn={"aerosol": 20, "vapor": "< 5",            # HDTN26015034.01 KN3 0,02 mg (phát hiện); MTTN26022214.01 KPH (LOD 5 µg)
           "so_hat": "HDTN26015034.01", "so_hoi": "MTTN26022214.01",
           "ngay": "30/11/2026", "ngay_hat": "30/11/2026", "ngay_hoi": "27/11/2026",
-          "ngay_nhan_mau": "12/11/2026"},     # ngày gửi mẫu = ngày BBLM (người dùng 01/12/2026 "đúng rồi")
+          "ngay_nhan_mau": "16/11/2026",
+          "ngay_gui": "12/11/2026", "yc_theo_kqtn": True},     # chưa có biên bản gửi mẫu -> ngày nhận mẫu trên KQTN (AGENTS 13)
 )
 
 if __name__ == "__main__":
