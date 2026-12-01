@@ -481,8 +481,8 @@ def main(h6, pdf, only):
     for f in glob.glob(os.path.join(IN, c["kq_dir"], "**", f"KQ-*{h6}*.pdf"), recursive=True):
         for k in read_kqtn_all(f):
             kqs[k["ten_mau"].split("-")[-1].strip()] = k
-    date = c.get("cert_date") or max((k["ngay"] for t, k in kqs.items() if not t.upper().startswith("QC")),
-               key=lambda s: tuple(reversed(s.split("/"))))
+    from Core.Models import issue_date              # ngày ban hành = ngày dựng (AGENTS mục 2, 01/12/2026)
+    date = c["cert_date"] if c.get("keep_cert_date") else issue_date()
     docs = [x for x in (fill(h6, c, n, kqs, date) for n in c["n"] if not only or n in only) if x]
     if pdf:
         mod = __import__(f"build_{h6}")

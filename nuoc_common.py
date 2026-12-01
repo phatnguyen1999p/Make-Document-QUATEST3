@@ -47,6 +47,7 @@ from Core.Tools.kqtn_reader import read_kqtn, read_kqtn_all
 from Core.Tools.qa_check import check_single_docx
 
 FIELD = "Đo tại hiện trường"
+PHOTO_MAX_CM = 8.0    # ảnh hiện trường rộng tối đa 8 cm, kể cả 1 ảnh (AGENTS mục 3; người dùng 01/12/2026, 139329)
 TODAY = datetime.date.today().strftime("%d/%m/%Y")
 
 # Tên gọn cho cột "Chỉ tiêu thử nghiệm" (bảng 9.1) — khóa: chuỗi con trong tên chỉ tiêu KQTN (chữ thường)
@@ -306,7 +307,9 @@ def make_dossier(cfg, sample=None, sub_no=None, multi=True):
     loc =(sample or {}).get("site_vn") or (cfg.get("site_bckq") if sample is None else None) or cfg["site_vn"]
     equip = (sample or {}).get("equip", cfg["equip"]) if sample else cfg["equip"]
     return Dossier(
-        code=f"Q326D{cfg['code6']}", cert_date=cfg.get("cert_date") or PLACEHOLDER, sample_date=d0,
+        code=f"Q326D{cfg['code6']}", sample_date=d0,   # cert_date riêng của mẫu chỉ dùng khi keep_cert_date
+        cert_date=(sample or {}).get("cert_date") or cfg.get("cert_date") or PLACEHOLDER,
+        keep_cert_date=bool((sample or {}).get("keep_cert_date") or cfg.get("keep_cert_date")),
         reg_date=cfg["reg_date"], inspection_dates=dates if len(dates) > 1 else [],
         sample_time_vn=cfg["time_bckq"] if sample is None else f"Ngày {d0}", sample_time_en=f"From {d0}",
         sub_no=sub_no, is_multi_cert=multi, dossier_type="cleanroom",
@@ -511,10 +514,10 @@ def build_tbkq(cfg, n, sample, rows, is_en=False):
         photos = [m["photo"] for m in members if m.get("photo")]
         if photos:
             b.para(L("- Hình ảnh vị trí lấy mẫu:", "- Photo of sampling location:"), keep_next=True, space_before=6)
-            photo_grid(b, doc, photos, width_cm=sample.get("photo_cm", 7.5))
+            photo_grid(b, doc, photos, width_cm=min(sample.get("photo_cm", 7.5), PHOTO_MAX_CM))
     elif sample.get("photo"):
         b.para(L("- Hình ảnh vị trí lấy mẫu:", "- Photo of sampling location:"), keep_next=True, space_before=6)
-        b.photo(sample["photo"], width_cm=sample.get("photo_cm", 7.0))   # cỡ ảnh để bỏ trang thừa (135226)
+        b.photo(sample["photo"], width_cm=min(sample.get("photo_cm", 7.0), PHOTO_MAX_CM))   # cỡ ảnh để bỏ trang thừa (135226)
     elif sample.get("photo_note"):                  # ảnh chưa đặt tên -> để trống, ghi chú (người dùng chốt 16/11/2026)
         b.para(f"- Hình ảnh vị trí lấy mẫu: {sample['photo_note']}", space_before=6)
     return _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, is_en)
@@ -640,12 +643,13 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
                     run.font.size = Pt(13)
     trs = t._tbl.findall(qn("w:tr"))
     mcol = cols.index("method") + 1                 # hàng chung ô phương pháp gộp dọc không tách trang
+    follow = sample.get("table_follow", True)       # bảng nằm ngay sau ảnh, được ngắt trang — mặc định (AGENTS mục 3, 01/12/2026)
     for i in range(1, len(trs) - 1):
         nxt = trs[i + 1].findall(qn("w:tc"))
         vm = nxt[mcol].find(qn("w:tcPr") + "/" + qn("w:vMerge")) if len(nxt) > mcol else None
-        if vm is not None and vm.get(qn("w:val")) in (None, "continue"):
+        if not follow and vm is not None and vm.get(qn("w:val")) in (None, "continue"):
             _keep_rows(t._tbl, [trs[i]])
-    _keep_rows(t._tbl, trs[:5])
+    _keep_rows(t._tbl, trs[:3] if follow else trs[:5])
     _keep_rows(t._tbl, trs[-2:])
     byt = kind in ("nu", "nsh")
     notes = [] if byt else [("●", L("Các thông số được chứng nhận VIMCERTS 078.",
@@ -929,7 +933,8 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
             b.para(f"- Mẫu {sm['ky_hieu']} so với {sm.get('standard_vn', '').split(' - ')[0] or 'mức quy định'}:",
                    keep_next=True)
             for w, kind_, txt in eval_lines(rw, sm):
-                b.para(f"	+ {w} {kind_}	: {txt}", tab_cm=5.5)
+                # thụt 1 cm + tab 6,5 cm (tab đầu dòng cũ nhảy tới 5,5 cm -> dòng lùi sâu, ":" lệch — 139329, 01/12/2026)
+                b.para(f"+ {w} {kind_}\t: {txt}", indent_cm=1.0, tab_cm=6.5)
     else:
         b.para("Đánh giá: -", keep_next=True, space_before=6)
     from Core.Tools.kqtn_late import tre_han_text
@@ -1029,13 +1034,14 @@ def run(cfg, pdf=False, only=None):
         all_rows.append(rows)
         if kq:
             dates.append(kq["ngay"])
-    if cfg.get("cert_date") is None and dates and all(kqs):
-        cfg["cert_date"] = max(dates + [q["ngay"] for q in qc], key=lambda x: datetime.datetime.strptime(x, "%d/%m/%Y"))
+    if not cfg.get("keep_cert_date"):                # ngày ban hành = ngày dựng, kể cả có KQTN (AGENTS mục 2, 01/12/2026)
+        from Core.Models import issue_date
+        cfg["cert_date"] = issue_date()
     for pos, (s, rows) in enumerate(zip(cfg["samples"], all_rows), start=1):
         # cfg cert_by_key: số chứng thư = số của ký hiệu mẫu (N9 -> /9, bỏ trống số của mẫu không lấy được — người
         # dùng chốt 16/11/2026, 139925 / 140067); số khác thứ tự -> tô vàng
         n = s.get("cert_no") or (int(re.sub(r"\D", "", s["kqtn_key"])) if cfg.get("cert_by_key") else pos)
-        s["_hl_cert"] = s.get("hl_cert") or n != pos
+        s["_hl_cert"] = s["hl_cert"] if "hl_cert" in s else n != pos   # hl_cert=False: số đã chốt (139329 /3–/6)
         if only and n not in only:
             continue
         docs.append(build_tbkq(cfg, n if multi else None, s, rows))
