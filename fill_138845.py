@@ -64,15 +64,21 @@ TODAY = date.today().strftime("%d/%m/%Y")
 PH = "………"
 
 # --- KQTN: điền khi có rồi chạy lại ---
-KQTN_SO = ""          # vd "VSTN26xxxxxx"
-KQTN_NGAY = ""        # dd/mm/yyyy -> ngày ban hành TBKQ
-NGAY_GUI_MAU = ""     # theo biên bản gửi mẫu
-NGAY_NHAN_KQTN = ""
-BLANK = ""            # vd "< 5 CFU/ que"
-LOD = ""              # ngưỡng Ghi chú, vd "5" -> “< 5 CFU/ 3 inch²”
-RESULTS = {}          # {1: ("< 5", "< 5", "< 5"), ...} theo ký hiệu 1..42
-NGAY_YC_KQTN = (datetime.strptime(SAMPLE_DATE, "%d/%m/%Y") + timedelta(days=8)).strftime("%d/%m/%Y")
-CERT_DATE = KQTN_NGAY or TODAY
+# KQTN VSTN26030446.01–.43 (01/12/2026, file `KQ-Q326D138845-VSTN26030446.pdf` trên Z TBKQ\Edoc): mẫu "D138845 - n"
+# = ký hiệu n (1–42), .43 = BLANK; thứ tự cột nấm men, nấm mốc, TSVSVHK (theo KQTN, khớp form).
+KQTN_SO = "VSTN26030446.01~.43"
+KQTN_NGAY = "01/12/2026"
+NGAY_GUI_MAU = "20/11/2026"   # chưa có biên bản gửi mẫu -> tạm "Ngày nhận mẫu" của KQTN (AGENTS mục 13)
+NGAY_NHAN_KQTN = "01/12/2026"
+BLANK = "< 5 CFU/ que"
+LOD = "5"
+_L = "< 5"
+RESULTS = {n: (_L, _L, _L) for n in range(1, 43)}
+RESULTS.update({1: (_L, "7,9 x 10²", _L), 2: (_L, _L, "4,5 x 10¹"), 3: (_L, _L, "1,5 x 10¹"),
+                7: (_L, _L, "1,0 x 10¹"), 35: (_L, _L, "2,3 x 10¹")})
+NGAY_YC_KQTN = KQTN_NGAY      # ngày yêu cầu cấp = ngày KQTN (người dùng chốt 26–27/11/2026)
+# Ngày ban hành: người dùng sửa tay trên Z 30/11/2026 thành 05/12/2026 -> giữ (keep_cert_date).
+CERT_DATE = "05/12/2026"
 
 INPUT_DIR = os.path.join(WORKSPACE, "Input", CODE6)
 FRAME_DIR = os.path.join(INPUT_DIR, "Form cu 116614")
@@ -258,7 +264,7 @@ def old_en_names():
 
 
 def code_of(n):
-    return f"{n:02d}"
+    return str(n)   # người dùng sửa trên Z 30/11/2026: 01 -> 1 (ký hiệu theo BBLM "từ 1 đến 42")
 
 
 def grow_rows(tbl, tmpl_idx, count):
@@ -309,7 +315,7 @@ def tr_prop(tr, tag):
         trpr.append(OxmlElement(tag))
 
 
-def fill_result_table(tbl, log):
+def fill_result_table(tbl, log, is_en=False):
     """42 hàng; 2 hàng tiêu đề lặp khi sang trang; tiêu đề mục + tiêu đề bảng + 3 hàng đầu đi liền (AGENTS mục 3)."""
     for tr in tbl.findall(qn("w:tr"))[:2]:
         tr_prop(tr, "w:tblHeader")
@@ -327,6 +333,8 @@ def fill_result_table(tbl, log):
         vals = RESULTS.get(n)
         for k, tc in enumerate(tcs[1:]):
             v = vals[k] if vals else PH
+            if is_en and vals:
+                v = v.replace(",", ".")
             set_cell(tc, v, not vals)
     log.append(f"dòng kết quả: {len(trs)}")
 
@@ -404,9 +412,14 @@ def fill_tbkq(src, dst, is_en):
         log.append(f"footer phụ lục: {page_fields(sec.footer._element, True)} trường số trang")
     names = old_en_names() if is_en else ghi_chep_names()
     fill_location_table(doc.tables[1]._tbl, names, log)
-    fill_result_table(doc.tables[2]._tbl, log)
+    fill_result_table(doc.tables[2]._tbl, log, is_en)
     fill_lod(doc)
     highlight_ph(doc)
+    from fill_142880 import tidy_qa
+    tidy_qa(doc, True)
+    tidy_local(doc, True)
+    from Core.Builders.tag_context import style_note_tables
+    style_note_tables(doc)
     doc.save(dst)
     print(f"[fill_138845] {os.path.basename(dst)}\n  " + "\n  ".join(log))
     return dst
@@ -455,9 +468,68 @@ def fill_bckq(dst):
                     for b in rpr.findall(qn("w:b")) + rpr.findall(qn("w:bCs")):
                         rpr.remove(b)
     highlight_ph(doc)
+    from fill_142880 import tidy_qa
+    tidy_qa(doc, False)
+    tidy_local(doc, False)
     doc.save(dst)
     print(f"[fill_138845] {os.path.basename(dst)}\n  " + "\n  ".join(log))
     return dst
+
+
+def tidy_local(doc, tbkq):
+    """QA khung cũ (01/12/2026): bảng 12pt -> 13pt; bảng vị trí lặp tiêu đề; EN: đoạn ngăn trước 'Note' 1pt exact;
+    BCKQ: Table 0 Align Top, Địa điểm thực hiện ghi đủ tên đơn vị (như Địa điểm giám định TBKQ), dòng Người báo cáo 7 tab."""
+    for tbl in doc.element.body.iter(qn("w:tbl")):
+        for sz in list(tbl.iter(qn("w:sz"))) + list(tbl.iter(qn("w:szCs"))):
+            if sz.getparent().tag == qn("w:rPr") and sz.get(qn("w:val")) in ("24", "25"):
+                sz.set(qn("w:val"), "26")
+    tr_prop(doc.tables[1]._tbl.findall(qn("w:tr"))[0], "w:tblHeader")
+    for r in doc.tables[1]._tbl.iter(qn("w:r")):          # run không ghi sz -> lấy 12pt của style
+        if r.find(qn("w:t")) is None:
+            continue
+        rpr = r.find(qn("w:rPr"))
+        if rpr is None:
+            rpr = OxmlElement("w:rPr"); r.insert(0, rpr)
+        for tag in ("w:sz", "w:szCs"):
+            if rpr.find(qn(tag)) is None:
+                e = OxmlElement(tag); e.set(qn("w:val"), "26"); rpr.append(e)
+    if tbkq:
+        for tbl in list(doc.element.body.iter(qn("w:tbl"))):
+            nxt = tbl.getnext()
+            after = nxt.getnext() if nxt is not None else None
+            if (nxt is not None and nxt.tag == qn("w:p") and not txt(nxt).strip() and after is not None
+                    and after.tag == qn("w:tbl") and txt(after).strip().startswith(("Ghi chú", "Note"))):
+                ppr = nxt.find(qn("w:pPr"))
+                if ppr is None:
+                    ppr = OxmlElement("w:pPr"); nxt.insert(0, ppr)
+                for s in ppr.findall(qn("w:spacing")):
+                    ppr.remove(s)
+                sp = OxmlElement("w:spacing")
+                for k, v in (("w:before", "0"), ("w:after", "0"), ("w:line", "20"), ("w:lineRule", "exact")):
+                    sp.set(qn(k), v)
+                ppr.append(sp)
+        return
+    t0 = doc.tables[0]._tbl
+    for tc in t0.iter(qn("w:tc")):
+        tcpr = tc.find(qn("w:tcPr"))
+        if tcpr is None:
+            tcpr = OxmlElement("w:tcPr"); tc.insert(0, tcpr)
+        for v in tcpr.findall(qn("w:vAlign")):
+            tcpr.remove(v)
+        va = OxmlElement("w:vAlign"); va.set(qn("w:val"), "top"); tcpr.append(va)
+    for row in doc.tables[0].rows:
+        if "Địa điểm thực hiện" in row.cells[0].text:
+            set_cell(row.cells[-1]._tc, SITE_VN, False)
+    for p in doc.paragraphs:
+        if p.text.strip().startswith("Người báo cáo") and p.text.startswith("\t" * 8):
+            for t in p._p.iter(qn("w:tab")):
+                if t.getparent().tag == qn("w:r"):
+                    t.getparent().remove(t)
+                    break
+
+
+SITE_VN = ("Nhà máy của Công ty TNHH Kimberly - Clark Việt Nam, số 32, đại lộ Hữu Nghị, khu công nghiệp "
+           "Việt Nam - Singapore, phường Bình Hòa, Thành phố Hồ Chí Minh")
 
 
 def split_edoc():
@@ -481,7 +553,7 @@ def make_dossier():
                           name_en="Kimberly - Clark Vietnam Company Limited",
                           address_vn="Số 32 Đại lộ Hữu Nghị, khu công nghiệp Việt Nam – Singapore, phường Bình Hòa, "
                                      "Thành phố Hồ Chí Minh"),
-        personnel=PersonnelInfo(executor="Nghĩa"),
+        personnel=PersonnelInfo(executor="Nghĩa"), keep_cert_date=True,
         input_dir=INPUT_DIR, output_dir="", network_dir="")
 
 
