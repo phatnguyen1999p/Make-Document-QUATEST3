@@ -307,8 +307,9 @@ def make_dossier(cfg, sample=None, sub_no=None, multi=True):
     loc =(sample or {}).get("site_vn") or (cfg.get("site_bckq") if sample is None else None) or cfg["site_vn"]
     equip = (sample or {}).get("equip", cfg["equip"]) if sample else cfg["equip"]
     return Dossier(
-        code=f"Q326D{cfg['code6']}", sample_date=d0,   # cert_date riêng của mẫu: ngày KQTN của chính mẫu đó (139329)
+        code=f"Q326D{cfg['code6']}", sample_date=d0,   # cert_date riêng của mẫu chỉ dùng khi keep_cert_date
         cert_date=(sample or {}).get("cert_date") or cfg.get("cert_date") or PLACEHOLDER,
+        keep_cert_date=bool((sample or {}).get("keep_cert_date") or cfg.get("keep_cert_date")),
         reg_date=cfg["reg_date"], inspection_dates=dates if len(dates) > 1 else [],
         sample_time_vn=cfg["time_bckq"] if sample is None else f"Ngày {d0}", sample_time_en=f"From {d0}",
         sub_no=sub_no, is_multi_cert=multi, dossier_type="cleanroom",
@@ -1033,8 +1034,9 @@ def run(cfg, pdf=False, only=None):
         all_rows.append(rows)
         if kq:
             dates.append(kq["ngay"])
-    if cfg.get("cert_date") is None and dates and all(kqs):
-        cfg["cert_date"] = max(dates + [q["ngay"] for q in qc], key=lambda x: datetime.datetime.strptime(x, "%d/%m/%Y"))
+    if not cfg.get("keep_cert_date"):                # ngày ban hành = ngày dựng, kể cả có KQTN (AGENTS mục 2, 01/12/2026)
+        from Core.Models import issue_date
+        cfg["cert_date"] = issue_date()
     for pos, (s, rows) in enumerate(zip(cfg["samples"], all_rows), start=1):
         # cfg cert_by_key: số chứng thư = số của ký hiệu mẫu (N9 -> /9, bỏ trống số của mẫu không lấy được — người
         # dùng chốt 16/11/2026, 139925 / 140067); số khác thứ tự -> tô vàng
