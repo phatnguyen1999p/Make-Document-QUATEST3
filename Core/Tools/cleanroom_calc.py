@@ -706,6 +706,9 @@ class CleanroomCalcBook:
             names = self.wb.sheetnames
             self.wb.move_sheet(CAL_SHEET, offset=len(names) - 1 - names.index(CAL_SHEET))
         thin_outside_borders(self.wb)
+        # bảng giãn đầy bề ngang A4 ngang (người dùng yêu cầu 30/11/2026, AGENTS mục 11)
+        from Core.Tools.excel_layout import spread_workbook_a4
+        spread_workbook_a4(self.wb, orientation="landscape")
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         self.wb.save(path)
         for nt in dict.fromkeys(self.notes):

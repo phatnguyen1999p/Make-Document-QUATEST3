@@ -20,7 +20,18 @@ EQUIPMENT: dict[str, tuple[str, str, str]] = {
     "kanomax_6501": (
         "Thiết bị đo tốc độ gió Kanomax Climomaster 6501, Japan",
         "Air velocity meter Kanomax Climomaster 6501, Japan",
-        r"kanomax|climomaster|\b6501\b",
+        r"^(?!.*6533).*(?:kanomax|climomaster|\b6501\b)",
+    ),
+    # --- Môi trường lao động — thêm 23/11/2026 (hồ sơ 146748, 149821: BBLM ghi 6533-2G, Temptop PMD 371) ---
+    "kanomax_6533": (
+        "Thiết bị đo tốc độ gió Kanomax Climomaster 6533-2G, Japan",
+        "Air velocity meter Kanomax Climomaster 6533-2G, Japan",
+        r"6533",
+    ),
+    "temptop_pmd371": (
+        "Thiết bị đo nồng độ bụi Temptop PMD 371, USA",
+        "Dust monitor Temptop PMD 371, USA",
+        r"temptop|pmd\s*371",
     ),
     "tsi_8380": (
         "Thiết bị đo lưu lượng TSI 8380, USA",
@@ -98,6 +109,19 @@ EQUIPMENT: dict[str, tuple[str, str, str]] = {
         "Thiết bị lấy mẫu vi sinh trong không khí Buck – Bio Culture B30120, USA",
         "Microbial air sampler Buck – Bio Culture B30120, USA",
         r"bio\s*culture|b30120",
+    ),
+    # --- Vật tư vi sinh — người dùng chốt 30/11/2026 (hồ sơ 125256): vi sinh không khí đặt đĩa 4 giờ và vi sinh
+    #     bề mặt đĩa Rodac ghi đúng 2 dòng này (không ghi "Khay inox, đĩa môi trường …", "Đĩa tiếp xúc Rodac …").
+    #     Tên EN do AI dịch — chờ người dùng duyệt.
+    "dia_moi_truong": (
+        "Đĩa nuôi cấy môi trường",
+        "Culture media plate",
+        r"khay\s+inox|đĩa\s+(?:nuôi\s+cấy\s+)?môi\s+trường|culture\s+media\s+plate|settle\s+plate",
+    ),
+    "dia_rodac": (
+        "Đĩa rodac lấy mẫu vi sinh bề mặt",
+        "Rodac plate for surface microbial sampling",
+        r"rodac",
     ),
     # --- Khí nén ---
     "cs_dp510": (

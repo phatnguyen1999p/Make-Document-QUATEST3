@@ -74,6 +74,8 @@ def short_name(name):
             return dict(SHORT)[key]
     if re.fullmatch(r"\s*(độ\s+)?ph\s*", low):       # KQTN ghi "Độ pH", khung ghi "pH" (145103, 23/11/2026)
         return "pH"
+    if "permanganat" in low:                        # "permanganate" chứa "mangan" -> từng bị gọn thành "Mn" (139329)
+        return name[:1].lower() + name[1:]
     for k, v in SHORT:
         if k == "ph":
             continue
@@ -1154,12 +1156,15 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
     got = [k for k in kqs if k] + list(qc)
     if got:
         roots = sorted({k["so_phieu"].split(".")[0] for k in got})
-        subs = ", ".join("." + k["so_phieu"].split(".")[1] for k in sorted(got, key=lambda x: x["so_phieu"])
-                         if "." in k["so_phieu"])   # phiếu 1 mẫu không có đuôi .01 (137037)
         kq_date = max(got, key=lambda k: datetime.datetime.strptime(k["ngay"], "%d/%m/%Y"))["ngay"]
         send = min((k["ngay_nhan_mau"] for k in got if k["ngay_nhan_mau"]),
                    key=lambda x: datetime.datetime.strptime(x, "%d/%m/%Y"))
-        so = f"{', '.join(roots)} ({subs})" if subs else ", ".join(roots)
+        parts = []                                  # mỗi số phiếu gốc một nhóm đuôi (139329: MTTN … + VSTN …)
+        for rt in roots:
+            subs = ", ".join("." + k["so_phieu"].split(".")[1] for k in sorted(got, key=lambda x: x["so_phieu"])
+                             if "." in k["so_phieu"] and k["so_phieu"].split(".")[0] == rt)   # 1 mẫu: không đuôi (137037)
+            parts.append(f"{rt} ({subs})" if subs else rt)
+        so = ", ".join(parts)
     else:
         kq_date = send = so = PLACEHOLDER
     if got and cfg.get("send_date"):                # ngày trên BIÊN BẢN GỬI MẪU (AGENTS mục 13, người dùng chốt 18/11/2026); không có biên bản mới lấy ngày nhận mẫu KQTN

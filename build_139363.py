@@ -31,6 +31,8 @@ Suy luận của AI (cần người dùng xác nhận):
   - Tên EN theo MST (tên quốc tế "QUI LONG REFRIGERATION ELECTRICAL ENGINEERING TECHNOLOGY CO., LTD").
   - Báo giá: BBLM QONV26016980, PYC QONV26016728 (trùng số báo giá trên PYC Phenikaa 139353).
   - Chưa có KQTN -> kết quả tổng dầu, ngày ban hành để ……… ; ngày yêu cầu cấp KQTN = 12/11 + 8 = 20/11/2026.
+  - KQTN (01/12/2026): HDTN26015045 dầu hạt KN1 KPH (LOD 0,01 mg), MTTN26022265 dầu hơi KPH (LOD 5 µg), cùng 30/11 ->
+    "< 0,01" Class 1; ban hành 30/11/2026; ngày gửi mẫu = ngày nhận mẫu KQTN 16/11 (chưa có biên bản gửi mẫu).
 
 Chạy:  python build_139363.py          (DOCX + XLSX + Edoc)
        python build_139363.py --pdf    (thêm PDF qua Word/Excel COM + UpChungThu)
@@ -65,7 +67,9 @@ CASE = Case(
     photo=os.path.join(INP, "KN1.png"),
     scan_new=os.path.join(INP, "20261116172235607.pdf"),
     scan_khac=os.path.join(INP, "Scan", "Q326D139363 - Quí Long - scan.pdf"),
-    kqtn=None,
+    kqtn={"aerosol": "< 10", "vapor": "< 5",        # HDTN26015045 KPH (LOD 0,01 mg); MTTN26022265 KPH (LOD 5 µg)
+          "so_hat": "HDTN26015045", "so_hoi": "MTTN26022265",
+          "ngay": "30/11/2026", "ngay_nhan_mau": "16/11/2026"},   # chưa có biên bản gửi mẫu -> ngày nhận mẫu KQTN
 )
 
 if __name__ == "__main__":
