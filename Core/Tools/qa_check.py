@@ -285,7 +285,9 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
         header_certs = []
         for h_ent in sorted(n for n in names if n.startswith("word/header") and n.endswith(".xml")):
             h_root = etree.fromstring(zf.read(h_ent))
-            h_txt = to_nfc("".join(h_root.itertext()))
+            # nối theo đoạn: khung "Ngày:" (form mới 02/12/2026) là đoạn riêng, không dính vào số chứng thư
+            _wp = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}p"
+            h_txt = to_nfc("\n".join("".join(p.itertext()) for p in h_root.iter(_wp)) or "".join(h_root.itertext()))
             found_certs = re.findall(r"(?:Số|No)\s*:\s*([A-Za-z0-9/]+)", h_txt)
             for fc in found_certs:
                 header_certs.append((h_ent, fc))

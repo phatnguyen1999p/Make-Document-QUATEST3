@@ -17,6 +17,34 @@ def issue_date() -> str:
     return datetime.date.today().strftime("%d/%m/%Y")
 
 
+# Header TBKQ "Số: … - Ngày …" để TRỐNG ngày (người dùng chốt 02/12/2026, form mới BM201.06 CTGD VI-EN "Auto Date &
+# QR": "sửa phần header Ngày để trống theo mẫu, các nội dung còn lại giữ nguyên, áp dụng cho tất cả các kết quả mới,
+# ngoại trừ báo cáo quan trắc môi trường lao động" — ngày do hệ thống ký số điền). Ngày ban hành (issue_date) vẫn dùng
+# cho BCKQ, phiếu tính toán, tem tủ.
+# LUỒNG DỰ PHÒNG FORM CŨ (người dùng yêu cầu 02/12/2026 "tạo luồng backup form cũ, phòng trường hợp lỗi"):
+#   - cả máy / một lần chạy: biến môi trường LAMKQ_HEADER_NGAY=1 (PowerShell: $env:LAMKQ_HEADER_NGAY = "1")
+#   - một hồ sơ: Dossier(header_ngay=True) / CONFIG["header_ngay"] = True (script nước, điền form)
+#   - hoặc sửa HEADER_DATE_BLANK = False dưới đây (đổi mặc định cho mọi máy qua git)
+#   -> header ghi lại "Ngày dd/mm/yyyy" (= ngày dựng) như trước 02/12/2026.
+HEADER_DATE_BLANK = True
+
+
+def header_date_blank() -> bool:
+    """True: header TBKQ để trống ngày (form mới). Biến môi trường LAMKQ_HEADER_NGAY=1 -> form cũ (có ngày)."""
+    import os as _os
+    if _os.environ.get("LAMKQ_HEADER_NGAY", "").strip().lower() in ("1", "true", "yes", "co", "có"):
+        return False
+    return HEADER_DATE_BLANK
+
+
+def header_date(cert_date: str = "", dossier_type: str = "", keep: bool = False, old_form: bool = False) -> str:
+    """Ngày ghi ở header TBKQ (sau 'Ngày' / 'Date:'): '' theo form mới, trừ MTLĐ, hồ sơ người dùng chốt giữ ngày cũ
+    (``keep``) và luồng form cũ (``old_form`` / LAMKQ_HEADER_NGAY=1) — khi đó trả ``cert_date``."""
+    if keep or old_form or not header_date_blank() or "mtld" in (dossier_type or "").lower():
+        return cert_date or ""
+    return ""
+
+
 # Tiền tố cũ của mục 3 "Nội dung yêu cầu giám định" (form tủ) -> thay bằng "Giám định ..." / "Inspection of ..."
 _OLD_SCOPE_VN = re.compile(r"^\s*(?:Đo\s*/\s*kiểm\s+tra|Đo\s*/\s*Kiểm\s+tra|Đo\s+kiểm\s+tra|Kiểm\s+tra)\s+", re.IGNORECASE)
 _OLD_SCOPE_EN = re.compile(r"^\s*(?:Measuring\s*/\s*validating|Measurement\s*/\s*validation|Inspection\s+of)\s+", re.IGNORECASE)
@@ -236,6 +264,14 @@ class Dossier:
     # Ngày ban hành = ngày dựng (người dùng chốt 01/12/2026: "tự động đổi ngày ban hành kết quả thành ngày hiện tại áp
     # dụng chung cho các hồ sơ" — kể cả có KQTN, kể cả dựng lại). True chỉ khi người dùng chốt giữ ngày cũ.
     keep_cert_date: bool = False
+    # Luồng dự phòng form cũ: True -> header TBKQ ghi "Ngày dd/mm/yyyy" như trước 02/12/2026 (xem header_date).
+    header_ngay: bool = False
+
+    @property
+    def header_date(self) -> str:
+        """Ngày ở header TBKQ: '' theo form mới (02/12/2026), ngày ban hành khi MTLĐ / keep_cert_date / header_ngay."""
+        cd = self.cert_date.strftime("%d/%m/%Y") if hasattr(self.cert_date, "strftime") else str(self.cert_date or "").strip()
+        return header_date(cd, self.dossier_type, self.keep_cert_date, self.header_ngay)
 
     def __post_init__(self):
         if not self.keep_cert_date:

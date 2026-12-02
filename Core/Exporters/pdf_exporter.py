@@ -281,6 +281,7 @@ class PDFExporter:
         word.Visible = False
         word.DisplayAlerts = 0
 
+        odoo_seen: Dict[str, str] = {}   # tên PDF Odoo đã cấp trong lần xuất này -> DOCX nguồn (chặn trùng)
         try:
             for fpath in docx_paths:
                 abs_docx = os.path.abspath(fpath)
@@ -313,6 +314,23 @@ class PDFExporter:
                             )
                         except Exception as uct_err:
                             print(f"  [Warning] UpChungThu processing error for {pdf_name}: {uct_err}")
+                        # Đổi tên theo nghiệp vụ Odoo: Q326D108001[.01][-EN].pdf (người dùng chốt 02/12/2026)
+                        try:
+                            from ..Services.upchungthu_bridge import odoo_pdf_name
+                            new_name = odoo_pdf_name(pdf_target)
+                            if new_name and new_name in odoo_seen and odoo_seen[new_name] != fname:
+                                print(f"  [CẢNH BÁO] [Tên Odoo trùng] {fname} và {odoo_seen[new_name]} cùng ra {new_name} "
+                                      f"(trùng số chứng thư) -> giữ tên cũ {pdf_name}, báo người dùng")
+                                new_name = None
+                            if new_name and new_name != pdf_name:
+                                odoo_seen[new_name] = fname
+                                new_target = os.path.join(d.pdf_dir, new_name)
+                                os.replace(pdf_target, new_target)
+                                print(f"  [Tên Odoo] {pdf_name} -> {new_name}")
+                                pdf_target, pdf_name = new_target, new_name
+                                pdf_out = os.path.join(d.output_dir, pdf_name)
+                        except Exception as ren_err:
+                            print(f"  [Warning] Không đổi được tên PDF theo Odoo ({pdf_name}): {ren_err}")
 
                     # Sync copies to Z network drive (Output folder no longer used per user rule)
                     if d.output_dir:

@@ -310,6 +310,7 @@ def make_dossier(cfg, sample=None, sub_no=None, multi=True):
         code=f"Q326D{cfg['code6']}", sample_date=d0,   # cert_date riêng của mẫu chỉ dùng khi keep_cert_date
         cert_date=(sample or {}).get("cert_date") or cfg.get("cert_date") or PLACEHOLDER,
         keep_cert_date=bool((sample or {}).get("keep_cert_date") or cfg.get("keep_cert_date")),
+        header_ngay=bool((sample or {}).get("header_ngay") or cfg.get("header_ngay")),   # luồng form cũ (02/12/2026)
         reg_date=cfg["reg_date"], inspection_dates=dates if len(dates) > 1 else [],
         sample_time_vn=cfg["time_bckq"] if sample is None else f"Ngày {d0}", sample_time_en=f"From {d0}",
         sub_no=sub_no, is_multi_cert=multi, dossier_type="cleanroom",

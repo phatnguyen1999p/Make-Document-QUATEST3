@@ -196,7 +196,8 @@ def cover_context(d: Dossier, is_en: bool) -> Dict[str, Any]:
         or ("See the attached Appendix" if is_en else "Xem Phụ lục đính kèm")
     ctx = {
         "so_ct": d.cert_no_en if is_en else d.cert_no_vn,
-        "ngay_ct": _date_str(d.cert_date),
+        # Header 'Ngày' / 'Date:' để trống theo form mới (người dùng chốt 02/12/2026, AGENTS mục 2; trừ MTLĐ)
+        "ngay_ct": d.header_date,
         "ma_hs": d.code.strip(),
         "ngay_dk": reg_date,
         "kh_ten": client_name,
@@ -610,6 +611,9 @@ def render(doc, ctx: Dict[str, Any], label: str = "") -> set:
     """Điền TAG; in cảnh báo nếu thiếu dữ liệu."""
     missing = render_docx(doc, ctx, warn=False)
     fix_docpr_ids(doc)
+    if ctx.get("so_ct") and not ctx.get("ngay_ct"):      # form mới: Ngày dưới QR (bìa), phụ lục chỉ Số (02/12/2026)
+        from ..Styling.elements import apply_new_form_header
+        apply_new_form_header(doc)
     if "can_cu" in ctx and doc.tables:
         drop_auto_dash(doc.tables[0])
         align_table0_values(doc.tables[0])

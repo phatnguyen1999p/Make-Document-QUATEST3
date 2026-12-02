@@ -200,6 +200,74 @@ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
     p_end._p.append(parse_xml(ending_line_xml))
 
 
+# ---------------------------------------------------------------------------
+# Form mới BM201.06 CTGD VI-EN "Auto Date & QR" (người dùng chốt 02/12/2026, AGENTS mục 2):
+#  - mọi header (trang bìa + phụ lục): chỉ "Số: <số>" / "No: <số>" (bỏ "Ngày" / "Date").
+#  - nhãn "Ngày:" nằm sẵn trong FILE NỀN giấy tiêu đề BM201.06 (dưới mã QR) — người dùng chốt 02/12/2026: "file nền sẽ
+#    có luôn cái 'Ngày: ' để không cần thêm khi tạo file word nữa". Khung nhãn (_date_label_frame) giữ lại làm dự phòng:
+#    apply_new_form_header(doc, date_label=True) đặt nhãn tại x 423,4 pt / y 141,4 pt (chân chữ 152,9 pt = dòng "Số").
+# Chỉ áp khi header đang để trống ngày (MTLĐ, luồng form cũ LAMKQ_HEADER_NGAY=1 còn ngày -> không khớp, giữ nguyên).
+# ---------------------------------------------------------------------------
+_BLANK_DATE_HDR = re.compile(r"^\s*(Số|No)\s*:\s*(\S+)\s*[-–]\s*(Ngày|Date)\s*:?\s*$")
+NEW_FORM_DATE_X_TWIPS = 8468     # 423,4 pt — theo form BM201.06
+NEW_FORM_DATE_Y_TWIPS = 2827     # 141,4 pt (tính từ mép trên trang) — nhãn ngày cùng hàng dòng "Số" (02/12/2026)
+NEW_FORM_TITLE_CENTER_PT = 284.2  # tâm tiêu đề "CHỨNG THƯ GIÁM ĐỊNH" trên nền BM201.06 (151,0 – 417,3 pt): dòng "Số"
+                                  # trang bìa căn theo tâm này như form (form: "Số/ Nº: …" 209,6 – 359 pt)
+
+
+def _center_under_title(p, sec):
+    """Dời đoạn căn giữa cho tâm = tâm tiêu đề nền BM201.06 (thụt phải bù phần lệch so với tâm vùng chữ)."""
+    from docx.shared import Pt as _Pt
+    try:
+        left = sec.left_margin.pt
+        right_edge = sec.page_width.pt - sec.right_margin.pt
+    except Exception:
+        return
+    shift = (left + right_edge) / 2 - NEW_FORM_TITLE_CENTER_PT
+    if shift > 1:
+        p.paragraph_format.right_indent = _Pt(round(2 * shift, 1))
+
+
+def _date_label_frame(label: str):
+    W = W_NS
+    return parse_xml(
+        f'<w:p xmlns:w="{W}"><w:pPr>'
+        f'<w:framePr w:w="2400" w:hSpace="0" w:wrap="around" w:vAnchor="page" w:hAnchor="page" '
+        f'w:x="{NEW_FORM_DATE_X_TWIPS}" w:y="{NEW_FORM_DATE_Y_TWIPS}"/>'
+        f'<w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/></w:pPr>'
+        f'<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'
+        f'<w:b w:val="0"/><w:i w:val="0"/><w:sz w:val="26"/><w:szCs w:val="26"/></w:rPr>'
+        f'<w:t xml:space="preserve">{label}</w:t></w:r></w:p>')
+
+
+def apply_new_form_header(doc, date_label: bool = False) -> int:
+    """Header TBKQ theo form mới (xem trên). Trả số dòng header đã sửa. Gọi được nhiều lần (đã sửa thì không khớp nữa)."""
+    n = 0
+    for si, sec in enumerate(doc.sections):
+        parts = [sec.header]
+        if sec.different_first_page_header_footer:
+            parts.append(sec.first_page_header)
+        for part in parts:
+            if part.is_linked_to_previous:
+                continue
+            for p in list(part.paragraphs):
+                m = _BLANK_DATE_HDR.match(p.text or "")
+                if not m:
+                    continue
+                runs = [r for r in p.runs if r.text]          # run có chữ (template có run rỗng không định dạng ở đầu)
+                if not runs:
+                    continue
+                runs[0].text = f"{m.group(1)}: {m.group(2)}"  # giữ định dạng của run chứa số (12pt đậm)
+                for r in runs[1:]:
+                    r.text = ""
+                if si == 0:
+                    _center_under_title(p, sec)
+                if si == 0 and date_label:
+                    p._p.addnext(_date_label_frame("Date:" if m.group(1) == "No" else "Ngày:"))
+                n += 1
+    return n
+
+
 def update_headers(doc, cert_no: str, cert_date: str, is_en: bool = False):
     """
     Synchronizes certificate number and issue date across Section 0 and Section 1 headers,
