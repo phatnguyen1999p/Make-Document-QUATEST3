@@ -209,6 +209,8 @@ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
 # Chỉ áp khi header đang để trống ngày (MTLĐ, luồng form cũ LAMKQ_HEADER_NGAY=1 còn ngày -> không khớp, giữ nguyên).
 # ---------------------------------------------------------------------------
 _BLANK_DATE_HDR = re.compile(r"^\s*(Số|No)\s*:\s*(\S+)\s*[-–]\s*(Ngày|Date)\s*:?\s*$")
+# header còn ghi ngày (hồ sơ dựng trước 02/12/2026, script điền form cũ) -> strip_dates=True cũng đưa về form mới
+_DATED_HDR = re.compile(r"^\s*(Số|No)\s*:\s*(\S+)\s*[-–]\s*(Ngày|Date)\s*:?\s*(?:\d{1,2}\s*/\s*\d{1,2}\s*/\s*\d{4}|[.…]+)?\s*$")
 NEW_FORM_DATE_X_TWIPS = 8468     # 423,4 pt — theo form BM201.06
 NEW_FORM_DATE_Y_TWIPS = 2827     # 141,4 pt (tính từ mép trên trang) — nhãn ngày cùng hàng dòng "Số" (02/12/2026)
 NEW_FORM_TITLE_CENTER_PT = 284.2  # tâm tiêu đề "CHỨNG THƯ GIÁM ĐỊNH" trên nền BM201.06 (151,0 – 417,3 pt): dòng "Số"
@@ -240,8 +242,11 @@ def _date_label_frame(label: str):
         f'<w:t xml:space="preserve">{label}</w:t></w:r></w:p>')
 
 
-def apply_new_form_header(doc, date_label: bool = False) -> int:
-    """Header TBKQ theo form mới (xem trên). Trả số dòng header đã sửa. Gọi được nhiều lần (đã sửa thì không khớp nữa)."""
+def apply_new_form_header(doc, date_label: bool = False, strip_dates: bool = False) -> int:
+    """Header TBKQ theo form mới (xem trên). Trả số dòng header đã sửa. Gọi được nhiều lần (đã sửa thì không khớp nữa).
+    strip_dates=True: cả dòng còn ghi ngày ('Số: X - Ngày 20/11/2026', 'Ngày: ………') cũng về 'Số: X' — dựng lại hồ sơ
+    cũ (người dùng 02/12/2026: "áp dụng form mới, khi chạy lại, kể cả với hồ sơ đã được dựng trước đó")."""
+    rx = _DATED_HDR if strip_dates else _BLANK_DATE_HDR
     n = 0
     for si, sec in enumerate(doc.sections):
         parts = [sec.header]
@@ -251,7 +256,7 @@ def apply_new_form_header(doc, date_label: bool = False) -> int:
             if part.is_linked_to_previous:
                 continue
             for p in list(part.paragraphs):
-                m = _BLANK_DATE_HDR.match(p.text or "")
+                m = rx.match(p.text or "")
                 if not m:
                     continue
                 runs = [r for r in p.runs if r.text]          # run có chữ (template có run rỗng không định dạng ở đầu)
@@ -266,6 +271,13 @@ def apply_new_form_header(doc, date_label: bool = False) -> int:
                     p._p.addnext(_date_label_frame("Date:" if m.group(1) == "No" else "Ngày:"))
                 n += 1
     return n
+
+
+def new_form_headers(doc) -> int:
+    """Script điền form / hậu xử lý TBKQ: header về form mới BM201.06 (bỏ ngày, kể cả ngày đã điền) — trừ luồng form
+    cũ (LAMKQ_HEADER_NGAY=1). Không gọi cho MTLĐ form riêng / hồ sơ header_ngay=True."""
+    from ..Models.dossier import header_date_blank
+    return apply_new_form_header(doc, strip_dates=True) if header_date_blank() else 0
 
 
 def update_headers(doc, cert_no: str, cert_date: str, is_en: bool = False):
