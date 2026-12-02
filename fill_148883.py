@@ -239,6 +239,7 @@ def fill_tbkq(en, sub, label, group):
         "02/11/2026": REG_DATE,
         ("From 04/11/2026" if en else "Từ 04/11/2026"): ("From " if en else "Từ ngày ") + SAMPLE_DATE,
         "QUATEST3 3030:2025, N2.TC.09": "QUATEST 3 3030:2025, N2.TC.09",
+        "Vinh Loc ward": "Vinh Loc commune",      # xã Vĩnh Lộc — người dùng 02/12/2026: "Sửa commune" (chỉ bản EN)
     }, log)
     for sec in doc.sections[1:]:
         log.append(f"footer phụ lục: {page_fields(sec.footer._element, True)} trường số trang")
