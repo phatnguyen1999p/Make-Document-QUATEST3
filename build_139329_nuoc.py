@@ -2,7 +2,7 @@
 r"""
 Q326D139329 — Công ty Cổ phần Opella Healthcare Việt Nam (tên cũ Sanofi Việt Nam) — phần NƯỚC (thư mục Z
 `Q326D139329 - Sanofi Việt Nam - Nước uống`; phần tủ BSC / LAF /1, /2 dựng bằng `build_139329.py`).
-Nước uống NU1 – NU4 (/1 – /4, QCVN 06-1:2010/BYT, vi sinh) và nước cấp NC1 – NC3 (/5 – /7, QCVN 01-1:2024/BYT).
+Nước uống NU1 – NU4 (/3 – /6, QCVN 06-1:2010/BYT, vi sinh) và nước cấp NC1 – NC3 (/7 – /9, QCVN 01-1:2024/BYT).
 
 Nguồn (chép từ Z về Input\139329\NuocUong, chỉ đọc):
   - BBLM `TBKQ\edoc\139329 - BBLM.pdf` (2 trang): ngày 17/11/2026, 09:00 – 13:30, PYC Q326D139329 ngày 02/11/2026; "Lấy mẫu và
@@ -33,6 +33,8 @@ Quyết định của người dùng:
   - 01/12/2026: "NU 4 lấy mẫu lúc 12h50, NC1 lấy lúc 10h30, NC3 lấy lúc 13h20, còn lại ok hết" -> chốt ghép NC theo thư mục
     ảnh, số đo đọc từ ảnh máy, mức nhóm B (bỏ tô vàng), giờ NU1 – NU3 theo ảnh; giờ NC2: "13:16" (người dùng 01/12/2026).
   - 01/12/2026: "tự động đổi ngày ban hành kết quả thành ngày hiện tại áp dụng chung cho các hồ sơ" -> /1 – /7 ngày dựng.
+  - 02/12/2026: "Nước nối tiếp /3–/9" (tủ /1, /2 trùng số với nước /1, /2 -> trùng tên PDF Odoo) -> NU1 – NU4 = /3 – /6,
+    NC1 – NC3 = /7 – /9 (thay quyết định 01/12 "Đánh lại /1–/7").
   - 27/11/2026: ảnh TBKQ nước uống rộng 16 cm — thay bằng 01/12/2026: "để ảnh ngang 8cm thôi ní" (áp cả nước cấp).
 
 Suy luận của AI (cần người dùng xác nhận):
@@ -46,7 +48,7 @@ Suy luận của AI (cần người dùng xác nhận):
   4. Giờ NU theo giờ chụp ảnh người dùng đặt tên: NU1 09:52, NU2 10:05, NU3 10:18; NU4 (ảnh không EXIF) "………".
   5. KPH -> giới hạn phát hiện, không "<" (AGENTS mục 13, 19/11/2026); "Ngày yêu cầu cấp KQTN" giữ 26/11/2026 như BCKQ 27/11.
 
-Chạy:  python build_139329_nuoc.py [--pdf] [--only 1,2,3,4,5,6,7]   (mặc định dựng cả 7 chứng thư + BCKQ gộp; ngày ban hành = ngày dựng — AGENTS mục 2, 01/12/2026)
+Chạy:  python build_139329_nuoc.py [--pdf] [--only 3,4,5,6,7,8,9]   (mặc định dựng cả 7 chứng thư /3 – /9 + BCKQ gộp; ngày ban hành = ngày dựng — AGENTS mục 2, 01/12/2026)
 """
 import argparse
 import os
@@ -92,12 +94,12 @@ NC = dict(kind="nsh", loai="nuoc cap", scope_vn="Lấy mẫu và giám định c
 
 
 def nu(n, vi_tri, time, photo):
-    return dict(NU, ky_hieu=f"NU{n}", kqtn_key=f"Nước uống {n}", cert_no=n, time=time, vi_tri=vi_tri,
+    return dict(NU, ky_hieu=f"NU{n}", kqtn_key=f"Nước uống {n}", cert_no=2 + n, time=time, vi_tri=vi_tri,
                 photo=PH(photo))
 
 
 def nc(n, vi_tri, time, ph, t, clo_):
-    return dict(NC, ky_hieu=f"NC{n}", kqtn_key=f"Nước cấp {n}", cert_no=4 + n, time=time, vi_tri=vi_tri,
+    return dict(NC, ky_hieu=f"NC{n}", kqtn_key=f"Nước cấp {n}", cert_no=6 + n, time=time, vi_tri=vi_tri,
                 field={"pH": ph, "Nhiệt độ": t, "Clo dư": clo(clo_)}, photo=PH(f"NC{n}", f"NC{n}.jpg"))
 
 
