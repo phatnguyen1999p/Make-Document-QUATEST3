@@ -1,0 +1,232 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D139920 — Công ty TNHH MTV Dịch vụ Khu công nghiệp IDICO — KCN Hựu Thạnh — tháng 11: nước sinh hoạt N1 – N3, N14
+  (QCVN 01-1:2024/BYT) và nước thải N4 – N13 (14 mẫu, 14 chứng thư /n = Nn). CHƯA CÓ KQTN -> bản khung, "………" tô vàng.
+
+  Nguồn (chép từ Z `0.VIMCERTS078\Q326D139920 - IDICO Hữu Thạnh - Nước thải, Nước sinh hoạt - thang 11` về Input\139920):
+    - `0. BBLM Nhóm Huy.pdf` (2 trang): ngày 10/11/2026, PYC Q326D139920 ngày 03/11/2026, 09:30 – 14:00; "nước sinh hoạt theo
+      QCVN 01-1:2024/BYT và nước thải theo QCVN 40:2011/BTNMT"; địa điểm "Khu công nghiệp Hựu Thạnh, xã Đức Hòa, tỉnh Tây
+      Ninh"; Hach DR900 + Mettler; N2.TC.N.02, N2.TC.N.06; chỉ định: anh Võ Văn Chí Công – quản đốc; N1 09:40, N2 10:05,
+      N3 10:20, N14 09:50 (nước sinh hoạt: pH, t°, clo dư, mùi); N4 11:20, N5 11:05 (+ clo dư tự do 0,38), N6 13:50 (nước
+      thải: pH, t°, clo dư); ghi chú: clo dư tự do N5 theo yêu cầu KH; mẫu N6 không thực hiện chỉ tiêu Coliform.
+    - `0. BBLM - NHÓM VIỆT.pdf` (3 trang): 09:30 – 12:00, Mettler; N7 – N13 (pH, t°, giờ).
+    - `PYC-Q326D139920.N2.1.pdf` (MTTN26021087): chỉ tiêu N1 – N13 (lấy từ đây), dự kiến trả 20/11/2026; QC1, QC2. PYC
+      KHÔNG có mẫu N14.
+    - Ảnh `0. vi tri\Nn - Vị trí lấy mẫu.jpg`.
+
+  Quyết định của người dùng (16/11/2026): quy trình NSH để trống (tô vàng); clo dư < 0,1 -> "< 0,1" (tô vàng);
+    không có mẫu N14 (bỏ chứng thư /14); N6 bỏ Coliform — đồng ý.
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. Nước sinh hoạt: 10 thông số nhóm A, phương pháp, mức theo khung 134486/1; quy trình để "………" tô vàng như 134486.
+    2. N14 (nước sạch tại bể chứa PCCC) có trên BBLM nhưng không có trên PYC thử nghiệm -> vẫn dựng chứng thư /14 (khung NSH).
+    3. N6 bỏ Coliforms (BBLM: không thực hiện) dù PYC có.
+    4. Clo dư đọc dưới 0,1 mg/L (N4 0,08; N6 0,09; N14 0,00) -> "< 0,1".
+    5. Nước thải: chỉ tiêu theo PYC, không đánh giá (không có cột / hệ số QCVN 40:2011).
+
+  Chạy:  python lam.py 139920 [--pdf] [--only 1,3]
+cau_hinh:
+  code6: '139920'
+  loai: nuoc
+  kind: nt
+  client_vn: Công ty TNHH MTV Dịch vụ Khu công nghiệp IDICO
+  address_vn: Số 48, khu phố 1, phường Long Hưng, Thành phố Đồng Nai
+  reg_date: 03/11/2026
+  dates: [10/11/2026]
+  time_bckq: Ngày 10/11/2026 từ 09:30 đến 14:00
+  site_vn: Khu công nghiệp Hựu Thạnh, xã Đức Hòa, tỉnh Tây Ninh
+  scope_vn: Lấy mẫu và giám định chất lượng nước thải
+  scope_bckq: Lấy mẫu và giám định chất lượng nước sinh hoạt, nước thải
+  procedure: QUATEST 3 3030:2025, N2.TC.N.06
+  procedure_bckq: QUATEST 3 3030:2025, ………, N2.TC.N.06
+  equip: [mettler_s2, hach_dr900]
+  executor: Huy + Việt
+  witness_vn: anh Võ Văn Chí Công – quản đốc nhà máy
+  req_date: 20/11/2026
+  highlight: ['< 0,1']
+  field_devices:
+    pH: Mettler Toledo Seven2Go S2
+    Nhiệt độ: Mettler Toledo Seven2Go S2
+    Clo dư: Hach DR900
+    Clo dư tự do: Hach DR900
+    Mùi: '-'
+  bckq_notes: ['- Clo dư tự do của mẫu N5 đo theo yêu cầu của khách hàng; mẫu N6 không thực hiện chỉ tiêu Coliform (theo BBLM).']
+  samples:
+  - $nsh_base: null
+    ky_hieu: 139920-N1
+    kqtn_key: N1
+    time: 09:40
+    vi_tri: 'Mẫu nước sinh hoạt: Đường N2, KCN Hựu Thạnh'
+    procedure: QUATEST 3 3030:2025, ………
+    equip: [mettler_s2, hach_dr900]
+    photo: !in '0. vi tri/N1 - Vị trí lấy mẫu.jpg'
+    field:
+      pH: 6,89
+      Nhiệt độ: 31,8
+      Clo dư tự do: 0,47
+      Clo dư: 0,47
+      Mùi: Không có mùi lạ
+  - $nsh_base: null
+    ky_hieu: 139920-N2
+    kqtn_key: N2
+    time: '10:05'
+    vi_tri: 'Mẫu nước sinh hoạt: Đường D5, KCN Hựu Thạnh'
+    procedure: QUATEST 3 3030:2025, ………
+    equip: [mettler_s2, hach_dr900]
+    photo: !in '0. vi tri/N2 - Vị trí lấy mẫu.jpg'
+    field:
+      pH: 6,83
+      Nhiệt độ: 31,2
+      Clo dư tự do: 0,45
+      Clo dư: 0,45
+      Mùi: Không có mùi lạ
+  - $nsh_base: null
+    ky_hieu: 139920-N3
+    kqtn_key: N3
+    time: '10:20'
+    vi_tri: 'Mẫu nước sinh hoạt: Đường D6, KCN Hựu Thạnh (vị trí cấp nước Công ty TNHH Nước giải khát Suntory PepsiCo Việt
+      Nam - CN LA)'
+    procedure: QUATEST 3 3030:2025, ………
+    equip: [mettler_s2, hach_dr900]
+    photo: !in '0. vi tri/N3 - Vị trí lấy mẫu.jpg'
+    field:
+      pH: 6,93
+      Nhiệt độ: 31,9
+      Clo dư tự do: 0,79
+      Clo dư: 0,79
+      Mùi: Không có mùi lạ
+  - $pyc_sample:
+      code6: '139920'
+      key: N4
+      pyc: !in 'PYC-Q326D139920.N2.1.pdf'
+      time: '11:20'
+      vi_tri: Mẫu nước thải đầu vào Nhà máy XLNT TT KCN Hựu Thạnh
+      field:
+        pH: 7,48
+        Nhiệt độ: 32,8
+        Clo dư: < 0,1
+      tbkq: [Nhiệt độ, pH, Clo dư]
+      equip: [mettler_s2, hach_dr900]
+      photo: !in '0. vi tri/N4 - Vị trí lấy mẫu.jpg'
+      kind: nt
+  - $pyc_sample:
+      code6: '139920'
+      key: N5
+      pyc: !in 'PYC-Q326D139920.N2.1.pdf'
+      time: '11:05'
+      vi_tri: Mẫu nước thải đầu ra Nhà máy XLNT TT KCN Hựu Thạnh
+      field:
+        pH: 7,98
+        Nhiệt độ: 31,7
+        Clo dư: 0,46
+        Clo dư tự do: 0,38
+      tbkq: [Nhiệt độ, pH, Clo dư]
+      equip: [mettler_s2, hach_dr900]
+      photo: !in '0. vi tri/N5 - Vị trí lấy mẫu.jpg'
+      kind: nt
+  - $pyc_sample:
+      code6: '139920'
+      key: N6
+      pyc: !in 'PYC-Q326D139920.N2.1.pdf'
+      time: '13:50'
+      vi_tri: Mẫu nước thải Công ty TNHH Nước giải khát Suntory PepsiCo Việt Nam - CN LA
+      field:
+        pH: 7,49
+        Nhiệt độ: 32,2
+        Clo dư: < 0,1
+      tbkq: [pH, Clo dư]
+      equip: [mettler_s2, hach_dr900]
+      photo: !in '0. vi tri/N6 - Vị trí lấy mẫu.jpg'
+      kind: nt
+      bo: [coliform]
+  - $pyc_sample:
+      code6: '139920'
+      key: N7
+      pyc: !in 'PYC-Q326D139920.N2.1.pdf'
+      time: 09:55
+      vi_tri: Mẫu nước thải Công ty TNHH Greencans Industries (Việt Nam)
+      field:
+        pH: 8,86
+        Nhiệt độ: 32,6
+      tbkq: [pH]
+      equip: [mettler_s2]
+      photo: !in '0. vi tri/N7 - Vị trí lấy mẫu.jpg'
+      kind: nt
+  - $pyc_sample:
+      code6: '139920'
+      key: N8
+      pyc: !in 'PYC-Q326D139920.N2.1.pdf'
+      time: '10:10'
+      vi_tri: Mẫu nước thải Công ty Cổ phần MTK Hữu Thạnh
+      field:
+        pH: 9,19
+        Nhiệt độ: 31,1
+      tbkq: [pH]
+      equip: [mettler_s2]
+      photo: !in '0. vi tri/N8 - Vị trí lấy mẫu.jpg'
+      kind: nt
+  - $pyc_sample:
+      code6: '139920'
+      key: N9
+      pyc: !in 'PYC-Q326D139920.N2.1.pdf'
+      time: '10:35'
+      vi_tri: Mẫu nước thải Công ty TNHH HD Long An
+      field:
+        pH: 8,42
+        Nhiệt độ: 30,7
+      tbkq: [pH]
+      equip: [mettler_s2]
+      photo: !in '0. vi tri/N9 - Vị trí lấy mẫu.jpg'
+      kind: nt
+  - $pyc_sample:
+      code6: '139920'
+      key: N10
+      pyc: !in 'PYC-Q326D139920.N2.1.pdf'
+      time: '10:50'
+      vi_tri: Mẫu nước thải Công ty TNHH TDCH Plastic & Hardware
+      field:
+        pH: 7,32
+        Nhiệt độ: 31,7
+      tbkq: [pH]
+      equip: [mettler_s2]
+      photo: !in '0. vi tri/N10 - Vị trí lấy mẫu.jpg'
+      kind: nt
+  - $pyc_sample:
+      code6: '139920'
+      key: N11
+      pyc: !in 'PYC-Q326D139920.N2.1.pdf'
+      time: '11:10'
+      vi_tri: Mẫu nước thải Công ty TNHH Vật liệu mới Quan Feng
+      field:
+        pH: 6,82
+        Nhiệt độ: 30,9
+      tbkq: [pH]
+      equip: [mettler_s2]
+      photo: !in '0. vi tri/N11 - Vị trí lấy mẫu.jpg'
+      kind: nt
+  - $pyc_sample:
+      code6: '139920'
+      key: N12
+      pyc: !in 'PYC-Q326D139920.N2.1.pdf'
+      time: '11:25'
+      vi_tri: Mẫu nước thải Công ty Cổ phần Ống thép Cường Phát Sài Gòn
+      field:
+        pH: 5,93
+        Nhiệt độ: 31,9
+      tbkq: [pH]
+      equip: [mettler_s2]
+      photo: !in '0. vi tri/N12 - Vị trí lấy mẫu.jpg'
+      kind: nt
+  - $pyc_sample:
+      code6: '139920'
+      key: N13
+      pyc: !in 'PYC-Q326D139920.N2.1.pdf'
+      time: '11:45'
+      vi_tri: Mẫu nước thải Công ty TNHH New Jin Feng Việt Nam
+      field:
+        pH: 6,11
+        Nhiệt độ: 30,8
+      tbkq: [pH]
+      equip: [mettler_s2]
+      photo: !in '0. vi tri/N13 - Vị trí lấy mẫu.jpg'
+      kind: nt

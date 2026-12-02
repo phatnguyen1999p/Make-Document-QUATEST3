@@ -247,7 +247,8 @@ if __name__ == "__main__":
         for lang in ("vn", "en"):
             docs.append(fill(n, lang, kq[n], date))
     if a.pdf:
-        from build_131229 import CONFIG
+        from Core.Engines.hoso_yaml import config
+        CONFIG = config("131229")
         from nuoc_common import make_dossier
         from Core.Exporters.pdf_exporter import PDFExporter
         PDFExporter(make_dossier(dict(CONFIG, cert_date=date), None, None, False)).export_files(docs)

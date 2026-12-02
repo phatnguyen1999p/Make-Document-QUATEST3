@@ -1,0 +1,2086 @@
+bo_dung: nuoc
+mo_ta: "Q326D141523 — Công ty TNHH Giấy Lee & Man Việt Nam (Cần Thơ) — 41 mẫu: nước uống NU1 – NU34 (mỗi mẫu một chứng thư\n\
+  /1 – /34), nước sinh hoạt NSH1A, NSH2A, NSH1B, NSH2B (mỗi mẫu một chứng thư /35 – /38), nước thải NT1 – NT3 (/39 – /41).\
+  \ CHƯA CÓ KQTN -> bản khung; chỉ tiêu thử nghiệm để \"………\" tô vàng (người dùng chốt).\n\nNguồn (chép từ Z về Input\\141523,\
+  \ chỉ đọc):\n  - `0. BBLM.pdf` (4 trang): BBLM Q326D141523/2 ngày 12/11/2026 (PYC Q326D141523/2 ngày 05/11/2026) — \"Lấy\
+  \ mẫu và phân tích\n    chất lượng nước sinh hoạt và nước uống\"; N2.TC.N.02, N2.TC.N.07; Mettler Seven2Go S2, Hanna HI93703\
+  \ (độ đục), Hanna\n    HI98192 (TDS), Hach DR300; chỉ định: chị Huỳnh Thị Thoa – Tổ trưởng hóa nghiệm; NSH1A \"Nước sinh\
+  \ hoạt 1 – Nhóm A\",\n    NSH2A, NSH1B, NSH2B (đo 3 lần); \"Nước uống tại vòi của máy lọc nước\" NU1 -> NU34 (chỉ lấy mẫu);\
+  \ không ghi giờ.\n    BBLM Q326D141523/1 ngày 12/11/2026 (PYC /1 ngày 05/11/2026) — nước thải, 09:30 – 16:30, N2.TC.N.02,\
+  \ N2.TC.N.06;\n    NT1 \"Nước thải trước hồ sinh học\" 10:15 – 10:30, NT2 \"Nước thải sau hồ sinh học\" 10:40 – 10:50, NT3\
+  \ \"Nước thải hồ thu\n    gom\" 11:00 – 11:15 (pH, nhiệt độ, clo dư 3 lần; NT3 clo dư \"Không xác định\"). Người thực hiện:\
+  \ Nguyễn Minh Quý.\n  - `0. Danh sách vị trí nước uống.pdf`: NU1 – NU34 \"Máy lọc nước - mã số: VNLM202510-01 … -34\", mã\
+  \ chứng thư\n    Q326D141523/1 … /34.\n  - Excel biên bản hiện trường `141523 - thuc hien\\141523-1/-2 …xlsx`; ảnh `0. vi\
+  \ tri\\NSH1, NSH2, NT1 – NT3, NU1 – NU34.jpg`.\n  - `2. BCKQ.docx`, `3. TBKQ - 1/35/37.docx` trên Z là khung của khách LEGO\
+  \ (Q326D100120) — chỉ tham khảo cách chia.\n\nQuyết định của người dùng (16/11/2026):\n  - Khung LEGO trên Z sai khách ->\
+  \ làm lại cho Lee & Man.\n  - Chia riêng 4 mẫu nước sinh hoạt, chia riêng 34 mẫu nước uống, 3 mẫu nước thải gộp chung 1\
+  \ chứng thư.\n  - 17/11/2026: mỗi mẫu một chứng thư -> nước thải NT1, NT2, NT3 = /39, /40, /41; quy chuẩn \"khoan hãy so\"\
+  \ (giữ ………)\n    — đã thay bằng quyết định 18/11/2026 dưới.\n  - Chỉ tiêu nước thải, nước sinh hoạt, nước uống: để trống\
+  \ (tô vàng).\n\nQuyết định của người dùng (18/11/2026): \"so kết quả nước thải theo QCVN 40:2011/BTNMT và QCVN 12:2015/BTNMT,\
+  \ cột A,\n(Kq=1,2 và Kf=0,9) so cả 2 quy chuẩn. Nước sinh hoạt thì theo QCVN 01-1:2024/BYT. nước uống thì theo QCVN 6-1:2010/BYT\"\
+  .\n  - Nước thải: 2 cột mức, Cmax = C × Kq × Kf = C × 1,08 (QCVN 40 mục 2.1.2: nhiệt độ, màu, pH, coliform, α, β lấy\n \
+  \   Cmax = C; QCVN 12 mục 2.1.2: nhiệt độ, pH lấy Cmax = C; QCVN 12 COD / độ màu theo cơ sở mới — áp cho mọi cơ sở từ\n\
+  \    01/01/2020). Giá trị C: QCVN 40:2011 bảng 1 cột A (bản tiếng Anh trên Z, bản tiếng Việt là ảnh scan); QCVN 12:2015\n\
+  \    bảng 1 cột A (Z `TIÊU CHUẨN VIỆT NAM\x01. Tong hop cac quy chuan moi truong`).\n  - Nước sinh hoạt: QCVN 01-1:2024/BYT\
+  \ (mức như khung NSH 134486/145103; TDS ≤ 1000 mg/L — AI theo QCVN, cần soát).\n  - Nước uống: QCVN 06-1:2010/BYT phụ lục\
+  \ II, III (mức như 131229).\n\nSuy luận của AI (cần người dùng xác nhận):\n  1. Số chứng thư: NU1 – NU34 = /1 – /34 (theo\
+  \ danh sách KH), NSH1A, NSH2A, NSH1B, NSH2B = /35 – /38, nước thải = /39\n     (tô vàng /35 – /39).\n  2. Số đo hiện trường\
+  \ = trung bình 3 lần đo (pH 2 số lẻ, độ đục 2 số lẻ, TDS số nguyên); clo dư dưới 0,1 -> \"< 0,1\".\n  3. Ngày yêu cầu cấp\
+  \ KQTN tạm = 12/11 + 8 = 20/11/2026 (chưa có PYC thử nghiệm).\n  4. Ảnh NSH1.jpg dùng cho NSH1A và NSH1B, NSH2.jpg cho NSH2A\
+  \ và NSH2B.\n  5. Máy đo độ đục Hanna HI 93703 thêm vào danh mục (`hanna_hi93703`).\n\nChạy:  python lam.py 141523 [--pdf]\
+  \ [--only 1,35,39]\n"
+cau_hinh:
+  code6: '141523'
+  loai: nuoc
+  kind: nu
+  client_vn: Công ty TNHH Giấy Lee & Man Việt Nam
+  address_vn: Cụm Công nghiệp tập trung Phú Hữu A - giai đoạn 1, xã Châu Thành, Thành phố Cần Thơ
+  reg_date: 05/11/2026
+  dates: [12/11/2026]
+  time_bckq: Ngày 12/11/2026 từ 09:30 đến 16:30
+  site_vn: Cụm Công nghiệp tập trung Phú Hữu A - giai đoạn 1, xã Châu Thành, Thành phố Cần Thơ
+  scope_vn: Lấy mẫu và giám định chất lượng nước uống
+  scope_bckq: Lấy mẫu và giám định chất lượng nước uống, nước sinh hoạt, nước thải
+  procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+  procedure_bckq: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.06, N2.TC.N.07
+  equip: [mettler_s2, hanna_hi93703, hanna_hi98192, hach_dr300]
+  executor: Quý
+  witness_vn: chị Huỳnh Thị Thoa – Tổ trưởng hóa nghiệm
+  req_date: 20/11/2026
+  highlight: ['< 0,1', Không xác định]
+  field_devices:
+    pH: Mettler Toledo Seven2Go S2
+    Nhiệt độ: Mettler Toledo Seven2Go S2
+    Clo dư: Hach DR300
+    TDS: Hanna HI 98192
+    Mùi: '-'
+  bckq_notes: ['- Độ đục (đo hiện trường, Hanna HI 93703): NSH1A 0,35 NTU; NSH2A 0,12 NTU (theo BBLM).', '- Số đo hiện trường
+      ghi là trung bình 3 lần đo trên BBLM.', '- Chỉ tiêu thử nghiệm của các mẫu: để trống, chờ xác nhận.']
+  samples:
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU1
+    kqtn_key: NU1
+    cert_no: 1
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-01'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU1.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU2
+    kqtn_key: NU2
+    cert_no: 2
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-02'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU2.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU3
+    kqtn_key: NU3
+    cert_no: 3
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-03'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU3.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU4
+    kqtn_key: NU4
+    cert_no: 4
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-04'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU4.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU5
+    kqtn_key: NU5
+    cert_no: 5
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-05'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU5.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU6
+    kqtn_key: NU6
+    cert_no: 6
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-06'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU6.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU7
+    kqtn_key: NU7
+    cert_no: 7
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-07'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU7.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU8
+    kqtn_key: NU8
+    cert_no: 8
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-08'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU8.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU9
+    kqtn_key: NU9
+    cert_no: 9
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-09'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU9.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU10
+    kqtn_key: NU10
+    cert_no: 10
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-10'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU10.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU11
+    kqtn_key: NU11
+    cert_no: 11
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-11'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU11.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU12
+    kqtn_key: NU12
+    cert_no: 12
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-12'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU12.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU13
+    kqtn_key: NU13
+    cert_no: 13
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-13'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU13.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU14
+    kqtn_key: NU14
+    cert_no: 14
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-14'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU14.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU15
+    kqtn_key: NU15
+    cert_no: 15
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-15'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU15.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU16
+    kqtn_key: NU16
+    cert_no: 16
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-16'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU16.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU17
+    kqtn_key: NU17
+    cert_no: 17
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-17'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU17.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU18
+    kqtn_key: NU18
+    cert_no: 18
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-18'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU18.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU19
+    kqtn_key: NU19
+    cert_no: 19
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-19'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU19.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU20
+    kqtn_key: NU20
+    cert_no: 20
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-20'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU20.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU21
+    kqtn_key: NU21
+    cert_no: 21
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-21'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU21.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU22
+    kqtn_key: NU22
+    cert_no: 22
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-22'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU22.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU23
+    kqtn_key: NU23
+    cert_no: 23
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-23'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU23.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU24
+    kqtn_key: NU24
+    cert_no: 24
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-24'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU24.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU25
+    kqtn_key: NU25
+    cert_no: 25
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-25'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU25.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU26
+    kqtn_key: NU26
+    cert_no: 26
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-26'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU26.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU27
+    kqtn_key: NU27
+    cert_no: 27
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-27'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU27.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU28
+    kqtn_key: NU28
+    cert_no: 28
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-28'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU28.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU29
+    kqtn_key: NU29
+    cert_no: 29
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-29'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU29.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU30
+    kqtn_key: NU30
+    cert_no: 30
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-30'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU30.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU31
+    kqtn_key: NU31
+    cert_no: 31
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-31'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU31.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU32
+    kqtn_key: NU32
+    cert_no: 32
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-32'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU32.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU33
+    kqtn_key: NU33
+    cert_no: 33
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-33'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU33.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    limit_head: Giới hạn tối đa ^(1)
+    word: chỉ tiêu
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    kind: nu
+    ky_hieu: NU34
+    kqtn_key: NU34
+    cert_no: 34
+    time: ………
+    vi_tri: 'Máy lọc nước - mã số: VNLM202510-34'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    params:
+    - [………, ………, ………]
+    field: {}
+    equip: []
+    photo: !in '0. vi tri/NU34.jpg'
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 01-1:2024/BYT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước sạch sử dụng cho mục đích sinh hoạt
+    limits:
+      pH: |-
+        Trong khoảng
+        (6,0 – 8,5)
+      Clo dư: |-
+        Trong khoảng
+        (0,2 – 1,0)
+      Độ đục: '2'
+      Mùi: Không có mùi lạ
+      TDS: '1000'
+      Độ màu: '15'
+      Asen (As): 0,01
+      Chỉ số permanganate: '2'
+      Amoni (NH₃ và NH₄⁺ tính theo N): '1'
+      Coliforms: < 1
+      Escherichia coli: < 1
+    limit_head: Ngưỡng giới hạn cho phép ^(1)
+    limit_note: Ngưỡng giới hạn tối đa cho phép quy định tại QCVN 01-1:2024/BYT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước nêu trên so với mức quy định tương ứng tại QCVN 01-1:2024/BYT:'
+    kind: nsh
+    ky_hieu: NSH1A
+    kqtn_key: NSH1A
+    cert_no: 35
+    time: ………
+    vi_tri: Nước sinh hoạt 1 – Nhóm A
+    scope_vn: Lấy mẫu và giám định chất lượng nước sinh hoạt
+    params:
+    - [pH, '-', Đo tại hiện trường]
+    - [Mùi, '-', Cảm quan]
+    - [Độ đục, NTU, Đo tại hiện trường]
+    - [Clo dư, mg/L, Đo tại hiện trường]
+    - [………, ………, ………]
+    field:
+      pH: 7,47
+      Mùi: Không có mùi lạ
+      Độ đục: 0,35
+      Clo dư: < 0,1
+    field_tbkq: [pH, Mùi, Độ đục, Clo dư]
+    equip: [mettler_s2, hanna_hi93703, hach_dr300]
+    photo: !in '0. vi tri/NSH1.jpg'
+    hl_cert: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 01-1:2024/BYT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước sạch sử dụng cho mục đích sinh hoạt
+    limits:
+      pH: |-
+        Trong khoảng
+        (6,0 – 8,5)
+      Clo dư: |-
+        Trong khoảng
+        (0,2 – 1,0)
+      Độ đục: '2'
+      Mùi: Không có mùi lạ
+      TDS: '1000'
+      Độ màu: '15'
+      Asen (As): 0,01
+      Chỉ số permanganate: '2'
+      Amoni (NH₃ và NH₄⁺ tính theo N): '1'
+      Coliforms: < 1
+      Escherichia coli: < 1
+    limit_head: Ngưỡng giới hạn cho phép ^(1)
+    limit_note: Ngưỡng giới hạn tối đa cho phép quy định tại QCVN 01-1:2024/BYT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước nêu trên so với mức quy định tương ứng tại QCVN 01-1:2024/BYT:'
+    kind: nsh
+    ky_hieu: NSH2A
+    kqtn_key: NSH2A
+    cert_no: 36
+    time: ………
+    vi_tri: Nước sinh hoạt 2 – Nhóm A
+    scope_vn: Lấy mẫu và giám định chất lượng nước sinh hoạt
+    params:
+    - [pH, '-', Đo tại hiện trường]
+    - [Mùi, '-', Cảm quan]
+    - [Độ đục, NTU, Đo tại hiện trường]
+    - [Clo dư, mg/L, Đo tại hiện trường]
+    - [………, ………, ………]
+    field:
+      pH: 7,44
+      Mùi: Không có mùi lạ
+      Độ đục: 0,12
+      Clo dư: < 0,1
+    field_tbkq: [pH, Mùi, Độ đục, Clo dư]
+    equip: [mettler_s2, hanna_hi93703, hach_dr300]
+    photo: !in '0. vi tri/NSH2.jpg'
+    hl_cert: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 01-1:2024/BYT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước sạch sử dụng cho mục đích sinh hoạt
+    limits:
+      pH: |-
+        Trong khoảng
+        (6,0 – 8,5)
+      Clo dư: |-
+        Trong khoảng
+        (0,2 – 1,0)
+      Độ đục: '2'
+      Mùi: Không có mùi lạ
+      TDS: '1000'
+      Độ màu: '15'
+      Asen (As): 0,01
+      Chỉ số permanganate: '2'
+      Amoni (NH₃ và NH₄⁺ tính theo N): '1'
+      Coliforms: < 1
+      Escherichia coli: < 1
+    limit_head: Ngưỡng giới hạn cho phép ^(1)
+    limit_note: Ngưỡng giới hạn tối đa cho phép quy định tại QCVN 01-1:2024/BYT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước nêu trên so với mức quy định tương ứng tại QCVN 01-1:2024/BYT:'
+    kind: nsh
+    ky_hieu: NSH1B
+    kqtn_key: NSH1B
+    cert_no: 37
+    time: ………
+    vi_tri: Nước sinh hoạt 1 – Nhóm B
+    scope_vn: Lấy mẫu và giám định chất lượng nước sinh hoạt
+    params:
+    - [TDS, mg/L, Đo tại hiện trường]
+    - [………, ………, ………]
+    field:
+      TDS: '84'
+    field_tbkq: [TDS]
+    equip: [hanna_hi98192]
+    photo: !in '0. vi tri/NSH1.jpg'
+    hl_cert: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    chi_tieu: ………
+    standard_vn: QCVN 01-1:2024/BYT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước sạch sử dụng cho mục đích sinh hoạt
+    limits:
+      pH: |-
+        Trong khoảng
+        (6,0 – 8,5)
+      Clo dư: |-
+        Trong khoảng
+        (0,2 – 1,0)
+      Độ đục: '2'
+      Mùi: Không có mùi lạ
+      TDS: '1000'
+      Độ màu: '15'
+      Asen (As): 0,01
+      Chỉ số permanganate: '2'
+      Amoni (NH₃ và NH₄⁺ tính theo N): '1'
+      Coliforms: < 1
+      Escherichia coli: < 1
+    limit_head: Ngưỡng giới hạn cho phép ^(1)
+    limit_note: Ngưỡng giới hạn tối đa cho phép quy định tại QCVN 01-1:2024/BYT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước nêu trên so với mức quy định tương ứng tại QCVN 01-1:2024/BYT:'
+    kind: nsh
+    ky_hieu: NSH2B
+    kqtn_key: NSH2B
+    cert_no: 38
+    time: ………
+    vi_tri: Nước sinh hoạt 2 – Nhóm B
+    scope_vn: Lấy mẫu và giám định chất lượng nước sinh hoạt
+    params:
+    - [TDS, mg/L, Đo tại hiện trường]
+    - [………, ………, ………]
+    field:
+      TDS: '80'
+    field_tbkq: [TDS]
+    equip: [hanna_hi98192]
+    photo: !in '0. vi tri/NSH2.jpg'
+    hl_cert: true
+  - kind: nt
+    ky_hieu: NT1
+    kqtn_key: NT1
+    cert_no: 39
+    time: 10:15 – 10:30
+    vi_tri: Nước thải trước hồ sinh học
+    photo: !in '0. vi tri/NT1.jpg'
+    field:
+      pH: 7,80
+      Nhiệt độ: 33,4
+      Clo dư: 0,2
+    chi_tieu: ………
+    standard_vn: |-
+      - QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp;
+      - QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy.
+    limits:
+      Nhiệt độ: '40'
+      Độ màu: '50'
+      BOD₅: 32,4
+      COD: '81'
+      TSS: '54'
+      Asen (As): 0,054
+      Thủy ngân (Hg): 0,0054
+      Chì (Pb): 0,108
+      Cadmi (Cd): 0,054
+      Crom VI (Cr⁶⁺): 0,054
+      Crom III (Cr³⁺): 0,216
+      Đồng (Cu): 2,16
+      Kẽm (Zn): 3,24
+      Niken (Ni): 0,216
+      Mangan (Mn): 0,54
+      Sắt (Fe): 1,08
+      Xyanua (CN⁻): 0,0756
+      Tổng phenol: 0,108
+      Dầu mỡ khoáng: 5,4
+      Sunfua (S²⁻): 0,216
+      Florua (F⁻): 5,4
+      Amoni (NH₄⁺ tính theo N): 5,4
+      Tổng nitơ: 21,6
+      Tổng phospho: 4,32
+      Clorua (Cl⁻): '540'
+      Clo dư: 1,08
+      Hóa chất BVTV clo hữu cơ: 0,054
+      Hóa chất BVTV phospho hữu cơ: 0,324
+      Polychlorinated biphenyl (PCB): 0,00324
+      Coliform: '3000'
+      Tổng hoạt độ phóng xạ α: 0,1
+      Tổng hoạt độ phóng xạ β: '1'
+      pH: 6 – 9
+    limits2:
+      Nhiệt độ: '40'
+      BOD₅: 32,4
+      COD: '81'
+      TSS: '54'
+      Độ màu: '54'
+      Halogen hữu cơ dễ bị hấp thụ (AOX): 8,1
+      Dioxin: 16,2
+      pH: 6 – 9
+    limit_head: QCVN 40:2011/BTNMT cột A ^(1)
+    limit_head2: QCVN 12:2015/BTNMT cột A ^(2)
+    limit_note: Giá trị tối đa cho phép Cmax = C × Kq × Kf theo QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9); nhiệt độ,
+      màu, pH, coliform, tổng hoạt độ phóng xạ α, β áp dụng Cmax = C.
+    limit_note2: Giá trị tối đa cho phép Cmax = C × Kq × Kf theo QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9); nhiệt độ,
+      pH áp dụng Cmax = C.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
+      QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
+    intro2: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
+      QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
+    scope_vn: Lấy mẫu và giám định chất lượng nước thải
+    procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.06
+    params:
+    - [Nhiệt độ, °C, Đo tại hiện trường]
+    - [pH, '-', Đo tại hiện trường]
+    - [Clo dư, mg/L, Đo tại hiện trường]
+    - [………, ………, ………]
+    equip: [mettler_s2, hach_dr300]
+    hl_cert: true
+  - kind: nt
+    ky_hieu: NT2
+    kqtn_key: NT2
+    cert_no: 40
+    time: 10:40 – 10:50
+    vi_tri: Nước thải sau hồ sinh học
+    photo: !in '0. vi tri/NT2.jpg'
+    field:
+      pH: 7,84
+      Nhiệt độ: 32,3
+      Clo dư: 0,1
+    chi_tieu: ………
+    standard_vn: |-
+      - QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp;
+      - QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy.
+    limits:
+      Nhiệt độ: '40'
+      Độ màu: '50'
+      BOD₅: 32,4
+      COD: '81'
+      TSS: '54'
+      Asen (As): 0,054
+      Thủy ngân (Hg): 0,0054
+      Chì (Pb): 0,108
+      Cadmi (Cd): 0,054
+      Crom VI (Cr⁶⁺): 0,054
+      Crom III (Cr³⁺): 0,216
+      Đồng (Cu): 2,16
+      Kẽm (Zn): 3,24
+      Niken (Ni): 0,216
+      Mangan (Mn): 0,54
+      Sắt (Fe): 1,08
+      Xyanua (CN⁻): 0,0756
+      Tổng phenol: 0,108
+      Dầu mỡ khoáng: 5,4
+      Sunfua (S²⁻): 0,216
+      Florua (F⁻): 5,4
+      Amoni (NH₄⁺ tính theo N): 5,4
+      Tổng nitơ: 21,6
+      Tổng phospho: 4,32
+      Clorua (Cl⁻): '540'
+      Clo dư: 1,08
+      Hóa chất BVTV clo hữu cơ: 0,054
+      Hóa chất BVTV phospho hữu cơ: 0,324
+      Polychlorinated biphenyl (PCB): 0,00324
+      Coliform: '3000'
+      Tổng hoạt độ phóng xạ α: 0,1
+      Tổng hoạt độ phóng xạ β: '1'
+      pH: 6 – 9
+    limits2:
+      Nhiệt độ: '40'
+      BOD₅: 32,4
+      COD: '81'
+      TSS: '54'
+      Độ màu: '54'
+      Halogen hữu cơ dễ bị hấp thụ (AOX): 8,1
+      Dioxin: 16,2
+      pH: 6 – 9
+    limit_head: QCVN 40:2011/BTNMT cột A ^(1)
+    limit_head2: QCVN 12:2015/BTNMT cột A ^(2)
+    limit_note: Giá trị tối đa cho phép Cmax = C × Kq × Kf theo QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9); nhiệt độ,
+      màu, pH, coliform, tổng hoạt độ phóng xạ α, β áp dụng Cmax = C.
+    limit_note2: Giá trị tối đa cho phép Cmax = C × Kq × Kf theo QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9); nhiệt độ,
+      pH áp dụng Cmax = C.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
+      QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
+    intro2: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
+      QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
+    scope_vn: Lấy mẫu và giám định chất lượng nước thải
+    procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.06
+    params:
+    - [Nhiệt độ, °C, Đo tại hiện trường]
+    - [pH, '-', Đo tại hiện trường]
+    - [Clo dư, mg/L, Đo tại hiện trường]
+    - [………, ………, ………]
+    equip: [mettler_s2, hach_dr300]
+    hl_cert: true
+  - kind: nt
+    ky_hieu: NT3
+    kqtn_key: NT3
+    cert_no: 41
+    time: 11:00 – 11:15
+    vi_tri: Nước thải hồ thu gom
+    photo: !in '0. vi tri/NT3.jpg'
+    field:
+      pH: 7,30
+      Nhiệt độ: 32,3
+      Clo dư: Không xác định
+    chi_tieu: ………
+    standard_vn: |-
+      - QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp;
+      - QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy.
+    limits:
+      Nhiệt độ: '40'
+      Độ màu: '50'
+      BOD₅: 32,4
+      COD: '81'
+      TSS: '54'
+      Asen (As): 0,054
+      Thủy ngân (Hg): 0,0054
+      Chì (Pb): 0,108
+      Cadmi (Cd): 0,054
+      Crom VI (Cr⁶⁺): 0,054
+      Crom III (Cr³⁺): 0,216
+      Đồng (Cu): 2,16
+      Kẽm (Zn): 3,24
+      Niken (Ni): 0,216
+      Mangan (Mn): 0,54
+      Sắt (Fe): 1,08
+      Xyanua (CN⁻): 0,0756
+      Tổng phenol: 0,108
+      Dầu mỡ khoáng: 5,4
+      Sunfua (S²⁻): 0,216
+      Florua (F⁻): 5,4
+      Amoni (NH₄⁺ tính theo N): 5,4
+      Tổng nitơ: 21,6
+      Tổng phospho: 4,32
+      Clorua (Cl⁻): '540'
+      Clo dư: 1,08
+      Hóa chất BVTV clo hữu cơ: 0,054
+      Hóa chất BVTV phospho hữu cơ: 0,324
+      Polychlorinated biphenyl (PCB): 0,00324
+      Coliform: '3000'
+      Tổng hoạt độ phóng xạ α: 0,1
+      Tổng hoạt độ phóng xạ β: '1'
+      pH: 6 – 9
+    limits2:
+      Nhiệt độ: '40'
+      BOD₅: 32,4
+      COD: '81'
+      TSS: '54'
+      Độ màu: '54'
+      Halogen hữu cơ dễ bị hấp thụ (AOX): 8,1
+      Dioxin: 16,2
+      pH: 6 – 9
+    limit_head: QCVN 40:2011/BTNMT cột A ^(1)
+    limit_head2: QCVN 12:2015/BTNMT cột A ^(2)
+    limit_note: Giá trị tối đa cho phép Cmax = C × Kq × Kf theo QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9); nhiệt độ,
+      màu, pH, coliform, tổng hoạt độ phóng xạ α, β áp dụng Cmax = C.
+    limit_note2: Giá trị tối đa cho phép Cmax = C × Kq × Kf theo QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9); nhiệt độ,
+      pH áp dụng Cmax = C.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
+      QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
+    intro2: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
+      QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
+    scope_vn: Lấy mẫu và giám định chất lượng nước thải
+    procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.06
+    params:
+    - [Nhiệt độ, °C, Đo tại hiện trường]
+    - [pH, '-', Đo tại hiện trường]
+    - [Clo dư, mg/L, Đo tại hiện trường]
+    - [………, ………, ………]
+    equip: [mettler_s2, hach_dr300]
+    hl_cert: true

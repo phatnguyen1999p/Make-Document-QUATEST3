@@ -1,0 +1,239 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D132527 — Công ty TNHH KPack — nước uống tháng 11/2026: 2 mẫu nước máy lọc KP1, KP2 (QCVN 06-1:2010/BYT phụ lục
+  II, III), 2 chứng thư /1, /2 Việt - Anh, BCKQ gộp. ĐÃ CÓ KQTN (MTTN26019547.01, .02 ngày 16/11/2026).
+
+  Nguồn (chép từ Z `Q326D132527 - K Pack - Nước uống tháng 11.2026` về Input\132527, chỉ đọc):
+    - `0. BBLM.pdf` (1 trang, scan): BBLM ngày viết tay đọc là 03/11/2026 (khung làm tay ghi 05/11/2026), PYC Q326D132527
+      ngày 19/10/2026; "Công ty TNHH Kpack", "Lô B1-5, đường D2, KCN Tây Bắc Củ Chi, xã Tân An Hội, Tp. HCM"; "Lấy mẫu,
+      giám định chất lượng nước uống"; địa điểm = địa chỉ; 10h45 – 11h15; thiết bị "-"; QTGĐ 3030.2025, N2.TC.N.07;
+      KP1 "Máy lọc nước Karofi B3", KP2 "Máy lọc nước B1" (không niêm phong); "21 chỉ tiêu hóa lý và 05 chỉ tiêu vi sinh
+      tại QCVN 06-1:2010/BYT, PL II + III"; đại diện KH ký đọc được "Lê Tuấn Khanh" (chưa chắc); TTKT3 ký "Hoàng Minh".
+    - `PYC-Q326D132527.N2.1.pdf` (MTTN26019547, nhận 20/10/2026, dự kiến trả 14/11/2026).
+    - `Q326D132527 - TBKQ\Edoc\KQ-Q326D132527-MTTN26019547.01, .02.pdf`: KQTN 16/11/2026, nhận mẫu 20/10/2026.
+    - `Payment Q326D132527.pdf`: "CÔNG TY TNHH KPACK", MST 3700635434 (tên quốc tế "KPACK COMPANY LIMITED").
+    - Khung làm tay `3. TBKQ - 1/2 - vn/en - Q326D132527.docx` (09/11/2026): vị trí VN/EN, Việt - Anh.
+    - Ảnh `0. vi tri\KP1.jpg`, `KP2.jpg`.
+
+  Quyết định của người dùng (17/11/2026):
+    - Ngày giám định: "ghi ngày 3 đi nhưng highlight lên" -> 03/11/2026, tô vàng (TBKQ VN/EN, BCKQ).
+    - Người chỉ định: "Lê Tuấn Khanh, chắc không cần ghi chữ anh".
+    - Địa điểm: giữ như BBLM.
+    - Trễ hạn: "không ghi trễ hạn, highlight lên … cứ để thời gian đúng như bình thường" -> BCKQ "[X] không", ngày gửi mẫu
+      20/10/2026 giữ, cả hai tô vàng.
+
+  Suy luận của AI (đã được người dùng xem 17/11/2026):
+    1. Ngày giám định 03/11/2026 theo BBLM (khung làm tay 05/11/2026).
+    2. Người chỉ định (BCKQ) "anh Lê Tuấn Khanh" đọc từ chữ ký BBLM — chưa chắc, tô vàng.
+    3. Địa điểm giám định ghi như BBLM (không có tên đơn vị -> QA [Location Short]).
+    4. Ngày gửi mẫu 20/10/2026 theo KQTN (trước ngày lấy mẫu) -> "KQTN có trễ hạn: có" — như 131229, tô vàng.
+    5. Người thực hiện Minh (chữ ký BBLM) -> GĐV ký Nguyễn Xuân Nam. Mức QCVN, tên chỉ tiêu EN như 131229.
+    6. Địa chỉ EN dùng "industrial park", "commune" (khung ghi "industrial zone", "ward").
+
+  Chạy:  python lam.py 132527 [--pdf]
+cau_hinh:
+  code6: '132527'
+  loai: nuoc uong
+  kind: nu
+  word: chỉ tiêu
+  en: true
+  names_en:
+    Hàm lượng asen (As): Arsenic (As)
+    Hàm lượng bari (Ba): Barium (Ba)
+    Hàm lượng bor (B): Boron (B)
+    Hàm lượng cadmi (Cd): Cadmium (Cd)
+    Hàm lượng chì (Pb): Lead (Pb)
+    Hàm lượng crom (Cr): Chromium (Cr)
+    Hàm lượng cyanid (CN⁻): Cyanide (CN⁻)
+    Hàm lượng fluorid (F‾): Fluoride (F‾)
+    Hàm lượng mangan (Mn): Manganese (Mn)
+    Hàm lượng molybden (Mo): Molybdenum (Mo)
+    Hàm lượng niken (Ni): Nickel (Ni)
+    Hàm lượng nitrat (NO₃⁻): Nitrate (NO₃⁻)
+    Hàm lượng nitrit (NO₂⁻): Nitrite (NO₂⁻)
+    Hàm lượng selen (Se): Selenium (Se)
+    Hàm lượng stibi (Sb): Antimony (Sb)
+    Hàm lượng thủy ngân (Hg): Mercury (Hg)
+    Hàm lượng tổng clo (Cl₂): Total chlorine (Cl₂)
+    Hàm lượng đồng (Cu): Copper (Cu)
+    Hàm lượng bromat (BrO₃⁻): Bromate (BrO₃⁻)
+    Hàm lượng clorate (ClO₃⁻): Chlorate (ClO₃⁻)
+    Hàm lượng clorit (ClO₂⁻): Chlorite (ClO₂⁻)
+    Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Sulfite-reducing anaerobic spores (Clostridia)
+  client_vn: Công ty TNHH KPack
+  client_en: KPack Company Limited
+  address_vn: Lô B1-5, đường D2, Khu công nghiệp Tây Bắc Củ Chi, xã Tân An Hội, Thành phố Hồ Chí Minh
+  address_en: Lot B1-5, road D2, Tay Bac Cu Chi industrial park, Tan An Hoi commune, Ho Chi Minh City
+  reg_date: 19/10/2026
+  dates: [03/11/2026]
+  time_bckq: Ngày 03/11/2026 từ 10:45 đến 11:15
+  site_vn: Lô B1-5, đường D2, Khu công nghiệp Tây Bắc Củ Chi, xã Tân An Hội, Thành phố Hồ Chí Minh
+  site_en: Lot B1-5, road D2, Tay Bac Cu Chi industrial park, Tan An Hoi commune, Ho Chi Minh City
+  scope_vn: Lấy mẫu và giám định chất lượng nước uống
+  scope_en: Sampling and quality inspection of drinking water
+  procedure: QUATEST 3 3030:2025, N2.TC.N.07
+  equip: []
+  executor: Minh
+  witness_vn: Lê Tuấn Khanh
+  req_date: 14/11/2026
+  highlight: [03/11/2026]
+  highlight_en: [03/11/2026]
+  tre_han: "[  ] có\t\t[X] không"
+  highlight_bckq: [Ngày gửi mẫu, KQTN có trễ hạn]
+  samples:
+  - kind: nu
+    cert_no: 1
+    ky_hieu: KP1
+    kqtn_key: KP1
+    vi_tri: Máy lọc nước Karofi B3
+    vi_tri_en: Karofi water purifier B3
+    time: '-'
+    field: {}
+    field_tbkq: []
+    equip: []
+    chi_tieu: 21 chỉ tiêu hóa lý và 05 chỉ tiêu vi sinh tại QCVN 06-1:2010/BYT, phụ lục II và phụ lục III
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    order:
+    - Hàm lượng asen (As)
+    - Hàm lượng bari (Ba)
+    - Hàm lượng bor (B)
+    - Hàm lượng cadmi (Cd)
+    - Hàm lượng chì (Pb)
+    - Hàm lượng crom (Cr)
+    - Hàm lượng cyanid (CN⁻)
+    - Hàm lượng fluorid (F‾)
+    - Hàm lượng mangan (Mn)
+    - Hàm lượng molybden (Mo)
+    - Hàm lượng niken (Ni)
+    - Hàm lượng nitrat (NO₃⁻)
+    - Hàm lượng nitrit (NO₂⁻)
+    - Hàm lượng selen (Se)
+    - Hàm lượng stibi (Sb)
+    - Hàm lượng thủy ngân (Hg)
+    - Hàm lượng tổng clo (Cl₂)
+    - Hàm lượng đồng (Cu)
+    - Hàm lượng bromat (BrO₃⁻)
+    - Hàm lượng clorate (ClO₃⁻)
+    - Hàm lượng clorit (ClO₂⁻)
+    - Coliforms
+    - Escherichia coli
+    - Pseudomonas aeruginosa
+    - Enterococci (Streptococci faecal)
+    - Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia)
+    photo: !in '0. vi tri/KP1.jpg'
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    standard_en: QCVN 06-1:2010/BYT - National technical regulation for natural mineral water and bottled drinking water
+    limit_head: Giới hạn tối đa ^(1)
+    limit_head_en: Maximum limit ^(1)
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    limit_note_en: Maximum allowable limit specified in annex II and annex III, QCVN 06-1:2010/BYT.
+    chi_tieu_en: 21 physicochemical and 05 microbiological parameters in QCVN 06-1:2010/BYT, annex II and annex III
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    intro_en: 'Comparing the test result of parameters of drinking water sample mentioned above with the corresponding specification
+      in QCVN 06-1:2010/BYT, annex II and annex III:'
+  - kind: nu
+    cert_no: 2
+    ky_hieu: KP2
+    kqtn_key: KP2
+    vi_tri: Máy lọc nước B1
+    vi_tri_en: Water purifier B1
+    time: '-'
+    field: {}
+    field_tbkq: []
+    equip: []
+    chi_tieu: 21 chỉ tiêu hóa lý và 05 chỉ tiêu vi sinh tại QCVN 06-1:2010/BYT, phụ lục II và phụ lục III
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+    order:
+    - Hàm lượng asen (As)
+    - Hàm lượng bari (Ba)
+    - Hàm lượng bor (B)
+    - Hàm lượng cadmi (Cd)
+    - Hàm lượng chì (Pb)
+    - Hàm lượng crom (Cr)
+    - Hàm lượng cyanid (CN⁻)
+    - Hàm lượng fluorid (F‾)
+    - Hàm lượng mangan (Mn)
+    - Hàm lượng molybden (Mo)
+    - Hàm lượng niken (Ni)
+    - Hàm lượng nitrat (NO₃⁻)
+    - Hàm lượng nitrit (NO₂⁻)
+    - Hàm lượng selen (Se)
+    - Hàm lượng stibi (Sb)
+    - Hàm lượng thủy ngân (Hg)
+    - Hàm lượng tổng clo (Cl₂)
+    - Hàm lượng đồng (Cu)
+    - Hàm lượng bromat (BrO₃⁻)
+    - Hàm lượng clorate (ClO₃⁻)
+    - Hàm lượng clorit (ClO₂⁻)
+    - Coliforms
+    - Escherichia coli
+    - Pseudomonas aeruginosa
+    - Enterococci (Streptococci faecal)
+    - Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia)
+    photo: !in '0. vi tri/KP2.jpg'
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    standard_en: QCVN 06-1:2010/BYT - National technical regulation for natural mineral water and bottled drinking water
+    limit_head: Giới hạn tối đa ^(1)
+    limit_head_en: Maximum limit ^(1)
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    limit_note_en: Maximum allowable limit specified in annex II and annex III, QCVN 06-1:2010/BYT.
+    chi_tieu_en: 21 physicochemical and 05 microbiological parameters in QCVN 06-1:2010/BYT, annex II and annex III
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    intro_en: 'Comparing the test result of parameters of drinking water sample mentioned above with the corresponding specification
+      in QCVN 06-1:2010/BYT, annex II and annex III:'

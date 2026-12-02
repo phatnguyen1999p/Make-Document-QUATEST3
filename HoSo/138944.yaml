@@ -1,0 +1,97 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D138944 — Công ty TNHH Bosch Việt Nam — nước thải sau HTXL tại hố ga đấu nối KCN (NT1), 1 chứng thư (mã trần) +
+  BCKQ. CHƯA CÓ KQTN -> bản khung "………" tô vàng.
+
+  Nguồn (chép từ Z `0.VIMCERTS078\Q326D138944 - Bosch - NT` về Input\138944, chỉ đọc):
+    - `BBLLM.pdf` (2 trang, scan): BBLM ngày 11/11/2026, PYC Q326D138944 ngày 30/10/2026; địa chỉ = địa điểm "Khu công nghiệp
+      Long Thành, xã An Phước, Thành phố Đồng Nai"; "Lấy mẫu và phân tích chất lượng nước thải"; 9h20 – 10h00; Hanna HI-98190
+      (pH), HACH DR300 (clo), Hanna HI98192 (EC/TDS); QUATEST3 3030.2025; N2.TC.N.02; N2.TC.N.06; chỉ định: anh Lương Hiếu
+      Trúc (người dùng xác nhận 18/11/2026) – FCM; NT1 "Nước thải sau HTXL tại hố ga đấu nối KCN"; đo nhanh 9h44: pH 7,622/7,610/7,617,
+      clo dư 0,09×3 mg/L, TDS 426/430/429 mg/L, nhiệt độ 30,5/30,4/30,5 °C; GĐV Nguyễn Minh Quân.
+    - `138944 - Biên bản hiện trường.xlsx` sheet "Phụ lục I": 30 chỉ tiêu (Cr³⁺, α, β, độ màu, Cr⁶⁺, F⁻, Cl⁻, BVTV P, PCB,
+      COD, T-N, T-P, amoni, S²⁻, CN⁻, Coliform, dầu mỡ ĐTV, dầu mỡ khoáng, phenol, As, Pb, Hg, Cd, Cu, Zn, Ni, Mn, Fe,
+      TSS, BOD5). Ảnh `Photo\image_01 … 12.jpg`.
+
+  Quyết định của người dùng (18/11/2026): người chỉ định "Lương Hiếu Trúc"; quy chuẩn chưa có -> Căn cứ "-", tô vàng.
+
+  Suy luận của AI (đã được người dùng xem 18/11/2026):
+    1. (bỏ — người dùng xác nhận tên Lương Hiếu Trúc)
+    2. Không có quy chuẩn / mức -> Căn cứ "-", không đánh giá. Clo dư 0,09 -> "< 0,1" (AGENTS 8C).
+    3. pH, nhiệt độ, TDS = trung bình 3 lần (số từng lần ghi ở BCKQ). Ảnh vị trí hố ga: `image_10.jpg` (image_10 – 12 cùng cảnh).
+
+  Chạy:  python lam.py 138944 [--pdf]
+cau_hinh:
+  code6: '138944'
+  loai: nuoc thai
+  kind: nt
+  client_vn: Công ty TNHH Bosch Việt Nam
+  address_vn: Khu công nghiệp Long Thành, xã An Phước, Thành phố Đồng Nai
+  reg_date: 30/10/2026
+  dates: [11/11/2026]
+  time_bckq: Ngày 11/11/2026 từ 09:20 đến 10:00
+  site_vn: Công ty TNHH Bosch Việt Nam - Khu công nghiệp Long Thành, xã An Phước, Thành phố Đồng Nai
+  scope_vn: Lấy mẫu và giám định chất lượng nước thải
+  procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.06
+  equip: [hanna_hi98190, hach_dr300, hanna_hi98192]
+  executor: Quân
+  witness_vn: anh Lương Hiếu Trúc – FCM
+  req_date: ………
+  hl_can_cu: true
+  field_devices:
+    pH: Hanna HI 98190
+    Nhiệt độ: Hanna HI 98190
+    TDS: Hanna HI 98192
+    Clo dư: Hach DR300
+  bckq_notes: ['- Số đo hiện trường ghi là trung bình 3 lần đo trên BBLM: pH 7,622/7,610/7,617; nhiệt độ 30,5/30,4/30,5 °C;
+      TDS 426/430/429 mg/L; clo dư 0,09/0,09/0,09 mg/L (dưới 0,1 mg/L -> "< 0,1").']
+  samples:
+  - kind: nt
+    ky_hieu: NT1
+    kqtn_key: NT1
+    time: 09:44
+    vi_tri: Nước thải sau hệ thống xử lý nước thải tại hố ga đấu nối khu công nghiệp
+    field:
+      pH: 7,62
+      Nhiệt độ: 30,5
+      TDS: '428'
+      Clo dư: < 0,1
+    field_tbkq: [pH, Nhiệt độ, TDS, Clo dư]
+    equip: [hanna_hi98190, hach_dr300, hanna_hi98192]
+    params:
+    - [pH, '-', Đo tại hiện trường]
+    - [Nhiệt độ, °C, Đo tại hiện trường]
+    - [TDS, mg/L, Đo tại hiện trường]
+    - [Clo dư, mg/L, Đo tại hiện trường]
+    - [Crôm III (Cr³⁺), mg/L, ………]
+    - [Tổng hoạt độ phóng xạ α, Bq/L, ………]
+    - [Tổng hoạt độ phóng xạ β, Bq/L, ………]
+    - [Độ màu, Pt-Co, ………]
+    - [Crôm VI (Cr⁶⁺), mg/L, ………]
+    - [Florua (F⁻), mg/L, ………]
+    - [Clorua (Cl⁻), mg/L, ………]
+    - [Hóa chất BVTV phospho hữu cơ, mg/L, ………]
+    - [Polyclo biphenyl (PCB), mg/L, ………]
+    - [COD, mg/L, ………]
+    - [Tổng nitơ, mg/L, ………]
+    - [Tổng phốt pho, mg/L, ………]
+    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
+    - [Sulfua (S²⁻), mg/L, ………]
+    - [Xyanua (CN⁻), mg/L, ………]
+    - [Tổng Coliform, MPN/ 100 mL, ………]
+    - [Dầu mỡ động thực vật, mg/L, ………]
+    - [Tổng dầu mỡ khoáng, mg/L, ………]
+    - [Tổng phenol, mg/L, ………]
+    - [Asen (As), mg/L, ………]
+    - [Chì (Pb), mg/L, ………]
+    - [Thủy ngân (Hg), mg/L, ………]
+    - [Cadimi (Cd), mg/L, ………]
+    - [Đồng (Cu), mg/L, ………]
+    - [Kẽm (Zn), mg/L, ………]
+    - [Niken (Ni), mg/L, ………]
+    - [Mangan (Mn), mg/L, ………]
+    - [Sắt (Fe), mg/L, ………]
+    - [Tổng chất rắn lơ lửng (TSS), mg/L, ………]
+    - [BOD₅, mg/L, ………]
+    chi_tieu: pH, nhiệt độ, TDS, clo dư (đo tại hiện trường) và 30 thông số theo yêu cầu khách hàng
+    photo: !in 'Photo/image_10.jpg'

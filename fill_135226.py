@@ -165,7 +165,8 @@ if __name__ == "__main__":
     date = max(k["ngay"] for k in kq.values())
     docs = [fill(n, kq[n], date) for n in range(1, 12) if not only or n in only]
     if a.pdf:
-        from build_135226 import CONFIG
+        from Core.Engines.hoso_yaml import config
+        CONFIG = config("135226")
         from nuoc_common import make_dossier
         from Core.Exporters.pdf_exporter import PDFExporter
         PDFExporter(make_dossier(dict(CONFIG, cert_date=date), None, None, False)).export_files(docs)

@@ -5,7 +5,8 @@ BCKQ gộp 1 file (AGENTS mục 8C "Nước thải / …", "Nước uống / NSH
 `build_nuoc_mau.py` (hồ sơ ảo người dùng đã xem 16/11/2026); số liệu phòng thí nghiệm đọc thẳng từ phiếu KQTN PDF
 (`Core/Tools/kqtn_reader.py`) — tên chỉ tiêu, phương pháp, kết quả, giới hạn phát hiện ghi theo phiếu KQTN.
 
-Script hồ sơ (`build_<6 số>.py`) chỉ khai báo CONFIG rồi gọi ``run(CONFIG)``. Xem `build_135228.py` làm mẫu.
+Hồ sơ mới (từ 02/12/2026): CONFIG ghi trong `HoSo/<6 số>.yaml` (khóa ``cau_hinh``, ``bo_dung: nuoc``), chạy
+``python lam.py <6 số>`` — không viết `build_<6 số>.py` (AGENTS mục 10). Mẫu: `HoSo/135228.yaml`.
 
 Quy tắc áp:
   - KQTN ``KPH`` -> ``< <giới hạn phát hiện>``; ``< x (LOQ)`` -> ``< x`` + ghi chú "Giới hạn định lượng của phương pháp
@@ -685,8 +686,10 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
                     _keep(q._p, lines=True)
     else:
         _keep_rows(nt, nt.findall(qn("w:tr"))[:-1])
-    if sample.get("after_results"):                 # phần thêm sau bảng kết quả (vd đo ồn 138167)
+    if sample.get("after_results"):                 # phần thêm sau bảng kết quả (vd đo ồn 138167) — hàm (build cũ)
         sample["after_results"](b, doc, note_proto, is_en)
+    if sample.get("noise_table"):                   # cùng phần đó khai bằng dữ liệu (HoSo/*.yaml, 02/12/2026)
+        noise_table(b, note_proto, sample["noise_table"])
     style_note_tables(doc)
     _highlight_ph(doc)
     highlight_text(doc, L(list(cfg.get("highlight", [])) + list(sample.get("highlight", [])),
@@ -702,6 +705,32 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
         os.remove(src)
     print(f"[nuoc_common] TBKQ {L('VN', 'EN')} /{n} {sample['ky_hieu']} -> {os.path.relpath(dst, WORKSPACE)}")
     return dst
+
+
+def noise_table(b, note_proto, spec):
+    """Bảng đo tiếng ồn ngoài trời đặt sau bảng kết quả nước (khóa mẫu ``noise_table`` — vd 138167):
+    ``{"head": "- Kết quả đo tiếng ồn ngoài trời:", "vi_tri": "Ngoài trời", "rows": [[giờ, LAeq], …],
+    "notes": [["●", câu], …], "hl_vi_tri": true, "hl_notes": [1]}`` (hl_notes: số thứ tự dòng Ghi chú tô vàng)."""
+    rows = spec["rows"]
+    M.sub_head(b, spec.get("head", "- Kết quả đo tiếng ồn ngoài trời:"))
+    t = b.table(1 + len(rows), 4, spec.get("widths", [10, 34, 30, 26]))
+    for j, h in enumerate(spec.get("headers", ["STT", "Vị trí đo", "Thời gian đo", "Mức âm tương đương LAeq, dBA"])):
+        cell_text(t.rows[0].cells[j], h)
+    for i, (tm, v) in enumerate(rows, start=1):
+        cell_text(t.cell(i, 0), str(i))
+        cell_text(t.cell(i, 2), tm)
+        cell_text(t.cell(i, 3), v)
+    t.cell(1, 1).merge(t.cell(len(rows), 1))
+    cell_text(t.cell(1, 1), spec.get("vi_tri", "Ngoài trời"))
+    if spec.get("hl_vi_tri"):
+        for r_el in t.cell(1, 1)._tc.iter(qn("w:r")):
+            _set_hl(r_el)
+    _keep_rows(t._tbl, t._tbl.findall(qn("w:tr"))[:-1])
+    nt_el = note_table(b, note_proto, [tuple(x) for x in spec.get("notes", [])])
+    trs = nt_el.findall(qn("w:tr"))
+    for k in spec.get("hl_notes", []):
+        for r_el in trs[k].iter(qn("w:r")):
+            _set_hl(r_el)
 
 
 def photo_grid(b, doc, photos, width_cm=7.5):

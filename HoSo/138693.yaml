@@ -1,0 +1,75 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D138693 — Công ty Cổ phần Việt Úc - Bạc Liêu (MST 1900345344) — nước thải sau xử lý, 1 chứng thư (mã trần), tiếng
+  Việt. BẢN KHUNG: CHƯA CÓ KQTN. Khuôn chung + nguồn chung: xem docstring `build_138689.py`.
+
+  Nguồn riêng:
+    - BBLM 18/11/2026, 08:30 – 09:10; "theo QCVN 40:2011/BTNMT, (Cột B, Kq = 0,9; Kf = 1)"; tên đơn vị in "CÔNG TY VIỆT
+      ÚC – BẠC LIÊU", viết tay thêm "CỔ PHẦN"; địa điểm viết tay "Khu xử lý nước thải của Công ty cổ phần Việt Úc – Bạc
+      Liêu", Khóm Nhà Mát, phường Hiệp Thành, tỉnh Cà Mau; vị trí "Nước thải sau xử lý", 138693 - BL, 8h45: pH 8,57 /
+      31,2 °C, clo dư 0,20 mg/L; ghi chú "Nước chảy mạnh, nước hơi đục, ít cặn; trời nắng, gió nhẹ".
+    - YCTN `0. Phiếu YCTN-Q326D138693.N2.1.pdf` (MTTN26020937: .01 BL 7 thông số; .02 "138691 - 138693 QC" amoni).
+
+  Chạy:  python lam.py 138693 [--pdf]
+cau_hinh:
+  code6: '138693'
+  loai: nuoc thai
+  kind: nt
+  client_vn: Công ty Cổ phần Việt Úc - Bạc Liêu
+  address_vn: Khóm Nhà Mát, phường Hiệp Thành, tỉnh Cà Mau
+  reg_date: 30/10/2026
+  dates: [18/11/2026]
+  time_bckq: Ngày 18/11/2026 từ 08:30 đến 09:10
+  site_vn: Khu xử lý nước thải của Công ty Cổ phần Việt Úc - Bạc Liêu, Khóm Nhà Mát, phường Hiệp Thành, tỉnh Cà Mau
+  scope_vn: Lấy mẫu và giám định chất lượng nước thải
+  procedure: QUATEST 3 3030:2025, N2.TC.N.06
+  equip: [mettler_s2, hach_dr900]
+  executor: Huy
+  witness_vn: anh Trần Thanh Liêm – chuyên viên kỹ thuật
+  req_date: 30/11/2026
+  field_devices:
+    pH: Mettler Toledo Seven2Go S2
+    Nhiệt độ: Mettler Toledo Seven2Go S2
+    Clo dư: Hach DR900
+  chi_dinh: true
+  bckq_notes: ['- Nhiệt độ nước thải đo tại hiện trường: 31,2 °C.', '- Hiện trạng (BBLM): nước chảy mạnh, nước hơi đục, ít
+      cặn; trời nắng, gió nhẹ.']
+  highlight: []
+  samples:
+  - ky_hieu: 138693 - BL
+    kqtn_key: BL
+    time: 08:45
+    vi_tri: Nước thải sau xử lý
+    params:
+    - [pH, '-', Đo tại hiện trường]
+    - [Clo dư, mg/L, Đo tại hiện trường]
+    - [Chất rắn lơ lửng (TSS), mg/L, ………]
+    - [Nhu cầu oxy sinh hoá (BOD₅) quy về O₂, mg/L, ………]
+    - [Nhu cầu oxy hóa học (COD) quy về O₂, mg/L, ………]
+    - [Amoni (tính theo Nitơ), mg/L, ………]
+    - [Tổng nitơ, mg/L, ………]
+    - [Tổng phốt pho, mg/L, ………]
+    - [Tổng coliforms, MPN/ 100 mL, ………]
+    standard_vn: QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp
+    limits:
+      pH: 5,5 – 9
+      Clo dư: 1,8
+      Tổng coliforms: 5 000
+      Amoni (tính theo Nitơ): '9'
+      Tổng nitơ: '36'
+      Chất rắn lơ lửng (TSS): '90'
+      Nhu cầu oxy hóa học (COD) quy về O₂: '135'
+      Nhu cầu oxy sinh hoá (BOD₅) quy về O₂: '45'
+      Tổng phốt pho: 5,4
+    limit_head: Giá trị tối đa ^(1)
+    limit_note: Giá trị tối đa tham chiếu được tính toán theo giá trị C - cột B, hệ số Kq = 0,9 và Kf = 1 tại QCVN 40:2011/BTNMT.
+    col_widths: [7, 27, 12, 24, 14, 16]
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên với giá trị tối đa cho phép tương ứng tại QCVN
+      40:2011/BTNMT, cột B (Kq = 0,9; Kf = 1):'
+    chi_tieu: pH, clo dư, TSS, BOD₅, COD, amoni, tổng nitơ, tổng phốt pho, tổng coliforms
+    field:
+      pH: 8,57
+      Clo dư: 0,20
+    photo: !in 'Q326D138693 - Photo/0. Photo/Vị trí lấy mẫu.jpg'
+    hl_limits: true
+    highlight: []

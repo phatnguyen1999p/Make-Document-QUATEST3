@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """
 Bộ dựng chung cho hồ sơ khí nén CHỈ LẤY MẪU TỔNG DẦU (1 vị trí, 1 chứng thư) — dùng cho 139348, 139353, 139363
-(cùng nhà máy Phenikaa Hòa Lạc, 12/11/2026). Script hồ sơ (`build_<6 số>.py`) khai `Case` rồi gọi `run(case)`.
+(cùng nhà máy Phenikaa Hòa Lạc, 12/11/2026). Hồ sơ mới (từ 02/12/2026): các trường `Case` ghi trong
+`HoSo/<6 số>.yaml` (`bo_dung: khinen_tong_dau`, `client` là mapping ClientInfo), chạy `python lam.py <6 số>` — không
+viết `build_<6 số>.py` (AGENTS mục 10). Mẫu: `HoSo/139353.yaml`.
 
 - Phiếu tính toán: template TinhToanKhiNen (khinen_calc) giữ công thức; khối bụi (Lasair, AeroTrak), vi sinh, điểm
   sương không đo -> gạch chéo (strike_box, AGENTS 8B); N* lấy nhiệt độ khí ghi trên phiếu ghi chép (đọc từ DP510).
