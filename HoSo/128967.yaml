@@ -1,0 +1,223 @@
+bo_dung: khinen
+mo_ta: |
+  Hồ sơ Q326D128967 - Chi nhánh Công ty Cổ phần Công nghiệp – Dịch vụ - Thương mại Ngọc Nghĩa – Nhà máy nhựa số 2
+  (06/11/2026) — khí nén, 2 chứng thư (như năm 2025, hồ sơ 00914/N2.25/DG):
+    /1 KN1 (hệ khí nén thấp áp), /2 KN2 (hệ khí nén cao áp, khu vực máy Sidel) — mỗi vị trí: nồng độ hạt (AeroTrak 9350
+    + HPD III), điểm sương (DP510 + CS16), tổng dầu (lấy mẫu), vi sinh khí nén (Pinocchio Super II).
+
+  Nguồn (Input/128967 — chép từ thư mục hồ sơ trên Z 16/11/2026, chỉ đọc):
+    0.  BBLM  .pdf — BM3030.02 2 trang: PYC Q326D128967 ngày 12/10/2026; ngày 06/11/2026 từ 8h45 đến 14h15; nội dung
+        "Lấy mẫu/ phân tích chất lượng khí nén"; địa điểm "tại địa chỉ nêu tại mục 3"; thiết bị Aerotrak 9350 + HPD III,
+        giấy lọc Q3400 Sartorius + ORBO 32 + PS Cassettes 47 mm, DP 510 + CS16, Pinocchio Super II; quy trình N2.TC.KN.01;
+        nhà máy hoạt động sản xuất; KN1 "Ống dẫn khí nén sau khi qua lọc tại KV máy nén (hệ khí nén thấp áp)" (viết tay),
+        KN2 "Ống dẫn khí nén khu vực máy Sidel (khí nén hệ cao áp)" (viết tay); mỗi vị trí đo nồng độ hạt, điểm sương,
+        lấy mẫu tổng dầu, vi sinh. Tr. 2 viết tay: KN1 cấp từ 02 máy nén Atlas Copco có dùng dầu bôi trơn; KN2 từ 03 máy
+        nén AF Kushan / AF Francois / Gardner Denver có dùng dầu bôi trơn. Người thực hiện Phạm Quốc Nghĩa.
+    THUC HIEN -/D128967 - DO BUI/128967 .pdf — phiếu in AeroTrak 9350-02 S/N 93502239001, Count Mode Δ, # / m³:
+        zero 1254, 1256, 1257; đo 1255 (09:39, 20 phút, 1000 L) = KN1, 1258 (10:45) = KN2 (theo giờ đo điểm sương).
+    THUC HIEN -/D261106 - DIEM SUONG — màn hình DP510: KN1 BM00004 - DO 1, BM00013 - DO 2; KN2 BM00017 - DO 1,
+        BM00022 - DO 2. Số đọc lấy theo phiếu người dùng (sheet DiemSuong).
+    1.  TinhToanKhiNen - KN1/KN2 .xlsx — phiếu người dùng: điểm sương KN1 2,30/1,93 °C, khí 35,6/37,4 °C, 7,4/7,4 bar,
+        09h22/09h48, quy đổi 7 bar 1,42; KN2 −7,61/−6,89 °C, 31,1/30,9 °C, 5,37/5,35 bar, 10h26/10h52, quy đổi −4,71;
+        AeroTrak KN1/KN2 như phiếu in Δ; khối Lasair, dầu "< 10"/"< 5" là số còn lại của form (không có KQTN dầu).
+    THUC HIEN -/KQTN - VI SINH — VSTN26028699.01 (KN1), .02 (KN2), .03 (KN3 BLANK), ngày 13/11/2026, nhận mẫu
+        06/11/2026: tổng số nấm men, nấm mốc < 1 CFU/đĩa; tổng số VSV hiếu khí < 1 CFU/đĩa.
+    THUC HIEN -/914 - TBKQ - V - KN1/KN2 .docx — TBKQ 2025 cùng khách: tên vị trí, cách trình bày (không lấy số liệu).
+    0.  KN1 / KN2 .jpg — ảnh vị trí (người dùng đặt sẵn ở gốc thư mục hồ sơ).
+
+  Quyết định của người dùng (16/11/2026): giấy lọc dầu "Giữ Pall" -> eq("oil_kit") (BBLM ghi Q3400 Sartorius).
+
+  Suy luận của AI (cần người dùng xác nhận):
+    - 2 chứng thư /1 KN1, /2 KN2, VN + EN như 2025 (không có PYC trong thư mục).
+    - Tên vị trí theo BBLM 2026 viết lại theo cách ghi 2025 ("khí nén từ hệ thống khí nén thấp/cao áp"); KN1 chữ viết tay
+      "KV máy nén" đọc là "khu vực máy nén" (2025 ghi "sau khi qua lọc Atlas Copco QD300+").
+    - Tổng dầu: chưa có KQTN (MTTN / HDTN) -> kết quả, phân loại, ngày ban hành để ……… tô vàng.
+    - Vi sinh: KQTN gộp "Tổng số nấm men, nấm mốc" -> TBKQ 2 dòng (tổng số VSV hiếu khí; tổng số nấm men, nấm mốc),
+      2025 ghi 3 dòng.
+    - Tên tiếng Anh khách hàng: AI dịch (chưa có MST / GCN).
+    - Ảnh: 1 ảnh/vị trí (0. KN1.jpg, 0. KN2.jpg).
+    (giấy lọc dầu: xem Quyết định)
+    - Ngày yêu cầu cấp KQTN = ngày lấy mẫu + 8 = 14/11/2026 (không có PYC).
+
+  Chạy:  python lam.py 128967          (DOCX + XLSX + Edoc)
+         python lam.py 128967 --pdf    (thêm PDF qua Word/Excel COM + UpChungThu, chỉ Windows)
+  Không đồng bộ ổ mạng Z: trong code — chép lên Z theo AGENTS mục 0.
+cau_hinh:
+  code: Q326D128967
+  reg_date: 12/10/2026
+  sample_date: 06/11/2026
+  start: 08:45
+  end: '14:15'
+  ngay_yc_kqtn: 14/11/2026
+  client:
+    name_vn: Chi nhánh Công ty Cổ phần Công nghiệp – Dịch vụ - Thương mại Ngọc Nghĩa – Nhà máy nhựa số 2
+    name_en: Branch of Ngoc Nghia Industry – Service – Trading Joint Stock Company – Plastic Factory No. 2
+    address_vn: Lô B1-8, B1-9 Khu công nghiệp Tây Bắc Củ Chi, xã Tân An Hội, Thành phố Hồ Chí Minh
+    address_en: Lot B1-8, B1-9 Tay Bac Cu Chi Industrial Park, Tan An Hoi commune, Ho Chi Minh City
+  location_vn: Chi nhánh Công ty Cổ phần Công nghiệp – Dịch vụ - Thương mại Ngọc Nghĩa – Nhà máy nhựa số 2 - Lô B1-8, B1-9
+    Khu công nghiệp Tây Bắc Củ Chi, xã Tân An Hội, Thành phố Hồ Chí Minh
+  location_en: Branch of Ngoc Nghia Industry – Service – Trading Joint Stock Company – Plastic Factory No. 2 - Lot B1-8, B1-9
+    Tay Bac Cu Chi Industrial Park, Tan An Hoi commune, Ho Chi Minh City
+  executor: Nghĩa
+  edoc: !in '0.  BBLM  .pdf'
+  anh_toi_uu: !in 'THUC HIEN -/D128967 - PHOTO/_optimized'
+  diem_suong_toi_uu: !in 'THUC HIEN -/D261106 - DIEM SUONG/_optimized'
+  vi_sinh:
+    lo: 218
+    lit: 500
+    blank: VSTN26028699.03
+    ngay: 13/11/2026
+    chi_tieu:
+    - [Tổng số vi sinh vật hiếu khí, Total aerobic microorganisms, < 1 CFU/đĩa, Không có chỉ thị, No indication]
+    - ['Tổng số nấm men, nấm mốc', Total yeasts and molds, < 1 CFU/đĩa, Không có chỉ thị, No indication]
+    blank_bckq: '- KQTN của mẫu Blank (phiếu {blank}, mẫu KN3 (BLANK)): tổng số vi sinh vật hiếu khí, tổng số nấm men, nấm
+      mốc < 1 CFU/đĩa → môi trường lấy mẫu đảm bảo kết quả.'
+  tbkq:
+    hat_03: true
+    ghi_chu_3_thanh_2: true
+    bia_gon: true
+  chung_thu:
+  - sym: KN1
+    name_vn: Ống dẫn khí nén sau khi qua lọc tại khu vực máy nén (khí nén từ hệ thống khí nén thấp áp)
+    name_en: Compressed air pipeline after the filter at the compressor area (compressed air from the low-pressure compressed
+      air system)
+    anh: !in '0.  KN1  .jpg'
+    thiet_bi: [aerotrak_9350_hpd3, cs_dp510, oil_kit, sas_pinocchio]
+    phieu:
+      dewpoint:
+        dewp_start: 2.3
+        dewp_end: 1.93
+        temp_start: 35.6
+        temp_end: 37.4
+        pres_start: 7.4
+        pres_end: 7.4
+        time_start: Lúc 09h22
+        time_end: Lúc 09h48
+      dust:
+        device: AeroTrak 9350
+        raw_channels: [1086112, 64406, 11010, 9257, 179, 7]
+        mode: diff
+        dilution_factor: 1.0
+      oil:
+        flow_aerosol: 35
+        flow_vapor: 1
+        time_aerosol: 240
+        time_vapor: 240
+    anh_diem_suong:
+    - !in 'THUC HIEN -/D261106 - DIEM SUONG/KN1 -/BM00004 - DO 1  .bmp'
+    - !in 'THUC HIEN -/D261106 - DIEM SUONG/KN1 -/BM00013 - DO 2.bmp'
+    excel:
+      thoi_diem: truoc
+      o:
+        C4: '- Kích thước 0,3 - 0,5 µm'
+        D4: =C68
+        D5: =D68
+        D6: =E68
+        D7: =F68
+        C46: ………
+        D46: ………
+        I43: ………
+        J43: ………
+        I44: ………
+        J44: ………
+        H9: ………
+        C77: 218
+        C78: 500
+        C81: < 1
+        D81: < 1
+        E81: < 1
+        I77: VSTN26028699.01
+      gach_cheo: ['C54:J59']
+      cho_dau: true
+      h2_xuong_dong: true
+      anh_vi_tri_200: true
+    kiem:
+      bui: [1147275, 68033, 21597, 7]
+      t2: 1.42
+    he_thong_vn: [02 máy nén khí Atlas Copco (có dùng dầu bôi trơn), Hệ thống khí nén thấp áp, Lọc, Ống dẫn khí nén (KN1)]
+    he_thong_en: [02 Atlas Copco air compressors (oil-lubricated), Low-pressure compressed air system, Filter, Compressed
+        air pipeline (KN1)]
+    dau_cho: true
+    hl_nuoc_nguyen: true
+    kqtn_vi_tri: |-
+      - Dầu hơi: xem tại phiếu MTTN………
+      - Dầu hạt: xem tại phiếu HDTN………
+    kqtn:
+    - so: VSTN26028699 (.01 KN1, .02 KN2, .03 blank)
+      ngay: 13/11/2026
+      ngay_nhan_mau: 06/11/2026
+    - cho: MTTN
+    - cho: HDTN
+    vi_sinh: VSTN26028699.01
+  - sym: KN2
+    name_vn: Ống dẫn khí nén tại khu vực máy Sidel (khí nén từ hệ thống khí nén cao áp)
+    name_en: Compressed air pipeline at Sidel machine area (compressed air from the high-pressure compressed air system)
+    anh: !in '0.  KN2 .jpg'
+    thiet_bi: [aerotrak_9350_hpd3, cs_dp510, oil_kit, sas_pinocchio]
+    phieu:
+      dewpoint:
+        dewp_start: -7.61
+        dewp_end: -6.89
+        temp_start: 31.1
+        temp_end: 30.9
+        pres_start: 5.37
+        pres_end: 5.35
+        time_start: Lúc 10h26
+        time_end: Lúc 10h52
+      dust:
+        device: AeroTrak 9350
+        raw_channels: [119695, 74646, 23235, 15611, 197, 4]
+        mode: diff
+        dilution_factor: 1.0
+      oil:
+        flow_aerosol: 35
+        flow_vapor: 1
+        time_aerosol: 240
+        time_vapor: 240
+    anh_diem_suong:
+    - !in 'THUC HIEN -/D261106 - DIEM SUONG/KN2 -/BM00017 - DO 1  .bmp'
+    - !in 'THUC HIEN -/D261106 - DIEM SUONG/KN2 -/BM00022 - DO 2 .bmp'
+    excel:
+      thoi_diem: truoc
+      o:
+        C4: '- Kích thước 0,3 - 0,5 µm'
+        D4: =C68
+        D5: =D68
+        D6: =E68
+        D7: =F68
+        C46: ………
+        D46: ………
+        I43: ………
+        J43: ………
+        I44: ………
+        J44: ………
+        H9: ………
+        C77: 218
+        C78: 500
+        C81: < 1
+        D81: < 1
+        E81: < 1
+        I77: VSTN26028699.02
+      gach_cheo: ['C54:J59']
+      cho_dau: true
+      h2_xuong_dong: true
+      anh_vi_tri_200: true
+    kiem:
+      bui: [124189, 77448, 40509, 4]
+      t2: -4.71
+    he_thong_vn: [03 máy nén khí AF Kushan / AF Francois / Gardner Denver (có dùng dầu bôi trơn), Hệ thống khí nén cao áp,
+      Ống dẫn khí nén khu vực máy Sidel (KN2)]
+    he_thong_en: [03 air compressors AF Kushan / AF Francois / Gardner Denver (oil-lubricated), High-pressure compressed air
+        system, Compressed air pipeline at Sidel machine area (KN2)]
+    dau_cho: true
+    hl_nuoc_nguyen: true
+    kqtn_vi_tri: |-
+      - Dầu hơi: xem tại phiếu MTTN………
+      - Dầu hạt: xem tại phiếu HDTN………
+    kqtn:
+    - so: VSTN26028699 (.01 KN1, .02 KN2, .03 blank)
+      ngay: 13/11/2026
+      ngay_nhan_mau: 06/11/2026
+    - cho: MTTN
+    - cho: HDTN
+    vi_sinh: VSTN26028699.02

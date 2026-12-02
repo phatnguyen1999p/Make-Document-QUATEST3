@@ -1,0 +1,123 @@
+bo_dung: khinen
+mo_ta: |
+  Hồ sơ Q326D136248 - Công ty TNHH Đông Phương Vũng Tàu (09/11/2026) — khí nén, 1 vị trí, CHỈ tổng dầu (lấy mẫu).
+
+  Nguồn (Input/136248 — chép từ thư mục hồ sơ trên Z 16/11/2026, chỉ đọc):
+    0.  BBLM  .pdf (= E DOC/Q326D136248 - BBGĐHT .pdf) — BM3030.02 2 trang: PYC Q326D136248 ngày 26/10/2026; "CÔNG TY TNHH
+        ĐÔNG PHƯƠNG VŨNG TÀU"; "Đường số 11, KCN Đông Xuyên, Phường Rạch Dừa, Thành phố Hồ Chí Minh"; "Lấy mẫu/ phân tích
+        chất lượng khí nén"; địa điểm "tại địa chỉ nêu tại mục 3"; ngày 09/11/2026 từ 08h45 đến 13h00; thiết bị giấy lọc
+        Q3400 Sartorius + ORBO 32 + PS Cassettes 47 mm, DP 510 + CS16; quy trình N2.TC.KN.01; nhà máy hoạt động sản xuất;
+        báo giá QONV26015248; vị trí (viết tay) "Ống dẫn khí nén sau lọc tại khu vực máy nén khí", lấy mẫu tổng dầu,
+        01 mẫu, ký hiệu "KN". Tr. 2 viết tay: hệ khí nén gồm 07 máy nén khí SULLAIR có dùng dầu bôi trơn; "Theo quy định
+        Công ty, không được dùng điện thoại trong nhà máy và không thể hiện sơ đồ hệ khí nén tại TBKQ". Người thực hiện
+        Phạm Quốc Nghĩa.
+    THUC HIEN/D261109 - nhiet do/BM00000–02.bmp — màn hình DP510 09:44–09:47: nhiệt độ khí 34,70 / 34,72 / 35,13 °C,
+        áp suất 6,068 / 6,047 / 6,036 bar (dùng cho N*).
+    THUC HIEN/D136248 - PHOTO — 5 ảnh IMG_73xx + "KN - vi tri .jpg" (người dùng chọn, cũng đặt ở gốc thư mục).
+    3. TBKQ.docx — bản nháp người dùng chép từ hồ sơ khác (Medcen 120473): chỉ tham khảo cách trình bày (chỉ tổng dầu,
+        ghi chú thêm "Phương pháp thực hiện theo ISO 8573 - 2 và ISO 8573 - 5"); không lấy thông tin khách.
+    Không có KQTN tổng dầu, không có scan phiếu ghi chép (BM3030.01 trong THUC HIEN là form trống).
+
+  Quyết định của người dùng (16/11/2026):
+    1. Ký hiệu vị trí "để KN" (theo BBLM, không đổi thành KN1).
+    2. Tên vị trí "Ống dẫn khí nén sau lọc tại khu vực máy nén khí" — "Đúng rồi".
+    3. Ảnh vị trí trong TBKQ: "giữ, có gì thay đổi sau".
+    4. Nhiệt độ khí cho N*: "làm tròn 35 độ".
+    5. Lưu lượng / thời gian lấy mẫu dầu theo form: "okay, khi nào thay đổi sẽ báo".
+    6. Tên EN khách hàng AI dịch: "okay".
+    7. Ghi chú "Phương pháp thực hiện theo ISO 8573-2 và ISO 8573-5" (bản nháp người dùng): "highlight vàng giúp tôi" ->
+       thêm vào bảng Ghi chú tổng dầu TBKQ VN/EN, tô vàng (chờ người dùng chốt giữ hay bỏ).
+
+  Suy luận của AI (cần người dùng xác nhận):
+    - Ký hiệu "KN1" (AGENTS mục 6: vị trí đầu ghi KN1), BBLM ghi "KN".
+    - Nhiệt độ khí cho N* = trung bình 3 màn hình DP510 (34,85 °C); áp suất lấy mẫu 1 bar như form.
+    - TBKQ có 1 ảnh vị trí (KN - vi tri.jpg); không có sơ đồ hệ thống (BBLM). BCKQ ghi mô tả hệ thống theo BBLM tr. 2.
+    - Lưu lượng / thời gian lấy mẫu dầu như form (35 L/phút × 240 phút hạt, 1 L/phút × 240 phút hơi) — chưa có phiếu ghi chép.
+    - Thiết bị: giấy lọc dầu (tên chuẩn Pall như 128967) + DP510 (đo nhiệt độ, áp suất).
+    - Tên tiếng Anh khách hàng AI dịch (chưa có MST / GCN).
+    - Ngày yêu cầu cấp KQTN = ngày lấy mẫu + 8 = 17/11/2026 (không có PYC).
+
+  Chạy:  python lam.py 136248          (DOCX + XLSX + Edoc)
+         python lam.py 136248 --pdf    (thêm PDF qua Word/Excel COM + UpChungThu, chỉ Windows)
+  Không đồng bộ ổ mạng Z: trong code — chép lên Z theo AGENTS mục 0.
+cau_hinh:
+  code: Q326D136248
+  reg_date: 26/10/2026
+  sample_date: 09/11/2026
+  start: 08:45
+  end: '13:00'
+  ngay_yc_kqtn: 17/11/2026
+  client:
+    name_vn: Công ty TNHH Đông Phương Vũng Tàu
+    name_en: Dong Phuong Vung Tau Company Limited
+    address_vn: Đường số 11, Khu công nghiệp Đông Xuyên, phường Rạch Dừa, Thành phố Hồ Chí Minh
+    address_en: Street No. 11, Dong Xuyen Industrial Park, Rach Dua ward, Ho Chi Minh City
+  location_vn: Nhà máy của Công ty TNHH Đông Phương Vũng Tàu - Đường số 11, Khu công nghiệp Đông Xuyên, phường Rạch Dừa, Thành
+    phố Hồ Chí Minh
+  location_en: Factory of Dong Phuong Vung Tau Company Limited - Street No. 11, Dong Xuyen Industrial Park, Rach Dua ward,
+    Ho Chi Minh City
+  executor: Nghĩa
+  edoc: !in '0.  BBLM  .pdf'
+  anh_toi_uu: !in 'THUC HIEN/D136248 - PHOTO/_optimized'
+  he_thong_tbkq: false
+  bckq_khong_so_do: (Theo quy định của Công ty TNHH Đông Phương Vũng Tàu, không thể hiện sơ đồ hệ thống khí nén trong Chứng
+    thư giám định)
+  tbkq:
+    ghi_chu_phuong_phap: true
+  chung_thu:
+  - sym: KN
+    name_vn: Ống dẫn khí nén sau lọc tại khu vực máy nén khí
+    name_en: Compressed air pipeline after the filter at the air compressor area
+    anh: !in '0.  KN - vi tri .jpg'
+    thiet_bi: [oil_kit, cs_dp510]
+    phieu:
+      dewpoint:
+        temp_start: 35
+        temp_end: 35
+        pres_start: 6.05
+        pres_end: 6.05
+      oil:
+        flow_aerosol: 35
+        flow_vapor: 1
+        time_aerosol: 240
+        time_vapor: 240
+    excel:
+      bo_anh_duoi: 84
+      o:
+        C36: 35
+        B36: 'Nhiệt độ khí lấy mẫu T (oC):'
+        D11: '-'
+        D12: '-'
+        D13: '-'
+        D14: '-'
+        D15: '-'
+        F3: '-'
+        F10: '-'
+        C52: '-'
+        C85: '-'
+        C46: ………
+        D46: ………
+        I43: ………
+        J43: ………
+        I44: ………
+        J44: ………
+        H9: ………
+      gach_cheo: ['C54:J59', 'C61:J68', 'C77:J83', 'C87:J89', 'B91:J111']
+      gach_ngang:
+      - cot: DFH
+        tu: 4
+        den: 8
+      cho_dau: true
+      h2_xuong_dong: true
+      anh_vi_tri_200: true
+    dau_cho: true
+    bo_chi_tieu:
+      particles: thay
+      dewpoint: thay
+    he_thong_vn: [07 máy nén khí SULLAIR (có dùng dầu bôi trơn), Ống dẫn khí nén sau lọc (KN)]
+    kqtn_vi_tri: |-
+      - Dầu hơi: xem tại phiếu MTTN………
+      - Dầu hạt: xem tại phiếu HDTN………
+    kqtn:
+    - cho: MTTN
+    - cho: HDTN

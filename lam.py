@@ -7,6 +7,8 @@ thay cho việc viết ``build_<6 số>.py`` riêng (người dùng yêu cầu 0
     python lam.py 137038 --pdf           # thêm PDF + UpChungThu (Windows)
     python lam.py 139329 nuoc --pdf      # hồ sơ có nhiều file (HoSo/139329 - nuoc.yaml)
     python lam.py 141523 --only 1,3      # chỉ dựng chứng thư /1, /3 (bộ dựng nước)
+    python lam.py 132488 --bckq-rieng    # hồ sơ nhiều tủ: BCKQ từng tủ (bộ dựng tủ)
+    python lam.py 139329 tu --khac-phuc  # thêm chứng thư thay thế /n/R (bộ dựng tủ, khóa khac_phuc)
     python lam.py --ds                   # liệt kê các file HoSo và bộ dựng
 
 Không đồng bộ Z (chép lên Z theo AGENTS mục 0: ``python Core/Tools/ai_files.py chep <6 số> --ghi``).
@@ -44,6 +46,8 @@ def main():
     ap.add_argument("--pdf", action="store_true", help="xuất PDF + UpChungThu")
     ap.add_argument("--only", default="", help="chỉ dựng các chứng thư /n (vd 1,3)")
     ap.add_argument("--ds", action="store_true", help="liệt kê file HoSo")
+    ap.add_argument("--bckq-rieng", action="store_true", help="hồ sơ nhiều tủ: BCKQ từng tủ (mặc định gộp)")
+    ap.add_argument("--khac-phuc", action="store_true", help="dựng thêm chứng thư thay thế /n/R (khóa khac_phuc)")
     a = ap.parse_args()
 
     if a.ds or not a.code6:
@@ -60,7 +64,7 @@ def main():
         names = ", ".join(os.path.basename(f) for f in files)
         die(f"[LỖI] {code6} có nhiều file ({names}) — ghi thêm <phần>, vd: python lam.py {code6} nuoc")
     only = {int(x) for x in a.only.split(",") if x.strip()} or None
-    run_file(files[0], pdf=a.pdf, only=only)
+    run_file(files[0], pdf=a.pdf, only=only, bckq_rieng=a.bckq_rieng, khac_phuc=a.khac_phuc)
 
 
 if __name__ == "__main__":

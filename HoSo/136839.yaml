@@ -1,0 +1,175 @@
+bo_dung: tu
+mo_ta: |
+  Hồ sơ Q326D136839 - Chi nhánh Công ty TNHH Nước giải khát Swire Coca-Cola Việt Nam tại tỉnh Tây Ninh (06/11/2026).
+
+  1 chứng thư (mã trần): Tủ an toàn sinh học cấp 2 BioAir S.p.A., model SafeMate ECO+ 1.5, S/N Y1819,
+  mã quản lý S_QA_MLA_TAG_030 -> BSCHandler đầy đủ (không đo bụi). Chứng thư Việt - Anh (PYC mục 15).
+
+  Nguồn số liệu (chỉ đọc):
+    - Input/136839/20261106163042996.pdf  : BBLM (trang 1-2) + phiếu ghi chép BM3030.01 + Ghi chép các thông số tủ (trang 3-6)
+    - Input/136839/20261106163058822.pdf  : phiếu in nhiệt ATI 2i (4 lần quét, upstream 22 µg/L)
+    - Input/136839/20261105160102681.pdf  : phiếu kiểm soát công việc, PYC 27/10/2026, báo giá QONV26015971, PO
+      (tr. 1 phiếu kiểm soát công việc, 2 trắng, 3–6 PYC + điều kiện chung (2 bản), 7–10 báo giá, 11–16 PO + trang trắng)
+    -> Edoc: BBLM = 163042996 tr. 1–2; Ghi Chep = 163042996 tr. 3–6 + phiếu ATI; Khac = 160102681 (bỏ trang trắng)
+    - Ảnh nhãn tủ (Photo/USE/20261106_094331.jpg): BioAir S.p.A., SafeMate ECO+ 1.5, s.n. Y1819, năm 2024
+    - Giấy hiệu chuẩn (thư viện HieuChuan/): Kanomax MT01-1 KT3-02665AHL5 (Tốc độ gió), Testo 440 MT38-1
+      DEDL26001061.02.2 (Độ rọi), Extech MT25 V11.CN5.1093.25 (UVC). TSI 8375 (MT31) chỉ có bảng chênh áp -> inflow DIM 1 phần.
+    - MST 0300792451-009 (tax_helper): tên quốc tế "BRANCH OF SWIRE COCA-COLA BEVERAGES VIET NAM LIMITED LIABILITY
+      COMPANY IN TAY NINH PROVINCE"; tên VN đăng ký "CHI NHÁNH CÔNG TY TNHH NƯỚC GIẢI KHÁT COCA-COLA VIỆT NAM TẠI TỈNH
+      TÂY NINH" (không có "Swire" — lệch PYC/BBLM; người dùng chốt 07/11/2026 giữ tên theo PYC).
+
+  Quyết định của người dùng:
+    - 09/11/2026: "bỏ hiệu chuẩn cả trong 136839" — tạm không hiệu chỉnh theo giấy hiệu chuẩn (cờ HIEU_CHINH = False):
+      phiếu tính toán 1 phần, TBKQ/BCKQ dùng số đọc (downflow, độ sáng, UVC). Hiệu chỉnh ồn nền giữ nguyên.
+    - 06/11/2026: Ồn nền = 59,8 dBA (> 55) -> ΔN = 63,7 - 59,8 = 3,9 -> 4 -> trừ 2 -> độ ồn vận hành hiệu chỉnh 61,7 dBA.
+    - 06/11/2026: Địa điểm ghi đủ theo BBLM (không ghi gọn).
+    - 07/11/2026: dựng lại theo quy tắc mới — phiếu tính toán 2 phần (đọc / sau hiệu chỉnh); máy đo: Kanomax MT01-1,
+      Testo 440 MT38-1 (người dùng chọn, dù MT38-1 không đạt kiểm định 17/04/2026). Số trên TBKQ/BCKQ = sau hiệu chỉnh.
+    - 07/11/2026: tên VN giữ theo PYC ("Chi nhánh Công ty TNHH Nước giải khát Swire Coca-Cola Việt Nam tại tỉnh
+      Tây Ninh"), không đổi theo tên đăng ký MST (không có "Swire").
+  Suy luận của AI (cần người dùng xác nhận):
+    - HEPA: 2 lần quét 10:19 là lọc cấp (max 0,0010 % / 0,0006 %), 2 lần 10:20 là lọc thải (0,0015 % / 0,0006 %);
+      phiếu ghi chép ghi lọc cấp 0,0010 %, lọc thải 0,0015 % (khớp max).
+    - Tên EN khách hàng theo tên quốc tế MST (AGENTS mục 15).
+
+  Chạy:  python lam.py 136839            (DOCX + XLSX, không PDF)
+         python lam.py 136839 --pdf      (thêm xuất PDF qua Word/Excel COM + UpChungThu, chỉ Windows)
+  Không đồng bộ ổ mạng Z: (network_dir để trống; chép lên Z bằng robocopy theo AGENTS mục 0).
+cau_hinh:
+  code: Q326D136839
+  reg_date: 27/10/2026
+  sample_date: 06/11/2026
+  start: 09:00
+  end: '11:00'
+  client:
+    name_vn: Chi nhánh Công ty TNHH Nước giải khát Swire Coca-Cola Việt Nam tại tỉnh Tây Ninh
+    name_en: Branch of Swire Coca-Cola Beverages Viet Nam Limited Liability Company in Tay Ninh Province
+    address_vn: Lô C12, đường Dọc 2, Khu công nghiệp Phú An Thạnh, xã Bến Lức, tỉnh Tây Ninh
+    address_en: Lot C12, Doc 2 street, Phu An Thanh Industrial Park, Ben Luc Commune, Tay Ninh province
+  location_vn: Phòng thí nghiệm tại Chi nhánh Công ty TNHH Nước giải khát Swire Coca-Cola Việt Nam tại tỉnh Tây Ninh - Lô
+    C12, đường Dọc 2, Khu công nghiệp Phú An Thạnh, xã Bến Lức, tỉnh Tây Ninh
+  location_en: Laboratory at Branch of Swire Coca-Cola Beverages Viet Nam Limited Liability Company in Tay Ninh Province -
+    Lot C12, Doc 2 Street, Phu An Thanh Industrial Park, Ben Luc Commune, Tay Ninh Province
+  executor: Phát
+  edoc:
+    BBLM:
+    - - 20261106163042996.pdf
+      - [1, 2]
+    Ghi Chep:
+    - - 20261106163042996.pdf
+      - [3, 4, 5, 6]
+    - [20261106163058822.pdf, null]
+    Khac:
+    - [20261105160102681.pdf, null]
+  tu:
+  - loai: bsc
+    anh: 136839 0- Photo/USE
+    dossier:
+      standards_vn: EN 12469:2000
+      standards_en: EN 12469:2000
+      basis_vn: EN 12469:2000
+      basis_en: EN 12469:2000
+      equipments: [tsi_8375, kanomax_6501, ati_6d_2i, smoke, testo_440, rion_nl53, extech_sdl470]
+      assessment:
+        basis_vn: EN 12469:2000
+      procedure_vn: QUATEST 3 3030:2025, N2.TC.BSC.02
+      procedure_en: QUATEST 3 3030:2025, N2.TC.BSC.02
+      scope_vn: Giám định tủ an toàn sinh học cấp 2
+      scope_en: Inspection of Biosafety cabinet class II
+      locations:
+      - name_vn: Tủ an toàn sinh học cấp 2 BioAir SafeMate ECO+ 1.5
+        name_en: Biosafety cabinet class II BioAir SafeMate ECO+ 1.5
+    results_data:
+      file_label: BSC
+      bckq_label: bsc
+      cabinet:
+        cabinet_name: Tủ an toàn sinh học cấp 2
+        cabinet_name_en: Biosafety cabinet class II
+        cap_tu: II
+        brand: BioAir S.p.A.
+        model: SafeMate ECO+ 1.5
+        serial: Y1819
+        device_id: S_QA_MLA_TAG_030
+        seal_item_name: “Tủ an toàn sinh học cấp 2”
+      inflow:
+        method: 1
+        method_name: DIM TSI 8375
+        q_readings: [433, 434, 433, 437, 436]
+        width_mm: 1500
+        height_mm: 200
+        scan_velocity: 0.402
+      downflow:
+        readings:
+        - - 0.32
+          - 0.33
+          - 0.32
+          - 0.32
+          - 0.31
+          - 0.32
+          - 0.33
+          - 0.33
+          - 0.35
+        - - 0.31
+          - 0.31
+          - 0.31
+          - 0.32
+          - 0.31
+          - 0.31
+          - 0.33
+          - 0.33
+          - 0.35
+        - - 0.36
+          - 0.34
+          - 0.34
+          - 0.34
+          - 0.34
+          - 0.33
+          - 0.33
+          - 0.37
+          - 0.37
+        tolerance_pct: 20
+        width_mm: 1530
+      lux:
+        readings:
+        - [1157.6, 1378.6, 1490.3, 1384.0, 1075.8]
+        - [1109.5, 1380.5, 1476.2, 1364.2, 1079.7]
+        - [958.8, 1223.0, 1241.7, 1138.0, 917.8]
+      noise:
+        ambient: 59.8
+        operating: 63.7
+        file_ambient: 0187
+        file_operating: 0186
+      hepa:
+        downflow_pct: 0.001
+        exhaust_pct: 0.0015
+        aerosol_conc: 22
+        downflow_gasket_pct: 0.001
+        downflow_media_pct: 0.0006
+        exhaust_gasket_pct: 0.0015
+        exhaust_media_pct: 0.0006
+      airflow_pattern: {}
+      uvc:
+        readings: [211, 311, 380, 307, 212]
+      tasks_vn: [Đo tốc độ dòng khí qua cửa làm việc;, Đo tốc độ dòng khí cấp qua lọc HEPA;, Đo cường độ sáng bên trong tủ;,
+        Đo độ ồn của tủ khi vận hành;, Kiểm tra độ rò rỉ của các lọc HEPA;, Kiểm tra hình thái dòng khí của tủ;, Đo cường
+          độ tia UV dải C trong khoang làm việc.]
+    cals:
+      downflow: [MT01-1, Tốc độ gió, Kanomax Climomaster 6501 (MT01-1), m/s]
+      lux: [MT38-1, Độ rọi, Testo 440 (MT38-1), lux]
+      uvc: [MT25, UVC, Extech SDL470 (MT25), µW/cm²]
+      inflow_dim: null
+    excel:
+      ten: BSC
+      o:
+        Bảng tính:
+          B4: II
+          A10: 'Phương pháp 1:  DIM - TSI 8375'
+          A79: null
+        TBKQ-VN:
+          T15: Giám định tủ an toàn sinh học cấp 2.
+          F30: QUATEST 3 3030:2025, N2.TC.BSC.02
+          A109: 7
+        TBKQ - ENG:
+          T13: Inspection of Biosafety cabinet class II.
+    tbkq_sau:
+      bia_gon: 2

@@ -1,0 +1,169 @@
+bo_dung: tu
+mo_ta: |
+  Hồ sơ Q326D136247 - Công ty Cổ phần Phân bón Bình Điền (06/11/2026).
+
+  1 chứng thư (mã trần): Tủ an toàn sinh học cấp 2 ESCO SC2-4E1 (Streamline), S/N 2016-105879, mã quản lý N/A
+  -> BSCHandler đầy đủ (không đo bụi). PYC mục 15: chứng thư **Tiếng Việt** -> chỉ dựng TBKQ VN (không bản EN).
+
+  Nguồn số liệu (chỉ đọc):
+    - Input/136247/20261106164304322.pdf : BBLM (tr. 1-2) + phiếu ghi chép BM3030.01 + Ghi chép các thông số tủ (tr. 3-6)
+    - Input/136247/20261106164318353.pdf : phiếu in nhiệt ATI 2i (lọc cấp 0,0042 % / 0,0038 %; lọc thải 7,4149 % / 0,0006 %)
+    - Input/136247/20261105160050224.pdf : phiếu kiểm soát công việc, (tr. 2 hóa đơn YIWU SHIZHAO - không thuộc hồ sơ),
+      PYC 26/10/2026, báo giá QONV26015972
+    - Ảnh nhãn tủ (Photo/20261106_134852.jpg): ESCO SC2-4E1, Serial 2016-105879, sản xuất 2016;
+      nhãn "Cabinet Airflow Setpoints" (20261106_134857.jpg): inflow 0,45 ± 0,025 m/s, k = 0,435, downflow 0,27 - 0,36 m/s
+    - Giấy hiệu chuẩn (thư viện HieuChuan/): Kanomax MT01-1 KT3-02665AHL5 (Tốc độ gió), Testo 440 MT38-1
+      DEDL26001061.02.2 (Độ rọi), Extech MT25 V11.CN5.1093.25 (UVC).
+    - MST 0302975517 (tax_helper): tên quốc tế "BÌNH ĐIỀN FERTILIZER JOINT STOCK COMPANY"; địa chỉ ĐKKD
+      "C12/21 đường Lê Khả Phiêu, Xã Tân Nhựt, TP Hồ Chí Minh" (khác địa chỉ PYC/BBLM — đang giữ theo PYC, chờ người dùng).
+    -> Edoc: BBLM = 164304322 tr. 1–2; Ghi Chep = 164304322 tr. 3–6 + phiếu ATI; Khac = 160050224 trừ tr. 2 (hóa đơn lạ),
+       bỏ trang trắng.
+
+  KHÔNG ĐẠT theo số liệu (09/11/2026, mức EN 12469:2000; không hiệu chỉnh): rò rỉ lọc HEPA khí thải
+  7,4149 % (> 0,01 %; Alarm Exceeded: Yes). Inflow 0,44 m/s (≥ 0,40), downflow 0,33 m/s (0,25 – 0,50), độ ồn 62,5 dBA -> Đạt.
+  (Theo mức NSX ESCO — MUC_NSX = True — inflow 0,442 trong 0,425 – 0,475 Đạt, downflow 0,33 trong 0,27 – 0,36 Đạt.)
+
+  Quyết định của người dùng:
+    - 09/11/2026: "Tạm thời hồ sơ này bỏ qua hiệu chỉnh" — không hiệu chỉnh theo giấy hiệu chuẩn (cờ HIEU_CHINH = False):
+      gió vào 0,442 m/s (TB 1,0175 × k 0,435), gió xuống 0,33 m/s, độ sáng 1116 lux, UVC 132 µW/cm²; phiếu 1 phần.
+    - 09/11/2026: "Tạm đánh giá theo yêu cầu EN 12469" -> inflow ≥ 0,40 m/s, downflow 0,25 – 0,50 m/s; bỏ ghi chú ⁽²⁾
+      NSX và "Tài liệu kỹ thuật của nhà sản xuất ESCO" ở Căn cứ (cờ MUC_NSX = False; đặt True để về mức NSX).
+    - 09/11/2026: độ ồn khi vận hành = 62,5 dBA (thay 69,2 đọc trước đó) -> đạt (≤ 65 dBA).
+    - 07/11/2026: dựng lại theo quy tắc mới — phiếu tính toán 2 phần; máy đo Kanomax MT01-1, Testo 440 MT38-1
+      (MT38-1 không đạt kiểm định 17/04/2026, người dùng vẫn chọn). Số trên TBKQ/BCKQ = sau hiệu chỉnh.
+    - 07/11/2026: tủ có chỉ tiêu không đạt vẫn cấp tem.
+    - 06/11/2026:
+    - (09/11/2026 tạm bỏ — MUC_NSX = False) Mức inflow / downflow theo mức công bố của NSX (nhãn ESCO "Cabinet Airflow Setpoints"):
+      inflow 0,45 ± 0,025 = 0,425 - 0,475 m/s, downflow 0,27 - 0,36 m/s; ghi chú ⁽²⁾, Căn cứ thêm tài liệu NSX ESCO.
+    - Địa điểm giám định ghi đủ theo BBLM: "Phòng Vi sinh - Công ty Cổ phần Phân bón Bình Điền - <địa chỉ>".
+  Suy luận của AI (cần người dùng xác nhận):
+    - Cường độ sáng: hàng 2 ô 2 đọc 1324,3; hàng 3 ô 4 (viết đè) đọc 947,8.
+
+  Chạy:  python lam.py 136247            (DOCX + XLSX, không PDF)
+         python lam.py 136247 --pdf      (thêm xuất PDF qua Word/Excel COM + UpChungThu, chỉ Windows)
+  Không đồng bộ ổ mạng Z: (network_dir để trống; chép lên Z bằng robocopy theo AGENTS mục 0).
+cau_hinh:
+  code: Q326D136247
+  reg_date: 26/10/2026
+  sample_date: 06/11/2026
+  start: '13:30'
+  end: '15:00'
+  client:
+    name_vn: Công ty Cổ phần Phân bón Bình Điền
+    name_en: Binh Dien Fertilizer Joint Stock Company
+    address_vn: Khu công nghiệp Long Định - Long Cang, xã Long Cang, tỉnh Tây Ninh
+    address_en: Long Dinh - Long Cang Industrial Park, Long Cang Commune, Tay Ninh province
+  location_vn: Phòng Vi sinh - Công ty Cổ phần Phân bón Bình Điền - Khu công nghiệp Long Định - Long Cang, xã Long Cang, tỉnh
+    Tây Ninh
+  location_en: Microbiology Laboratory - Binh Dien Fertilizer Joint Stock Company - Long Dinh - Long Cang Industrial Park,
+    Long Cang Commune, Tay Ninh Province
+  executor: Phát
+  edoc:
+    BBLM:
+    - - 20261106164304322.pdf
+      - [1, 2]
+    Ghi Chep:
+    - - 20261106164304322.pdf
+      - [3, 4, 5, 6]
+    - [20261106164318353.pdf, null]
+    Khac:
+    - - 20261105160050224.pdf
+      - - 1
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+  tu:
+  - loai: bsc
+    anh: 136247 Photo/USE
+    ngon_ngu: [vn]
+    dossier:
+      standards_vn: EN 12469:2000
+      standards_en: EN 12469:2000
+      basis_vn: EN 12469:2000
+      basis_en: EN 12469:2000
+      equipments: [kanomax_6501, ati_6d_2i, smoke, testo_440, rion_nl53, extech_sdl470]
+      assessment:
+        basis_vn: EN 12469:2000
+      procedure_vn: QUATEST 3 3030:2025, N2.TC.BSC.02
+      procedure_en: QUATEST 3 3030:2025, N2.TC.BSC.02
+      scope_vn: Giám định tủ an toàn sinh học cấp 2
+      scope_en: Inspection of Biosafety cabinet class II
+      locations:
+      - name_vn: Tủ an toàn sinh học cấp 2 ESCO SC2-4E1
+        name_en: Biosafety cabinet class II ESCO SC2-4E1
+    results_data:
+      file_label: BSC
+      bckq_label: bsc
+      cabinet:
+        cabinet_name: Tủ an toàn sinh học cấp 2
+        cabinet_name_en: Biosafety cabinet class II
+        cap_tu: II
+        brand: ESCO
+        model: SC2-4E1
+        serial: 2016-105879
+        device_id: N/A
+        seal_item_name: “Tủ an toàn sinh học cấp 2”
+      inflow:
+        method: 2
+        method_name: Kanomax Climomaster 6501
+        readings: [1.02, 0.96, 1.09, 1.06, 1.05, 0.95, 1.01, 1.0]
+        k_factor: 0.435
+        width_mm: 1220
+      downflow:
+        readings:
+        - [0.32, 0.33, 0.33, 0.32, 0.32, 0.36, 0.37]
+        - [0.35, 0.34, 0.33, 0.33, 0.32, 0.33, 0.36]
+        - [0.34, 0.33, 0.32, 0.31, 0.32, 0.32, 0.34]
+        tolerance_pct: 20
+        width_mm: 1220
+        depth_mm: 570
+      lux:
+        readings:
+        - [961.5, 1217.2, 1235.0, 1231.8]
+        - [1018.6, 1324.3, 1420.8, 1325.8]
+        - [798.6, 921.7, 988.7, 947.8]
+      noise:
+        ambient: 49.6
+        operating: 62.5
+        file_ambient: 0189
+      hepa:
+        downflow_pct: 0.0042
+        exhaust_pct: 7.4149
+        aerosol_conc: 29
+        downflow_gasket_pct: 0.0042
+        downflow_media_pct: 0.0038
+        exhaust_gasket_pct: 7.4149
+        exhaust_media_pct: 0.0006
+      airflow_pattern: {}
+      uvc:
+        readings: [100, 160, 157, 111]
+      tasks_vn: [Đo tốc độ dòng khí qua cửa làm việc;, Đo tốc độ dòng khí cấp qua lọc HEPA;, Đo cường độ sáng bên trong tủ;,
+        Đo độ ồn của tủ khi vận hành;, Kiểm tra độ rò rỉ của các lọc HEPA;, Kiểm tra hình thái dòng khí của tủ;, Đo cường
+          độ tia UV dải C trong khoang làm việc.]
+    cals:
+      downflow: [MT01-1, Tốc độ gió, Kanomax Climomaster 6501 (MT01-1), m/s]
+      inflow_kanomax: [MT01-1, Tốc độ gió, Kanomax Climomaster 6501 (MT01-1), m/s]
+      lux: [MT38-1, Độ rọi, Testo 440 (MT38-1), lux]
+      uvc: [MT25, UVC, Extech SDL470 (MT25), µW/cm²]
+    excel:
+      ten: BSC
+      o:
+        Bảng tính:
+          B4: II
+          A19: Mép trên cửa kính - rộng 1220 mm
+          A79: null
+        TBKQ-VN:
+          T15: Giám định tủ an toàn sinh học cấp 2.
+          F30: QUATEST 3 3030:2025, N2.TC.BSC.02
+          A109: 7
+        TBKQ - ENG:
+          T13: Inspection of Biosafety cabinet class II.
+    tbkq_sau:
+      bia_gon: true
+      dam_khong_dat: true
+      anh_3cot_cm: 4.2

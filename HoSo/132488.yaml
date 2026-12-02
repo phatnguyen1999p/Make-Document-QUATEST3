@@ -1,0 +1,558 @@
+bo_dung: tu
+mo_ta: |
+  Hồ sơ Q326D132488 - Công ty Cổ phần Thành Thành Công - Biên Hòa (27/10/2026).
+
+  4 chứng thư:
+    /1  Tủ cấy ESCO AVC-4D8 (TBKN46-01)  -> BSCHandler (bỏ inflow, lọc khí thải; downflow & lux theo mức NSX ESCO)
+    /2  Tủ hút HUYHOANG (TBKN29-2)        -> FumeHoodHandler, form KHÔNG đánh giá (không đo cường độ sáng)
+    /3  Tủ hút PROLAB (TBKN29-4)          -> FumeHoodHandler, form KHÔNG đánh giá
+    /4  Tủ hút PROLAB (TBKN29-5)          -> FumeHoodHandler, form KHÔNG đánh giá
+
+  Quyết định của người dùng (27/10/2026):
+    - Tủ cấy: hình thái dòng khí có làm, Đạt.
+      Người dùng cập nhật 02/11/2026 (theo mẫu TBKQ tủ cấy Q326D045837/2): 2 vị trí (bên trong không gian tủ;
+      chu vi ngoài vùng mở cửa tủ), mức tham chiếu CAG-003:2022 (ghi chú ⁽⁴⁾), thay câu cũ 27/10
+      "dòng khói đi xuống và thoát ra ngoài, không quẩn trong tủ" / mức EN 12469.
+    - Tủ hút: form không đánh giá, mức khuyến nghị SEFA 1-2010 (inflow 0,35 - 0,51 m/s; lux ≥ 861; ồn ≤ 85 dBA).
+      Không làm hình thái dòng khí.
+    - Tủ 4: khoảng mở cửa 450 mm (phiếu bỏ trống).
+  Người dùng chốt 30/10/2026: tủ cấy đánh giá downflow / cường độ sáng theo catalogue ESCO Airstream AVC-4D_
+    (0,45 m/s tại điểm cài đặt ban đầu -> chấp nhận ± 20 % = 0,36 - 0,54 m/s; đèn 1 110 lux -> ≥ 1 110 lux).
+    Độ ồn giữ ≤ 65 dBA (EN 12469 / LAF.01; catalogue 56,5 dBA đo trong buồng tiêu âm, không dùng làm mức).
+
+  Số liệu đọc từ phiếu ghi chép hiện trường (Input/132488/<1..4>/132488 - <n>.pdf) và phiếu in nhiệt
+  (Input/132488/1/20261027174658684.pdf: HEPA ATI 2i, AeroTrak 9350 sample 469/470).
+
+  Chạy:  python lam.py 132488            (DOCX + XLSX, không PDF)
+         python lam.py 132488 --pdf      (thêm xuất PDF qua Word/Excel COM + UpChungThu, chỉ Windows)
+  Không đồng bộ ổ mạng Z: (network_dir để trống).
+cau_hinh:
+  code: Q326D132488
+  reg_date: 19/10/2026
+  sample_date: 27/10/2026
+  start: '10:00'
+  end: '13:30'
+  client:
+    name_vn: Công ty Cổ phần Thành Thành Công - Biên Hòa
+    name_en: Thanh Thanh Cong - Bien Hoa Joint Stock Company
+    address_vn: Ấp Tân Lợi, xã Tân Phú, tỉnh Tây Ninh
+    address_en: Tan Loi Hamlet, Tan Phu Commune, Tay Ninh province
+  location_vn: Công ty Cổ phần Thành Thành Công - Biên Hòa - Ấp Tân Lợi, xã Tân Phú, tỉnh Tây Ninh
+  location_en: Thanh Thanh Cong - Bien Hoa Joint Stock Company - Tan Loi Hamlet, Tan Phu Commune, Tay Ninh Province
+  executor: Phát
+  tu:
+  - loai: bsc
+    anh: Photos/1/Used
+    dossier:
+      scope_vn: Giám định tủ cấy
+      scope_en: Measuring/ validating "Laminar flow cabinet"
+      procedure_vn: QUATEST 3 3030:2025, N2.TC.LAF.01
+      procedure_en: QUATEST 3 3030:2025, N2.TC.LAF.01
+      standards_vn: EN 12469:2000; ISO 14644-1:2015; CAG-003:2022; Tài liệu kỹ thuật của nhà sản xuất ESCO
+      standards_en: EN 12469:2000; ISO 14644-1:2015; CAG-003:2022; Manufacturer's technical data (ESCO)
+      basis_vn: EN 12469:2000; ISO 14644-1:2015; CAG-003:2022; Tài liệu kỹ thuật của nhà sản xuất ESCO
+      basis_en: EN 12469:2000; ISO 14644-1:2015; CAG-003:2022; Manufacturer's technical data (ESCO)
+      equipments: [kanomax_6501, testo_440, rion_nl53, ati_6d_2i, aerotrak_9350, smoke]
+      locations:
+      - name_vn: Tủ cấy ESCO AVC-4D8
+        name_en: Laminar flow cabinet ESCO AVC-4D8
+      assessment:
+        basis_vn: EN 12469:2000; ISO 14644-1:2015; CAG-003:2022
+    results_data:
+      file_label: Tu cay
+      bckq_label: tu cay
+      cabinet:
+        cabinet_name: Tủ cấy
+        cabinet_name_en: Laminar flow cabinet
+        brand: ESCO
+        model: AVC-4D8
+        serial: 2014-95852
+        device_id: TBKN46-01
+        seal_item_name: “Tủ cấy”
+      nsx:
+        basis_vn: ESCO, catalogue Airstream model AVC-4D_
+        basis_en: ESCO, Airstream model AVC-4D_ catalogue
+      inflow:
+        skip: true
+      downflow:
+        readings:
+        - [0.61, 0.6, 0.64, 0.56, 0.53, 0.79, 0.83]
+        - [0.87, 0.74, 0.8, 0.76, 0.68, 0.69, 0.68]
+        - [0.8, 0.73, 0.71, 0.62, 0.69, 0.67, 0.59]
+        tolerance_pct: 20
+        limit_range:
+        - 0.36
+        - 0.54
+        limit_source: nsx
+        width_mm: 1200
+        depth_mm: 600
+      lux:
+        readings:
+        - [633.0, 700.7, 668.3, 731.7]
+        - [704.0, 781.8, 727.0, 766.2]
+        - [603.5, 676.2, 742.6, 680.0]
+        limit_min: 1110
+        limit_source: nsx
+      noise:
+        ambient: 52.1
+        operating: 62.2
+        file_no: ''
+      hepa:
+        downflow_pct: 0.0024
+        exhaust_pct: null
+        skip_exhaust: true
+        aerosol_conc: 15
+        downflow_gasket_pct: 0.0024
+        downflow_media_pct: 0.0012
+      airflow_pattern:
+        basis_vn: CAG-003:2022
+        basis_en: CAG-003:2022
+        rows:
+        - param_vn: |-
+            Bên trong không gian tủ
+            - Dọc đường trung tâm, phía trên khoảng mở làm việc
+            - Phía sau cửa mở làm việc
+            - Dọc theo mép cửa mở làm việc
+          param_en: |-
+            Inside cabinet workspace
+            - Along center line, above work opening
+            - Behind work sash
+            - Along edge of work sash
+          result_vn: |-
+            - Dòng khói hướng xuống, không có điểm tù;
+            - Dòng khói thoát ra khỏi mặt thao tác.
+          result_en: |-
+            - Smooth downward flow, no dead spots;
+            - Smoke exited off the work surface.
+          limit_vn: |-
+            - Dòng khói hướng xuống, không có điểm tù;
+            - Dòng khói thoát ra khỏi mặt thao tác. {ref}
+          limit_en: |-
+            - Smooth downward flow, no dead spots;
+            - Smoke exits off the work surface. {ref}
+          height: 1750
+          assess_vn: Đạt
+          assess_en: Pass
+        - param_vn: '- Khu vực dọc theo chu vi phía bên ngoài của vùng mở cửa tủ'
+          param_en: '- Area along the outer perimeter of the work opening'
+          result_vn: '- Dòng khói hướng ra phía trước tủ.'
+          result_en: '- Smoke flowed outward to the front of the cabinet.'
+          limit_vn: '- Dòng khói hướng ra phía trước tủ. {ref}'
+          limit_en: '- Smoke flows outward to the front of the cabinet. {ref}'
+          height: 820
+          assess_vn: Đạt
+          assess_en: Pass
+      particle:
+        clean_class: ISO Class 5
+        sample_volume_l: 1000.0
+        sample_time_min: 20
+        readings: [1, 0, 0, 0]
+        file_zero: '469'
+        file_ghi: '470'
+        sizes: [['Kích thước hạt d ≥ 0,3 µm', Particle size d ≥ 0.3 µm, 1 hạt/m³, 1 particles/m³, "≤ 10 200\nhạt/m³ ⁽²⁾",
+            "≤ 10,200\nparticles/m³ ⁽²⁾", Đạt, Pass], ['Kích thước hạt d ≥ 0,5 µm', Particle size d ≥ 0.5 µm, 0 hạt/m³, 0
+              particles/m³, "≤ 3 520\nhạt/m³ ⁽²⁾", "≤ 3,520\nparticles/m³ ⁽²⁾", Đạt, Pass], ['Kích thước hạt d ≥ 1,0 µm',
+            Particle size d ≥ 1.0 µm, 0 hạt/m³, 0 particles/m³, "≤ 832\nhạt/m³ ⁽²⁾", "≤ 832\nparticles/m³ ⁽²⁾", Đạt, Pass],
+          ['Kích thước hạt d ≥ 5,0 µm', Particle size d ≥ 5.0 µm, 0 hạt/m³, 0 particles/m³, "≤ 29\nhạt/m³ ⁽²⁾", "≤ 29\nparticles/m³\
+              \ ⁽²⁾", Đạt, Pass]]
+      tasks_vn: [Đo tốc độ dòng khí cấp qua lọc HEPA;, Đo cường độ sáng bên trong tủ;, Đo độ ồn của tủ khi vận hành;, Kiểm
+          tra độ rò rỉ của lọc HEPA khí cấp;, Kiểm tra hình thái dòng khí của tủ;, Đo nồng độ hạt bụi trong tủ.]
+    excel:
+      ten: TuCay
+      kieu: mac_dinh
+      inflow_gia: true
+      o:
+        Bảng tính:
+          B4: Tủ cấy (LAF)
+          H5: TBKN46-01
+          A12: '-'
+          B12: '-'
+          C12: '-'
+          D12: '-'
+          E12: '-'
+          F12: '-'
+          G12: '-'
+          J12: '-'
+          A14: '-'
+          A15: '-'
+          D31: '-'
+          F31: '-'
+          H31: '-'
+          J31: '-'
+          A10: 'Phương pháp 1:  DIM - TSI 8375'
+          A28: Đánh giá (không thực hiện chỉ tiêu này)
+          F44: Mức quy định NSX (ESCO)
+          F46: 0.36
+          H46: 0.54
+          J46: =IF(AND(D46>=F46,D46<=H46),"Đạt","Không đạt")
+          J48: '-'
+          F60: Mức quy định NSX (ESCO)
+          F62: 1110
+          H62: '-'
+          J62: =IF(D62>=F62,"Đạt","Không đạt")
+          D83: 0.0024
+          H83: =IF(D83<=0.01,"Đạt","Không đạt")
+          D87: '-'
+          F87: '-'
+          H87: '-'
+          H99: Mức quy định tham chiếu tại CAG-003:2022
+          A101:
+            v: |-
+              Bên trong không gian tủ
+              - Dọc đường trung tâm, phía trên khoảng mở làm việc
+              - Phía sau cửa mở làm việc
+              - Dọc theo mép cửa mở làm việc
+            can: left
+            doc: center
+            wrap: true
+          D101:
+            v: |-
+              - Dòng khói hướng xuống, không có điểm tù;
+              - Dòng khói thoát ra khỏi mặt thao tác.
+            can: left
+            doc: center
+            wrap: true
+          H101:
+            v: |-
+              - Dòng khói hướng xuống, không có điểm tù;
+              - Dòng khói thoát ra khỏi mặt thao tác. {ref}
+            can: left
+            doc: center
+            wrap: true
+          L101: Đạt
+          A106:
+            v: '- Khu vực dọc theo chu vi phía bên ngoài của vùng mở cửa tủ'
+            can: left
+            doc: center
+            wrap: true
+          D106:
+            v: '- Dòng khói hướng ra phía trước tủ.'
+            can: left
+            doc: center
+            wrap: true
+          H106:
+            v: '- Dòng khói hướng ra phía trước tủ. {ref}'
+            can: left
+            doc: center
+            wrap: true
+          L106: Đạt
+          A79: null
+          D136: =IF(AND(D130<=D133,F130<=F133,H130<=H133,J130<=J133),"Đạt","Không đạt")
+        TBKQ-VN:
+          B101: '- Khu vực dọc theo chu vi phía bên ngoài của vùng mở cửa tủ'
+        TBKQ - ENG:
+          B92: |-
+            Inside cabinet workspace
+            - Along center line, above work opening
+            - Behind work sash
+            - Along edge of work sash
+          H92: |-
+            - Smooth downward flow, no dead spots;
+            - Smoke exited off the work surface.
+          L92: |-
+            - Smooth downward flow, no dead spots;
+            - Smoke exits off the work surface. {ref}
+          P92: Pass
+          B102: '- Area along the outer perimeter of the work opening'
+          H102: '- Smoke flowed outward to the front of the cabinet.'
+          L102: '- Smoke flows outward to the front of the cabinet. {ref}'
+          P102: Pass
+      thay:
+      - khop: bang
+        cu: ['(0,25-0,50) m/s ⁽¹⁾', (0.25-0.50) m/s ⁽¹⁾]
+        moi:
+          TBKQ-VN: (0,36-0,54) m/s ⁽³⁾
+          TBKQ - ENG: (0.36-0.54) m/s ⁽³⁾
+      - khop: bang
+        cu: ≥ 750 lux ⁽¹⁾
+        moi:
+          TBKQ-VN: ≥ 1 110 lux ⁽³⁾
+          TBKQ - ENG: ≥ 1,110 lux ⁽³⁾
+  - loai: fumehood
+    anh: Photos/2/Use
+    dossier:
+      has_assessment: false
+      scope_vn: Giám định tủ hút
+      scope_en: Measuring/ validating "Fume hood"
+      procedure_vn: QUATEST 3 3030:2025, N2.TC.T.01
+      procedure_en: QUATEST 3 3030:2025, N2.TC.T.01
+      standards_vn: SEFA 1-2010
+      standards_en: SEFA 1-2010
+      equipments: [kanomax_6501, rion_nl53]
+      locations:
+      - name_vn: Tủ hút HUYHOANG (TBKN29-2)
+        name_en: Fume hood HUYHOANG (TBKN29-2)
+      assessment: {}
+    results_data:
+      bckq_label: fumehood
+      cabinet:
+        cabinet_name: Tủ hút
+        cabinet_type: Tủ hút
+        brand: HUYHOANG
+        model: N/A
+        serial: N/A
+        device_id: TBKN29-2
+        chi_tieu_vn: |-
+          1. Đo tốc độ dòng khí qua cửa làm việc;
+          2. Đo độ ồn của tủ khi vận hành.
+      openings:
+      - width_mm: 1300
+        height_mm: 450
+        opening_pct: null
+        limit_vn: 0,35 - 0,51 m/s (*)
+        limit_en: 0.35 - 0.51 m/s (*)
+        readings:
+        - [0.42, 0.44, 0.45, 0.45, 0.44, 0.45, 0.48]
+        - [0.48, 0.45, 0.44, 0.48, 0.46, 0.47, 0.51]
+      lux:
+        skip: true
+      noise:
+        ambient: 57.5
+        operating: 72.8
+        file_ambient: '0171'
+        file_operating: '0172'
+      airflow_pattern:
+        skip: true
+      request_content_vn: Giám định tủ hút
+      request_content_en: Measuring/ validating "Fume hood"
+    excel:
+      ten: Fumehood
+      o_ho_hut_on: true
+      bo_gop:
+        Bảng tính: ['D20:E20', 'G20:H20', 'D21:E21', 'G21:H21', 'D23:E23', 'G23:H23', 'D24:E24']
+      vung:
+        Bảng tính:
+        - o: C20:I24
+          xoa: true
+          vien: khung
+      luoi:
+      - sheet: Bảng tính
+        hang: [21, 23]
+        cot: [3, 4, 5, 6, 7, 8, 9]
+        du_lieu: openings.0.readings
+        fmt: '0.00'
+      o:
+        Bảng tính:
+          B3: '"Tủ hút"'
+          B4: Tủ hút
+          K1: null
+          G12: '-'
+          J12: '-'
+          A17: 'Khoảng mở cửa: 450 mm'
+          J20: 'Khoảng mở cửa : 450mm'
+          C25: 'Kích thước: 1300 mm'
+          F28: Mức khuyến nghị SEFA 1-2010
+          D30: =AVERAGE(C20:I24)
+          F30: 0.35
+          H30: 0.51
+          J30: '-'
+          M49: 2
+          A82: Khi tủ vận hành, vị trí đo cách mặt trước của tủ 1m
+          J89: '-'
+          A92: null
+      an_dong:
+        Bảng tính: [32-62, 63-77, 93-108]
+      dau_trang:
+        Bảng tính:
+          trai: 'Số: {cert_no_vn}'
+          phai: Ngày {cert_date}
+  - loai: fumehood
+    anh: Photos/3/Use
+    dossier:
+      has_assessment: false
+      scope_vn: Giám định tủ hút
+      scope_en: Measuring/ validating "Fume hood"
+      procedure_vn: QUATEST 3 3030:2025, N2.TC.T.01
+      procedure_en: QUATEST 3 3030:2025, N2.TC.T.01
+      standards_vn: SEFA 1-2010
+      standards_en: SEFA 1-2010
+      equipments: [kanomax_6501, testo_440, rion_nl53]
+      locations:
+      - name_vn: Tủ hút PROLAB (TBKN29-4)
+        name_en: Fume hood PROLAB (TBKN29-4)
+      assessment: {}
+    results_data:
+      bckq_label: fumehood
+      cabinet:
+        cabinet_name: Tủ hút
+        cabinet_type: Tủ hút
+        brand: PROLAB
+        model: N/A
+        serial: N/A
+        device_id: TBKN29-4
+        chi_tieu_vn: |-
+          1. Đo tốc độ dòng khí qua cửa làm việc;
+          2. Đo cường độ sáng bên trong tủ;
+          3. Đo độ ồn của tủ khi vận hành.
+      openings:
+      - width_mm: 1700
+        height_mm: 450
+        opening_pct: null
+        limit_vn: 0,35 - 0,51 m/s (*)
+        limit_en: 0.35 - 0.51 m/s (*)
+        readings:
+        - [0.41, 0.46, 0.5, 0.48, 0.51, 0.5, 0.44]
+        - [0.45, 0.48, 0.46, 0.45, 0.44, 0.47, 0.46]
+      lux:
+        readings:
+        - [673.8, 753.8, 855.3, 779.1, 690.1]
+        - [759.2, 870.9, 1028.4, 973.2, 720.0]
+        - [853.4, 1034.9, 1124.6, 1089.9, 895.4]
+      noise:
+        ambient: 60.9
+        operating: 63.5
+        file_ambient: '0174'
+        file_operating: '0173'
+      airflow_pattern:
+        skip: true
+      request_content_vn: Giám định tủ hút
+      request_content_en: Measuring/ validating "Fume hood"
+    excel:
+      ten: Fumehood
+      o_ho_hut_on: true
+      bo_gop:
+        Bảng tính: ['D20:E20', 'G20:H20', 'D21:E21', 'G21:H21', 'D23:E23', 'G23:H23', 'D24:E24']
+      vung:
+        Bảng tính:
+        - o: C20:I24
+          xoa: true
+          vien: khung
+        - o: C66:K70
+          vien: khung
+      luoi:
+      - sheet: Bảng tính
+        hang: [21, 23]
+        cot: [3, 4, 5, 6, 7, 8, 9]
+        du_lieu: openings.0.readings
+        fmt: '0.00'
+      - sheet: Bảng tính
+        hang: [66, 68, 70]
+        cot: [3, 5, 7, 9, 11]
+        du_lieu: lux.readings
+        fmt: '0.0'
+      o:
+        Bảng tính:
+          B3: '"Tủ hút"'
+          B4: Tủ hút
+          K1: null
+          G12: '-'
+          J12: '-'
+          A17: 'Khoảng mở cửa: 450 mm'
+          J20: 'Khoảng mở cửa : 450mm'
+          C25: 'Kích thước: 1700 mm'
+          F28: Mức khuyến nghị SEFA 1-2010
+          D30: =AVERAGE(C20:I24)
+          F30: 0.35
+          H30: 0.51
+          J30: '-'
+          J75: '-'
+          M49: 3
+          A82: Khi tủ vận hành, vị trí đo cách mặt trước của tủ 1m
+          J89: '-'
+          A92: null
+      an_dong:
+        Bảng tính: [32-62, 93-108]
+      dau_trang:
+        Bảng tính:
+          trai: 'Số: {cert_no_vn}'
+          phai: Ngày {cert_date}
+  - loai: fumehood
+    anh: Photos/4/Use
+    dossier:
+      has_assessment: false
+      scope_vn: Giám định tủ hút
+      scope_en: Measuring/ validating "Fume hood"
+      procedure_vn: QUATEST 3 3030:2025, N2.TC.T.01
+      procedure_en: QUATEST 3 3030:2025, N2.TC.T.01
+      standards_vn: SEFA 1-2010
+      standards_en: SEFA 1-2010
+      equipments: [kanomax_6501, testo_440, rion_nl53]
+      locations:
+      - name_vn: Tủ hút PROLAB (TBKN29-5)
+        name_en: Fume hood PROLAB (TBKN29-5)
+      assessment: {}
+    results_data:
+      bckq_label: fumehood
+      cabinet:
+        cabinet_name: Tủ hút
+        cabinet_type: Tủ hút
+        brand: PROLAB
+        model: N/A
+        serial: N/A
+        device_id: TBKN29-5
+        chi_tieu_vn: |-
+          1. Đo tốc độ dòng khí qua cửa làm việc;
+          2. Đo cường độ sáng bên trong tủ;
+          3. Đo độ ồn của tủ khi vận hành.
+      openings:
+      - width_mm: 1500
+        height_mm: 450
+        opening_pct: null
+        limit_vn: 0,35 - 0,51 m/s (*)
+        limit_en: 0.35 - 0.51 m/s (*)
+        readings:
+        - [0.45, 0.4, 0.39, 0.4, 0.39, 0.4, 0.41]
+        - [0.4, 0.42, 0.44, 0.46, 0.47, 0.42, 0.41]
+      lux:
+        readings:
+        - [671.3, 756.5, 786.4, 750.7, 715.8]
+        - [846.4, 931.5, 955.9, 891.2, 823.5]
+        - [915.0, 1011.0, 1087.7, 1035.5, 941.4]
+      noise:
+        ambient: 57.9
+        operating: 65.0
+        file_ambient: '0176'
+        file_operating: '0175'
+      airflow_pattern:
+        skip: true
+      request_content_vn: Giám định tủ hút
+      request_content_en: Measuring/ validating "Fume hood"
+    excel:
+      ten: Fumehood
+      o_ho_hut_on: true
+      bo_gop:
+        Bảng tính: ['D20:E20', 'G20:H20', 'D21:E21', 'G21:H21', 'D23:E23', 'G23:H23', 'D24:E24']
+      vung:
+        Bảng tính:
+        - o: C20:I24
+          xoa: true
+          vien: khung
+        - o: C66:K70
+          vien: khung
+      luoi:
+      - sheet: Bảng tính
+        hang: [21, 23]
+        cot: [3, 4, 5, 6, 7, 8, 9]
+        du_lieu: openings.0.readings
+        fmt: '0.00'
+      - sheet: Bảng tính
+        hang: [66, 68, 70]
+        cot: [3, 5, 7, 9, 11]
+        du_lieu: lux.readings
+        fmt: '0.0'
+      o:
+        Bảng tính:
+          B3: '"Tủ hút"'
+          B4: Tủ hút
+          K1: null
+          G12: '-'
+          J12: '-'
+          A17: 'Khoảng mở cửa: 450 mm'
+          J20: 'Khoảng mở cửa : 450mm'
+          C25: 'Kích thước: 1500 mm'
+          F28: Mức khuyến nghị SEFA 1-2010
+          D30: =AVERAGE(C20:I24)
+          F30: 0.35
+          H30: 0.51
+          J30: '-'
+          J75: '-'
+          M49: 3
+          A82: Khi tủ vận hành, vị trí đo cách mặt trước của tủ 1m
+          J89: '-'
+          A92: null
+      an_dong:
+        Bảng tính: [32-62, 93-108]
+      dau_trang:
+        Bảng tính:
+          trai: 'Số: {cert_no_vn}'
+          phai: Ngày {cert_date}
