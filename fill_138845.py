@@ -69,7 +69,7 @@ PH = "………"
 # (KQTN xếp nấm men, nấm mốc, TSVSVHK — bản 01/12/2026 chép nhầm theo thứ tự KQTN, sửa 02/12/2026).
 KQTN_SO = "VSTN26030446.01~.43"
 KQTN_NGAY = "01/12/2026"
-NGAY_GUI_MAU = "20/11/2026"   # chưa có biên bản gửi mẫu -> tạm "Ngày nhận mẫu" của KQTN (AGENTS mục 13)
+NGAY_GUI_MAU = "20/11/2026"   # người dùng 02/12/2026: "chốt ngày 20/11"
 NGAY_NHAN_KQTN = "01/12/2026"
 BLANK = "< 5"          # form đã có sẵn "CFU/ que" phía sau
 LOD = "5"
