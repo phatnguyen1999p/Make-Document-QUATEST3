@@ -9,11 +9,10 @@ Nguồn
 
 Quyết định của người dùng
 - 02/12/2026: "hồ sơ 137792 làm thêm một bản tiếng anh giúp tôi".
-- 23/11/2026: "cứ tô vàng đi" (tên EN khách hàng chưa đối chiếu GCN / MST) -> giữ tô vàng.
+- 02/12/2026: tên EN "Crown Beverage Cans (Dong Nai) Limited" — "Đúng, bỏ tô vàng" (thay "cứ tô vàng đi" 23/11).
 
 Suy luận của AI (cần người dùng xác nhận)
 - Số /E, ngày 27/11/2026 và nền BM201.05 theo đúng bản VN đã làm (cùng một chứng thư), không theo form BM201.06 02/12.
-- Tên EN "Crown Beverage Cans (Dong Nai) Limited" theo TBKQ EN 2025.
 
 Chạy: python fill_137792_en.py [--pdf]
 """
@@ -23,8 +22,6 @@ import sys
 import unicodedata
 
 import docx
-from docx.oxml import OxmlElement
-from docx.oxml.ns import qn
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -130,37 +127,6 @@ def own_texts(p):
     return out
 
 
-def highlight_name(p):
-    """Tô vàng đúng phần tên EN khách hàng trong đoạn (tách run)."""
-    import copy
-    for r in list(p.iter(W + "r")):
-        t = r.find(W + "t")
-        if t is None or NAME_EN not in (t.text or ""):
-            continue
-        a, b = t.text.split(NAME_EN, 1)
-        anchor = r
-        for text, hl in ((a, False), (NAME_EN, True), (b, False)):
-            if not text:
-                continue
-            nr = copy.deepcopy(r)
-            nt = nr.find(W + "t")
-            nt.text = text
-            nt.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
-            if hl:
-                rpr = nr.find(W + "rPr")
-                if rpr is None:
-                    rpr = OxmlElement("w:rPr")
-                    nr.insert(0, rpr)
-                h = OxmlElement("w:highlight")
-                h.set(qn("w:val"), "yellow")
-                after = [rpr.find(W + k) for k in ("sz", "szCs")]
-                last = next((x for x in reversed(after) if x is not None), None)
-                last.addnext(h) if last is not None else rpr.append(h)
-            anchor.addnext(nr)
-            anchor = nr
-        r.getparent().remove(r)
-
-
 def build():
     doc = docx.Document(SRC)
     roots = [doc.element.body]
@@ -189,8 +155,6 @@ def build():
             now = "".join(t.text or "" for t in p.iter(W + "t"))
             if VN.search(unicodedata.normalize("NFC", now)):
                 left.append(now)
-            if NAME_EN in now:
-                highlight_name(p)
     unused = [k for k in list(PARA) + list(PIECE) if k not in used]
     assert not left, f"còn chữ tiếng Việt: {left}"
     assert not unused, f"câu không khớp bản VN: {unused}"
