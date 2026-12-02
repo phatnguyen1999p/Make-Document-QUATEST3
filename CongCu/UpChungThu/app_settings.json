@@ -7,7 +7,7 @@
         "x3": 2
     },
     "word_settings": {
-        "run_date_update": true,
+        "run_date_update": false,
         "run_conversion": true,
         "add_bg_var": true,
         "use_time_rules": false,

@@ -520,7 +520,7 @@ class ExcelProcessorView(MappingProcessor):
                 final_check_page = False
             else:
                 final_add_bg = self.add_bg_var.get()
-                final_check_date = True
+                final_check_date = False  # 02/12/2026: bỏ QA ngày (header Ngày để trống theo form mới)
                 final_check_id = True
                 final_check_page = True
 
@@ -569,7 +569,7 @@ class ExcelProcessorView(MappingProcessor):
                                 check_date=final_check_date,
                                 check_id=final_check_id,
                                 check_page=final_check_page,
-                                check_signer=final_check_date,
+                                check_signer=final_check_id,
                                 target_date=None,
                                 inspector_library=self.config_manager.inspector_library,
                                 boss_library=self.config_manager.boss_library,

@@ -89,7 +89,7 @@ class WordProcessorView(MappingProcessor):
         self.lbl_target_path.pack(side="left", fill="x", expand=True, padx=10)
 
         # Options & State Variables
-        self.run_date_update = tk.BooleanVar(value=True)
+        self.run_date_update = tk.BooleanVar(value=False)  # 02/12/2026: mặc định không cập nhật ngày (header Ngày để trống)
         self.run_conversion = tk.BooleanVar(value=True)
         self.add_bg_var = tk.BooleanVar(value=True)
 
@@ -274,7 +274,7 @@ class WordProcessorView(MappingProcessor):
 
     def reset_to_defaults(self):
         super().reset_to_defaults()
-        self.run_date_update.set(True)
+        self.run_date_update.set(False)
         self.run_conversion.set(True)
         self.add_bg_var.set(True)
         self.use_time_rules.set(False)
@@ -300,7 +300,7 @@ class WordProcessorView(MappingProcessor):
         self.rule_x3.set(rules.get("x3", 2))
 
         ws = self.config_manager.get_word_settings()
-        self.run_date_update.set(ws.get("run_date_update", True))
+        self.run_date_update.set(False)  # 02/12/2026: luôn bỏ chọn khi mở (cấu hình LAN dùng chung có thể còn True)
         self.run_conversion.set(ws.get("run_conversion", True))
         self.add_bg_var.set(ws.get("add_bg_var", True))
         self.use_time_rules.set(ws.get("use_time_rules", False))
@@ -512,7 +512,7 @@ class WordProcessorView(MappingProcessor):
                                 bg_path_vn=self.controller.bg_pdf_path_vn,
                                 bg_path_en=self.controller.bg_pdf_path_en,
                                 add_bg=do_check,
-                                check_date=do_check,
+                                check_date=False,  # 02/12/2026: bỏ QA ngày (header Ngày để trống theo form mới)
                                 check_id=do_check,
                                 check_page=do_check,
                                 check_signer=do_check,

@@ -24,7 +24,7 @@ class ConfigManager:
     }
 
     DEFAULT_WORD_SETTINGS = {
-        "run_date_update": True,
+        "run_date_update": False,  # bỏ chọn "Cập nhật Ngày" mặc định (form mới 02/12/2026: header Ngày để trống)
         "run_conversion": True,
         "add_bg_var": True,
         "use_time_rules": False,
