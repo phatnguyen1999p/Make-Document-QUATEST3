@@ -219,7 +219,10 @@ def apply_tbkq_background(pdf_path: str, lang: Optional[str] = None, force: bool
 
     # MTLĐ / luồng form cũ: header đã ghi ngày -> nền BM201.05 (nền BM201.06 có sẵn "Ngày:" sẽ in trùng)
     from ..Models.dossier import header_date_blank
-    old_form = (not header_date_blank()) or "mtld" in os.path.basename(abs_pdf).lower()         or bool(header_dates_in_pdf(abs_pdf)[:1] and header_dates_in_pdf(abs_pdf)[0])
+    # MTLĐ: báo cáo QTMTLĐ form riêng (Cát Lái) giữ nền cũ; chứng thư MTLĐ dựng theo form chứng thư mới
+    # (Tâm Anh — header chỉ "Số: …", người dùng 02/12/2026) -> nền BM201.06
+    mtld_old = "mtld" in os.path.basename(abs_pdf).lower() and not new_form_header_in_pdf(abs_pdf)
+    old_form = (not header_date_blank()) or mtld_old         or bool(header_dates_in_pdf(abs_pdf)[:1] and header_dates_in_pdf(abs_pdf)[0])
     bg_vn, bg_en = get_background_paths(old_form)
     bg_file = bg_en if lang == "EN" else bg_vn
     if not old_form and re.search(r"-VE\.pdf$", abs_pdf, re.IGNORECASE):   # chứng thư song ngữ (Odoo -VE)
@@ -370,6 +373,18 @@ def verify_tbkq_pdf(pdf_path: str, cert_date: Optional[Any] = None, lang: Option
         "target_date": target_dt.strftime("%d/%m/%Y") if target_dt else "N/A",
         "issues": issues,
     }
+
+
+_NEW_FORM_HDR_RE = re.compile(r"^\s*(?:Số|No)\s*:\s*Q3\d{2}[A-D]\d{6}\S*\s*$", re.MULTILINE)
+
+
+def new_form_header_in_pdf(pdf_path: str) -> bool:
+    """True khi trang 1 có dòng header form BM201.06: chỉ 'Số: <số>' / 'No: <số>', không kèm ngày."""
+    try:
+        return bool(_NEW_FORM_HDR_RE.search(PdfReader(pdf_path).pages[0].extract_text() or ""))
+    except Exception as _err:
+        print(f"[Warning] upchungthu_bridge.new_form_header_in_pdf {type(_err).__name__}: {_err}")
+        return False
 
 
 def process_tbkq_pdf(pdf_path: str, cert_date: Optional[Any] = None, add_bg: bool = True,
