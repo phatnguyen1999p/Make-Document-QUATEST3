@@ -65,17 +65,19 @@ PH = "………"
 
 # --- KQTN: điền khi có rồi chạy lại ---
 # KQTN VSTN26030446.01–.43 (01/12/2026, file `KQ-Q326D138845-VSTN26030446.pdf` trên Z TBKQ\Edoc): mẫu "D138845 - n"
-# = ký hiệu n (1–42), .43 = BLANK; thứ tự cột nấm men, nấm mốc, TSVSVHK (theo KQTN, khớp form).
+# = ký hiệu n (1–42), .43 = BLANK; THỨ TỰ CỘT THEO FORM: TSVSVHK | nấm men | nấm mốc
+# (KQTN xếp nấm men, nấm mốc, TSVSVHK — bản 01/12/2026 chép nhầm theo thứ tự KQTN, sửa 02/12/2026).
 KQTN_SO = "VSTN26030446.01~.43"
 KQTN_NGAY = "01/12/2026"
 NGAY_GUI_MAU = "20/11/2026"   # chưa có biên bản gửi mẫu -> tạm "Ngày nhận mẫu" của KQTN (AGENTS mục 13)
 NGAY_NHAN_KQTN = "01/12/2026"
-BLANK = "< 5 CFU/ que"
+BLANK = "< 5"          # form đã có sẵn "CFU/ que" phía sau
 LOD = "5"
 _L = "< 5"
 RESULTS = {n: (_L, _L, _L) for n in range(1, 43)}
-RESULTS.update({1: (_L, "7,9 x 10²", _L), 2: (_L, _L, "4,5 x 10¹"), 3: (_L, _L, "1,5 x 10¹"),
-                7: (_L, _L, "1,0 x 10¹"), 35: (_L, _L, "2,3 x 10¹")})
+RESULTS.update({1: (_L, _L, "7,9 x 10²"), 2: ("4,5 x 10¹", _L, _L), 3: ("1,5 x 10¹", _L, _L),
+                7: ("1,0 x 10¹", _L, _L), 35: ("2,3 x 10¹", _L, _L)})
+COLS = (("hiếu khí", "plate count"), ("men", "yeast"), ("mốc", "mold"))      # thứ tự của RESULTS
 NGAY_YC_KQTN = KQTN_NGAY      # ngày yêu cầu cấp = ngày KQTN (người dùng chốt 26–27/11/2026)
 # Ngày ban hành: người dùng sửa tay trên Z 30/11/2026 thành 05/12/2026 -> giữ (keep_cert_date).
 CERT_DATE = "05/12/2026"
@@ -323,6 +325,8 @@ def fill_result_table(tbl, log, is_en=False):
     prev = tbl.getprevious()
     if prev is not None and prev.tag == qn("w:p"):
         keep_next(prev)
+    hdr = [txt(tc).lower() for tc in tbl.findall(qn("w:tr"))[1].findall(qn("w:tc"))][1:]
+    assert len(hdr) == len(COLS) and all(any(k in h for k in ks) for h, ks in zip(hdr, COLS)), f"cột form khác RESULTS: {hdr}"
     trs = grow_rows(tbl, 2, N_LOC)
     for n, tr in enumerate(trs, 1):
         tcs = tr.findall(qn("w:tc"))
