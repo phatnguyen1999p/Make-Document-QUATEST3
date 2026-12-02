@@ -114,6 +114,8 @@ def post_tbkq(path, date):
             for p in hp.paragraphs:
                 if f"Ngày {date}" in p.text and replace_in(p._p, f"Ngày {date}", f"Ngày: {date}"):
                     rep.append("header Ngày:")
+    from Core.Styling.elements import new_form_headers   # form BM201.06 khi dựng lại (người dùng 02/12/2026)
+    new_form_headers(d)
     for row in d.tables[0].rows:
         lab, val = row.cells[0].text.strip(), row.cells[-1]._tc
         if lab.startswith("Quy trình") and replace_in(val, "QUATEST3 ", "QUATEST 3 "):

@@ -1661,15 +1661,25 @@ def build_bckq(code, tbkq_vn_path):
 # ----------------------------------------------------------------------------------------------
 # main
 # ----------------------------------------------------------------------------------------------
-def export_pdf(paths):
+def export_pdf(paths, final=False):
+    """final=True (lần xuất TBKQ cuối): chèn nền giấy tiêu đề + đổi tên PDF theo Odoo (người dùng 02/12/2026:
+    "ủa k đặt theo tên file mới ní" — chứng thư MTLĐ form mới cũng đặt tên Q326D146748.pdf / Q326D146748-EN.pdf)."""
     from Core.Exporters.pdf_exporter import avoid_label_printer, convert_docx_to_pdf, _restore_default_printer
+    from Core.Services.upchungthu_bridge import odoo_pdf_name
     out = []
     avoid_label_printer()
     try:
         for p in paths:
             pdf_dir = p.parents[1] / "pdf"
             pdf_dir.mkdir(parents=True, exist_ok=True)
-            out.append(convert_docx_to_pdf(str(p), str(pdf_dir / (p.stem + ".pdf")), add_bg=False))
+            pdf = convert_docx_to_pdf(str(p), str(pdf_dir / (p.stem + ".pdf")), add_bg=final)
+            new = odoo_pdf_name(pdf) if final and pdf else None
+            if new:
+                dst = os.path.join(os.path.dirname(pdf), new)
+                os.replace(pdf, dst)
+                print(f"[Tên Odoo] {os.path.basename(pdf)} -> {new}")
+                pdf = dst
+            out.append(pdf)
     finally:
         _restore_default_printer()
     return out
@@ -1701,7 +1711,7 @@ if __name__ == "__main__":
                 n = page_count(pdf)
                 o, st = build_tbkq(code, lang, pages=n)
                 print(f"[OK] {o} ({n} trang)")
-            export_pdf(outs)
+            export_pdf(outs, final=True)
     tv = ROOT / "Input" / code / "TBKQ" / f"TBKQ - viet - MTLD - Q326D{code}.docx"
     x = build_xlsx(code)
     print("[OK]", x)

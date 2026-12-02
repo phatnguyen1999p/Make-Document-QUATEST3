@@ -100,6 +100,8 @@ def fill_tbkq(n, kqs, date):
         for hp in (s.header, s.first_page_header):
             for p in hp.paragraphs:
                 fill_runs(p._p, date)
+    from Core.Styling.elements import new_form_headers   # form BM201.06 khi dựng lại (người dùng 02/12/2026)
+    new_form_headers(d)
     for row in d.tables[0].rows:
         lab, val = row.cells[0].text.strip(), row.cells[-1]._tc
         if lab.startswith("Thiết bị") and txt(val).strip() in ("", PH):

@@ -498,6 +498,8 @@ def build_tbkq(is_en=False, total_pages=TBKQ_APPENDIX_PAGES):
     # 1. Update Headers & Table 0
     cert_no = d.cert_no_en if is_en else d.cert_no_vn
     update_headers(doc, cert_no=cert_no, cert_date=d.cert_date, is_en=is_en)
+    from Core.Styling.elements import new_form_headers   # form BM201.06 khi dựng lại (người dùng 02/12/2026)
+    new_form_headers(doc)
     populate_cleanroom_table0(doc, dossier=d, is_en=is_en)
 
     # 2. Section 1 Body Paragraphs (Page 2)

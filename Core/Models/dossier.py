@@ -38,9 +38,11 @@ def header_date_blank() -> bool:
 
 
 def header_date(cert_date: str = "", dossier_type: str = "", keep: bool = False, old_form: bool = False) -> str:
-    """Ngày ghi ở header TBKQ (sau 'Ngày' / 'Date:'): '' theo form mới, trừ MTLĐ, hồ sơ người dùng chốt giữ ngày cũ
-    (``keep``) và luồng form cũ (``old_form`` / LAMKQ_HEADER_NGAY=1) — khi đó trả ``cert_date``."""
-    if keep or old_form or not header_date_blank() or "mtld" in (dossier_type or "").lower():
+    """Ngày ghi ở header TBKQ (sau 'Ngày' / 'Date:'): '' theo form mới, trừ MTLĐ và luồng form cũ (``old_form`` /
+    LAMKQ_HEADER_NGAY=1) — khi đó trả ``cert_date``. ``keep`` (keep_cert_date — hồ sơ giữ ngày ban hành cũ) KHÔNG còn
+    giữ ngày ở header: dựng lại hồ sơ cũ cũng theo form mới (người dùng 02/12/2026: "áp dụng form mới, khi chạy lại,
+    kể cả với hồ sơ đã được dựng trước đó"); ngày cũ vẫn dùng cho BCKQ / phiếu tính toán / tem."""
+    if old_form or not header_date_blank() or "mtld" in (dossier_type or "").lower():
         return cert_date or ""
     return ""
 
@@ -269,7 +271,7 @@ class Dossier:
 
     @property
     def header_date(self) -> str:
-        """Ngày ở header TBKQ: '' theo form mới (02/12/2026), ngày ban hành khi MTLĐ / keep_cert_date / header_ngay."""
+        """Ngày ở header TBKQ: '' theo form mới (02/12/2026, kể cả keep_cert_date), ngày ban hành khi MTLĐ / header_ngay."""
         cd = self.cert_date.strftime("%d/%m/%Y") if hasattr(self.cert_date, "strftime") else str(self.cert_date or "").strip()
         return header_date(cd, self.dossier_type, self.keep_cert_date, self.header_ngay)
 

@@ -274,6 +274,8 @@ def main(pdf):
                     if t.text and re.search(r"\d{2}/\d{2}/\d{4}", t.text) and "Ngày" in p.text:
                         t.text = re.sub(r"\d{2}/\d{2}/\d{4}", date, t.text)
                 fill_runs(p._p, date)
+    from Core.Styling.elements import new_form_headers   # form BM201.06 khi dựng lại (người dùng 02/12/2026)
+    new_form_headers(d)
     report = []
     high, low = fill_tables(d, by, report)
     widen(d)

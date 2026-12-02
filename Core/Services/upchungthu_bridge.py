@@ -108,19 +108,19 @@ def get_background_paths(old_form: bool = False) -> Tuple[str, str]:
 
 # Tên file PDF TBKQ theo nghiệp vụ Odoo (người dùng chốt 02/12/2026): "mã hồ sơ tổng.xx.pdf" —
 #   VN Q326D108001.pdf, EN Q326D108001-EN.pdf, song ngữ Q326D108001-VE.pdf; hồ sơ nhiều chứng thư thêm số phụ 2 chữ số
-#   (/1 -> .01): Q326D139329.01.pdf, Q326D139329.01-EN.pdf. Chỉ áp cho PDF xuất ra (DOCX giữ tên cũ); không áp MTLĐ và
-#   bản thay thế /R (giữ tên cũ). Dự phòng tên cũ: biến môi trường LAMKQ_TEN_PDF_CU=1.
+#   (/1 -> .01): Q326D139329.01.pdf, Q326D139329.01-EN.pdf. Chỉ áp cho PDF xuất ra (DOCX giữ tên cũ); không áp báo cáo QTMTLĐ form
+#   riêng (header còn ngày) và bản thay thế /R (giữ tên cũ). Dự phòng tên cũ: biến môi trường LAMKQ_TEN_PDF_CU=1.
 ODOO_PDF_RE = re.compile(r"^Q3\d{2}[A-D]\d{6}(?:\.\d{2})?(?:-(?:EN|VE))?\.pdf$", re.IGNORECASE)
 _CERT_IN_HDR = re.compile(r"(?:Số|No)\s*:\s*(Q3\d{2}[A-D]\d{6})((?:/\d+)?)((?:/E)?)((?:/R\d*)?)(?![\w/])")
 
 
 def odoo_pdf_name(pdf_path: str) -> Optional[str]:
     """Tên PDF TBKQ theo Odoo, suy từ số chứng thư ở header trang 1 (không theo tên DOCX — một lần xuất có thể gồm
-    nhiều chứng thư). None: tắt (LAMKQ_TEN_PDF_CU=1), MTLĐ, bản /R, hoặc không đọc được số chứng thư."""
+    nhiều chứng thư). None: tắt (LAMKQ_TEN_PDF_CU=1), báo cáo QTMTLĐ form riêng, bản /R, hoặc không đọc được số chứng thư."""
     if os.environ.get("LAMKQ_TEN_PDF_CU", "").strip().lower() in ("1", "true", "yes", "co", "có"):
         return None
-    if "mtld" in os.path.basename(pdf_path).lower():
-        return None
+    if "mtld" in os.path.basename(pdf_path).lower() and not new_form_header_in_pdf(pdf_path):
+        return None     # báo cáo QTMTLĐ form riêng giữ tên cũ; chứng thư MTLĐ form mới (Tâm Anh) đặt tên Odoo
     try:
         txt = PdfReader(pdf_path).pages[0].extract_text() or ""
     except Exception as _err:
@@ -375,7 +375,10 @@ def verify_tbkq_pdf(pdf_path: str, cert_date: Optional[Any] = None, lang: Option
     }
 
 
-_NEW_FORM_HDR_RE = re.compile(r"^\s*(?:Số|No)\s*:\s*Q3\d{2}[A-D]\d{6}\S*\s*$", re.MULTILINE)
+# nhãn ngày của nền BM201.06 cùng hàng dòng Số -> pypdf đọc "Ngày:Số: Q326D…" / "Số: Q326D… Date:"
+_BG_DATE_LABEL = r"(?:(?:Ngày\s*/\s*Date|Ngày|Date)\s*:\s*)?"
+_NEW_FORM_HDR_RE = re.compile(r"^\s*" + _BG_DATE_LABEL + r"(?:Số|No)\s*:\s*Q3\d{2}[A-D]\d{6}\S*?\s*" + _BG_DATE_LABEL + r"$",
+                              re.MULTILINE)
 
 
 def new_form_header_in_pdf(pdf_path: str) -> bool:
