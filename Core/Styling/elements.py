@@ -205,12 +205,12 @@ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
 #  - mọi header (trang bìa + phụ lục): chỉ "Số: <số>" / "No: <số>" (bỏ "Ngày" / "Date").
 #  - nhãn "Ngày:" nằm sẵn trong FILE NỀN giấy tiêu đề BM201.06 (dưới mã QR) — người dùng chốt 02/12/2026: "file nền sẽ
 #    có luôn cái 'Ngày: ' để không cần thêm khi tạo file word nữa". Khung nhãn (_date_label_frame) giữ lại làm dự phòng:
-#    apply_new_form_header(doc, date_label=True) đặt nhãn tại x 423,4 pt / y 133,8 pt như form.
+#    apply_new_form_header(doc, date_label=True) đặt nhãn tại x 423,4 pt / y 141,4 pt (chân chữ 152,9 pt = dòng "Số").
 # Chỉ áp khi header đang để trống ngày (MTLĐ, luồng form cũ LAMKQ_HEADER_NGAY=1 còn ngày -> không khớp, giữ nguyên).
 # ---------------------------------------------------------------------------
 _BLANK_DATE_HDR = re.compile(r"^\s*(Số|No)\s*:\s*(\S+)\s*[-–]\s*(Ngày|Date)\s*:?\s*$")
 NEW_FORM_DATE_X_TWIPS = 8468     # 423,4 pt — theo form BM201.06
-NEW_FORM_DATE_Y_TWIPS = 2676     # 133,8 pt (tính từ mép trên trang)
+NEW_FORM_DATE_Y_TWIPS = 2827     # 141,4 pt (tính từ mép trên trang) — nhãn ngày cùng hàng dòng "Số" (02/12/2026)
 NEW_FORM_TITLE_CENTER_PT = 284.2  # tâm tiêu đề "CHỨNG THƯ GIÁM ĐỊNH" trên nền BM201.06 (151,0 – 417,3 pt): dòng "Số"
                                   # trang bìa căn theo tâm này như form (form: "Số/ Nº: …" 209,6 – 359 pt)
 
