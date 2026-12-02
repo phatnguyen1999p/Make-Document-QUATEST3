@@ -15,8 +15,15 @@ Quyết định của người dùng
 - 01/12/2026: "kiểm tra hồ sơ 144267, 148883 xem có KQTN hay đã dựng hồ sơ chưa, nếu chưa có thì làm giúp tôi".
 - 01/12/2026: BBLM dòng 6 "04/11/2026" in nhầm, đúng là 23/11/2026; "làm bản tiếng việt thôi";
   EN "Additive sifting line 3" oke (chỉ dùng khi chạy --en).
+- 02/12/2026: "với những kết quả không đạt thì tách ra làm một file mới, còn file nào đạt thì thành 1 file mới …
+  form vẫn giữ y nguyên"; mức phân nhóm (không hồ sơ Intermix nào ghi mức): "kết quả dưới 10^4 thì xếp vào đạt",
+  "phát hiện dưới 10^4 thì là đạt" (áp cho mọi chỉ tiêu); "Merge main, theo form mới" (header TBKQ bỏ ngày, nền
+  BM201.06, tên PDF Odoo).
+  -> /1 đạt: 1, 4, 7, 11, 15, 17; /2 không đạt: 14 vị trí còn lại. Ký hiệu vị trí giữ như cũ (cách tách của 139367
+  /1.1, /1.2); TBKQ không ghi chữ đạt / không đạt, không in đậm (form giữ nguyên). "< 10^3" không phải số phát hiện.
 
-Chạy: python fill_148883.py [--en]
+Chạy: python fill_148883.py [--en] [--pdf]
+  Cần code main từ 02/12/2026 (apply_new_form_header).
 """
 import copy
 import os
@@ -34,9 +41,8 @@ from fill_138845 import txt, replace_all, page_fields  # noqa: E402
 
 CODE6 = "148883"
 CODE = "Q326D148883"
-INPUT_DIR = os.path.join(ROOT, "Input", CODE6)
+INPUT_DIR = os.environ.get("LAMKQ_INPUT_148883") or os.path.join(ROOT, "Input", CODE6)
 FORM_DIR = os.path.join(INPUT_DIR, "Q326D139367  - TBKQ")
-CERT_DATE = "01/12/2026"   # ngày KQTN
 REG_DATE = "19/11/2026"
 SAMPLE_DATE = "23/11/2026"
 
@@ -127,33 +133,54 @@ def set_value(tc, value, en=False):
         p.append(_run(rpr, value))
 
 
-def fill_locations(tbl, en):
-    rows = tbl.findall(qn("w:tr"))
-    data = rows[1:11]
-    assert len(data) == 10, len(rows)
-    for i, tr in enumerate(data):
+LIMIT = 10 ** 4               # người dùng 02/12/2026: dưới 10^4 là đạt
+
+
+def cfu(value):
+    """'9,1 x 10^7' -> 9,1e7; '< …' (không phát hiện) -> 0."""
+    if value.startswith("<"):
+        return 0.0
+    m = re.fullmatch(r"([\d,]+) x 10\^(\d+)", value)
+    return float(m.group(1).replace(",", ".")) * 10 ** int(m.group(2))
+
+
+PASS = [n for n, v in RESULTS.items() if all(cfu(x) < LIMIT for x in v)]
+FAIL = [n for n in RESULTS if n not in PASS]
+GROUPS = ((1, "vsbm dat", PASS), (2, "vsbm khong dat", FAIL))
+
+
+def fill_locations(tbl, en, group):
+    """Cột trái rồi cột phải như form; thừa hàng thì xóa, giữ ký hiệu vị trí gốc."""
+    data = tbl.findall(qn("w:tr"))[1:11]
+    n_rows = -(-len(group) // 2)
+    for tr in data[n_rows:]:
+        tbl.remove(tr)
+    for i, tr in enumerate(data[:n_rows]):
         tcs = tr.findall(qn("w:tc"))
-        for k, idx in enumerate((i, i + 10)):
-            name = LOCS[idx][1 if en else 0]
-            set_value(tcs[2 * k], name)
-            set_value(tcs[2 * k + 1], str(idx + 1))
+        for k, j in enumerate((i, i + n_rows)):
+            n = group[j] if j < len(group) else None
+            set_value(tcs[2 * k], LOCS[n - 1][1 if en else 0] if n else "-")
+            set_value(tcs[2 * k + 1], str(n) if n else "")
 
 
-def fill_results(tbl, en):
+def fill_results(tbl, en, group):
     rows = tbl.findall(qn("w:tr"))[2:]
     assert len(rows) == 20, len(rows)
-    for n, tr in enumerate(rows, 1):
+    for tr in rows[len(group):]:
+        tbl.remove(tr)
+    for n, tr in zip(group, rows):
         tcs = tr.findall(qn("w:tc"))
         set_value(tcs[0], str(n))
         for c, v in enumerate(RESULTS[n], 1):
             set_value(tcs[c], v, en)
 
 
-def drop_unused_notes(tbl):
-    """Bỏ dòng ghi chú '< 10²' — KQTN không có kết quả này."""
+def drop_unused_notes(tbl, group):
+    """Bỏ ghi chú '< 10²' (không dùng) và '< 10³' khi nhóm không có kết quả này (như 139367 /1.1)."""
+    has3 = any("< 10^3" in RESULTS[n] for n in group)
     for tr in tbl.findall(qn("w:tr")):
         s = txt(tr)
-        if ("< 102 " in s or "< 102" in s.replace("”", " ")) and "(10-1, 10-2)" in s:
+        if "(10-1, 10-2)" in s or ("(10-2, 10-3)" in s and not has3):
             tbl.remove(tr)
 
 
@@ -181,28 +208,47 @@ def tidy_result(tbl):
         ppr.append(sp)
 
 
-def fill_tbkq(en):
+def keep_tail(tbl):
+    """2 dòng cuối bảng kết quả + đoạn ngăn + Ghi chú cùng trang (AGENTS mục 3)."""
+    ps = [p for tr in tbl.findall(qn("w:tr"))[-2:] for p in tr.iter(qn("w:p"))]
+    gap = tbl.getnext()
+    if gap is not None and gap.tag == qn("w:p") and not txt(gap).strip():
+        ps.append(gap)
+    for p in ps:
+        ppr = p.find(qn("w:pPr"))
+        if ppr is None:
+            ppr = OxmlElement("w:pPr"); p.insert(0, ppr)
+        if ppr.find(qn("w:keepNext")) is None:
+            ppr.insert(1 if ppr.find(qn("w:pStyle")) is not None else 0, OxmlElement("w:keepNext"))
+
+
+def fill_tbkq(en, sub, label, group):
     lang = "en" if en else "vn"
     src = os.path.join(FORM_DIR, f"139367 - TBKQ - 1 - 2 - {lang}.docx")
-    dst = os.path.join(INPUT_DIR, "TBKQ", f"TBKQ - {'en' if en else 'viet'} - vsbm - {CODE}.docx")
+    dst = os.path.join(INPUT_DIR, "TBKQ", f"TBKQ - {'en' if en else 'viet'} - {sub} - {label} - {CODE}.docx")
     os.makedirs(os.path.dirname(dst), exist_ok=True)
     doc = docx.Document(src)
     log = []
     replace_all(doc, {
-        "Q326D139367/1.2/E": CODE + "/E",
-        "Q326D139367/1.2": CODE,
+        "Q326D139367/1.2/E": f"{CODE}/{sub}/E",
+        "Q326D139367/1.2": f"{CODE}/{sub}",
         "Q326D139367": CODE,
-        "13/11/2026": CERT_DATE,
+        "13/11/2026": "",                       # header để trống ngày (AGENTS mục 2, 02/12/2026)
         "02/11/2026": REG_DATE,
         ("From 04/11/2026" if en else "Từ 04/11/2026"): ("From " if en else "Từ ngày ") + SAMPLE_DATE,
         "QUATEST3 3030:2025, N2.TC.09": "QUATEST 3 3030:2025, N2.TC.09",
     }, log)
     for sec in doc.sections[1:]:
         log.append(f"footer phụ lục: {page_fields(sec.footer._element, True)} trường số trang")
-    fill_locations(doc.tables[1]._tbl, en)
-    fill_results(doc.tables[2]._tbl, en)
-    drop_unused_notes(doc.tables[3]._tbl)
+    from Core.Styling.elements import apply_new_form_header
+    n_hdr = apply_new_form_header(doc)
+    log.append(f"header form mới: {n_hdr} dòng")
+    assert n_hdr >= 2, "header chưa về dạng 'Số: …'"
+    fill_locations(doc.tables[1]._tbl, en, group)
+    fill_results(doc.tables[2]._tbl, en, group)
+    drop_unused_notes(doc.tables[3]._tbl, group)
     tidy_result(doc.tables[2]._tbl)
+    keep_tail(doc.tables[2]._tbl)
     for el in list(doc.element.body.iter(qn("w:r"))):     # đường kết thúc: dựng lại bằng Core (mục 5)
         if "thinThick" in el.xml or ("<w:pict" in el.xml and "line" in el.xml):
             el.getparent().remove(el)
@@ -215,10 +261,22 @@ def fill_tbkq(en):
     return dst
 
 
+def export_pdf(docs):
+    from Core.Exporters.pdf_exporter import PDFExporter
+    from Core.Models import ClientInfo, Dossier, PersonnelInfo, issue_date
+    d = Dossier(code=CODE, cert_date=issue_date(), sample_date=SAMPLE_DATE, reg_date=REG_DATE, dossier_type="cleanroom",
+                client=ClientInfo(name_vn="Công ty Liên doanh Bột quốc tế", address_vn="Lô C30a/I, đường 2G"),
+                personnel=PersonnelInfo(executor="Tuấn"), input_dir=INPUT_DIR, output_dir="", network_dir="")
+    PDFExporter(d).export_files(docs)
+
+
 def main():
-    fill_tbkq(False)          # chỉ tiếng Việt (người dùng 01/12/2026)
-    if "--en" in sys.argv:
-        fill_tbkq(True)
+    print("Đạt:", PASS, "| Không đạt:", FAIL)
+    assert sorted(PASS + FAIL) == list(range(1, 21))
+    langs = [False] + ([True] if "--en" in sys.argv else [])     # chỉ tiếng Việt (người dùng 01/12/2026)
+    docs = [fill_tbkq(en, *g) for en in langs for g in GROUPS]
+    if "--pdf" in sys.argv:
+        export_pdf(docs)
 
 
 if __name__ == "__main__":
