@@ -1,0 +1,196 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D139854 — Công ty Cổ phần Hadico — nước uống tại Công ty TNHH Intel Products Việt Nam: 2 mẫu NU1, NU2
+  (QCVN 06-1:2010/BYT), 2 chứng thư /1, /2 + BCKQ. CHƯA CÓ KQTN -> bản khung, kết quả "………" tô vàng.
+
+  Nguồn (chép từ Z `Q326D139854 - Hadico - Intel - NU` về Input\139854, chỉ đọc):
+    - `BBLM.pdf` (2 trang, scan): BBLM ngày 09/11/2026, PYC Q326D139854 ngày 03/11/2026; "CÔNG TY CỔ PHẦN HADICO", "14 Đường
+      46 phường Tân Tạo, TP Hồ Chí Minh"; "Lấy mẫu và phân tích chất lượng nước uống"; địa điểm "CÔNG TY TNHH INTEL PRODUCTS
+      VIỆT NAM - Địa điểm: Lô I2, đường D1, Khu Công nghệ cao TP.HCM, Phường Tăng Nhơn Phú, TP.HCM"; 10h00 – 10h30; thiết
+      bị: gạch bỏ; QUATEST3 3030.2025; N2.TC.N.02; N2.TC.N.07; chỉ định: anh Nguyễn Ngọc Long – giám sát; NU1 "Vòi rửa rau
+      số 3", NU2 "Vòi rửa rau số 4" (viết tay, đọc được như vậy); không niêm phong; chỉ tiêu: Sb, As, Ba, B, bromat, Cd,
+      clorat, clorit, tổng Cr, Cu, CN⁻, F⁻, Pb, Mn, Hg, Mo, Ni, nitrat, nitrit, Se, tổng α, tổng β, E. coli, tổng
+      Coliform, Streptococci feacal, P. aeruginosa, bào tử vi khuẩn kị khí khử sulfit, Clor; GĐV Nguyễn Minh Quân.
+    - `139854 - Biên bản hiện trường.xlsx` (bản in sẵn của BBLM, ghi chép), ảnh `Photo\NU1.jpg`, `NU2.jpg`.
+
+  Quyết định của người dùng (18/11/2026): căn cứ QCVN 06-1:2010/BYT + mức α, β: đúng; tên vị trí "Vòi rửa rau số 3 / số 4":
+  đúng.
+
+  Suy luận của AI (đã được người dùng xem 18/11/2026):
+    1. Căn cứ QCVN 06-1:2010/BYT phụ lục II, III (BBLM không ghi quy chuẩn; danh sách chỉ tiêu trùng QCVN 06-1); mức như
+       131229, thêm tổng hoạt độ phóng xạ α ≤ 0,5 Bq/L, β ≤ 1 Bq/L (phương pháp chưa biết -> "………").
+    2. Tên vị trí "Vòi rửa rau số 3 / số 4" đọc từ chữ viết tay.
+    3. Không có PYC thử nghiệm -> ngày yêu cầu cấp KQTN "………"; chứng thư tiếng Việt.
+
+  Chạy:  python lam.py 139854 [--pdf] [--only 1,2]
+cau_hinh:
+  code6: '139854'
+  loai: nuoc uong
+  kind: nu
+  word: chỉ tiêu
+  client_vn: Công ty Cổ phần Hadico
+  address_vn: 14 đường 46, phường Tân Tạo, Thành phố Hồ Chí Minh
+  reg_date: 03/11/2026
+  dates: [09/11/2026]
+  time_bckq: Ngày 09/11/2026 từ 10:00 đến 10:30
+  site_vn: Công ty TNHH Intel Products Việt Nam - Lô I2, đường D1, Khu Công nghệ cao Thành phố Hồ Chí Minh, phường Tăng Nhơn
+    Phú, Thành phố Hồ Chí Minh
+  scope_vn: Lấy mẫu và giám định chất lượng nước uống
+  procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+  equip: []
+  executor: Quân
+  witness_vn: anh Nguyễn Ngọc Long – giám sát
+  req_date: ………
+  samples:
+  - kind: nu
+    cert_no: 1
+    ky_hieu: NU1
+    kqtn_key: NU1
+    vi_tri: Vòi rửa rau số 3
+    time: '-'
+    field: {}
+    field_tbkq: []
+    equip: []
+    params:
+    - [Hàm lượng asen (As), mg/L, US EPA 200.8]
+    - [Hàm lượng bari (Ba), mg/L, US EPA 200.8]
+    - [Hàm lượng bor (B), mg/L, US EPA 200.8]
+    - [Hàm lượng cadmi (Cd), mg/L, US EPA 200.8]
+    - [Hàm lượng chì (Pb), mg/L, US EPA 200.8]
+    - [Hàm lượng crom (Cr), mg/L, US EPA 200.8]
+    - [Hàm lượng cyanid (CN⁻), mg/L, 'TCVN 6181:1996']
+    - [Hàm lượng fluorid (F‾), mg/L, 'SMEWW 4110B:2023']
+    - [Hàm lượng mangan (Mn), mg/L, US EPA 200.8]
+    - [Hàm lượng molybden (Mo), mg/L, US EPA 200.8]
+    - [Hàm lượng niken (Ni), mg/L, US EPA 200.8]
+    - [Hàm lượng nitrat (NO₃⁻), mg/L, 'SMEWW 4110B:2023']
+    - [Hàm lượng nitrit (NO₂⁻), mg/L, 'SMEWW 4110B:2023']
+    - [Hàm lượng selen (Se), mg/L, US EPA 200.8]
+    - [Hàm lượng stibi (Sb), mg/L, US EPA 200.8]
+    - [Hàm lượng thủy ngân (Hg), mg/L, US EPA 200.8]
+    - [Hàm lượng tổng clo (Cl₂), mg/L, 'TCVN 6225-2:2021']
+    - [Hàm lượng đồng (Cu), mg/L, US EPA 200.8]
+    - [Hàm lượng bromat (BrO₃⁻), mg/L, 'SMEWW 4110D:2023']
+    - [Hàm lượng clorate (ClO₃⁻), mg/L, 'SMEWW 4110D:2023']
+    - [Hàm lượng clorit (ClO₂⁻), mg/L, 'SMEWW 4110D:2023']
+    - [Coliforms, CFU/ 250 mL, 'ISO 9308-1:2014/Amd 1:2016']
+    - [Escherichia coli, CFU/ 250 mL, 'ISO 9308-1:2014/Amd 1:2016']
+    - [Pseudomonas aeruginosa, CFU/ 250 mL, 'ISO 16266:2006']
+    - [Enterococci (Streptococci faecal), CFU/ 250 mL, 'ISO 7899-2:2000 (QCVN 06-1:2010/BYT)']
+    - [Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia), CFU/ 50 mL, 'ISO 6461-2:1986']
+    - [Tổng hoạt độ phóng xạ α, Bq/L, ………]
+    - [Tổng hoạt độ phóng xạ β, Bq/L, ………]
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+      Tổng hoạt độ phóng xạ α: 0,5
+      Tổng hoạt độ phóng xạ β: '1'
+    chi_tieu: 21 chỉ tiêu hóa lý, tổng hoạt độ phóng xạ α, β và 05 chỉ tiêu vi sinh tại QCVN 06-1:2010/BYT, phụ lục II và
+      phụ lục III
+    photo: !in 'Photo/NU1.jpg'
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limit_head: Giới hạn tối đa ^(1)
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+  - kind: nu
+    cert_no: 2
+    ky_hieu: NU2
+    kqtn_key: NU2
+    vi_tri: Vòi rửa rau số 4
+    time: '-'
+    field: {}
+    field_tbkq: []
+    equip: []
+    params:
+    - [Hàm lượng asen (As), mg/L, US EPA 200.8]
+    - [Hàm lượng bari (Ba), mg/L, US EPA 200.8]
+    - [Hàm lượng bor (B), mg/L, US EPA 200.8]
+    - [Hàm lượng cadmi (Cd), mg/L, US EPA 200.8]
+    - [Hàm lượng chì (Pb), mg/L, US EPA 200.8]
+    - [Hàm lượng crom (Cr), mg/L, US EPA 200.8]
+    - [Hàm lượng cyanid (CN⁻), mg/L, 'TCVN 6181:1996']
+    - [Hàm lượng fluorid (F‾), mg/L, 'SMEWW 4110B:2023']
+    - [Hàm lượng mangan (Mn), mg/L, US EPA 200.8]
+    - [Hàm lượng molybden (Mo), mg/L, US EPA 200.8]
+    - [Hàm lượng niken (Ni), mg/L, US EPA 200.8]
+    - [Hàm lượng nitrat (NO₃⁻), mg/L, 'SMEWW 4110B:2023']
+    - [Hàm lượng nitrit (NO₂⁻), mg/L, 'SMEWW 4110B:2023']
+    - [Hàm lượng selen (Se), mg/L, US EPA 200.8]
+    - [Hàm lượng stibi (Sb), mg/L, US EPA 200.8]
+    - [Hàm lượng thủy ngân (Hg), mg/L, US EPA 200.8]
+    - [Hàm lượng tổng clo (Cl₂), mg/L, 'TCVN 6225-2:2021']
+    - [Hàm lượng đồng (Cu), mg/L, US EPA 200.8]
+    - [Hàm lượng bromat (BrO₃⁻), mg/L, 'SMEWW 4110D:2023']
+    - [Hàm lượng clorate (ClO₃⁻), mg/L, 'SMEWW 4110D:2023']
+    - [Hàm lượng clorit (ClO₂⁻), mg/L, 'SMEWW 4110D:2023']
+    - [Coliforms, CFU/ 250 mL, 'ISO 9308-1:2014/Amd 1:2016']
+    - [Escherichia coli, CFU/ 250 mL, 'ISO 9308-1:2014/Amd 1:2016']
+    - [Pseudomonas aeruginosa, CFU/ 250 mL, 'ISO 16266:2006']
+    - [Enterococci (Streptococci faecal), CFU/ 250 mL, 'ISO 7899-2:2000 (QCVN 06-1:2010/BYT)']
+    - [Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia), CFU/ 50 mL, 'ISO 6461-2:1986']
+    - [Tổng hoạt độ phóng xạ α, Bq/L, ………]
+    - [Tổng hoạt độ phóng xạ β, Bq/L, ………]
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+      Tổng hoạt độ phóng xạ α: 0,5
+      Tổng hoạt độ phóng xạ β: '1'
+    chi_tieu: 21 chỉ tiêu hóa lý, tổng hoạt độ phóng xạ α, β và 05 chỉ tiêu vi sinh tại QCVN 06-1:2010/BYT, phụ lục II và
+      phụ lục III
+    photo: !in 'Photo/NU2.jpg'
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limit_head: Giới hạn tối đa ^(1)
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
