@@ -22,7 +22,9 @@ Quyết định của người dùng
   -> /1 đạt: 1, 4, 7, 11, 15, 17; /2 không đạt: 14 vị trí còn lại. Ký hiệu vị trí giữ như cũ (cách tách của 139367
   /1.1, /1.2); TBKQ không ghi chữ đạt / không đạt, không in đậm (form giữ nguyên). "< 10^3" không phải số phát hiện.
 
-Chạy: python fill_148883.py [--en] [--pdf]
+- 02/12/2026 (chiều): "làm thêm bản tiếng anh … cũng chia ra 2 bản đạt và không đạt" (thay "bản tiếng việt thôi" 01/12).
+
+Chạy: python fill_148883.py [--en | --chi-en] [--pdf]
   Cần code main từ 02/12/2026 (apply_new_form_header).
 """
 import copy
@@ -273,7 +275,7 @@ def export_pdf(docs):
 def main():
     print("Đạt:", PASS, "| Không đạt:", FAIL)
     assert sorted(PASS + FAIL) == list(range(1, 21))
-    langs = [False] + ([True] if "--en" in sys.argv else [])     # chỉ tiếng Việt (người dùng 01/12/2026)
+    langs = [True] if "--chi-en" in sys.argv else [False] + ([True] if "--en" in sys.argv else [])
     docs = [fill_tbkq(en, *g) for en in langs for g in GROUPS]
     if "--pdf" in sys.argv:
         export_pdf(docs)
