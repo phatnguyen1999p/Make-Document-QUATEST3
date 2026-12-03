@@ -368,7 +368,7 @@ def build_dossier(layouts) -> Dossier:
         procedure_vn="QUATEST 3 3030:2025, N2.TC.PS.01", procedure_en="QUATEST 3 3030:2025, N2.TC.PS.01",
         standards_vn="ISO 14644-1:2015", standards_en="ISO 14644-1:2015",
         client=CLIENT,
-        personnel=PersonnelInfo(executor="Phát"),          # BBLM: Nguyễn Tiến Phát -> GĐV ký Nguyễn Tiến Phát
+        personnel=PersonnelInfo(executor="Phát"),          # BBLM: Nguyễn Tiến Phát -> GĐV ký theo AGENTS mục 13 (gdv_signer)
         equipments=[   # chỉ thiết bị thực sự dùng (phiếu ghi chép tick Lasair III 110; AeroTrak 9350 không dùng)
             eq("lasair_iii_110"),
             eq("testo_625"),

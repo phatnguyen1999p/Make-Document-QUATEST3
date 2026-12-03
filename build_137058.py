@@ -7,7 +7,7 @@ Nguồn: Input/137058/20261105160213304.pdf (18 trang: PKSCV 1, điều kiện c
        và 17 (nắp C1–C9); trang 10, 16, 18 trắng), Input/137058/Photo/1..21.jpg (ảnh n = mẫu ký hiệu n).
 - BBLM: lấy mẫu 05/11/2026 09:00–11:00; DMCA01 09 mẫu ký hiệu 1 → 9, DMPA01 12 mẫu ký hiệu 10 → 21;
   chỉ tiêu tổng số vi sinh vật hiếu khí, tổng số nấm men - nấm mốc; quy trình QUATEST 3 3030:2025; N2.TC.09;
-  người thực hiện Nguyễn Tiến Phát -> GĐV ký Nguyễn Tiến Phát, người báo cáo Phát + Nam.
+  người thực hiện Nguyễn Tiến Phát -> GĐV ký theo AGENTS mục 13 (gdv_signer), người báo cáo Phát + Nam.
 - Ghi chép: diện tích quét 10 cm × 10 cm, dung dịch BPW, nhà xưởng không sản xuất (nghỉ), "22 mẫu Blank".
 - PYC mục 15: chứng thư chỉ chọn Tiếng Anh -> mặc định chỉ dựng TBKQ EN (thêm --vn để dựng bản tiếng Việt).
 
@@ -444,7 +444,7 @@ def build_dossier() -> Dossier:
         procedure_vn=PROCEDURE, procedure_en=PROCEDURE,
         standards_vn="-", standards_en="-",                         # không có mức quy định
         client=CLIENT,
-        personnel=PersonnelInfo(executor="Phát"),                    # BBLM: Nguyễn Tiến Phát -> GĐV Nguyễn Tiến Phát
+        personnel=PersonnelInfo(executor="Phát"),                    # BBLM: Nguyễn Tiến Phát -> GĐV theo AGENTS mục 13 (gdv_signer)
         equipments=[Equipment(name_vn=EQUIP_VN, name_en=EQUIP_EN)],
         locations=[], photos=[], results_data={},
         input_dir=INPUT_DIR, output_dir="", network_dir="",

@@ -62,6 +62,7 @@ os.environ["QUATEST3_NETWORK_ROOT"] = r"C:\__NON_EXISTENT_Z_SYNC__"
 
 from tamanh_mtld_2026_data import AREAS_146748, AREAS_149821, ROOMS_EN  # noqa: E402
 from Core.Tools.equipment_names import name as eqn  # noqa: E402
+from Core.Models.dossier import gdv_signer   # GĐV ký theo AGENTS mục 13 (công tắc GDV_PHAT_KY)
 
 TODAY = date.today()
 CERT_DATE = TODAY.strftime("%d/%m/%Y")
@@ -773,7 +774,7 @@ def build_tbkq(code, lang, pages=None):
                  "QCVN 02:2019/BYT - Quy chuẩn kỹ thuật quốc gia về bụi amiăng, bụi chứa silic, bụi không chứa "
                  "silic, bụi bông và bụi than - Giá trị giới hạn tiếp xúc cho phép bụi tại nơi làm việc."]
     set_cell_lines(ucells(rows[k + 1])[0], basis)
-    # giám định viên: Phát -> Nguyễn Tiến Phát (AGENTS mục 13, 03/12/2026)
+    # giám định viên: theo gdv_signer (AGENTS mục 13; Phát ký đang tạm tắt -> Nguyễn Xuân Nam)
 
     # --- 10.1 Nội dung thực hiện
     for p in doc.paragraphs:
@@ -1014,7 +1015,7 @@ def build_tbkq(code, lang, pages=None):
         "thiet_bi": "\n".join(eq_lines), "can_cu": "\n".join("- " + b for b in basis),
         "ket_qua_gd": "See the attached Appendix" if en else "Xem Phụ lục đính kèm", "is_en": en,
         "gdv_chuc_danh": "INSPECTOR" if en else "GIÁM ĐỊNH VIÊN",
-        "gdv_ten": "Nguyen Tien Phat" if en else "Nguyễn Tiến Phát",
+        "gdv_ten": gdv_signer("Phát")[1 if en else 0],
         "ld_chuc_danh_1": "FOR DIRECTOR" if en else "KT. GIÁM ĐỐC",
         "ld_chuc_danh_2": "VICE DIRECTOR" if en else "PHÓ GIÁM ĐỐC",
         "ld_ten": "Le Dang Huyen" if en else "Lê Đăng Huyền"})

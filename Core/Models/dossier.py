@@ -158,6 +158,10 @@ class Equipment:
 # Giám định viên ký TBKQ (AGENTS mục 13). Người dùng chốt 03/12/2026: "thể hiện tên Nguyễn Tiến Phát ở phần
 # ký của Giám định viên" — có Phát trong nhóm người thực hiện -> Nguyễn Tiến Phát; "hồ sơ nào Phát kẹp Toàn hoặc
 # Nghĩa, thì để Toàn hoặc Nghĩa" -> Toàn / Nghĩa xét trước Phát.
+# TẠM TẮT (người dùng chốt 03/12/2026: "Tạm thời chưa áp dụng nội dung Phát ký ở Giám Định Viên … tuy nhiên vẫn
+# để sẵn nội dung này"): GDV_PHAT_KY = False -> Phát xét như người khác (ký Nguyễn Xuân Nam), quy tắc cũ.
+# Bật lại: đổi thành True, hoặc biến môi trường LAMKQ_GDV_PHAT=1 (một máy / một lần chạy).
+GDV_PHAT_KY = os.environ.get("LAMKQ_GDV_PHAT", "0").strip() in ("1", "true", "True")
 GDV_PHAT = ("Nguyễn Tiến Phát", "Nguyen Tien Phat")
 GDV_TOAN = ("Nguyễn Khánh Toàn", "Nguyen Khanh Toan")
 GDV_NGHIA = ("Phạm Quốc Nghĩa", "Pham Quoc Nghia")
@@ -210,13 +214,14 @@ def bckq_reporter(executor: str) -> str:
 def gdv_signer(executor: str) -> tuple:
     """(họ tên VN, họ tên EN) giám định viên ký TBKQ theo người thực hiện trên BBLM (AGENTS mục 13), xét theo thứ tự:
     có Toàn -> Nguyễn Khánh Toàn; có Nghĩa -> Phạm Quốc Nghĩa; có Phát -> Nguyễn Tiến Phát; còn lại -> Nguyễn Xuân Nam.
-    (Phát đi cùng Toàn / Nghĩa -> Toàn / Nghĩa ký — người dùng chốt 03/12/2026.)"""
+    (Phát đi cùng Toàn / Nghĩa -> Toàn / Nghĩa ký — người dùng chốt 03/12/2026.)
+    Bước "có Phát" chỉ chạy khi bật GDV_PHAT_KY (đang TẠM TẮT -> Phát ký Nguyễn Xuân Nam)."""
     names = executor_names(executor)
     if "toan" in names:
         return GDV_TOAN
     if "nghia" in names:
         return GDV_NGHIA
-    if "phat" in names:
+    if GDV_PHAT_KY and "phat" in names:
         return GDV_PHAT
     return GDV_NAM
 
