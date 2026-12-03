@@ -257,6 +257,9 @@ def convert_xlsx_to_pdf(xlsx_path: str, pdf_path: Optional[str] = None) -> str:
         del excel
         gc.collect()
 
+    # In 2 mặt lật cạnh dài: quay sẵn 180° trang ngang mặt sau của phiếu tính toán (AGENTS mục 11)
+    from ..Tools.pdf_duplex import auto_flip
+    auto_flip(abs_pdf)
     return abs_pdf
 
 
@@ -415,6 +418,9 @@ class PDFExporter:
                         wb.ExportAsFixedFormat(0, os.path.abspath(pdf_target))
 
                     print(f"  [OK] Excel PDF: {pdf_name} -> {pdf_target}")
+                    # In 2 mặt lật cạnh dài: quay sẵn 180° trang ngang mặt sau (AGENTS mục 11)
+                    from ..Tools.pdf_duplex import auto_flip
+                    auto_flip(pdf_target)
                     if d.output_dir:
                         try:
                             shutil.copy2(pdf_target, pdf_out)
