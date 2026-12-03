@@ -8,8 +8,8 @@ Implements:
 - Standard BM3030.03 form (2 pages, NO ending line) per AGENTS.md Section 7.
 - Supports both Cleanroom/LAF/BSC Form (4-column Table 1) and Compressed Air Form (3-column Table 1).
 - Automatic Reporter calculation:
-    Toàn / Nghĩa -> <Tên> + Minh
-    Other (Phát...) -> <Tên> + Minh + Nam
+    Toàn / Nghĩa -> <Tên> (Minh chỉ khi Minh thực hiện — 03/12/2026)
+    Other (Phát...) -> <Tên> + Nam
 - AutoFit to Window for Photo and Layout tables (AGENTS.md Section 3).
 - Borderless Notes (font size 10).
 - Automatic file dispatch to Input/<profile>/TBKQ, Output/, and network drive.

@@ -131,7 +131,7 @@ CLIENT = ClientInfo(
 )
 LOCATION_VN = f"{CLIENT.name_vn} - {CLIENT.address_vn}"   # BBLM mục 5: "tại địa chỉ nêu tại mục 3"
 LOCATION_EN = f"{CLIENT.name_en} - {CLIENT.address_en}"
-EXECUTOR = "Nghĩa"                 # BBLM: Phạm Quốc Nghĩa -> GĐV ký Phạm Quốc Nghĩa; người báo cáo Nghĩa + Minh
+EXECUTOR = "Nghĩa"                 # BBLM: Phạm Quốc Nghĩa -> GĐV ký Phạm Quốc Nghĩa; người báo cáo Nghĩa
 
 # ---------------------------------------------------------------------------
 # /1 Khí nén

@@ -1,6 +1,6 @@
 # AGENTS.md — Quy tắc bất biến "Làm Kết quả" (Antigravity + Claude)
 
-> **Phiên bản 02/12/2026 14:00** (Claude Code — mục 10: bộ dựng chung đợt 2 `tu` (BSC, tủ cấy / LAF, tủ hút) và đợt 3 `khinen` (khí nén đầy đủ); 10 hồ sơ cũ đã chuyển sang `HoSo/*.yaml`, dựng thử giống hệt script cũ. Bản 13:15: đợt 1 nước + khí nén tổng dầu, `python lam.py <6 số>`). Lịch sử phiên bản trước: `2026\Claude - Work\LuuTru\AGENTS-LichSuPhienBan.md` trên Z.
+> **Phiên bản 03/12/2026 15:25** (Claude Code — mục 13: GĐV ký theo thứ tự Toàn → Nghĩa → **Nguyễn Tiến Phát** → Nguyễn Xuân Nam, `gdv_signer`; mục 7: người báo cáo bỏ Minh (chỉ giữ khi Minh thực hiện), giữ chữ hoa, `bckq_reporter`). Lịch sử phiên bản trước: `2026\Claude - Work\LuuTru\AGENTS-LichSuPhienBan.md` trên Z.
 > Bản trên máy (`C:\Users\phat.nt\Desktop\Source\Làm KQ\AGENTS.md`) và bản trong Project (`AGENTS.md` ở **gốc** Project, không nằm trong thư mục `claude/` — từ 05/11/2026) phải **giống hệt**; lệch thì **bản có ngày + giờ phiên bản mới hơn là chuẩn**, nhưng trước khi chép đè phải đọc phần khác nhau — bản cũ có thể chứa quy tắc mới chưa gộp (lỗi đã xảy ra 30/10).
 > **BẮT BUỘC cho mọi AI:** đầu phiên chạy `python Core/Tools/context.py dau-phien` (**kiểm tra phiên bản và tải bản mới nhất từ git trước** — mục 12; in hồ sơ đang mở, lỗi / việc đang mở, điểm cần người dùng quyết, nhãn phiên; tự lưu trữ phần đã xong) — **không** cần đọc `PROJECT_CONTEXT.md` (chỉ còn bản đồ mã nguồn), **không** đọc thư mục lưu trữ. Làm hồ sơ nào thì **khóa hồ sơ đó trước** và chỉ đọc / ghi file context của nó — `<thư mục hồ sơ trên Z>\Claude - Work\<6 số>.md` (`context.py duong-dan <6 số>` in đường dẫn; mục 16). Context nằm trên Z: **mất Z thì không làm hồ sơ**. File này chỉ chứa quy tắc bất biến, không ghi tiến độ.
 > **Giữ nguyên số mục 0–14** (PROJECT_CONTEXT, `QUY-TRINH-NGUONG-DANH-GIA.md` và code đang viện dẫn theo số mục). Mục mới đánh số từ 15.
@@ -210,7 +210,7 @@
 - **Font:** toàn bộ BCKQ (thân văn bản, mọi bảng Table 0 – 5, phần Báo cáo của GĐV) Times New Roman **13pt**; không sót đoạn/bảng 10, 11, 12pt.
 - **Table 0** (mọi form BCKQ: phòng sạch, khí nén, BSC, LAF, tủ hút…): mọi ô **Align Top** (`<w:vAlign w:val="top"/>`); mọi đoạn trong ô `space_before = Pt(3)`, `space_after = Pt(3)` (`w:before="60"`, `w:after="60"`), `line_spacing = 1.0`.
 - **Người thực hiện:** theo BBLM, chỉ ghi tên cuối, nhiều người nối ` + ` (vd "Nguyễn Văn Phát, Trần Minh" → `Phát + Minh`); không giữ tên mẫu cũ, không thêm "Nam".
-- **Người báo cáo:** luôn thêm `+ Minh` (không lặp nếu đã có Minh). Toàn/Nghĩa → `<tên> + Minh`; còn lại → `<tên> + Minh + Nam` (vd `Phát + Minh + Nam`).
+- **Người báo cáo:** tên gọi người thực hiện (theo BBLM), thêm `+ Nam`; người thực hiện chỉ có Toàn / Nghĩa thì không thêm Nam. **Không tự thêm Minh** — Minh chỉ có trong người báo cáo khi Minh là người thực hiện (người dùng chốt 03/12/2026: "bỏ hẳn Minh ra khỏi báo cáo, nếu hồ sơ do Minh làm thì mới để Minh trong báo cáo"; thay cách cũ "luôn thêm `+ Minh`"). Vd `Phát` → `Phát + Nam`; `Toàn` → `Toàn`; `Nghĩa` → `Nghĩa`; `Minh` → `Minh + Nam`; `Huy + Việt` → `Huy + Việt + Nam`; `Phát + Toàn` → `Phát + Toàn + Nam`; `Nam` → `Nam`. Giữ đúng chữ hoa, dấu từng tên (gõ `phat`, `PHÁT` → `Phát`), không lặp tên. Áp cả khi dựng lại hồ sơ đã ban hành. Code: `bckq_reporter(executor)` (`Core/Models/dossier.py`, dùng trong `PersonnelInfo` và `text_rules.resolve_personnel`); script hồ sơ không gõ cứng người báo cáo.
   - Dòng `Ngày báo cáo:` và `Người báo cáo:` mỗi dòng nằm trọn **1 dòng**; dùng 7 tab (6 tab nếu danh sách người báo cáo > 18 ký tự) cho cả hai dòng; `right_indent = Pt(0)`.
 - **Đồng bộ với TBKQ:**
   - Số báo cáo = số chứng thư (`Q326D…/1`, `/2`…); BCKQ gộp tủ = mã trần.
@@ -536,13 +536,16 @@ Trạng thái, lỗi, nhật ký, ghi chú bàn giao nằm trên Z, thư mục �
   - PYC để trống "Ngày dự kiến trả kết quả" → "Ngày yêu cầu cấp KQTN" **tạm = ngày lấy mẫu + 8 ngày** (người dùng chốt tạm 02/11/2026, 133266); "KQTN có trễ hạn" tự tính như dòng dưới.
   - **"KQTN có trễ hạn"** (người dùng chốt 12/11/2026: "Không đánh trễ kết quả thử nghiệm dưới 10 ngày làm việc", mọi hồ sơ): KQTN về trong **≤ 10 ngày làm việc** (thứ Hai – thứ Sáu, trừ lễ; đếm từ ngày sau ngày gửi mẫu đến hết ngày KQTN) → `[X] không`, kể cả khi ngày KQTN sau "Ngày yêu cầu cấp KQTN". Chỉ `[X] có` khi vừa sau ngày yêu cầu cấp vừa quá 10 ngày làm việc. Code: `Core/Tools/kqtn_late.py` (`tre_han_text`, `kqtn_late`; thêm ngày lễ vào `NGHI_LE`), không tự so ngày trong script hồ sơ. Ngoại lệ: 133266 đã giao giữ "có" (người dùng "Giữ nguyên", 12/11/2026).
   - Phiếu KQTN chỉ đánh số mẫu (vd dầu hơi `MTTN….01`, `.02`, `.03`) → ghép mẫu ↔ vị trí (KN1, KN2, blank) theo thứ tự lấy mẫu trên BBLM / ghi chép, ghi rõ là suy luận và đưa vào danh sách hỏi người dùng.
-- **Người ký TBKQ (giám định viên)** theo **người thực hiện** trên BBLM (code `PersonnelInfo` tự tính — đối chiếu lại):
+- **Người ký TBKQ (giám định viên)** theo **người thực hiện** trên BBLM (code `PersonnelInfo` tự tính — đối chiếu lại). Xét theo thứ tự từ trên xuống:
 
-  | Người thực hiện | TBKQ ghi |
+  | Người thực hiện | TBKQ ghi (VN / EN) |
   |---|---|
-  | Toàn | Nguyễn Khánh Toàn |
-  | Nghĩa | Phạm Quốc Nghĩa |
-  | Khác (Phát, Huy, Nam, nhiều người…) | Nguyễn Xuân Nam |
+  | Có **Toàn** (một mình hoặc đi cùng người khác, kể cả Phát, Nghĩa) | Nguyễn Khánh Toàn / Nguyen Khanh Toan |
+  | Có **Nghĩa** (không có Toàn; kể cả đi cùng Phát) | Phạm Quốc Nghĩa / Pham Quoc Nghia |
+  | Có **Phát** (không có Toàn, Nghĩa; một mình hoặc đi cùng Huy, Việt, Minh, Nam…) | Nguyễn Tiến Phát / Nguyen Tien Phat |
+  | Khác (Huy, Việt, Quân, Quý, Tuấn, Minh, Nam… không có Toàn, Nghĩa, Phát) | Nguyễn Xuân Nam / Nguyen Xuan Nam |
+
+  Người dùng chốt 03/12/2026: "thể hiện tên Nguyễn Tiến Phát ở phần ký của Giám định viên" — có Phát trong nhóm người thực hiện thì Phát ký (thay cách cũ Phát → Nguyễn Xuân Nam); "hồ sơ nào Phát kẹp Toàn hoặc Nghĩa, thì để Toàn hoặc Nghĩa" (03/12/2026) → `Phát + Toàn` Toàn ký, `Phát + Nghĩa` Nghĩa ký. **Áp cả khi dựng lại hồ sơ đã ban hành** (người ký đổi theo quy tắc mới). Người báo cáo BCKQ theo mục 7 (`Phát + Nam`). Câu "Do Ông: Nguyễn Xuân Nam làm đại diện…" của báo cáo QTMTLĐ là người đại diện đơn vị, không phải chữ ký GĐV — giữ nguyên. Code: `gdv_signer(executor)` (`Core/Models/dossier.py`) — `PersonnelInfo`, `text_rules.resolve_personnel`, bộ dựng `tu` (ô GĐV phiếu tính toán) dùng chung; script hồ sơ **không gõ cứng tên GĐV**. QA UpChungThu (`verify_signers`) nhận tên theo thư viện người ký LAN trên Z (đã có `Nguyễn Tiến Phát`); bản dự phòng `CongCu/UpChungThu/app_settings.json` đã thêm.
 
   Không lấy theo chữ ký trên BBLM, không giữ tên của mẫu cũ.
 

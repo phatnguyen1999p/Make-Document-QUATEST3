@@ -44,7 +44,7 @@ Suy luận của AI (người dùng đã xác nhận 15/11/2026):
   - Tên khu vực "Incoming warehouse" (TBKQ 2025, sơ đồ người dùng); mặt bằng KH và BCKQ soạn dở ghi "ICM&WH".
   - API 2: "Hydrophilic -> Hành lang" theo sơ đồ người dùng (TBKQ 2025 ghi "Môi trường").
   - Địa chỉ theo BBLM (phường Bình Hòa); BCKQ soạn dở ghi "Số 9 VSIP …, Phường Thuận Giao".
-  - GĐV ký Phạm Quốc Nghĩa (người thực hiện Nghĩa + Tuấn); người báo cáo "Nghĩa + Tuấn + Minh".
+  - GĐV ký Phạm Quốc Nghĩa (người thực hiện Nghĩa + Tuấn); người báo cáo "Nghĩa + Tuấn" (03/12/2026 bỏ Minh).
   - Tên tiếng Anh khách hàng theo TBKQ EN 2026 hồ sơ 096547 ("Fujikura Fiber Optics Vietnam Company Limited").
 
 Chạy:  python build_098696.py          (DOCX + XLSX + Edoc)
@@ -104,7 +104,7 @@ CLIENT = ClientInfo(
 LOCATION_VN = f"Phòng sạch của {CLIENT.name_vn} - {CLIENT.address_vn}"     # AGENTS 15 (phòng sạch)
 LOCATION_EN = f"Cleanroom of {CLIENT.name_en} - {CLIENT.address_en}"
 EXECUTOR = "Nghĩa + Tuấn"          # người dùng 15/11/2026
-REPORTER = "Nghĩa + Tuấn + Minh"
+REPORTER = "Nghĩa + Tuấn"   # bỏ Minh (AGENTS mục 7, 03/12/2026)
 NO_PHOTO_VN = "Theo quy định của công ty, khu vực thực hiện không được phép ghi hình."
 NO_PHOTO_EN = "According to the company's regulations, recording images in the performance area is not permitted."
 

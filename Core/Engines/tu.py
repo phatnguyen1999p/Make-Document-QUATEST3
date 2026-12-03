@@ -52,9 +52,8 @@ from .hoso_yaml import WORKSPACE
 
 PLACEHOLDER = "………"
 IMG_EXT = (".jpg", ".jpeg", ".png")
-# Ô dùng chung của phiếu tính toán (người ký in trên sheet TBKQ)
-LEADER = {"leader_name_vn": "Lê Đăng Huyền", "gdv_name_vn": "Nguyễn Xuân Nam",
-          "leader_name_en": "Le Dang Huyen", "gdv_name_en": "Nguyen Xuan Nam"}
+# Ô dùng chung của phiếu tính toán (người ký in trên sheet TBKQ); GĐV theo người thực hiện (AGENTS mục 13)
+LEADER = {"leader_name_vn": "Lê Đăng Huyền", "leader_name_en": "Le Dang Huyen"}
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -213,6 +212,8 @@ def calc_common(d, cfg) -> dict:
         "scope_vn": d.scope_vn, "scope_en": d.scope_en,
         "location_vn": d.location_desc_vn, "location_en": d.location_desc_en,
         **LEADER,
+        "gdv_name_vn": d.personnel.sign_gdv_vn.split("\n")[-1].strip(),
+        "gdv_name_en": d.personnel.sign_gdv_en.split("\n")[-1].strip(),
         "equipments": [e.name_vn for e in d.equipments], "equipments_en": [e.name_en for e in d.equipments],
     })
     cab = d.results_data.get("cabinet", {})

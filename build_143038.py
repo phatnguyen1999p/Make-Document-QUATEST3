@@ -105,7 +105,7 @@ CLIENT = ClientInfo(
 )
 LOCATION_VN = f"Nhà máy của {CLIENT.name_vn} - {CLIENT.address_vn}"
 LOCATION_EN = f"Factory of {CLIENT.name_en} - {CLIENT.address_en}"
-EXECUTOR = "Phát"                  # BBLM: Nguyễn Tiến Phát -> GĐV ký Nguyễn Xuân Nam; người báo cáo Phát + Minh + Nam
+EXECUTOR = "Phát"                  # BBLM: Nguyễn Tiến Phát -> GĐV ký Nguyễn Tiến Phát; người báo cáo Phát + Nam
 
 # ---------------------------------------------------------------------------
 # Số liệu

@@ -126,7 +126,7 @@ CLIENT = ClientInfo(
 )
 LOCATION_VN = f"Phòng LAF - {CLIENT.name_vn} - {CLIENT.address_vn}"      # BBLM mục 5 (mở rộng "MTV")
 LOCATION_EN = f"LAF room - {CLIENT.name_en} - {CLIENT.address_en}"
-EXECUTOR = "Phát"           # BBLM: Nguyễn Tiến Phát -> GĐV ký Nguyễn Xuân Nam; người báo cáo Phát + Minh + Nam
+EXECUTOR = "Phát"           # BBLM: Nguyễn Tiến Phát -> GĐV ký Nguyễn Tiến Phát; người báo cáo Phát + Nam
 
 BASIS_VN, BASIS_EN = "WHO TRS 961 (2011) – Phụ lục 6", "WHO TRS 961 (2011) – Annex 6"
 GRADE_LIMITS = {"C": (352000, 2900), "D": (3520000, 29000)}     # trạng thái nghỉ, hạt/m³: d ≥ 0,5 / 5 µm

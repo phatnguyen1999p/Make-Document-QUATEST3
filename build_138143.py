@@ -332,7 +332,7 @@ def build_dossier(layouts) -> Dossier:
         procedure_vn="QUATEST 3 3030:2025, N2.TC.PS.01", procedure_en="QUATEST 3 3030:2025, N2.TC.PS.01",
         standards_vn=std_vn, standards_en=std_en,
         client=CLIENT,
-        personnel=PersonnelInfo(executor="Phát"),          # BBLM: Nguyễn Tiến Phát -> GĐV ký Nguyễn Xuân Nam
+        personnel=PersonnelInfo(executor="Phát"),          # BBLM: Nguyễn Tiến Phát -> GĐV ký Nguyễn Tiến Phát
         equipments=[   # theo BBLM mục 7 (AGENTS mục 14)
             eq("aerotrak_9350"),
             eq("testo_625"),

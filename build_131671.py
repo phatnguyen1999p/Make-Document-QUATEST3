@@ -212,7 +212,7 @@ def build_dossier() -> Dossier:
         standards_en=("Appendix 2: Concepts and classification of GMP cleanliness grades, issued together with "
                       "Circular No. 14/2012/TT-BYT dated 31/8/2012 of the Ministry of Health\nISO 14644-1:2015"),
         client=CLIENT,
-        personnel=PersonnelInfo(executor="Phát"),     # BBLM: Nguyễn Tiến Phát -> GĐV ký Nguyễn Xuân Nam
+        personnel=PersonnelInfo(executor="Phát"),     # BBLM: Nguyễn Tiến Phát -> GĐV ký Nguyễn Tiến Phát
         equipments=[eq("aerotrak_9350"), eq("buck_b30120")],
         locations=[MonitoringLocation(
             name_vn=ROOM_VN, name_en=ROOM_EN, area_m2=f"{ROOM_W * ROOM_D:.1f}", clean_class=GRADE,

@@ -101,7 +101,7 @@ CLIENT = ClientInfo(
 )
 LOCATION_VN = f"Nhà máy của {CLIENT.name_vn} - {CLIENT.address_vn}"   # BBLM mục 5: "tại địa chỉ nêu tại mục 3"
 LOCATION_EN = f"Factory of {CLIENT.name_en} - {CLIENT.address_en}"
-EXECUTOR = "Nghĩa"                 # BBLM: Phạm Quốc Nghĩa -> GĐV ký Phạm Quốc Nghĩa; người báo cáo Nghĩa + Minh
+EXECUTOR = "Nghĩa"                 # BBLM: Phạm Quốc Nghĩa -> GĐV ký Phạm Quốc Nghĩa; người báo cáo Nghĩa
 
 NO_PHOTO_VN = "Theo quy định của Công ty, không được chụp hình trong nhà máy."   # BBLM
 DEW = {"dewp_start": -57.49, "dewp_end": -65.54, "temp_start": 23.11, "temp_end": 22.59,

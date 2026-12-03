@@ -314,8 +314,8 @@ def _calc_common(d: Dossier) -> dict:
         "client_address_vn": d.client.address_vn, "client_address_en": d.client.address_en,
         "scope_vn": d.scope_vn, "scope_en": d.scope_en,
         "location_vn": d.location_desc_vn, "location_en": d.location_desc_en,
-        "leader_name_vn": "Lê Đăng Huyền", "gdv_name_vn": "Nguyễn Xuân Nam",
-        "leader_name_en": "Le Dang Huyen", "gdv_name_en": "Nguyen Xuan Nam",
+        "leader_name_vn": "Lê Đăng Huyền", "gdv_name_vn": "Nguyễn Tiến Phát",
+        "leader_name_en": "Le Dang Huyen", "gdv_name_en": "Nguyen Tien Phat",
         "equipments": [e.name_vn for e in d.equipments], "equipments_en": [e.name_en for e in d.equipments],
     })
     cab = d.results_data.get("cabinet", {})

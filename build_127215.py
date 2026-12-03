@@ -232,7 +232,7 @@ def build_dossier() -> Dossier:
         standards_vn="ISO 14644-1:2015; WHO TRS 961 (2011) – Annex 6",
         standards_en="ISO 14644-1:2015; WHO TRS 961 (2011) – Annex 6",
         client=CLIENT,
-        personnel=PersonnelInfo(executor="Phát"),     # BBLM: Nguyễn Tiến Phát -> GĐV ký Nguyễn Xuân Nam
+        personnel=PersonnelInfo(executor="Phát"),     # BBLM: Nguyễn Tiến Phát -> GĐV ký Nguyễn Tiến Phát
         equipments=[eq("aerotrak_9350"), eq("buck_b30120")],
         locations=locations,
         photos=photos, layouts=layouts,
