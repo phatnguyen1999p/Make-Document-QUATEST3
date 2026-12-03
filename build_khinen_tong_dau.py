@@ -70,7 +70,7 @@ class Case:
     kqtn: Optional[dict] = None       # {"aerosol": "< 10", "vapor": "< 5", "so_hat": "HDTN…", "so_hoi": "MTTN…",
     #                                    "ngay": "dd/mm/yyyy", "ngay_nhan_mau": "dd/mm/yyyy"}
     photo_width_cm: float = 8.0       # ảnh vị trí (1 ảnh, căn giữa)
-    cert_date: str = ""               # ngày ban hành người dùng sửa tay trên Z (trống -> ngày KQTN)
+    cert_date: str = ""               # giữ ngày ban hành cũ (người dùng chốt riêng); trống -> ngày dựng
     method_note: bool = False         # thêm ghi chú "Phương pháp thực hiện theo ISO 8573 - 2 và ISO 8573 - 5."
     ngay_yc_kqtn: str = ""            # PYC trống "Ngày dự kiến trả kết quả" -> ngày lấy mẫu + 8 (AGENTS 13)
     system_chain_vn: list = field(default_factory=list)
@@ -296,6 +296,8 @@ def make_dossier(c: Case, xlsx: str, cert_date: str):
         basis_vn="ISO 8573-1:2010", basis_en="ISO 8573-1:2010",
     )
     d.is_multi_cert = False
+    if c.cert_date:
+        d.keep_cert_date, d.cert_date = True, c.cert_date
     d.reg_date = c.reg_date
     d.procedure_vn = d.procedure_en = "QUATEST 3 3030:2025, N2.TC.KN.01"      # BBLM mục 8
     d.location_desc_vn, d.location_desc_en = c.location_vn, c.location_en
@@ -468,7 +470,9 @@ def split_edoc(c: Case) -> list:
 
 def run(c: Case, pdf: bool = False):
     k = c.kqtn
-    cert_date = c.cert_date or (k["ngay"] if k else PLACEHOLDER)   # ngày ban hành = ngày KQTN (AGENTS mục 2)
+    # ngày ban hành = ngày dựng (AGENTS mục 2, 01/12/2026); c.cert_date chỉ khi người dùng chốt giữ ngày cũ
+    from Core.Models.dossier import issue_date
+    cert_date = c.cert_date or issue_date()
     xlsx = build_workbook(c, cert_date)
     d = make_dossier(c, xlsx, cert_date)
     assign_cert_numbers([d])

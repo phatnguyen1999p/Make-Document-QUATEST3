@@ -1,0 +1,311 @@
+bo_dung: tu
+mo_ta: |
+  Hồ sơ Q326D134804 - Công ty Cổ phần Việt Nam Kỹ nghệ Súc sản (02/11/2026).
+
+  2 chứng thư:
+    /1  Tủ an toàn sinh học cấp I  ESCO AC1-6A1, S/N 2003-4060 (QA.E19)
+        -> BSCHandler, bỏ downflow + lọc khí cấp (tủ cấp I không có dòng khí cấp), inflow mức cấp I 0,7 - 1,0 m/s
+    /2  Tủ an toàn sinh học cấp II ESCO AC2-4E8, S/N 2019-140833 (QA.E54) -> BSCHandler đầy đủ (không đo bụi)
+
+  Quyết định của người dùng (02/11/2026):
+    - Tủ 1: inflow lấy theo Kanomax đo tại mép trên cửa (TB 0,82 m/s), mức EN 12469 cho tủ cấp I 0,7 - 1,0 m/s
+      (phiếu có thêm DIM 692,2 m³/h, mở 220 x 1850 mm -> 0,47 m/s, không dùng).
+    - Tủ 1, cường độ sáng: ô đầu (viết đè) đọc 746,8 lux.
+    - Tủ 2 inflow: k = 0,457 theo nhãn ESCO trên tủ ("Multiply the SM average with correction factor of 0.457"),
+      1,075 x 0,457 = 0,49 m/s (phiếu ghi tay "0,41" không dùng).
+  Suy luận của AI (cần người dùng xác nhận):
+    - Tủ 2 downflow hàng 3, điểm 5 đọc 0,31 (có thể 0,34; TB vẫn 0,36 m/s).
+
+  Số liệu đọc từ phiếu ghi chép (Input/134804/20261102135959707.pdf) và phiếu in nhiệt ATI 2i
+  (Input/134804/20261102140034478.pdf).
+
+  Chạy:  python lam.py 134804            (DOCX + XLSX, không PDF)
+         python lam.py 134804 --pdf      (thêm xuất PDF qua Word/Excel COM + UpChungThu, chỉ Windows)
+  Không đồng bộ ổ mạng Z: (network_dir để trống; chép lên Z bằng robocopy theo AGENTS mục 0).
+cau_hinh:
+  code: Q326D134804
+  reg_date: 23/10/2026
+  sample_date: 02/11/2026
+  start: 09:00
+  end: '11:30'
+  client:
+    name_vn: Công ty Cổ phần Việt Nam Kỹ nghệ Súc sản
+    name_en: VISSAN Joint Stock Company
+    address_vn: 420 Nơ Trang Long, phường Bình Lợi Trung, Thành phố Hồ Chí Minh
+    address_en: 420 No Trang Long street, Binh Loi Trung ward, Ho Chi Minh City
+  location_vn: Phòng Quản lý Chất lượng - 420 Nơ Trang Long, phường Bình Lợi Trung, Thành phố Hồ Chí Minh
+  location_en: Quality Management Department - 420 No Trang Long Street, Binh Loi Trung Ward, Ho Chi Minh City
+  executor: Phát
+  tu:
+  - loai: bsc
+    anh: Photo/Use/1
+    dossier:
+      standards_vn: EN 12469:2000
+      standards_en: EN 12469:2000
+      basis_vn: EN 12469:2000
+      basis_en: EN 12469:2000
+      equipments: [kanomax_6501, ati_6d_2i, smoke, testo_440, rion_nl53, extech_sdl470]
+      assessment:
+        basis_vn: EN 12469:2000
+      procedure_vn: QUATEST 3 3030:2025, N2.TC.BSC.01
+      procedure_en: QUATEST 3 3030:2025, N2.TC.BSC.01
+      scope_vn: Giám định tủ an toàn sinh học cấp 1
+      scope_en: Inspection of Biosafety cabinet class I
+      locations:
+      - name_vn: Tủ an toàn sinh học cấp 1 ESCO AC1-6A1
+        name_en: Biosafety cabinet class I ESCO AC1-6A1
+    results_data:
+      file_label: BSC
+      bckq_label: bsc
+      cabinet:
+        cabinet_name: Tủ an toàn sinh học cấp 1
+        cabinet_name_en: Biosafety cabinet class I
+        cap_tu: I
+        brand: ESCO
+        model: AC1-6A1
+        serial: 2003-4060
+        device_id: QA.E19
+        seal_item_name: “Tủ an toàn sinh học cấp 1”
+      inflow:
+        method: 2
+        method_name: Kanomax Climomaster 6501
+        readings: [0.83, 0.9, 0.82, 0.81, 0.74]
+        limit_range:
+        - 0.7
+        - 1.0
+        width_mm: 1850
+        height_mm: 220
+      downflow:
+        skip: true
+      lux:
+        readings:
+        - [746.8, 850.1, 659.7, 816.1, 714.3]
+        - [840.5, 840.8, 857.8, 826.8, 737.2]
+        - [610.6, 750.2, 855.4, 720.2, 638.8]
+      noise:
+        ambient: 53.9
+        operating: 63.8
+        file_ambient: 0182
+        file_operating: 0180
+      hepa:
+        downflow_pct: null
+        skip_downflow: true
+        exhaust_pct: 0.0018
+        aerosol_conc: 28
+        exhaust_gasket_pct: 0.0018
+        exhaust_media_pct: 0.0005
+      airflow_pattern:
+        rows:
+        - param_vn: Khu vực không gian làm việc của tủ
+          param_en: Inside cabinet workspace
+          result_vn: |-
+            - Dòng khói đi vào khe hút khí bên trong tủ;
+            - Khói không thoát ra ngoài tủ.
+          result_en: |-
+            - Smoke was drawn into the internal exhaust slots;
+            - No smoke escaped.
+          limit_vn: |-
+            - Dòng khói đi vào khe hút khí bên trong tủ;
+            - Khói không thoát ra ngoài tủ. ⁽¹⁾
+          limit_en: |-
+            - Smoke is drawn into the internal exhaust slots;
+            - No smoke escapes. ⁽¹⁾
+          height: 1000
+          assess_vn: Đạt
+          assess_en: Pass
+        - param_vn: Khu vực dọc theo chu vi phía bên ngoài của vùng mở cửa tủ
+          param_en: Area along the outer perimeter of the work opening
+          result_vn: '- Dòng khói hướng vào trong tủ, không thoát ra ngoài.'
+          result_en: '- Smoke was drawn into the cabinet, no smoke escaped.'
+          limit_vn: '- Dòng khói hướng vào trong tủ, không thoát ra ngoài. ⁽¹⁾'
+          limit_en: '- Smoke is drawn into the cabinet, no smoke escapes. ⁽¹⁾'
+          height: 760
+          assess_vn: Đạt
+          assess_en: Pass
+      uvc:
+        readings: [132, 191, 205, 132, 69]
+      tasks_vn: [Đo tốc độ dòng khí qua cửa làm việc;, Đo cường độ sáng bên trong tủ;, Đo độ ồn của tủ khi vận hành;, Kiểm
+          tra độ rò rỉ của lọc HEPA khí thải;, Kiểm tra hình thái dòng khí của tủ;, Đo cường độ tia UV dải C trong khoang
+          làm việc.]
+    excel:
+      ten: BSC
+      kieu: mac_dinh
+      tinh_lai: true
+      bo_gop_chua:
+        Bảng tính: ['37', '38', '39', '40', '41']
+      vung:
+        Bảng tính:
+        - o: C37:M41
+          vien: xoa
+      gach_cheo:
+        Bảng tính: ['C37:I41']
+      an_dong:
+        TBKQ-VN: [71, 72, 73, 83, 84, 85]
+        TBKQ - ENG: [70, 71, 72, 82, 83, 84]
+      o:
+        Bảng tính:
+          B4: I
+          A19: Mép trên cửa kính - khoảng mở 220 mm, rộng 1850 mm
+          A79: null
+          F29: Mức quy định EN 12469 (tủ cấp I)
+          F31: 0.7
+          H31: 1.0
+          D46: '-'
+          F46: '-'
+          H46: '-'
+          J46: '-'
+          D48: '-'
+          D49: '-'
+          H48: '-'
+          H49: '-'
+          J48: '-'
+          A34: 'Ghi chú: Tủ cấp I không có dòng khí cấp qua lọc HEPA - không thực hiện chỉ tiêu này.'
+          D83: '-'
+          F83: '-'
+          H83: '-'
+          M50: 2
+          M66: 3
+          M80: 4
+          M97: 5
+          A112: 6. Đo cường độ UVC
+          A101:
+            v: Khu vực không gian làm việc của tủ
+            can: left
+            doc: center
+            wrap: true
+          D101:
+            v: |-
+              - Dòng khói đi vào khe hút khí bên trong tủ;
+              - Khói không thoát ra ngoài tủ.
+            can: left
+            doc: center
+            wrap: true
+          H101:
+            v: |-
+              - Dòng khói đi vào khe hút khí bên trong tủ;
+              - Khói không thoát ra ngoài tủ. ⁽¹⁾
+            can: left
+            doc: center
+            wrap: true
+          L101: Đạt
+          A106:
+            v: Khu vực dọc theo chu vi phía bên ngoài của vùng mở cửa tủ
+            can: left
+            doc: center
+            wrap: true
+          D106:
+            v: '- Dòng khói hướng vào trong tủ, không thoát ra ngoài.'
+            can: left
+            doc: center
+            wrap: true
+          H106:
+            v: '- Dòng khói hướng vào trong tủ, không thoát ra ngoài. ⁽¹⁾'
+            can: left
+            doc: center
+            wrap: true
+          L106: Đạt
+        TBKQ-VN:
+          T15: Giám định tủ an toàn sinh học cấp 1.
+          F30: QUATEST 3 3030:2025, N2.TC.BSC.01
+          L68: (0,70-1,00) m/s ⁽¹⁾
+          B93: Khu vực không gian làm việc của tủ
+          B101: Khu vực dọc theo chu vi phía bên ngoài của vùng mở cửa tủ
+          A109: 6
+        TBKQ - ENG:
+          T13: Inspection of Biosafety cabinet class I.
+          B92: Inside cabinet workspace
+          H92: |-
+            - Smoke was drawn into the internal exhaust slots;
+            - No smoke escaped.
+          L92: |-
+            - Smoke is drawn into the internal exhaust slots;
+            - No smoke escapes. ⁽¹⁾
+          P92: Pass
+          B102: Area along the outer perimeter of the work opening
+          H102: '- Smoke was drawn into the cabinet, no smoke escaped.'
+          L102: '- Smoke is drawn into the cabinet, no smoke escapes. ⁽¹⁾'
+          P102: Pass
+          A112: 6
+  - loai: bsc
+    anh: Photo/Use/2
+    dossier:
+      standards_vn: EN 12469:2000
+      standards_en: EN 12469:2000
+      basis_vn: EN 12469:2000
+      basis_en: EN 12469:2000
+      equipments: [kanomax_6501, ati_6d_2i, smoke, testo_440, rion_nl53, extech_sdl470]
+      assessment:
+        basis_vn: EN 12469:2000
+      procedure_vn: QUATEST 3 3030:2025, N2.TC.BSC.02
+      procedure_en: QUATEST 3 3030:2025, N2.TC.BSC.02
+      scope_vn: Giám định tủ an toàn sinh học cấp 2
+      scope_en: Inspection of Biosafety cabinet class II
+      locations:
+      - name_vn: Tủ an toàn sinh học cấp 2 ESCO AC2-4E8
+        name_en: Biosafety cabinet class II ESCO AC2-4E8
+    results_data:
+      file_label: BSC
+      bckq_label: bsc
+      cabinet:
+        cabinet_name: Tủ an toàn sinh học cấp 2
+        cabinet_name_en: Biosafety cabinet class II
+        cap_tu: II
+        brand: ESCO
+        model: AC2-4E8
+        serial: 2019-140833
+        device_id: QA.E54
+        seal_item_name: “Tủ an toàn sinh học cấp 2”
+      inflow:
+        method: 2
+        method_name: Kanomax Climomaster 6501
+        readings: [1.11, 1.12, 1.09, 1.07, 1.08, 1.03, 1.02, 1.08]
+        k_factor: 0.457
+        width_mm: 1220
+        height_mm: 135
+      downflow:
+        readings:
+        - [0.36, 0.39, 0.4, 0.39, 0.39, 0.4, 0.36]
+        - [0.35, 0.35, 0.34, 0.35, 0.35, 0.33, 0.34]
+        - [0.36, 0.36, 0.35, 0.36, 0.31, 0.34, 0.35]
+        tolerance_pct: 20
+        width_mm: 1220
+        depth_mm: 560
+      lux:
+        readings:
+        - [1024.6, 1342.8, 1363.3, 1112.9]
+        - [991.0, 1341.9, 1360.2, 1096.0]
+        - [816.6, 988.1, 1135.6, 935.5]
+      noise:
+        ambient: 53.9
+        operating: 60.5
+        file_ambient: 0182
+        file_operating: 0181
+      hepa:
+        downflow_pct: 0.0032
+        exhaust_pct: 0.0082
+        aerosol_conc: 27
+        downflow_gasket_pct: 0.0018
+        downflow_media_pct: 0.0032
+        exhaust_gasket_pct: 0.0082
+        exhaust_media_pct: 0.006
+      airflow_pattern: {}
+      uvc:
+        readings: [97, 160, 147, 95]
+      tasks_vn: [Đo tốc độ dòng khí qua cửa làm việc;, Đo tốc độ dòng khí cấp qua lọc HEPA;, Đo cường độ sáng bên trong tủ;,
+        Đo độ ồn của tủ khi vận hành;, Kiểm tra độ rò rỉ của các lọc HEPA;, Kiểm tra hình thái dòng khí của tủ;, Đo cường
+          độ tia UV dải C trong khoang làm việc.]
+    excel:
+      ten: BSC
+      kieu: mac_dinh
+      tinh_lai: true
+      o:
+        Bảng tính:
+          B4: II
+          A19: Mép trên cửa kính - khoảng mở 135 mm, rộng 1220 mm
+          A79: null
+        TBKQ-VN:
+          T15: Giám định tủ an toàn sinh học cấp 2.
+          F30: QUATEST 3 3030:2025, N2.TC.BSC.02
+          A109: 7
+        TBKQ - ENG:
+          T13: Inspection of Biosafety cabinet class II.

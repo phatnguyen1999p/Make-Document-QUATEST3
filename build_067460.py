@@ -281,7 +281,7 @@ def build_dossier() -> Dossier:
         standards_vn=STANDARDS,
         standards_en=STANDARDS,
         client=CLIENT,
-        personnel=PersonnelInfo(executor="Phát"),     # BBLM: Nguyễn Tiến Phát -> GĐV ký Nguyễn Xuân Nam
+        personnel=PersonnelInfo(executor="Phát"),     # BBLM: Nguyễn Tiến Phát -> GĐV ký Nguyễn Tiến Phát
         equipments=[eq("kanomax_6501"), eq("testo_440"), eq("rion_nl53"), eq("aerotrak_9350"), eq("ati_6d_2i")],
         locations=locations,
         photos=photos, layouts=[],

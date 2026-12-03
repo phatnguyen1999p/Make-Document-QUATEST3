@@ -1,0 +1,127 @@
+bo_dung: khinen
+mo_ta: |
+  Hồ sơ Q326D140349 - Công ty TNHH Sản xuất Thương mại Trương Song Long An (11/11/2026) — khí nén, 1 vị trí, CHỈ tổng
+  dầu (lấy mẫu), 1 chứng thư (như 2024, hồ sơ 00773/N2.24/DG).
+
+  Nguồn (Input/140349 — chép từ thư mục hồ sơ trên Z 16/11/2026, chỉ đọc):
+    0.  BBLM  .pdf — BM3030.02 1 trang: PYC Q326D140349 ngày 03/11/2026; "CÔNG TY TNHH SẢN XUẤT THƯƠNG MẠI TRƯƠNG SONG
+        LONG AN"; "Hương lộ 8, Ấp Thanh Hiệp, Xã Bến Lức, Tỉnh Tây Ninh"; "Lấy mẫu/ phân tích chất lượng khí nén"; địa
+        điểm "tại địa chỉ nêu tại mục 3"; ngày 11/11/2026 từ 08h30 đến 12h30; giấy lọc Q3400 Sartorius + ORBO 32 + PS
+        Cassettes 47 mm, DP 510 + CS16; N2.TC.KN.01; nhà máy hoạt động sản xuất; báo giá QONV26016520; vị trí (viết tay)
+        "Ống dẫn khí nén sau lọc tại phòng máy nén khí", tổng dầu, 01 mẫu, ký hiệu "KN"; hệ khí nén 02 máy nén khí King
+        Power và Yee có dùng dầu bôi trơn. Người thực hiện Phạm Quốc Nghĩa.
+    THUC HIEN/D261111 - nhiet do khi/KN - NHIET DO .bmp — DP510 09:01: nhiệt độ khí 33,66 °C.
+    THUC HIEN/140349 - PHOTO/USE/KN .jpg — ảnh vị trí (người dùng chọn).
+    THUC HIEN/TBKQ - 2024 .docx — TBKQ 2024 cùng khách ("Công ty TNHH MTV SX TM Trương Song Long An", Long An cũ):
+        cách trình bày, chuỗi hệ thống khí nén 2024 (không lấy số liệu).
+    3. TBKQ.docx — bản nháp người dùng (giống 136248, khách Medcen): ghi chú "Phương pháp thực hiện theo ISO 8573 - 2
+        và ISO 8573 - 5".
+    Chưa có KQTN tổng dầu.
+
+  Quyết định của người dùng (18/11/2026): KQTN mới có dầu hạt HDTN26014579 — "cứ ghi đỡ khi nào có phần
+    còn lại tôi sẽ up" -> điền dầu hạt (BCKQ, phiếu Excel, ngày ban hành 18/11/2026); tổng dầu TBKQ vẫn ……… chờ MTTN.
+  Quyết định của người dùng (16/11/2026):
+    1. Tên khách "theo BBLM".
+    2. Tên EN AI dịch: "oke, highlight vàng" -> tô vàng tên EN trong TBKQ EN.
+    3. Tên vị trí, 4. ký hiệu KN: "oke".
+    5. Sơ đồ hệ thống + ảnh trong TBKQ: "tôi chưa hiểu lắm, hãy highlight để tý tôi xem lại" -> tô vàng chuỗi hệ thống và
+       dòng dẫn ảnh (VN/EN).
+    6. Nhiệt độ khí: "làm tròn thành 34 độ".
+    7. Ghi chú ISO 8573-2/-5: "oke, giữ đi, giữ highlight luôn".
+
+  Suy luận của AI (cần người dùng xác nhận):
+    - Tên khách theo BBLM 2026 (không có "MTV" như 2024); tên EN AI dịch.
+    - Ký hiệu "KN" theo BBLM (như 2024).
+    - Nhiệt độ khí cho N* 33,66 °C (1 màn hình DP510); áp suất lấy mẫu 1 bar.
+    - Lưu lượng / thời gian lấy mẫu dầu như form (chưa có phiếu ghi chép).
+    - Sơ đồ hệ thống theo BBLM ("02 máy nén khí King Power và Yee (có dùng dầu bôi trơn)") — BBLM không cấm thể hiện.
+    - Ghi chú ISO 8573-2 / 8573-5 thêm và tô vàng như 136248 (bản nháp người dùng giống nhau).
+    - Ngày yêu cầu cấp KQTN = ngày lấy mẫu + 8 = 19/11/2026 (không có PYC).
+
+  Chạy:  python lam.py 140349          (DOCX + XLSX + Edoc)
+         python lam.py 140349 --pdf    (thêm PDF qua Word/Excel COM + UpChungThu, chỉ Windows)
+  Không đồng bộ ổ mạng Z: trong code — chép lên Z theo AGENTS mục 0.
+cau_hinh:
+  code: Q326D140349
+  reg_date: 03/11/2026
+  sample_date: 11/11/2026
+  start: 08:30
+  end: '12:30'
+  ngay_yc_kqtn: 19/11/2026
+  client:
+    name_vn: Công ty TNHH Sản xuất Thương mại Trương Song Long An
+    name_en: Truong Song Long An Production Trading Company Limited
+    address_vn: Hương lộ 8, ấp Thanh Hiệp, xã Bến Lức, tỉnh Tây Ninh
+    address_en: Huong Lo 8, Thanh Hiep hamlet, Ben Luc commune, Tay Ninh province
+  location_vn: Nhà máy của Công ty TNHH Sản xuất Thương mại Trương Song Long An - Hương lộ 8, ấp Thanh Hiệp, xã Bến Lức, tỉnh
+    Tây Ninh
+  location_en: Factory of Truong Song Long An Production Trading Company Limited - Huong Lo 8, Thanh Hiep hamlet, Ben Luc
+    commune, Tay Ninh province
+  executor: Nghĩa
+  edoc: !in '0.  BBLM  .pdf'
+  anh_toi_uu: !in 'THUC HIEN/140349 - PHOTO/_optimized'
+  tbkq:
+    ghi_chu_phuong_phap: true
+    to_vang_ten_en: true
+    to_vang: [King Power, Hình ảnh vị trí thực hiện, Photo of performance location]
+  chung_thu:
+  - sym: KN
+    name_vn: Ống dẫn khí nén sau lọc tại phòng máy nén khí
+    name_en: Compressed air pipeline after the filter in the air compressor room
+    anh: !in 'THUC HIEN/140349 - PHOTO/USE/KN .jpg'
+    thiet_bi: [oil_kit, cs_dp510]
+    phieu:
+      dewpoint:
+        temp_start: 34
+        temp_end: 34
+        pres_start: 1
+        pres_end: 1
+      oil:
+        flow_aerosol: 35
+        flow_vapor: 1
+        time_aerosol: 240
+        time_vapor: 240
+    excel:
+      bo_anh_duoi: 84
+      o:
+        C36: 34
+        B36: 'Nhiệt độ khí lấy mẫu T (oC):'
+        D11: '-'
+        D12: '-'
+        D13: '-'
+        D14: '-'
+        D15: '-'
+        F3: '-'
+        F10: '-'
+        C52: '-'
+        C85: '-'
+        C46: < 10
+        D46: ………
+        I44: HDTN
+        J44: 26014579.01.1
+        I43: ………
+        J43: ………
+        H9: ………
+      gach_cheo: ['C54:J59', 'C61:J68', 'C77:J83', 'C87:J89', 'B91:J111']
+      gach_ngang:
+      - cot: DFH
+        tu: 4
+        den: 8
+      cho_dau: true
+      h2_xuong_dong: true
+      anh_vi_tri_200: true
+    dau_cho: true
+    bo_chi_tieu:
+      particles: thay
+      dewpoint: thay
+    cert_date: 18/11/2026
+    he_thong_vn: [02 máy nén khí King Power và Yee (có dùng dầu bôi trơn), Lọc, Ống dẫn khí nén (KN)]
+    he_thong_en: [02 air compressors King Power and Yee (oil-lubricated), Filter, Compressed air pipeline (KN)]
+    kqtn_vi_tri: |-
+      - Dầu hơi: xem tại phiếu MTTN………
+      - Dầu hạt: xem tại phiếu HDTN26014579.01.1
+    kqtn:
+    - cho: MTTN
+    - so: HDTN26014579.01.1
+      ngay: 18/11/2026
+      ngay_nhan_mau: 11/11/2026

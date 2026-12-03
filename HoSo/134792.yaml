@@ -1,0 +1,294 @@
+bo_dung: tu
+mo_ta: |
+  Hồ sơ Q326D134792 - Công ty TNHH Nippon Chemiphar Việt Nam (03/11/2026).
+
+  1 chứng thư (mã trần): Tủ cấy vi sinh - Clean Bench, pH Scientific, Model N/A, Serial N/A, mã QC-EQ-052
+    -> BSCHandler: bỏ inflow, lọc khí thải, hình thái dòng khí, UVC (phiếu gạch chéo);
+       có downflow, lux, ồn, HEPA lọc cấp, nồng độ hạt bụi, vi sinh không khí 6 vị trí (chờ KQTN).
+
+  Quyết định của người dùng (03/11/2026):
+    - BBLM: "Theo yêu cầu của khách hàng: Không thể hiện đánh giá tủ" -> bảng kết quả 3 cột
+      (STT | Chỉ tiêu | Kết quả đo), bỏ cả cột mức và cột đánh giá (dossier.has_assessment=False).
+    - Vi sinh không khí (tổng số vi sinh vật hiếu khí, VT1 - VT6 theo sơ đồ trên phiếu): thêm vào bảng,
+      kết quả + ngày ban hành để "………" tô vàng chờ KQTN (AGENTS mục 2, 13).
+    - Downflow hàng 1: điểm 4 = 0,50, điểm 5 = 0,49 -> trung bình tính từ 21 điểm 0,43 m/s
+      (phiếu ghi tay 0,41 không dùng, AGENTS mục 11).
+    - Model: N/A theo BBLM (phiếu thông số tủ ghi "BSC12", báo giá ghi "BSC16").
+    - Nội dung yêu cầu "Giám định tủ cấy" theo PYC/báo giá (BBLM + phiếu ghi chép in sẵn "tủ an toàn sinh học").
+  Quyết định của người dùng (12/11/2026):
+    - "KQTN 134792 có rồi": KQTN VSTN26028703.01 - .07 ngày 12/11/2026 (Z `TBKQ/Edoc/KQ-Q326D134792-VSTN…`,
+      chép về Input/134792/KQTN) -> điền vi sinh, ngày ban hành = 12/11/2026 (AGENTS mục 2, 13).
+    - "Giữ như vậy" (12/11/2026): KQTN .01 - .06 = VT1 - VT6 theo thứ tự trên sơ đồ phiếu ghi chép, .07 = blank
+      (phiếu KQTN không ghi ký hiệu mẫu). Kết quả: VT1 - VT5 < 1, VT6 6,0 × 10¹ CFU/đĩa, blank < 1 CFU/đĩa.
+  Quyết định của người dùng (16/11/2026):
+    - "Có thay đổi KQ vi sinh trên Z, mẫu số 6": KQTN VSTN26028703.06 cấp lại trên Z (Edoc, 16/11/2026 17:19),
+      vẫn ngày 12/11/2026 -> VT6 = < 1 CFU/đĩa. Bản mới cả 7 phiếu chép về Input/134792/KQTN/Z_20261116
+      (.01 - .05, .07 kết quả không đổi). Ngày ban hành giữ 12/11/2026.
+    - "sửa quy trình về N2.TC.LAF.01": Quy trình thực hiện = QUATEST 3 3030:2025, N2.TC.LAF.01
+      (thay N2.TC.BSC.02 theo BBLM) — TBKQ VN/EN, BCKQ, Excel.
+    - "CAG-003:2022, IEST-RP-CC002.4, và ISO 14644-1:2015 căn cứ áp dụng đánh giá là theo 3 tiêu chuẩn này":
+      Căn cứ TBKQ VN/EN, BCKQ, tem (thay EN 12469:2000); limit_basis = IEST-RP-CC002.4.
+    - "Giữ như vậy" (16/11/2026) cho 2 điểm dưới (trước là suy luận của AI):
+    - Excel: nhãn "Mức quy định EN 12469" -> IEST-RP-CC002.4, mức tham khảo theo IEST như 139329/2
+      (downflow 0,40 - 0,50 m/s, lux ≥ 540, ồn ≤ 70 dBA); ô đánh giá vẫn "-" (không đánh giá).
+    - Tem: căn cứ "IEST-RP-CC002.4; ISO 14644-1:2015" (bỏ CAG-003 — chỉ tiêu hình thái dòng khí không làm,
+      ô tem không đủ chỗ 3 dòng; như tem 139329/2).
+      Ngày yêu cầu cấp KQTN 11/11/2026 (PYC trống ngày dự kiến trả KQ -> ngày lấy mẫu + 8, AGENTS mục 13);
+      KQTN 12/11/2026 = 7 ngày làm việc từ ngày gửi mẫu -> trễ hạn "không" (người dùng 12/11/2026: "Không đánh
+      trễ kết quả thử nghiệm dưới 10 ngày làm việc" — trước đó ghi "có"). Ngày gửi mẫu = ngày nhận mẫu trên KQTN 03/11/2026.
+  Suy luận của AI (cần người dùng xác nhận):
+    - Giờ thực hiện 09:30 - 11:30 theo BBLM.
+    - HEPA lọc cấp: 2 lần quét ATI 2i (0,0054 % và 0,0059 %) -> lấy 0,0059 % như phiếu ghi chép.
+
+  Số liệu đọc từ phiếu ghi chép (Input/134792/20261103140954604.pdf tr. 3-6) và phiếu in nhiệt
+  (Input/134792/20261103141009066.pdf: HEPA ATI 2i, AeroTrak 9350 sample 529/530).
+
+  Chạy:  python lam.py 134792            (DOCX + XLSX, không PDF)
+         python lam.py 134792 --pdf      (thêm xuất PDF qua Word/Excel COM + UpChungThu, chỉ Windows)
+  Không đồng bộ ổ mạng Z: (network_dir để trống; chép lên Z bằng robocopy theo AGENTS mục 0).
+cau_hinh:
+  code: Q326D134792
+  reg_date: 29/10/2026
+  sample_date: 03/11/2026
+  start: 09:30
+  end: '11:30'
+  client:
+    name_vn: Công ty TNHH Nippon Chemiphar Việt Nam
+    name_en: Nippon Chemiphar Vietnam Co., Ltd.
+    address_vn: Số 76 Đại lộ Độc Lập, Khu công nghiệp Việt Nam - Singapore, phường An Phú, Thành phố Hồ Chí Minh
+    address_en: No. 76 Doc Lap Avenue, Vietnam - Singapore Industrial Park, An Phu ward, Ho Chi Minh City
+  location_vn: Nhà máy của Công ty TNHH Nippon Chemiphar Việt Nam - Số 76 Đại lộ Độc Lập, Khu công nghiệp Việt Nam - Singapore,
+    phường An Phú, Thành phố Hồ Chí Minh
+  location_en: Factory of Nippon Chemiphar Vietnam Co., Ltd. - No. 76 Doc Lap Avenue, Vietnam - Singapore Industrial Park,
+    An Phu Ward, Ho Chi Minh City
+  executor: Phát
+  edoc:
+    BBLM:
+    - - 20261103140954604.pdf
+      - [1, 2]
+    Ghi Chep:
+    - - 20261103140954604.pdf
+      - [3, 4, 5, 6]
+    - [20261103141009066.pdf, null]
+  to_vang: true
+  bckq:
+    ten: BCKQ - 1 - tu cay - {code}.docx
+    tham_chieu_them: ['- Kết quả thử khả năng lọc vô trùng của tủ (tổng số vi sinh vật hiếu khí tại VT1 - VT6): xem tại phiếu
+        Kết quả thử nghiệm số VSTN26028703.01 - .06 ngày 12/11/2026.', + KQ được biểu thị < 1 CFU/đĩa → không phát hiện vi
+        sinh vật mục tiêu trên đĩa lấy mẫu., '+ KQTN của mẫu Blank (phiếu số VSTN26028703.07): < 1 CFU/đĩa → môi trường lấy
+        mẫu đảm bảo kết quả.']
+    khoi_kqtn:
+      so: VSTN26028703.01 - .07
+      ngay: 12/11/2026
+      gui: 03/11/2026
+      yc: 11/11/2026
+      nhan: 12/11/2026
+  tu:
+  - loai: bsc
+    anh: Photo/Use
+    dossier:
+      has_assessment: false
+      scope_vn: Giám định tủ cấy
+      scope_en: Inspection of Clean bench
+      procedure_vn: QUATEST 3 3030:2025, N2.TC.LAF.01
+      procedure_en: QUATEST 3 3030:2025, N2.TC.LAF.01
+      standards_vn: CAG-003:2022; IEST-RP-CC002.4; ISO 14644-1:2015
+      standards_en: CAG-003:2022; IEST-RP-CC002.4; ISO 14644-1:2015
+      basis_vn: CAG-003:2022; IEST-RP-CC002.4; ISO 14644-1:2015
+      basis_en: CAG-003:2022; IEST-RP-CC002.4; ISO 14644-1:2015
+      equipments: [kanomax_6501, ati_6d_2i, testo_440, rion_nl53, aerotrak_9350]
+      locations:
+      - name_vn: Tủ cấy vi sinh pH Scientific (QC-EQ-052)
+        name_en: Clean bench pH Scientific (QC-EQ-052)
+      assessment:
+        basis_vn: CAG-003:2022; IEST-RP-CC002.4; ISO 14644-1:2015
+        phu_hop_vn: []
+        khong_phu_hop_vn: []
+        khong_danh_gia_vn: [Theo yêu cầu của khách hàng không thể hiện đánh giá tủ (BBLM), 'Tốc độ trung bình dòng khí cấp
+            qua lọc HEPA 0,43 m/s', Cường độ sáng trung bình bên trong tủ 784 lux, 'Độ ồn khi vận hành 59,0 dBA (độ ồn nền
+            54,4 dBA)', 'Mức rò rỉ của lọc khí cấp 0,0059 %', 'Nồng độ hạt bụi trong tủ (d ≥ 0,3 µm: 1 hạt/m³; d ≥ 0,5 µm:
+            0 hạt/m³; d ≥ 1,0 µm: 0 hạt/m³; d ≥ 5,0 µm: 0 hạt/m³)', 'Thử khả năng lọc vô trùng của tủ (tổng số vi sinh vật
+            hiếu khí VT1: < 1 CFU/đĩa; VT2: < 1 CFU/đĩa; VT3: < 1 CFU/đĩa; VT4: < 1 CFU/đĩa; VT5: < 1 CFU/đĩa; VT6: < 1 CFU/đĩa)']
+    results_data:
+      file_label: Tu cay - KhongDanhGia
+      bckq_label: tu cay
+      cabinet:
+        cabinet_name: Tủ cấy vi sinh
+        cabinet_name_en: Clean bench
+        cap_tu: '-'
+        brand: pH Scientific
+        model: N/A
+        serial: N/A
+        device_id: QC-EQ-052
+        seal_item_name: “Tủ cấy vi sinh”
+      limit_basis: IEST-RP-CC002.4
+      seal_standard: |-
+        IEST-RP-CC002.4;
+        ISO 14644-1:2015
+      inflow:
+        skip: true
+      downflow:
+        readings:
+        - [0.45, 0.39, 0.44, 0.5, 0.49, 0.46, 0.48]
+        - [0.35, 0.45, 0.42, 0.43, 0.44, 0.46, 0.55]
+        - [0.42, 0.4, 0.36, 0.36, 0.33, 0.38, 0.49]
+        tolerance_pct: 20
+        width_mm: 1200
+        depth_mm: 680
+      lux:
+        readings:
+        - [751.9, 731.2, 671.3, 624.7]
+        - [870.1, 830.3, 757.1, 673.5]
+        - [899.3, 945.6, 885.6, 761.5]
+      noise:
+        ambient: 54.4
+        operating: 59.0
+        file_ambient: 0184
+        file_operating: 0183
+      hepa:
+        downflow_pct: 0.0059
+        exhaust_pct: null
+        skip_exhaust: true
+        aerosol_conc: 28
+      airflow_pattern:
+        skip: true
+      particle:
+        clean_class: ISO Class 5
+        sample_volume_l: 1000.0
+        sample_time_min: 20
+        readings: [1, 0, 0, 0]
+        file_zero: '529'
+        file_ghi: '530'
+        sizes: [['Kích thước hạt d ≥ 0,3 µm', Particle size d ≥ 0.3 µm, 1 hạt/m³, 1 particles/m³, ≤ 10 200 hạt/m³, '≤ 10,200
+              particles/m³', '-', '-'], ['Kích thước hạt d ≥ 0,5 µm', Particle size d ≥ 0.5 µm, 0 hạt/m³, 0 particles/m³,
+            ≤ 3 520 hạt/m³, '≤ 3,520 particles/m³', '-', '-'], ['Kích thước hạt d ≥ 1,0 µm', Particle size d ≥ 1.0 µm, 0 hạt/m³,
+            0 particles/m³, ≤ 832 hạt/m³, ≤ 832 particles/m³, '-', '-'], ['Kích thước hạt d ≥ 5,0 µm', Particle size d ≥ 5.0
+              µm, 0 hạt/m³, 0 particles/m³, ≤ 29 hạt/m³, ≤ 29 particles/m³, '-', '-']]
+      microbial:
+        title_vn: Thử khả năng lọc vô trùng của tủ
+        title_en: Sterile filtration test of the cabinet
+        subtitle_vn: Tổng số vi sinh vật hiếu khí (CFU/đĩa)
+        subtitle_en: Total aerobic microbial count (CFU/plate)
+        task_vn: Thử khả năng lọc vô trùng của tủ;
+        task_en: Sterile filtration test of the cabinet;
+        points:
+        - name_vn: VT1
+          name_en: VT1
+          result_vn: < 1
+          result_en: < 1
+        - name_vn: VT2
+          name_en: VT2
+          result_vn: < 1
+          result_en: < 1
+        - name_vn: VT3
+          name_en: VT3
+          result_vn: < 1
+          result_en: < 1
+        - name_vn: VT4
+          name_en: VT4
+          result_vn: < 1
+          result_en: < 1
+        - name_vn: VT5
+          name_en: VT5
+          result_vn: < 1
+          result_en: < 1
+        - name_vn: VT6
+          name_en: VT6
+          result_vn: < 1
+          result_en: < 1
+        caption_vn: 'Sơ đồ 1: Vị trí lấy mẫu thử khả năng lọc vô trùng trong tủ'
+        caption_en: 'Diagram 1: Sampling locations for cabinet sterile filtration test'
+        heading_vn: 'Sơ đồ vị trí lấy mẫu thử khả năng lọc vô trùng:'
+        heading_en: 'Sterile filtration test sampling locations diagram:'
+      tasks_vn: [Đo tốc độ dòng khí cấp qua lọc HEPA;, Đo cường độ sáng bên trong tủ;, Đo độ ồn của tủ khi vận hành;, Kiểm
+          tra độ rò rỉ của lọc HEPA khí cấp;, Đo nồng độ hạt bụi trong tủ;, Thử khả năng lọc vô trùng của tủ.]
+      tasks_en: [Downflow air velocity test;, Illuminance test in the cabinet workspace;, Noise test of the cabinet in operation;,
+        HEPA filter leakage test;, Particle concentration measurement in the workspace;, Sterile filtration test of the cabinet.]
+    vi_sinh_so_do:
+      VT1: [0.18, 0.78]
+      VT2: [0.18, 0.28]
+      VT3: [0.4, 0.56]
+      VT4: [0.6, 0.53]
+      VT5: [0.8, 0.78]
+      VT6: [0.8, 0.18]
+    excel:
+      ten: TuCay
+      kieu: mac_dinh
+      tinh_lai: true
+      inflow_gia: true
+      o:
+        Bảng tính:
+          B4: Tủ cấy (Clean bench)
+          H5: QC-EQ-052
+          A12: '-'
+          B12: '-'
+          C12: '-'
+          D12: '-'
+          E12: '-'
+          F12: '-'
+          G12: '-'
+          J12: '-'
+          A14: '-'
+          A15: '-'
+          D31: '-'
+          F31: '-'
+          H31: '-'
+          J31: '-'
+          A10: 'Phương pháp 1:  DIM - TSI 8380'
+          A28: Đánh giá (không thực hiện chỉ tiêu này)
+          J46: '-'
+          J48: '-'
+          J62: '-'
+          J76: '-'
+          H83: '-'
+          D136: '-'
+          A79: null
+          F44:
+            v: Mức quy định IEST-RP-CC002.4
+            can: center
+            doc: center
+            shrink: true
+          F60:
+            v: Mức quy định IEST-RP-CC002.4
+            can: center
+            doc: center
+            shrink: true
+          F74:
+            v: Mức quy định IEST-RP-CC002.4
+            can: center
+            doc: center
+            shrink: true
+          F82: Mức quy định tại IEST-RP-CC002.4
+          F29: Mức quy định
+          H99: Mức quy định tham chiếu tại CAG-003:2022
+          F46:
+            v: 0.4
+            fmt: '0.00'
+          H46:
+            v: 0.5
+            fmt: '0.00'
+          F62: 540
+          H76: 70
+          D87: '-'
+          F87: '-'
+          H87: '-'
+          D101: '-'
+          H101: '-'
+          L101: '-'
+          D106: '-'
+          H106: '-'
+          L106: '-'
+          A97: 6. Kiểm tra hình thái dòng khí (không thực hiện)
+      thay:
+      - khop: strip_trong
+        cu: [Đạt, Pass, Không đạt, Fail]
+        moi: '-'
+      - khop: chua
+        cu: N2.TC.BSC.
+        moi: '{procedure_vn}'
+      - khop: strip_trong
+        cu: EN 12469:2000
+        moi: CAG-003:2022; IEST-RP-CC002.4; ISO 14644-1:2015
+      - khop: doi
+        cu: ['EN 12469:2000', EN 12469]
+        moi: IEST-RP-CC002.4

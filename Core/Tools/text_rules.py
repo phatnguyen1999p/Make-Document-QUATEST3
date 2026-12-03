@@ -127,49 +127,21 @@ def resolve_personnel(implementer_names: list[str] | str) -> dict:
     from the field implementer(s) recorded on BBLM (QUY-TRINH-XU-LY-HO-SO.md Mục 2 & Bước 2):
     - Implementer on BCKQ: only last name(s), joined by ' + ' (no 'Nam' added unless Nam was on BBLM)
     - Reporter on BCKQ:
-        * If done by Toàn or Nghĩa alone -> '<tên> + Minh'
-        * Otherwise -> '<tên> + Minh + Nam' (without duplicating Minh or Nam)
-    - Signer on TBKQ:
-        * Toàn (alone) -> 'Nguyễn Khánh Toàn'
-        * Nghĩa (alone) -> 'Phạm Quốc Nghĩa'
-        * All other cases (Huy, Nam, multiple people, etc.) -> 'Nguyễn Xuân Nam'
+        * Toàn / Nghĩa only -> '<tên>'; no automatic 'Minh' (only when Minh did the work — 03/12/2026)
+        * Otherwise -> '<tên> + Nam' (without duplicating Nam)
+    - Signer on TBKQ (AGENTS mục 13, Core.Models.dossier.gdv_signer):
+        * Order (người dùng chốt 03/12/2026): Toàn -> Nghĩa -> Phát -> others; Phát with Toàn / Nghĩa -> Toàn / Nghĩa
+        * Toàn -> 'Nguyễn Khánh Toàn'; Nghĩa -> 'Phạm Quốc Nghĩa'
+        * All other cases (Huy, Nam, Minh, multiple people, etc.) -> 'Nguyễn Xuân Nam'
     """
-    if isinstance(implementer_names, str):
-        # Split by +, comma, semicolon, slash, 'và'
-        raw_parts = re.split(r"[,;/+]|(?:\s+và\s+)", implementer_names)
-    else:
-        raw_parts = list(implementer_names)
-
-    last_names = []
-    for p in raw_parts:
-        p = to_nfc(p).strip()
-        if not p:
-            continue
-        words = p.split()
-        last = words[-1]
-        if last not in last_names:
-            last_names.append(last)
-
+    # Dùng chung quy tắc với PersonnelInfo (Core/Models/dossier.py) để hai nơi không lệch nhau
+    from Core.Models.dossier import _executor_parts, bckq_reporter, gdv_signer
+    if not isinstance(implementer_names, str):
+        implementer_names = " + ".join(implementer_names)
+    last_names = _executor_parts(to_nfc(implementer_names))
     impl_str = " + ".join(last_names)
-
-    # Check if single implementer is Toàn or Nghĩa
-    is_toan_only = len(last_names) == 1 and last_names[0].lower() == "toàn"
-    is_nghia_only = len(last_names) == 1 and last_names[0].lower() == "nghĩa"
-
-    reporter_list = list(last_names)
-    if "Minh" not in reporter_list:
-        reporter_list.append("Minh")
-    if not (is_toan_only or is_nghia_only):
-        if "Nam" not in reporter_list:
-            reporter_list.append("Nam")
-    reporter_str = " + ".join(reporter_list)
-
-    if is_toan_only:
-        tbkq_signer = "Nguyễn Khánh Toàn"
-    elif is_nghia_only:
-        tbkq_signer = "Phạm Quốc Nghĩa"
-    else:
-        tbkq_signer = "Nguyễn Xuân Nam"
+    reporter_str = bckq_reporter(impl_str) if last_names else ""
+    tbkq_signer = gdv_signer(impl_str)[0]
 
     return {
         "last_names": last_names,

@@ -155,6 +155,72 @@ class Equipment:
         self.name_vn, self.name_en = normalize_equipment(self.name_vn, self.name_en)
 
 
+# Giám định viên ký TBKQ (AGENTS mục 13). Người dùng chốt 03/12/2026: "thể hiện tên Nguyễn Tiến Phát ở phần
+# ký của Giám định viên" — có Phát trong nhóm người thực hiện -> Nguyễn Tiến Phát; "hồ sơ nào Phát kẹp Toàn hoặc
+# Nghĩa, thì để Toàn hoặc Nghĩa" -> Toàn / Nghĩa xét trước Phát.
+GDV_PHAT = ("Nguyễn Tiến Phát", "Nguyen Tien Phat")
+GDV_TOAN = ("Nguyễn Khánh Toàn", "Nguyen Khanh Toan")
+GDV_NGHIA = ("Phạm Quốc Nghĩa", "Pham Quoc Nghia")
+GDV_NAM = ("Nguyễn Xuân Nam", "Nguyen Xuan Nam")
+
+
+def _bo_dau(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFD", s or "").replace("đ", "d").replace("Đ", "D")
+    return "".join(c for c in s if unicodedata.category(c) != "Mn").lower()
+
+
+# Tên gọi người thực hiện thường gặp: gõ không dấu / hoa toàn bộ (phat, PHÁT) -> viết đúng dấu
+TEN_GOI = {_k: _v for _v in ("Phát", "Toàn", "Nghĩa", "Huy", "Việt", "Quân", "Quý", "Minh", "Nam", "Tuấn")
+           for _k in (_bo_dau(_v),)}
+
+
+def _executor_parts(executor: str) -> list:
+    """Tên gọi (từ cuối) của từng người thực hiện, giữ dấu, viết hoa chữ đầu, không lặp:
+    "Nguyễn Tiến Phát, Trần Minh" -> ["Phát", "Minh"]; "huy và viet" -> ["Huy", "Việt"]."""
+    import unicodedata
+    out = []
+    for p in re.split(r"[,;/+]|\s+và\s+|\s+va\s+", unicodedata.normalize("NFC", executor or "")):
+        if not p.strip():
+            continue
+        w = p.split()[-1]
+        w = TEN_GOI.get(_bo_dau(w), w[:1].upper() + w[1:].lower() if w.isalpha() else w)
+        if _bo_dau(w) not in (_bo_dau(x) for x in out):
+            out.append(w)
+    return out
+
+
+def executor_names(executor: str) -> list:
+    """Tên gọi (từ cuối) của từng người thực hiện, không dấu, chữ thường: "Huy + Việt" -> ["huy", "viet"]."""
+    return [_bo_dau(w) for w in _executor_parts(executor)]
+
+
+def bckq_reporter(executor: str) -> str:
+    """Người báo cáo BCKQ (AGENTS mục 7): tên gọi người thực hiện; thêm + Nam trừ khi người thực hiện chỉ có
+    Toàn / Nghĩa. **Không thêm Minh** — Minh chỉ có mặt khi Minh là người thực hiện (người dùng chốt 03/12/2026).
+    "Phát" -> "Phát + Nam"; "Huy + Việt" -> "Huy + Việt + Nam"; "Toàn" -> "Toàn"; "Minh" -> "Minh + Nam";
+    để trống -> "Phát + Nam"."""
+    names = _executor_parts(executor) or ["Phát"]
+    keys = {_bo_dau(w) for w in names}
+    if not keys <= {"toan", "nghia"} and "nam" not in keys:
+        names.append("Nam")
+    return " + ".join(names)
+
+
+def gdv_signer(executor: str) -> tuple:
+    """(họ tên VN, họ tên EN) giám định viên ký TBKQ theo người thực hiện trên BBLM (AGENTS mục 13), xét theo thứ tự:
+    có Toàn -> Nguyễn Khánh Toàn; có Nghĩa -> Phạm Quốc Nghĩa; có Phát -> Nguyễn Tiến Phát; còn lại -> Nguyễn Xuân Nam.
+    (Phát đi cùng Toàn / Nghĩa -> Toàn / Nghĩa ký — người dùng chốt 03/12/2026.)"""
+    names = executor_names(executor)
+    if "toan" in names:
+        return GDV_TOAN
+    if "nghia" in names:
+        return GDV_NGHIA
+    if "phat" in names:
+        return GDV_PHAT
+    return GDV_NAM
+
+
 @dataclass
 class PersonnelInfo:
     """Inspection personnel, GDV signer, leader signer, and internal reporter."""
@@ -166,30 +232,15 @@ class PersonnelInfo:
     reporter: str = ""
 
     def __post_init__(self):
-        # Auto-infer GDV Signer per AGENTS.md Section 2
-        exec_lower = self.executor.lower().strip()
+        # Giám định viên ký TBKQ theo người thực hiện trên BBLM (AGENTS mục 13)
         if not self.sign_gdv_vn:
-            if "toàn" in exec_lower or "toan" in exec_lower:
-                self.sign_gdv_vn = "GIÁM ĐỊNH VIÊN\n\n\n\nNguyễn Khánh Toàn"
-                self.sign_gdv_en = "INSPECTOR\n\n\n\nNguyen Khanh Toan"
-            elif "nghĩa" in exec_lower or "nghia" in exec_lower:
-                self.sign_gdv_vn = "GIÁM ĐỊNH VIÊN\n\n\n\nPhạm Quốc Nghĩa"
-                self.sign_gdv_en = "INSPECTOR\n\n\n\nPham Quoc Nghia"
-            else:
-                self.sign_gdv_vn = "GIÁM ĐỊNH VIÊN\n\n\n\nNguyễn Xuân Nam"
-                self.sign_gdv_en = "INSPECTOR\n\n\n\nNguyen Xuan Nam"
+            vn, en = gdv_signer(self.executor)
+            self.sign_gdv_vn = f"GIÁM ĐỊNH VIÊN\n\n\n\n{vn}"
+            self.sign_gdv_en = f"INSPECTOR\n\n\n\n{en}"
 
-        # Auto-infer BCKQ Reporter per AGENTS.md Section 7
+        # Người báo cáo BCKQ (AGENTS mục 7) — 03/12/2026: bỏ "+ Minh" mặc định; giữ chữ hoa từng tên
         if not self.reporter:
-            name_cap = self.executor.strip().capitalize() if self.executor else "Phát"
-            if "toàn" in exec_lower or "toan" in exec_lower:
-                self.reporter = f"{name_cap} + Minh"
-            elif "nghĩa" in exec_lower or "nghia" in exec_lower:
-                self.reporter = f"{name_cap} + Minh"
-            elif name_cap.lower() == "minh":            # không lặp Minh (AGENTS mục 7)
-                self.reporter = "Minh + Nam"
-            else:
-                self.reporter = f"{name_cap} + Minh + Nam"
+            self.reporter = bckq_reporter(self.executor)
 
 
 @dataclass

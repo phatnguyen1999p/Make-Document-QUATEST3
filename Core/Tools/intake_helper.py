@@ -175,9 +175,7 @@ def create_profile_template(meta: Dict[str, Any], output_path: str) -> Dict[str,
             "address_en": meta.get("address_en") or "Client Address ..."
         },
         "personnel": {
-            "executor": meta.get("executor", "Phát"),
-            "sign_gdv_vn": "GIÁM ĐỊNH VIÊN\n\n\n\nNguyễn Xuân Nam",
-            "sign_gdv_en": "INSPECTOR\n\n\n\nNguyen Xuan Nam",
+            "executor": meta.get("executor", "Phát"),     # GĐV ký tự suy theo người thực hiện (AGENTS mục 13)
             "sign_leader_vn": "KT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC\n\n\n\nLê Đăng Huyền",
             "sign_leader_en": "FOR DIRECTOR\nVICE DIRECTOR\n\n\n\nLe Dang Huyen"
         },

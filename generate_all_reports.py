@@ -129,7 +129,7 @@ d = Dossier(
         sign_gdv_en="INSPECTOR\n\n\n\nNguyen Xuan Nam",
         sign_leader_vn="KT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC\n\n\n\nLê Đăng Huyền",
         sign_leader_en="FOR DIRECTOR\nVICE DIRECTOR\n\n\n\nLe Dang Huyen",
-        reporter="Phát + Minh + Nam"
+        reporter="Phát + Nam"
     ),
     input_dir=os.path.join("Input", "132115"),
     thuchien_dir=os.path.join("Input", "132115", "ThucHien"),

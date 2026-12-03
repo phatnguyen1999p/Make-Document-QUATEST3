@@ -229,7 +229,7 @@ def cleanroom_dossier() -> Dossier:
         procedure_vn="QUATEST 3 3030:2025, N2.TC.PS.01", procedure_en="QUATEST 3 3030:2025, N2.TC.PS.01",
         standards_vn="ISO 14644-1:2015", standards_en="ISO 14644-1:2015",
         client=CLIENT,
-        personnel=PersonnelInfo(executor="Phát"),     # BBLM: Nguyễn Tiến Phát -> GĐV ký Nguyễn Xuân Nam
+        personnel=PersonnelInfo(executor="Phát"),     # BBLM: Nguyễn Tiến Phát -> GĐV ký Nguyễn Tiến Phát
         equipments=[eq("lasair_iii_110")],
         locations=locations, photos=photos, layouts=LAYOUTS["vn"],
         results_data={"bui_3kenh": [

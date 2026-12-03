@@ -773,7 +773,7 @@ def build_tbkq(code, lang, pages=None):
                  "QCVN 02:2019/BYT - Quy chuẩn kỹ thuật quốc gia về bụi amiăng, bụi chứa silic, bụi không chứa "
                  "silic, bụi bông và bụi than - Giá trị giới hạn tiếp xúc cho phép bụi tại nơi làm việc."]
     set_cell_lines(ucells(rows[k + 1])[0], basis)
-    # giám định viên: Phát -> Nguyễn Xuân Nam (giữ form)
+    # giám định viên: Phát -> Nguyễn Tiến Phát (AGENTS mục 13, 03/12/2026)
 
     # --- 10.1 Nội dung thực hiện
     for p in doc.paragraphs:
@@ -1014,7 +1014,7 @@ def build_tbkq(code, lang, pages=None):
         "thiet_bi": "\n".join(eq_lines), "can_cu": "\n".join("- " + b for b in basis),
         "ket_qua_gd": "See the attached Appendix" if en else "Xem Phụ lục đính kèm", "is_en": en,
         "gdv_chuc_danh": "INSPECTOR" if en else "GIÁM ĐỊNH VIÊN",
-        "gdv_ten": "Nguyen Xuan Nam" if en else "Nguyễn Xuân Nam",
+        "gdv_ten": "Nguyen Tien Phat" if en else "Nguyễn Tiến Phát",
         "ld_chuc_danh_1": "FOR DIRECTOR" if en else "KT. GIÁM ĐỐC",
         "ld_chuc_danh_2": "VICE DIRECTOR" if en else "PHÓ GIÁM ĐỐC",
         "ld_ten": "Le Dang Huyen" if en else "Lê Đăng Huyền"})
@@ -1612,7 +1612,7 @@ def build_bckq(code, tbkq_vn_path):
             set_par(p, p.text[:len(p.text) - len(p.text.lstrip())] + f"Ngày báo cáo: {CERT_DATE}")
             continue
         if p_txt.startswith("Người báo cáo"):
-            set_par(p, p.text[:len(p.text) - len(p.text.lstrip())] + "Người báo cáo: Phát + Minh + Nam", bold=False)
+            set_par(p, p.text[:len(p.text) - len(p.text.lstrip())] + "Người báo cáo: Phát + Nam", bold=False)
             continue
         if p.text.startswith("Thực hiện quan trắc"):
             set_par(p, f"Thực hiện quan trắc môi trường lao động theo yêu cầu của đại diện {c['client_vn']}, "
@@ -1625,7 +1625,7 @@ def build_bckq(code, tbkq_vn_path):
         elif p.text.startswith("Ngày báo cáo"):
             set_par(p, f"Ngày báo cáo: {CERT_DATE}")
         elif p.text.startswith("Người báo cáo"):
-            set_par(p, "Người báo cáo: Phát + Minh + Nam", bold=False)
+            set_par(p, "Người báo cáo: Phát + Nam", bold=False)
     # bảng chỉ tiêu
     t1 = doc.tables[1]
     n = len(areas)

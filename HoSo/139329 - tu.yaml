@@ -1,0 +1,380 @@
+bo_dung: tu
+mo_ta: |
+  Hồ sơ Q326D139329 - Công ty Cổ phần Opella Healthcare Việt Nam (tên cũ Công ty Cổ phần Sanofi Việt Nam,
+  đổi tên hiệu lực 09/11/2026) (10/11/2026) — BSC + tủ cấy (LAF).
+
+  2 chứng thư (assign_cert_numbers tự đánh /1, /2):
+    /1  Tủ an toàn sinh học cấp 2 LaboGene ApS Mars 900, S/N L.06140002, mã 0264QC00 -> BSCHandler đầy đủ
+        (inflow DIM TSI 8380, downflow, lux, ồn, HEPA cấp + thải, hình thái dòng khí, bụi; không đo UVC)
+    /2  Tủ cấy sạch LaboGene ApS Fortuna 900 (Vertical laminair air flow), S/N L.06140003, mã 0265QC00
+        -> BSCHandler bỏ inflow, lọc khí thải; hình thái dòng khí 2 vị trí theo CAG-003:2022 (AGENTS 8C); bụi; không UVC
+  BCKQ gộp 1 file (BCKQ - tu - <mã>), tem 2 tủ gom 1 file, Excel tính toán từng tủ.
+
+  Nguồn (chép từ Z "Q326D139329 - Sanofi Việt Nam - BSC - LAF", chỉ đọc):
+    - Scan/20261109155059847.pdf (8 tr.): 1 phiếu kiểm soát công việc (phân công "Phát + Quân" 02/11), 2 PYC 02/11/2026
+      (mục 11, 15 để trống), 3 điều kiện chung, 4 trắng, 5 PYC (bản 2), 6 điều kiện chung, 7 PO E900192188
+      (dòng 4 "Giám định tủ an toàn sinh học cấp 2", dòng 5 "Giám định tủ cấy vi sinh"; dòng 1–3 nước uống — hồ sơ
+      "Q326D139329 - Sanofi Việt Nam - Nước uống" riêng trên Z), 8 trắng.
+    - Scan/20261110174852216.pdf (10 tr.): 1–2 BBLM (09:30–11:30 ngày 10/11/2026, người thực hiện Nguyễn Trần Phát),
+      3 phiếu ghi chép BM3030.01 (để trống, gạch), 4–6 Ghi chép thông số tủ /1, 7–9 tủ /2, 10 trắng.
+    - Scan/20261110174955390.pdf (4 tr.): 1 phiếu in Lasair III S/N 137662 (zero 10:08, "1" 11:01, "2" 10:44 — 0 hạt/m³
+      mọi kênh), 2 ATI 2i tủ /2 (lọc cấp 0,0003 % / 0,0000 %), 3 ATI 2i tủ /1 (thải gasket 0,0032 % / media 0,0008 %;
+      cấp gasket 0,0005 % / media 0,0000 %), 4 trùng trang 1.
+    - Kq Do On/1_1 octave.xlsx (Rion NL-53): 0194 63,8 dBA (10:54), 0195 70,2 dBA 15,7 s (bỏ dở), 0196 62,0 dBA (11:13),
+      0197 46,4 dBA (11:20, ồn nền).
+    - Ảnh nhãn tủ: Photos/1/20261110_111812.jpg (Mars 900, Biohazard safety cabinet class II, L.06140002, 2014, working
+      area 510 × 900 mm), Photos/2/20261110_111833.jpg (Fortuna 900, Vertical laminair air flow, L.06140003, 2014,
+      600 × 900 mm). Ảnh chèn: Photos/<n>/Use (người dùng chọn).
+    - Old test result/Q326D045837 - 1, 2 (chứng thư cũ cùng 2 tủ, 05/2026) — chỉ tham khảo tên/mã tủ.
+    - MST 0312233458 (tax_helper): tên quốc tế "SANOFI VIETNAM SHAREHOLDING COMPANY" (PO cũng ghi tên này).
+    -> Edoc: BBLM = 174852216 tr. 1–2; Ghi Chep = 174852216 tr. 3–9 + 174955390 tr. 1–3; Khac = 155059847 (bỏ trắng)
+
+  Quyết định của người dùng (10/11/2026):
+    - Độ ồn vận hành tủ /1 = 63,8 dBA theo máy (file Rion 0194, ảnh màn hình), phiếu ghi 63,4.
+    - Tên EN khách hàng "Sanofi Vietnam Joint Stock Company" như chứng thư cũ 045837 (MST ghi "Shareholding").
+    - Tủ cấy /2 đánh giá theo IEST-RP-CC002.4 như 045837/2: downflow 0,40–0,50 m/s, lux ≥ 540, ồn ≤ 70 dBA
+      (ghi chú ⁽¹⁾ "Mức quy định tham chiếu tại IEST-RP-CC002.4"); hình thái dòng khí CAG-003:2022; bụi ISO 14644-1.
+    - Độ rọi đọc 1020,4 (tủ /1); 890,1 và 1002,7 (tủ /2).
+    - Giữ: ngôn ngữ Việt - Anh, bụi d ≥ 5 µm mức "-", máy đếm hạt Lasair III 110.
+    - 11/11/2026: tên thiết bị /1 = "Tủ an toàn sinh học" theo tên khách hàng đặt (EN "Biosafety cabinet"); nội dung
+      yêu cầu giữ "Giám định tủ an toàn sinh học cấp 2" (PO, BBLM).
+    - 11/11/2026: inflow phương pháp lưu lượng (DIM) đo bằng TSI 8380 (người dùng điều chỉnh, phiếu ghi 8375);
+      mặc định BSC dùng TSI 8380 khi đo inflow theo lưu lượng.
+
+  Suy luận của AI (còn lại):
+    - Tủ /2: tên "Tủ cấy sạch" (BBLM sửa tay), nội dung yêu cầu "Giám định tủ cấy vi sinh" (PO, BBLM) — như 045837/2.
+    - Cửa làm việc tủ /1: 0,20 m × 0,90 m = 0,18 m² (phiếu); nồng độ phun 37 µg/L (6 jet), tủ /2 14 µg/L (2 jet).
+    - Tên đầy đủ IEST-RP-CC002.4 ở Căn cứ: "Unidirectional-Flow, Clean-Air Devices" (Core/Tools/standards.py).
+
+  Chạy:  python lam.py 139329 tu            (DOCX + XLSX, không PDF)
+         python lam.py 139329 tu --pdf      (thêm PDF qua Word/Excel COM + UpChungThu, chỉ Windows)
+  Không đồng bộ ổ mạng Z: (network_dir để trống; chép lên Z bằng ai_files.py theo AGENTS mục 0).
+cau_hinh:
+  code: Q326D139329
+  reg_date: 02/11/2026
+  sample_date: 10/11/2026
+  start: 09:30
+  end: '11:30'
+  client:
+    name_vn: Công ty Cổ phần Opella Healthcare Việt Nam
+    name_en: Opella Healthcare Vietnam Shareholding Company
+    address_vn: Lô I-8-2, đường D8, Khu công nghệ cao, phường Tăng Nhơn Phú, Thành phố Hồ Chí Minh
+    address_en: Lot I-8-2, D8 street, Saigon Hi-Tech Park, Tang Nhon Phu ward, Ho Chi Minh City
+  location_vn: Nhà máy của Công ty Cổ phần Opella Healthcare Việt Nam - Lô I-8-2, đường D8, Khu công nghệ cao, phường Tăng
+    Nhơn Phú, Thành phố Hồ Chí Minh
+  location_en: Factory of Opella Healthcare Vietnam Shareholding Company - Lot I-8-2, D8 Street, Saigon Hi-Tech Park, Tang
+    Nhon Phu Ward, Ho Chi Minh City
+  executor: Phát
+  edoc:
+    BBLM:
+    - - Scan/20261110174852216.pdf
+      - [1, 2]
+    Ghi Chep:
+    - - Scan/20261110174852216.pdf
+      - [3, 4, 5, 6, 7, 8, 9]
+    - - Scan/20261110174955390.pdf
+      - [1, 2, 3]
+    Khac:
+    - [Scan/20261109155059847.pdf, null]
+  khac_phuc:
+    ngay_cu: 13/11/2026
+    thu_muc: TBKQ/Khắc Phục
+  tu:
+  - loai: bsc
+    anh: Photos/1/Use
+    dossier:
+      scope_vn: Giám định tủ an toàn sinh học cấp 2
+      scope_en: Inspection of Biosafety cabinet class II
+      procedure_vn: QUATEST 3 3030:2025, N2.TC.BSC.02
+      procedure_en: QUATEST 3 3030:2025, N2.TC.BSC.02
+      standards_vn: EN 12469:2000; ISO 14644-1:2015
+      standards_en: EN 12469:2000; ISO 14644-1:2015
+      basis_vn: EN 12469:2000; ISO 14644-1:2015
+      basis_en: EN 12469:2000; ISO 14644-1:2015
+      equipments: [tsi_8380, kanomax_6501, testo_440, rion_nl53, ati_6d_2i, smoke, lasair_iii_110]
+      locations:
+      - name_vn: Tủ an toàn sinh học LaboGene Mars 900
+        name_en: Biosafety cabinet LaboGene Mars 900
+      assessment:
+        basis_vn: EN 12469:2000; ISO 14644-1:2015
+    results_data:
+      file_label: BSC
+      bckq_label: bsc
+      cabinet:
+        cabinet_name: Tủ an toàn sinh học
+        cabinet_name_en: Biosafety cabinet
+        cap_tu: II
+        bsc_class: 2
+        brand: LaboGene ApS
+        model: Mars 900
+        serial: L.06140002
+        device_id: 0264QC00
+        seal_item_name: “Tủ an toàn sinh học”
+      inflow:
+        method: 1
+        method_name: DIM TSI 8380
+        q_readings: [282, 284, 282, 284, 283]
+        width_mm: 900
+        height_mm: 200
+        scan_velocity: 0.44
+      downflow:
+        readings:
+        - [0.36, 0.32, 0.33, 0.3, 0.3]
+        - [0.32, 0.3, 0.3, 0.3, 0.31]
+        - [0.31, 0.31, 0.35, 0.35, 0.35]
+        tolerance_pct: 20
+        width_mm: 900
+      lux:
+        readings:
+        - [1020.4, 1146.0, 989.9]
+        - [956.2, 1084.0, 873.8]
+        - [845.2, 975.7, 813.4]
+      noise:
+        ambient: 46.4
+        operating: 63.8
+        file_ambient: 0197
+        file_operating: 0194
+      hepa:
+        downflow_pct: 0.0005
+        exhaust_pct: 0.0032
+        aerosol_conc: 37
+        downflow_gasket_pct: 0.0005
+        downflow_media_pct: 0.0
+        exhaust_gasket_pct: 0.0032
+        exhaust_media_pct: 0.0008
+      airflow_pattern: {}
+      particle:
+        clean_class: ISO Class 5
+        sample_volume_l: 141.6
+        sample_time_min: 5
+        readings: [0, 0, 0, 0]
+        file_zero: 139329 zero (10:08)
+        file_ghi: 1 (11:01)
+        sizes: [['Kích thước hạt d ≥ 0,3 µm', Particle size d ≥ 0.3 µm, 0 hạt/m³, 0 particles/m³, "≤ 10 200\nhạt/m³ ⁽²⁾",
+            "≤ 10,200\nparticles/m³ ⁽²⁾", Đạt, Pass], ['Kích thước hạt d ≥ 0,5 µm', Particle size d ≥ 0.5 µm, 0 hạt/m³, 0
+              particles/m³, "≤ 3 520\nhạt/m³ ⁽²⁾", "≤ 3,520\nparticles/m³ ⁽²⁾", Đạt, Pass], ['Kích thước hạt d ≥ 1,0 µm',
+            Particle size d ≥ 1.0 µm, 0 hạt/m³, 0 particles/m³, "≤ 832\nhạt/m³ ⁽²⁾", "≤ 832\nparticles/m³ ⁽²⁾", Đạt, Pass],
+          ['Kích thước hạt d ≥ 5,0 µm', Particle size d ≥ 5.0 µm, 0 hạt/m³, 0 particles/m³, '-', '-', '-', '-']]
+    excel:
+      ten: BSC
+      o:
+        Bảng tính:
+          B4: II
+          A79: null
+          J133: '-'
+          D136: =IF(AND(D130<=D133,F130<=F133,H130<=H133),"Đạt","Không đạt")
+    tbkq_sau:
+      bia_gon: tight
+      de_muc_10_thanh_9: true
+      bui_mot_dong: true
+      bo_doan_trong_cuoi: true
+  - loai: bsc
+    anh: Photos/2/Use
+    dossier:
+      scope_vn: Giám định tủ cấy vi sinh
+      scope_en: Inspection of Laminar flow cabinet
+      procedure_vn: QUATEST 3 3030:2025, N2.TC.LAF.01
+      procedure_en: QUATEST 3 3030:2025, N2.TC.LAF.01
+      standards_vn: IEST-RP-CC002.4; CAG-003:2022; ISO 14644-1:2015
+      standards_en: IEST-RP-CC002.4; CAG-003:2022; ISO 14644-1:2015
+      basis_vn: IEST-RP-CC002.4; CAG-003:2022; ISO 14644-1:2015
+      basis_en: IEST-RP-CC002.4; CAG-003:2022; ISO 14644-1:2015
+      equipments: [kanomax_6501, testo_440, rion_nl53, ati_6d_2i, smoke, lasair_iii_110]
+      locations:
+      - name_vn: Tủ cấy sạch LaboGene Fortuna 900
+        name_en: Laminar flow cabinet LaboGene Fortuna 900
+      assessment:
+        basis_vn: IEST-RP-CC002.4; CAG-003:2022; ISO 14644-1:2015
+    results_data:
+      file_label: Tu cay
+      bckq_label: tu cay
+      cabinet:
+        cabinet_name: Tủ cấy sạch
+        cabinet_name_en: Laminar flow cabinet
+        brand: LaboGene ApS
+        model: Fortuna 900
+        serial: L.06140003
+        device_id: 0265QC00
+        seal_item_name: “Tủ cấy sạch”
+      limit_basis: IEST-RP-CC002.4
+      seal_standard: |-
+        IEST-RP-CC002.4;
+        ISO 14644-1:2015
+      inflow:
+        skip: true
+      downflow:
+        readings:
+        - [0.46, 0.49, 0.48, 0.5, 0.43]
+        - [0.42, 0.44, 0.46, 0.44, 0.4]
+        - [0.41, 0.39, 0.43, 0.42, 0.4]
+        tolerance_pct: 20
+        width_mm: 900
+        depth_mm: 600
+        limit_range:
+        - 0.4
+        - 0.5
+      lux:
+        readings:
+        - [785.1, 890.1, 761.3]
+        - [845.5, 1002.7, 826.1]
+        - [870.7, 1038.5, 866.8]
+        limit_min: 540
+      noise:
+        ambient: 46.4
+        operating: 62.0
+        limit_max: 70
+        file_ambient: 0197
+        file_operating: 0196
+      hepa:
+        downflow_pct: 0.0003
+        exhaust_pct: null
+        skip_exhaust: true
+        aerosol_conc: 14
+        downflow_gasket_pct: 0.0003
+        downflow_media_pct: 0.0
+      airflow_pattern:
+        basis_vn: CAG-003:2022
+        basis_en: CAG-003:2022
+        rows:
+        - param_vn: |-
+            Bên trong không gian tủ
+            - Dọc đường trung tâm, phía trên khoảng mở làm việc
+            - Phía sau cửa mở làm việc
+            - Dọc theo mép cửa mở làm việc
+          param_en: |-
+            Inside cabinet workspace
+            - Along center line, above work opening
+            - Behind work sash
+            - Along edge of work sash
+          result_vn: |-
+            - Dòng khói hướng xuống, không có điểm tù;
+            - Dòng khói thoát ra khỏi mặt thao tác.
+          result_en: |-
+            - Smooth downward flow, no dead spots;
+            - Smoke exited off the work surface.
+          limit_vn: |-
+            - Dòng khói hướng xuống, không có điểm tù;
+            - Dòng khói thoát ra khỏi mặt thao tác. {ref}
+          limit_en: |-
+            - Smooth downward flow, no dead spots;
+            - Smoke exits off the work surface. {ref}
+          height: 1750
+          assess_vn: Đạt
+          assess_en: Pass
+        - param_vn: '- Khu vực dọc theo chu vi phía bên ngoài của vùng mở cửa tủ'
+          param_en: '- Area along the outer perimeter of the work opening'
+          result_vn: '- Dòng khói hướng ra phía trước tủ.'
+          result_en: '- Smoke flowed outward to the front of the cabinet.'
+          limit_vn: '- Dòng khói hướng ra phía trước tủ. {ref}'
+          limit_en: '- Smoke flows outward to the front of the cabinet. {ref}'
+          height: 820
+          assess_vn: Đạt
+          assess_en: Pass
+      particle:
+        clean_class: ISO Class 5
+        sample_volume_l: 141.6
+        sample_time_min: 5
+        readings: [0, 0, 0, 0]
+        file_zero: 139329 zero (10:08)
+        file_ghi: 2 (10:44)
+        sizes: [['Kích thước hạt d ≥ 0,3 µm', Particle size d ≥ 0.3 µm, 0 hạt/m³, 0 particles/m³, "≤ 10 200\nhạt/m³ ⁽²⁾",
+            "≤ 10,200\nparticles/m³ ⁽²⁾", Đạt, Pass], ['Kích thước hạt d ≥ 0,5 µm', Particle size d ≥ 0.5 µm, 0 hạt/m³, 0
+              particles/m³, "≤ 3 520\nhạt/m³ ⁽²⁾", "≤ 3,520\nparticles/m³ ⁽²⁾", Đạt, Pass], ['Kích thước hạt d ≥ 1,0 µm',
+            Particle size d ≥ 1.0 µm, 0 hạt/m³, 0 particles/m³, "≤ 832\nhạt/m³ ⁽²⁾", "≤ 832\nparticles/m³ ⁽²⁾", Đạt, Pass],
+          ['Kích thước hạt d ≥ 5,0 µm', Particle size d ≥ 5.0 µm, 0 hạt/m³, 0 particles/m³, '-', '-', '-', '-']]
+    excel:
+      ten: TuCay
+      inflow_gia: true
+      o:
+        Bảng tính:
+          B4: Tủ cấy (LAF)
+          A12: '-'
+          B12: '-'
+          C12: '-'
+          D12: '-'
+          E12: '-'
+          F12: '-'
+          G12: '-'
+          J12: '-'
+          A14: '-'
+          A15: '-'
+          D31: '-'
+          F31: '-'
+          H31: '-'
+          J31: '-'
+          A10: 'Phương pháp 1:  DIM - TSI 8380'
+          A28: Đánh giá (không thực hiện chỉ tiêu này)
+          F44:
+            v: Mức quy định IEST-RP-CC002.4
+            can: center
+            doc: center
+            shrink: true
+          F60:
+            v: Mức quy định IEST-RP-CC002.4
+            can: center
+            doc: center
+            shrink: true
+          F74:
+            v: Mức quy định IEST-RP-CC002.4
+            can: center
+            doc: center
+            shrink: true
+          F46: 0.4
+          H46: 0.5
+          F62: 540
+          H76: 70
+          D87: '-'
+          F87: '-'
+          H87: '-'
+          H99: Mức quy định tham chiếu tại CAG-003:2022
+          A101:
+            v: |-
+              Bên trong không gian tủ
+              - Dọc đường trung tâm, phía trên khoảng mở làm việc
+              - Phía sau cửa mở làm việc
+              - Dọc theo mép cửa mở làm việc
+            can: left
+            doc: center
+            wrap: true
+          D101:
+            v: |-
+              - Dòng khói hướng xuống, không có điểm tù;
+              - Dòng khói thoát ra khỏi mặt thao tác.
+            can: left
+            doc: center
+            wrap: true
+          H101:
+            v: |-
+              - Dòng khói hướng xuống, không có điểm tù;
+              - Dòng khói thoát ra khỏi mặt thao tác. {ref}
+            can: left
+            doc: center
+            wrap: true
+          L101: Đạt
+          A106:
+            v: '- Khu vực dọc theo chu vi phía bên ngoài của vùng mở cửa tủ'
+            can: left
+            doc: center
+            wrap: true
+          D106:
+            v: '- Dòng khói hướng ra phía trước tủ.'
+            can: left
+            doc: center
+            wrap: true
+          H106:
+            v: '- Dòng khói hướng ra phía trước tủ. {ref}'
+            can: left
+            doc: center
+            wrap: true
+          L106: Đạt
+          A79: null
+          J133: '-'
+          D136: =IF(AND(D130<=D133,F130<=F133,H130<=H133),"Đạt","Không đạt")
+      cao_dong:
+        Bảng tính:
+          101-105: 27
+    tbkq_sau:
+      bia_gon: tight
+      de_muc_10_thanh_9: true
+      bui_mot_dong: true
+      bo_doan_trong_cuoi: true

@@ -466,7 +466,7 @@ def build_dossier(layouts) -> Dossier:
                       "of air cleanliness by particle concentration;\n- WHO TRS 1044 (2022) – Annex 2 – WHO good "
                       "manufacturing practices for sterile pharmaceutical products."),
         client=CLIENT,
-        personnel=PersonnelInfo(executor="Phát"),     # BBLM: Nguyễn Tiến Phát -> GĐV ký Nguyễn Xuân Nam
+        personnel=PersonnelInfo(executor="Phát"),     # BBLM: Nguyễn Tiến Phát -> GĐV ký Nguyễn Tiến Phát
         equipments=[eq("aerotrak_9350"), eq("buck_b30120")],
         locations=locations,
         photos=photos, layouts=layouts,

@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import glob as _glob
 import os
+import re
 
 import yaml
 
@@ -147,12 +148,20 @@ def _expand(obj, resolver):
     return obj
 
 
-def _code6_from_text(text: str) -> str:
+def _code6_from_text(text: str, path: str = "") -> str:
+    """6 số của hồ sơ (để giải thẻ ``!in``): khóa ``code6:``, hoặc ``code: Q326D……``, hoặc tên file."""
     for line in text.splitlines():
         s = line.strip()
         if s.startswith("code6:"):
             return s.split(":", 1)[1].strip().strip("'\"")
-    raise ValueError("Thiếu khóa cau_hinh.code6")
+    for line in text.splitlines():
+        m = re.match(r"\s*code:\s*['\"]?Q3\d{2}[A-D](\d{6})", line)
+        if m:
+            return m.group(1)
+    m = re.match(r"(\d{6})", os.path.basename(path))
+    if m:
+        return m.group(1)
+    raise ValueError("Thiếu khóa cau_hinh.code6 / code")
 
 
 def load(path: str, resolver=None) -> dict:
@@ -160,7 +169,7 @@ def load(path: str, resolver=None) -> dict:
     resolver = resolver or RealResolver()
     with open(path, encoding="utf-8") as f:
         text = f.read()
-    code6 = _code6_from_text(text)
+    code6 = _code6_from_text(text, path)
     data = yaml.load(text, Loader=_make_loader(code6, resolver))   # noqa: S506 — Loader con của SafeLoader
     data["cau_hinh"] = _expand(data["cau_hinh"], resolver)
     data["path"] = path
