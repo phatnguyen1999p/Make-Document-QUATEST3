@@ -35,11 +35,16 @@ mo_ta: |
     - "dùng tên MST": tên EN "Vedan Viet Nam Enterprise Corp., Ltd".
     - "bỏ ngày HC kế tiếp, đổi thành '-'": tem tủ ô ngày kiểm tra tiếp theo ghi "-" (cabinet.seal_next_date).
     - "đúng 2 số rồi": inflow vị trí 3 = 1,41; độ sáng hàng 1 ô 4 = 1557,3.
+    - 04/12/2026: "với hồ sơ đo ống duct xả như của vedan, vẽ hình tròn và 5 điểm đo, bên cạnh ghi giá trị đo từng
+      điểm, và tính toán" -> phiếu TinhToanBSC mục Phương pháp 2: hình mặt cắt ống tròn (inflow.duct), nhãn Điểm 1–5,
+      S ống / S cửa / k / Vtb bằng công thức.
 
   Suy luận của AI (cần người dùng xác nhận):
     - Ảnh 9 tấm lưới 2 cột rộng 7,0 cm (tbkq_sau.anh_3cot_cm) để VN = EN 4 trang, ngắt trang trùng nhau
       (7,5 cm: VN 5 trang, EN 4 trang); tiêu đề 9.4 giãn dòng 1,0 (tieu_de_anh_gon) vì ghi chú ⁽³⁾ NSX đẩy mục ảnh VN
       sang trang mới.
+    - Hình ống xả: vị trí 1–4 theo chiều kim đồng hồ từ trên (cách tâm 0,6 R), vị trí 5 ở tâm, gán theo thứ tự số
+      đọc trên phiếu (phiếu không ghi vị trí từng số).
     - Inflow = TB 5 vị trí họng xả × 0,078 / 0,203 (như 2025; phiếu viết "0,208" ở mẫu số, đọc 0,203 vì cho đúng 0,564).
 
   Chạy:  python lam.py 143231            (DOCX + XLSX, không PDF)
@@ -109,6 +114,9 @@ cau_hinh:
         k_factor: 0.38424
         limit_range: [0.55, 0.66]
         limit_source: nsx
+        duct:               # phiếu: hình mặt cắt họng xả tròn 5 vị trí + giá trị, k = S ống / S cửa bằng công thức
+          dien_tich_ong_m2: 0.078
+          dien_tich_cua_m2: 0.203
       downflow:
         readings:
         - [0.30, 0.31, 0.32, 0.30, 0.30, 0.30, 0.34]
@@ -158,7 +166,6 @@ cau_hinh:
       o:
         Bảng tính:
           B4: II/A2
-          L23: =0.078/0.203
           F29: Mức công bố của nhà sản xuất
           F31: 0.55
           H31: 0.66

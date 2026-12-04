@@ -352,6 +352,9 @@ def check_page_fill_targets(targets: list[str], max_blank: float = PAGE_BLANK_MA
     """In kết quả [Page Blank]/[Page Gap] cho các PDF TBKQ/BCKQ. Trả False nếu có lỗi."""
     pdfs = []
     for t in targets:
+        if os.path.isdir(t) and os.path.isdir(os.path.join(t, "pdf")):
+            # thư mục hồ sơ: chỉ đo PDF xuất ra trong pdf\ (scan đầu vào như "… - Scan PYC.pdf" không phải kết quả)
+            t = os.path.join(t, "pdf")
         if os.path.isdir(t):
             for root, _, files in os.walk(t):
                 pdfs += [os.path.join(root, f) for f in sorted(files) if is_page_fill_target(f)]

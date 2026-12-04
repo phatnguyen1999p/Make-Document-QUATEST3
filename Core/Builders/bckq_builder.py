@@ -362,7 +362,12 @@ def compressed_air_assessment(doc, d: Dossier):
     r.bold = bool(src and src.bold)
     hp.paragraph_format.keep_with_next = True
     gdv._p.addprevious(head)
-    gdv._p.addprevious(summary_table(doc, rows, has_assessment=getattr(d, "has_assessment", True)))
+    has_ass = getattr(d, "has_assessment", True)
+    gdv._p.addprevious(summary_table(doc, rows, has_assessment=has_ass))
+    from .assessment_table import legend, legend_paragraph, unassessed
+    note = legend(has_ass and unassessed(rows), "" if has_ass else "all")
+    if note:
+        gdv._p.addprevious(legend_paragraph(gdv._p, note))
     gdv.paragraph_format.space_before = Pt(6)
 
 
@@ -392,7 +397,8 @@ def assessment_block(doc, anchor_p, ctx, items):
     """TagBlock {{ danh_gia }}: '- Đánh giá:' rồi 3 phần cho mỗi tủ (nhiều tủ thì có dòng tên tủ + số)."""
     els = [_clone_p(anchor_p, [("- Đánh giá:", False)])]
     multi = len(items) > 1
-    # Bảng tổng hợp đánh giá (người dùng yêu cầu 04/12/2026) ngay dưới '- Đánh giá:', 3 dòng chữ giữ sau bảng
+    # Bảng tổng hợp đánh giá (người dùng yêu cầu 04/12/2026) ngay dưới '- Đánh giá:'. Có bảng thì bỏ 3 dòng chữ
+    # phù hợp / không phù hợp / không đánh giá (người dùng 04/12/2026), thay bằng 1 dòng Ghi chú nói rõ dấu '-'.
     rows = []
     for i, a in enumerate(items):
         if not a.get("bang"):
@@ -405,11 +411,18 @@ def assessment_block(doc, anchor_p, ctx, items):
             rows += [dict(r, muc="-", dg="-") if not a.get("co_danh_gia", True) and not r.get("cha") else r
                      for r in a["bang"]]
     if rows:
-        from .assessment_table import summary_table
+        from .assessment_table import legend, legend_paragraph, summary_table, unassessed
         els.append(summary_table(doc, rows, has_assessment=all(a.get("co_danh_gia", True) for a in items)
                                  or len(items) > 1))
-    first_after = len(els)
-    for i, a in enumerate(items):
+        no_eval = [i for i, a in enumerate(items) if a.get("bang") and not a.get("co_danh_gia", True)]
+        khong_dg = "" if not no_eval else ("all" if len(no_eval) == len([a for a in items if a.get("bang")])
+                                           else ", ".join(f"{i + 1})" for i in no_eval))
+        no_limit = any(unassessed(a["bang"]) for a in items if a.get("bang") and a.get("co_danh_gia", True))
+        note = legend(no_limit, khong_dg)
+        if note:
+            els.append(legend_paragraph(anchor_p, note))
+        return els
+    for i, a in enumerate(items):     # không dựng được bảng -> 3 dòng chữ như cũ
         base = 0.0
         if multi:
             head = f"{i + 1}) {a['tieu_de']}" + (f" - số {a['so']}" if a.get("so") else "") + ":"
@@ -422,8 +435,6 @@ def assessment_block(doc, anchor_p, ctx, items):
             last = (i == len(items) - 1) and j == len(ASSESS_LABELS) - 1
             els.append(_clone_p(anchor_p, [(f"+ {label}: ", True), (body, False)],
                                 left_cm=base, hanging_cm=0.4, keep_next=not last))
-    if rows and first_after < len(els):           # cách bảng 6 pt
-        Paragraph(els[first_after], None).paragraph_format.space_before = Pt(6)
     return els
 
 
