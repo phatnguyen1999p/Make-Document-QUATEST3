@@ -72,6 +72,7 @@ class Case:
     photo_width_cm: float = 8.0       # ảnh vị trí (1 ảnh, căn giữa)
     cert_date: str = ""               # giữ ngày ban hành cũ (người dùng chốt riêng); trống -> ngày dựng
     method_note: bool = False         # thêm ghi chú "Phương pháp thực hiện theo ISO 8573 - 2 và ISO 8573 - 5."
+    header_ngay: bool = False         # form cũ BM201.05: header TBKQ ghi ngày, nền cũ (người dùng chốt riêng, AGENTS mục 2)
     ngay_yc_kqtn: str = ""            # PYC trống "Ngày dự kiến trả kết quả" -> ngày lấy mẫu + 8 (AGENTS 13)
     system_chain_vn: list = field(default_factory=list)
     system_chain_en: list = field(default_factory=list)
@@ -298,6 +299,7 @@ def make_dossier(c: Case, xlsx: str, cert_date: str):
     d.is_multi_cert = False
     if c.cert_date:
         d.keep_cert_date, d.cert_date = True, c.cert_date
+    d.header_ngay = c.header_ngay
     d.reg_date = c.reg_date
     d.procedure_vn = d.procedure_en = "QUATEST 3 3030:2025, N2.TC.KN.01"      # BBLM mục 8
     d.location_desc_vn, d.location_desc_en = c.location_vn, c.location_en

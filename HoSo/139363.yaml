@@ -19,6 +19,8 @@ mo_ta: |
     KN1.png — ảnh vị trí người dùng đã đánh dấu KN1.
 
   Quyết định của người dùng (16/11/2026, trả lời hỏi gộp):
+    - 03/12/2026: "sử dụng form cho BM201.05 và copy file lên ổ Z" -> header TBKQ ghi ngày, nền giấy tiêu đề
+      BM201.05 (header_ngay: true); ngày ban hành vẫn = ngày dựng; tên PDF TBKQ vẫn theo Odoo.
     - 02/12/2026: "dựng lại hồ sơ theo form mới và nội dung đã được chỉnh sửa" -> form BM201.06 (header không ngày),
       ngày ban hành = ngày dựng (bỏ ngày 01/12/2026 gõ cứng).
     - 01/12/2026 (người dùng sửa tay BCKQ trên Z, đưa vào script): ngày gửi mẫu 12/11/2026; ngày yêu cầu cấp KQTN =
@@ -80,3 +82,4 @@ cau_hinh:
     ngay_gui: 12/11/2026
     yc_theo_kqtn: true
   method_note: true
+  header_ngay: true
