@@ -202,6 +202,8 @@ def cabinet_assessment(d: Dossier) -> dict:
             stds[h.nsx_mark()] = f'công bố của nhà sản xuất {brand}'.strip()
         if h.airflow_mark():
             stds[h.airflow_mark()] = d.results_data["airflow_pattern"]["basis_vn"]
+        if h.kh_mark():
+            stds[h.kh_mark()] = h.kh_source(False)
     lim_word = "mức quy định" if has_ass else "mức khuyến nghị"
 
     def clean(lim: str):

@@ -97,3 +97,29 @@ def spread_workbook_a4(wb, orientation: str = "keep", skip=()) -> dict:
             continue
         out[ws.title] = spread_a4(ws, orientation)
     return out
+
+
+# --- Header trang in: cỡ chữ cố định, không co theo tỉ lệ trang --------------------------------------
+# Người dùng yêu cầu 03/12/2026: "định dạng các header trong tính toán chữ to hơn". Header ("Số: … / tiêu đề /
+# Ngày …") mặc định co theo tỉ lệ in (scaleWithDoc) -> phiếu ép vừa 1 trang ngang thì header in ra chỉ còn
+# 5,5 – 10 pt (phòng sạch 11 pt × 58 – 92 %, khí nén 13 pt × 78 %), trong khi form BSC / tủ hút in 13 pt.
+HEADER_FONT = "Times New Roman"
+HEADER_SIZE = 13
+
+
+def fix_print_headers(wb, size: int = HEADER_SIZE, font: str = HEADER_FONT) -> int:
+    """Header trang in mọi sheet: Times New Roman `size` pt (giữ đậm / nghiêng đang có), không co theo tỉ lệ
+    trang (`scaleWithDoc = 0` — cả footer). Sheet không có header giữ nguyên. Trả số sheet đã chỉnh."""
+    n = 0
+    for ws in wb.worksheets:
+        hf = ws.HeaderFooter
+        parts = [p for h in (hf.oddHeader, hf.evenHeader, hf.firstHeader)
+                 for p in (h.left, h.center, h.right) if p.text]
+        if not parts:
+            continue
+        hf.scaleWithDoc = False
+        for p in parts:
+            style = p.font.split(",", 1)[1] if p.font and "," in p.font else "Regular"
+            p.font, p.size = f"{font},{style}", size
+        n += 1
+    return n

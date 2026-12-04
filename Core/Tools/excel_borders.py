@@ -4,6 +4,8 @@ Viền ô dùng chung cho các bảng tính Excel tính toán (TinhToanBSC / TuC
 
 - thin_outside_borders(wb): đổi mọi viền dày (medium / thick) thành viền mảnh (thin), giữ nguyên màu.
   Người dùng chốt 30/10/2026: chỉ dùng "Outside Borders" thường, không dùng "Thick Outside Borders".
+  Kèm chuẩn hóa header trang in (`excel_layout.fix_print_headers`: Times New Roman 13 pt, không co theo
+  tỉ lệ trang — người dùng yêu cầu 03/12/2026), vì mọi bộ dựng phiếu tính toán đều gọi hàm này trước khi lưu.
 - strike_box(ws, "C114:I118"): khung chỉ tiêu KHÔNG ĐO -> xóa số, gộp ô, viền ngoài mảnh + gạch chéo
   (như khung Phương pháp 2 khi đo inflow bằng phương pháp 1, AGENTS mục 8B).
 """
@@ -35,6 +37,8 @@ def thin_outside_borders(wb) -> int:
                                  diagonalUp=b.diagonalUp, diagonalDown=b.diagonalDown,
                                  outline=b.outline, vertical=b.vertical, horizontal=b.horizontal)
             n += 1
+    from .excel_layout import fix_print_headers
+    fix_print_headers(wb)
     return n
 
 

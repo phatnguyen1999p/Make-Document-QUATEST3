@@ -1,0 +1,174 @@
+bo_dung: tu
+mo_ta: |
+  Hồ sơ Q326D143231 - Công ty Cổ phần Hữu hạn Vedan Việt Nam (04/12/2026) — 1 tủ an toàn sinh học cấp 2.
+
+  1 chứng thư (mã trần): Tủ an toàn sinh học cấp 2 Telstar Bio-II-Advance 4, S/N 524227 (năm SX 2018), mã quản lý
+  để trống trên BBLM -> BSCHandler đầy đủ: inflow (Kanomax tại họng xả), downflow, độ sáng, ồn, HEPA cấp + thải,
+  hình thái dòng khí, UVC, bụi (ISO Class 5). PYC mục 15: Tiếng Việt + Tiếng Anh -> TBKQ VN + EN.
+
+  Nguồn (chép từ Z "Q326D143231 - Vedan Việt Nam - BSC", chỉ đọc):
+    - 20261204104402229.pdf (8 tr.): 1–2 BBLM (30/11/2026, 09:30–11:00, người thực hiện Nguyễn Tiến Phát,
+      quy trình QUATEST 3 3030:2025; EN 12469:2000; N2.TC.BSC.02), 3 phiếu BM3030.01 (gạch), 4–6 Ghi chép các thông số
+      tủ, 7 phiếu in AeroTrak 9350 (S/N 93501302003; zero mẫu 649 09:42 250 L; ghi mẫu 650 09:59–10:19 1000 L) + ATI 2i
+      (cấp gasket 0,0006 %, cấp media 0,0006 %, xả 0,0001 %; nồng độ phun 28 µg/L), 8 trắng.
+      Phiếu in nhiệt ghi zone "143321-zr" / "143321-do", tiêu đề tay "Q326D143321" -> gõ nhầm số hồ sơ (143231).
+    - Scan/Q326D143231 - Vedan Việt Nam - Scan PYC.pdf (13 tr.): phiếu kiểm soát công việc (phân công Phát 19/11),
+      PYC 09/11/2026 (mục 15 Tiếng Việt + Tiếng Anh; "Không ghi ngày hiệu chuẩn kế tiếp"; "Thực hiện tại Phòng Hóa
+      nghiệm trung tâm"), điều kiện chung, báo giá QONV26017432 (Telstar Bio II Advance 4, có đo hạt 0,3–5 µm),
+      xác nhận báo giá, các trang trắng / mặt sau.
+    - KQ On/Auto_0206 (Rion NL-53, 11:00:57, LAeq 63,5 dBA — vận hành), Auto_0207 (11:03:20, 57,6 dBA — ồn nền).
+    - Ảnh: Photos-1-001 (7)/Use (người dùng chọn); nhãn NSX 20261130_111230.jpg (AZBIL TELSTAR, Bio-II-Advance 4,
+      # 524227, 2018, EN 12469:2000 Class II); nhãn tài sản Vedan 20261130_111215.jpg (mã tài sản 4400001690).
+    - Hồ sơ năm trước Z:\...\2025\988N2.25DG - Vedan - BSC (988 - TBKQ.xlsx): inflow Kanomax tại họng xả,
+      V = TB × 0,078 m² (diện tích họng xả, catalog) / 0,203 m² (diện tích cửa làm việc); mức NSX 0,55 – 0,66 m/s;
+      mã thiết bị D100BSC01; địa chỉ "Quốc lộ 51, ấp 1A, xã Phước Thái".
+    - MST 3600239719 (tax_helper, 04/12/2026): "CÔNG TY CỔ PHẦN HỮU HẠN VEDAN VIỆT NAM" (khớp 100 %), tên quốc tế
+      "VEDAN VIET NAM ENTERPRISE CORP.,LTD", địa chỉ ĐKKD "Quốc lộ 51, Ấp 1A, Xã Phước Thái, TP Đồng Nai", đang hoạt động.
+      PYC / BBLM ghi "Ấp 1" -> lệch, chờ người dùng (tạm theo PYC / BBLM).
+    -> Edoc: BBLM = 104402229 tr. 1–2; Ghi Chep = 104402229 tr. 3–7; Khac = Scan PYC (bỏ trang trắng).
+
+  Quyết định của người dùng (04/12/2026):
+    - "đánh giá theo 2025": inflow theo mức công bố của nhà sản xuất (0,55 – 0,66) m/s (ghi chú ⁽³⁾, Căn cứ thêm
+      "Tài liệu kỹ thuật của nhà sản xuất Telstar").
+    - "ghi theo 2025": mã thiết bị D100BSC01.
+    - "tra tên theo MST có ấp 1A không": MST ghi "Quốc lộ 51, Ấp 1A, Xã Phước Thái" -> địa chỉ và địa điểm ghi Ấp 1A.
+    - "dùng tên MST": tên EN "Vedan Viet Nam Enterprise Corp., Ltd".
+    - "bỏ ngày HC kế tiếp, đổi thành '-'": tem tủ ô ngày kiểm tra tiếp theo ghi "-" (cabinet.seal_next_date).
+    - "đúng 2 số rồi": inflow vị trí 3 = 1,41; độ sáng hàng 1 ô 4 = 1557,3.
+
+  Suy luận của AI (cần người dùng xác nhận):
+    - Ảnh 9 tấm lưới 2 cột rộng 7,0 cm (tbkq_sau.anh_3cot_cm) để VN = EN 4 trang, ngắt trang trùng nhau
+      (7,5 cm: VN 5 trang, EN 4 trang); tiêu đề 9.4 giãn dòng 1,0 (tieu_de_anh_gon) vì ghi chú ⁽³⁾ NSX đẩy mục ảnh VN
+      sang trang mới.
+    - Inflow = TB 5 vị trí họng xả × 0,078 / 0,203 (như 2025; phiếu viết "0,208" ở mẫu số, đọc 0,203 vì cho đúng 0,564).
+
+  Chạy:  python lam.py 143231            (DOCX + XLSX, không PDF)
+         python lam.py 143231 --pdf      (thêm PDF qua Word/Excel COM + UpChungThu, chỉ Windows)
+  Không đồng bộ ổ mạng Z: (chép lên Z bằng ai_files.py theo AGENTS mục 0).
+cau_hinh:
+  code: Q326D143231
+  reg_date: 09/11/2026
+  sample_date: 30/11/2026
+  start: 09:30
+  end: '11:00'
+  client:
+    name_vn: Công ty Cổ phần Hữu hạn Vedan Việt Nam
+    name_en: Vedan Viet Nam Enterprise Corp., Ltd
+    address_vn: Quốc lộ 51, Ấp 1A, xã Phước Thái, Thành phố Đồng Nai
+    address_en: National Road 51, Hamlet 1A, Phuoc Thai commune, Dong Nai City
+  location_vn: Nhà máy Công ty Cổ phần Hữu hạn Vedan Việt Nam - Quốc lộ 51, Ấp 1A, xã Phước Thái, Thành phố Đồng Nai
+  location_en: Factory of Vedan Viet Nam Enterprise Corp., Ltd - National Road 51, Hamlet 1A, Phuoc Thai commune, Dong
+    Nai City
+  executor: Phát
+  edoc:
+    BBLM:
+    - - 20261204104402229.pdf
+      - [1, 2]
+    Ghi Chep:
+    - - 20261204104402229.pdf
+      - [3, 4, 5, 6, 7]
+    Khac:
+    - [Scan/Q326D143231 - Vedan Việt Nam - Scan PYC.pdf, null]
+  tu:
+  - loai: bsc
+    anh: Photos-1-001 (7)/Use
+    dossier:
+      scope_vn: Giám định tủ an toàn sinh học cấp 2
+      scope_en: Inspection of Biosafety cabinet class II
+      procedure_vn: QUATEST 3 3030:2025, N2.TC.BSC.02
+      procedure_en: QUATEST 3 3030:2025, N2.TC.BSC.02
+      standards_vn: EN 12469:2000; ISO 14644-1:2015; Tài liệu kỹ thuật của nhà sản xuất Telstar
+      standards_en: EN 12469:2000; ISO 14644-1:2015; Technical documents of the manufacturer Telstar
+      basis_vn: EN 12469:2000; ISO 14644-1:2015; Tài liệu kỹ thuật của nhà sản xuất Telstar
+      basis_en: EN 12469:2000; ISO 14644-1:2015; Technical documents of the manufacturer Telstar
+      equipments: [kanomax_6501, ati_6d_2i, smoke, testo_440, rion_nl53, extech_sdl470, aerotrak_9350]
+      locations:
+      - name_vn: Tủ an toàn sinh học cấp 2 Telstar Bio-II-Advance 4
+        name_en: Biosafety cabinet class II Telstar Bio-II-Advance 4
+      assessment:
+        basis_vn: EN 12469:2000; ISO 14644-1:2015; Tài liệu kỹ thuật của nhà sản xuất Telstar
+    results_data:
+      file_label: BSC
+      bckq_label: bsc
+      cabinet:
+        cabinet_name: Tủ an toàn sinh học cấp 2
+        cabinet_name_en: Biosafety cabinet class II
+        cap_tu: II
+        bsc_class: 2
+        brand: Telstar
+        model: Bio-II-Advance 4
+        serial: '524227'
+        device_id: D100BSC01
+        seal_next_date: '-'
+        seal_item_name: “Tủ an toàn sinh học cấp 2”
+      inflow:
+        method: 2
+        method_name: Kanomax Climomaster 6501
+        location: Họng xả khí thải
+        readings: [1.16, 1.41, 1.41, 1.52, 1.84]
+        k_factor: 0.38424
+        limit_range: [0.55, 0.66]
+        limit_source: nsx
+      downflow:
+        readings:
+        - [0.30, 0.31, 0.32, 0.30, 0.30, 0.30, 0.34]
+        - [0.32, 0.33, 0.31, 0.29, 0.31, 0.31, 0.26]
+        - [0.33, 0.36, 0.33, 0.28, 0.31, 0.31, 0.30]
+        tolerance_pct: 20
+        width_mm: 1250
+        depth_mm: 590
+      lux:
+        readings:
+        - [1540.0, 2181.0, 2151.6, 1557.3]
+        - [1815.9, 1233.8, 1224.2, 1540.4]
+        - [1320.2, 1982.6, 2035.2, 1416.2]
+      noise:
+        ambient: 57.6
+        operating: 63.5
+        file_ambient: '0207'
+        file_operating: '0206'
+      hepa:
+        downflow_pct: 0.0006
+        exhaust_pct: 0.0001
+        aerosol_conc: 28
+        downflow_gasket_pct: 0.0006
+        downflow_media_pct: 0.0006
+        exhaust_gasket_pct: 0.0001
+        exhaust_media_pct: 0.0001
+      airflow_pattern: {}
+      nsx:
+        basis_vn: tốc độ dòng khí qua cửa làm việc (0,55 - 0,66) m/s
+        basis_en: inflow velocity (0.55 - 0.66) m/s
+      uvc:
+        readings: [136, 220, 230, 129]
+      particle:
+        clean_class: ISO Class 5
+        sample_volume_l: 1000
+        sample_time_min: 20
+        readings: [3, 0, 0, 0]
+        file_zero: '649'
+        file_ghi: '650'
+        sizes: [['Kích thước hạt d ≥ 0,3 µm', Particle size d ≥ 0.3 µm, 3 hạt/m³, 3 particles/m³, "≤ 10 200\nhạt/m³ ⁽²⁾",
+            "≤ 10,200\nparticles/m³ ⁽²⁾", Đạt, Pass], ['Kích thước hạt d ≥ 0,5 µm', Particle size d ≥ 0.5 µm, 0 hạt/m³, 0
+              particles/m³, "≤ 3 520\nhạt/m³ ⁽²⁾", "≤ 3,520\nparticles/m³ ⁽²⁾", Đạt, Pass], ['Kích thước hạt d ≥ 1,0 µm',
+            Particle size d ≥ 1.0 µm, 0 hạt/m³, 0 particles/m³, "≤ 832\nhạt/m³ ⁽²⁾", "≤ 832\nparticles/m³ ⁽²⁾", Đạt, Pass],
+          ['Kích thước hạt d ≥ 5,0 µm', Particle size d ≥ 5.0 µm, 0 hạt/m³, 0 particles/m³, '-', '-', '-', '-']]
+    excel:
+      ten: BSC
+      o:
+        Bảng tính:
+          B4: II/A2
+          L23: =0.078/0.203
+          F29: Mức công bố của nhà sản xuất
+          F31: 0.55
+          H31: 0.66
+          A79: null
+          J133: '-'
+          D136: =IF(AND(D130<=D133,F130<=F133,H130<=H133),"Đạt","Không đạt")
+    tbkq_sau:
+      bia_gon: tight
+      de_muc_10_thanh_9: true
+      bui_mot_dong: true
+      bo_doan_trong_cuoi: true
+      anh_3cot_cm: 7.0
+      tieu_de_anh_gon: true

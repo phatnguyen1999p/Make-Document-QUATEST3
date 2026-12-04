@@ -96,8 +96,26 @@ class BSCHandler:
         n = 2 + bool(res.get("particle")) + bool(self.nsx_mark())
         return "⁽" + str(n).translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")) + "⁾"
 
+    def kh_mark(self) -> str:
+        """Ký hiệu ghi chú cho mức do khách hàng cung cấp (results_data["uvc"]["limit_min"] kèm limit_source="kh" —
+        153857, người dùng chốt 04/12/2026: "UV dải C đặt ngưỡng 40uW/cm2 … do khách hàng yêu cầu"): số kế tiếp sau
+        ⁽¹⁾, bụi, mức NSX, hình thái dòng khí; "" nếu không dùng."""
+        res = self.dossier.results_data or {}
+        uvc = res.get("uvc") or {}
+        if uvc.get("limit_source") != "kh" or uvc.get("limit_min") is None:
+            return ""
+        n = 2 + bool(res.get("particle")) + bool(self.nsx_mark()) + bool(self.airflow_mark())
+        return "⁽" + str(n).translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")) + "⁾"
+
+    def kh_source(self, is_en: bool = False) -> str:
+        """'do đại diện <tên KH> cung cấp' / 'provided by the representative of <tên EN>' (AGENTS mục 3)."""
+        from Core.Tools.wording import customer_source
+        c = self.dossier.client
+        name = (getattr(c, "name_en", "") or getattr(c, "name_vn", "")) if is_en else getattr(c, "name_vn", "")
+        return customer_source(name, is_en)
+
     def extra_notes(self, is_en: bool = False) -> str:
-        """Các dòng ghi chú sau ⁽¹⁾/⁽²⁾: mức NSX rồi mức tham chiếu hình thái dòng khí."""
+        """Các dòng ghi chú sau ⁽¹⁾/⁽²⁾: mức NSX, mức tham chiếu hình thái dòng khí, mức do khách hàng cung cấp."""
         txt = self.nsx_note(is_en)
         mark = self.airflow_mark()
         if mark:
@@ -106,6 +124,12 @@ class BSCHandler:
                 txt += f"\n{mark} The threshold referenced in {af.get('basis_en') or af['basis_vn']}."
             else:
                 txt += f"\n{mark} Mức quy định tham chiếu tại {af['basis_vn']}."
+        mark = self.kh_mark()
+        if mark:
+            if is_en:
+                txt += f"\n{mark} The specified limit is {self.kh_source(True)}."
+            else:
+                txt += f"\n{mark} Mức quy định {self.kh_source(False)}."
         return txt
 
     def result_rows(self, is_en: bool = False) -> list:
@@ -190,14 +214,16 @@ class BSCHandler:
         def _num(x: float) -> str:   # giữ chữ số có nghĩa (0,425), tối thiểu 2 số lẻ
             s = f"{x:.3f}".rstrip("0")
             return s if len(s.split(".")[1]) >= 2 else f"{x:.2f}"
+        # inflow["limit_min"] = x -> mức "≥ x" thay 0,40 (vd NSF/ANSI 49: ≥ 0,51 m/s — 153857)
+        in_min = float(inflow_res.get("limit_min", 0.40))
         if in_range:
             in_lim = f"({_num(in_range[0])}-{_num(in_range[1])}) m/s {in_mark}".replace(".", dec)
         else:
-            in_lim = "≥ 0.40 m/s ⁽¹⁾" if is_en else "≥ 0,40 m/s ⁽¹⁾"
+            in_lim = f"≥ {_num(in_min)} m/s {in_mark}".replace(".", dec)
         v_in_ok = True
         try:
             v_in_f = float(str(v_in_val).replace(",", ".").strip())
-            v_in_ok = (in_range[0] <= v_in_f <= in_range[1]) if in_range else v_in_f >= 0.40
+            v_in_ok = (in_range[0] <= v_in_f <= in_range[1]) if in_range else v_in_f >= in_min
         except Exception as _err:
             print(f"[Warning] bsc.py inflow {type(_err).__name__}: {_err}")
         inflow_assess = ("Pass" if is_en else "Đạt") if v_in_ok else ("Fail" if is_en else "Không đạt")
@@ -314,7 +340,19 @@ class BSCHandler:
 
         if uvc_res:
             uvc_val = str(uvc_res.get("avg_rounded", int(round(uvc_res.get("avg", 100)))))
-            rows_def.append((_next_stt(), "UVC radiation intensity" if is_en else "Cường độ tia UV dải C", f"{uvc_val} µW/cm²", not_spec, "-", False, False, False, 440))   # không có mức quy định -> "-" (người dùng chốt 30/10/2026)
+            uvc_name = "UVC radiation intensity" if is_en else "Cường độ tia UV dải C"
+            uvc_mark = self.kh_mark()
+            if uvc_mark:   # mức do khách hàng cung cấp (uvc.limit_min, limit_source="kh" — 153857)
+                uvc_min = float(uvc_res["limit_min"])
+                uvc_lim = f"≥ {uvc_min:g} µW/cm² {uvc_mark}".replace(".", dec)
+                try:
+                    uvc_ok = float(str(uvc_val).replace(",", ".")) >= uvc_min
+                except ValueError:
+                    uvc_ok = True
+                uvc_ass = ("Pass" if is_en else "Đạt") if uvc_ok else ("Fail" if is_en else "Không đạt")
+                rows_def.append((_next_stt(), uvc_name, f"{uvc_val} µW/cm²", uvc_lim, uvc_ass, False, False, False, 440))
+            else:
+                rows_def.append((_next_stt(), uvc_name, f"{uvc_val} µW/cm²", not_spec, "-", False, False, False, 440))   # không có mức quy định -> "-" (người dùng chốt 30/10/2026)
 
         if has_part:
             part_res = d.results_data.get("particle", {})
@@ -591,6 +629,14 @@ class BSCHandler:
             note_msg = note_msg.split("\n")[0]
         set_cell_content(t_note.rows[0].cells[1], note_msg, font_size=10, align=WD_ALIGN_PARAGRAPH.LEFT)
         format_table_structure(t_note, is_note=True, widths=[1000, 8600])
+        # Đoạn ngăn cao 1pt giữa bảng kết quả và bảng Ghi chú (2 bảng liền nhau Word gộp làm một -> dòng Ghi chú
+        # rớt trang kèm dòng tiêu đề lặp, 146827) + giữ 2 dòng cuối bảng liền Ghi chú (AGENTS mục 3, 15).
+        gap = parse_xml(f'<w:p xmlns:w="{W_NS}"><w:pPr><w:keepNext/>'
+                        f'<w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>')
+        t_note._tbl.addprevious(gap)
+        for row in tbl.rows[-2:]:
+            for p in row._tr.iter(qn("w:p")):
+                Paragraph(p, None).paragraph_format.keep_with_next = True
 
         # Sơ đồ vị trí lấy mẫu vi sinh (results_data["microbial"]["diagram"] / ["diagram_en"]: ảnh tự sinh)
         mic = res.get("microbial") or {}
