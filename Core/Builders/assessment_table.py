@@ -2,7 +2,9 @@
 """Bảng tổng hợp đánh giá trong BCKQ (người dùng yêu cầu 04/12/2026, mọi hồ sơ — AGENTS mục 7).
 
 Bảng 5 cột ``STT | Chỉ tiêu | Kết quả | Mức quy định | Đánh giá`` đặt ngay dưới dòng ``- Đánh giá:``;
-các dòng chữ ``+ Chỉ tiêu phù hợp / không phù hợp / không đánh giá`` vẫn giữ sau bảng (người dùng chọn 04/12/2026).
+có bảng thì **bỏ** các dòng chữ ``+ Chỉ tiêu phù hợp / không phù hợp / không đánh giá`` (người dùng 04/12/2026:
+"nếu đã có bảng đánh giá thì không cần thể hiện 3 đầu mục"), thay bằng 1 dòng ``Ghi chú:`` dưới bảng nói rõ dấu ``-``
+(``legend``) khi có ô ``-``.
 Cột Đánh giá: ``Phù hợp`` / ``Không phù hợp`` (in đậm, cùng kết quả) / ``-`` (không có mức, hoặc hồ sơ không
 đánh giá — khi đó cột Mức quy định cũng ``-``).
 
@@ -52,6 +54,50 @@ def clean_limit(text) -> str:
     lines = [x.strip() for x in t.splitlines() if x.strip()]
     t = "\n".join(lines).strip()
     return "-" if t.lower().rstrip(".") in _NO_LIMIT else t
+
+
+def unassessed(rows) -> bool:
+    """Có dòng số liệu mà cột Đánh giá ra '-' (không có mức quy định)."""
+    for r in rows:
+        if r.get("nhom") or r.get("cha"):
+            continue
+        if verdict(r.get("dg"), has_limit=clean_limit(r.get("muc")) != NONE) == NONE:
+            return True
+    return False
+
+
+def legend(no_limit: bool = False, khong_dg: str = "") -> str:
+    """Dòng ghi chú ngay dưới bảng — nói rõ dấu '-' (thay 3 dòng chữ phù hợp / không phù hợp / không đánh giá,
+    người dùng 04/12/2026). khong_dg: '' (không có), 'all' (cả hồ sơ), hoặc '1), 3)' (các tủ không đánh giá)."""
+    parts = []
+    if khong_dg:
+        who = "Hồ sơ" if khong_dg == "all" else f"Tủ {khong_dg}"
+        parts.append(f"{who} không thể hiện đánh giá, cột Mức quy định và Đánh giá ghi “-”")
+    if no_limit:
+        parts.append(("c" if parts else "C") + "hỉ tiêu không có mức quy định thì không đánh giá, cột Đánh giá ghi “-”")
+    return ("Ghi chú: " + "; ".join(parts) + ".") if parts else ""
+
+
+def legend_paragraph(anchor_p, text: str):
+    """Đoạn ghi chú (13pt nghiêng, căn trái) cùng định dạng đoạn anchor_p (w:p)."""
+    p = copy.deepcopy(anchor_p)
+    for ch in [c for c in p if c.tag != qn("w:pPr")]:
+        p.remove(ch)
+    ppr = p.find(qn("w:pPr"))
+    if ppr is not None:
+        for tag in ("w:numPr", "w:ind"):
+            for x in ppr.findall(qn(tag)):
+                ppr.remove(x)
+    para = Paragraph(p, None)
+    pf = para.paragraph_format
+    pf.left_indent = pf.first_line_indent = Pt(0)
+    pf.space_before = Pt(3)
+    pf.keep_with_next = False
+    para.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    r = para.add_run(text)
+    r.italic = True
+    r.bold = False
+    return p
 
 
 def _set_text(cell, text, bold=False, align="center", size=13):
