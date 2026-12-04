@@ -403,6 +403,9 @@ def format_assessments(doc):
             if pPr.find(f"{{{W_NS}}}keepNext") is None:
                 pPr.append(parse_xml(f'<w:keepNext xmlns:w="{W_NS}"/>'))
         elif any(w in txt for w in ASSESS_WORDS) and len(txt) > 20:
+            # nguồn mức của khách hàng: "do đại diện <tên KH> cung cấp" (người dùng chốt 04/12/2026, AGENTS mục 3)
+            from Core.Tools.wording import normalize_customer_source
+            txt = normalize_customer_source(txt)
             # câu kết luận: chỉ keepLines, KHÔNG keepNext (AGENTS mục 3) — keepNext kéo cả mục sau theo,
             # câu 'Đánh giá:' rớt sang trang mới (khí nén 133266, 07/11/2026)
             set_assessment_paragraph(p, txt, font_size=13, keep_next=False)

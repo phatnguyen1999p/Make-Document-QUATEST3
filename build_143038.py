@@ -27,27 +27,57 @@ Nguồn (Input/143038 — chép từ Z "Q326D143038 - Opella Healthcare Việt N
       QONV26016777 (27/10/2026: 9 vị trí không khí, 6 vị trí bề mặt, DC 10, DC 35, DC 38); PO E00213784 Opella.
   Photos-1-001 (7)/Use — 4 ảnh người dùng chọn (1 bề mặt Rodac, 3 không khí Buck).
   Thuc hien/ — biểu mẫu BM3030.01/.02 in sẵn (file người dùng, không dùng làm nguồn số liệu).
-  CHƯA CÓ KQTN -> kết quả, số / ngày KQTN, ngày ban hành để '………' tô vàng.
+  TBKQ/Edoc/KQ-Q326D143038-VSTN26030266.01 … .17.pdf (30/11/2026, người dùng đặt trên Z): .01–.09 không khí
+      CFU/đĩa 2, 3, 3, 4, 1, < 1, 4, < 1, 5; .10 blank không khí < 1; .11–.16 bề mặt 4,0 × 10⁰, < 1, < 1, < 1,
+      2,0 × 10⁰, < 1 CFU/đĩa; .17 blank bề mặt < 1.
+  Bảng 2 "Tiêu chuẩn/ Specification" của khách hàng (ảnh người dùng gửi trong chat 03/12/2026): mọi phòng khu
+      thuốc viên, thuốc nước, mỹ phẩm, lấy mẫu và khí cấp vào thiết bị, trạng thái hoạt động và nghỉ (TAMC):
+      không khí bằng máy (air sampler) báo động ≥ 160, chấp nhận ≤ 400 cfu/m³; đặt hộp (settle plate) NA;
+      bề mặt báo động ≥ 50, chấp nhận ≤ 100 cfu/25 cm².
+  Ghi chép tr. 4 (cuối) — sơ đồ tay 3 phòng: DC 38 (trên), TD + DC 35 (dưới DC 38), TD + DC 10 (trái, thấp hơn),
+      lối hẹp giữa DC 10 và TD/DC 35; không khí +1 +2 +3 mỗi phòng; bề mặt mũi tên 11 (vách trái DC 10),
+      12 (vách phải DC 10), 13 (vách dưới DC 35), 14 (vách DC 35 giáp DC 38), 15 (vách DC 38 giáp DC 35),
+      16 (vách trên DC 38) -> vẽ lại vi tính bằng draw.io (build_layout), ký hiệu theo TBKQ K1–K9, BM1–BM6.
 
 Quyết định của người dùng (17/11/2026):
   - "ngôn ngữ Việt - Anh nha" -> dựng TBKQ VN + EN.
+Quyết định của người dùng (01/12/2026): "1. oke 2. oke 3. oke" — ghép KQTN theo thứ tự (.01–.10 không khí 1–10,
+  .11–.17 bề mặt 11–17); ngày gửi mẫu 17/11/2026; giữ K1–K9 / BM1–BM6, giờ kết thúc 11:30 theo BBLM, tên EN
+  "Opella Healthcare Vietnam Joint Stock Company", đĩa số 15.
+Quyết định của người dùng (03/12/2026): "chạy 143038, bổ sung layout ghi tay cuối ghi chép, vẽ lại vi tính hoá,
+  và bổ sung ngưỡng" (kèm ảnh Bảng 2) -> sơ đồ vị trí lấy mẫu (TBKQ VN/EN, BCKQ) + mức quy định của khách hàng,
+  Đánh giá (TBKQ, BCKQ, phiếu tính toán). Bản dựng lại theo form mới BM201.06 (header không ghi ngày — AGENTS mục 2).
+  Người dùng đã sửa tay TBKQ VN/EN trên Z 03/12 15:53 (header "Ngày 27/11/2026"); hỏi lại -> "Giữ form mới"
+  (03/12/2026): header không ghi ngày, bản Z được thay bằng bản dựng mới.
+  "ghi kết quả CFU/25cm2, bổ sung trong báo cáo là KQTN CFU/đĩa, và đĩa Rodac có diện tích 25cm2" (03/12/2026)
+  -> TBKQ VN/EN bảng bề mặt ghi CFU/25 cm² (bỏ ghi chú ⁽²⁾); BCKQ giữ KQTN CFU/ đĩa + dòng "đĩa Rodac có diện
+  tích tiếp xúc 25 cm²".
+
+  "TD đúng là phòng thay đồ, thực hiện đánh giá với chấp nhận thôi, không cần đánh giá ngưỡng báo động"
+  (03/12/2026) -> sơ đồ "Thay đồ" / "Gowning"; câu Đánh giá (TBKQ, BCKQ) chỉ so giới hạn chấp nhận.
+  "Mức quy định chỉ ghi giới hạn chấp nhận thôi" (03/12/2026) -> dòng mức cuối bảng: ≤ 400 CFU/m³, ≤ 100 CFU/25 cm².
+  "sửa lại câu đánh giá là 'do đại diện Công ty Cổ phần Opella Healthcare Việt Nam cung cấp'" (04/12/2026) -> câu
+  Đánh giá TBKQ VN/EN + BCKQ: "do đại diện <tên KH> cung cấp" / "provided by the representative of <tên EN>".
+  "Đổi luôn cả hai" (04/12/2026) -> ghi chú ⁽¹⁾ dưới bảng và Căn cứ (Table 0 mục 8) cũng ghi tên khách hàng như trên.
 
 Suy luận của AI (cần người dùng xác nhận):
+  - (Đã chốt 03/12/2026, xem trên) Bề mặt: KQTN CFU/đĩa, 01 đĩa Rodac = 25 cm².
   - Ký hiệu TBKQ: không khí K1–K9 (BBLM 1–9), bề mặt BM1–BM6 (BBLM 11–16); BCKQ có cột "Ký hiệu mẫu (BBLM)".
   - Thời gian: BBLM 10:00 – 11:30, ghi chép 10:00 – 14:30 -> BCKQ đang ghi theo BBLM.
   - Tên KH theo BBLM (Opella; PYC in tên cũ Sanofi — đổi tên hiệu lực 09/11/2026, xem 139329); tên EN
     "Opella Healthcare Vietnam Joint Stock Company" như 139329. Địa điểm: BBLM viết "Opella Health", ghi chép
     "Opella Healthcare" -> ghi "Nhà máy của Công ty Cổ phần Opella Healthcare Việt Nam - <địa chỉ>".
-  - Bề mặt lấy bằng đĩa tiếp xúc Rodac: đơn vị kết quả UNIT_BM (tạm "CFU/ đĩa") và dòng thiết bị bề mặt
-    (tạm theo ghi chép "Dụng cụ lấy mẫu vi sinh bề mặt chuyên dụng") — chờ KQTN / người dùng.
+  - Bề mặt lấy bằng đĩa tiếp xúc Rodac: đơn vị kết quả "CFU/ đĩa" như KQTN; thiết bị eq("dia_rodac").
   - Tên vị trí không khí "Vị trí 1/2/3" theo sơ đồ tay (+1 +2 +3); bề mặt theo chữ trên ghi chép.
-  - Ngày yêu cầu cấp KQTN = ngày lấy mẫu + 8 = 25/11/2026 (PYC để trống — AGENTS mục 13).
+  - Ngày yêu cầu cấp KQTN = ngày KQTN 30/11/2026 (bản 01/12 đã giao; PYC để trống "Ngày dự kiến trả kết quả").
   - 1 báo cáo -> số chứng thư mã trần (BBLM ghi ký hiệu phiếu ghi chép "Q326D143038/1").
   - Ảnh: lưới 2 cột, không chú thích (AGENTS mục 3; chú thích nhóm kiểu K Pack chưa được duyệt).
 
-Chạy:  python build_143038.py          (DOCX + XLSX + Edoc)
+Chạy:  python build_143038.py          (DOCX + XLSX + Edoc + sơ đồ draw.io)
        python build_143038.py --pdf    (thêm PDF qua Word/Excel COM + UpChungThu)
-Khi có KQTN: điền KQTN_VSKK, KQTN_VSBM, giá trị trong AIR / SWAB (CFU/đĩa như phiếu), CERT_DATE = ngày KQTN muộn nhất.
+       python build_143038.py --chi-so-do       (chỉ dựng / xuất sơ đồ TBKQ/_diagrams/vi_tri/so_do_vi_tri.drawio)
+       python build_143038.py --tao-lai-so-do   (dựng lại .drawio từ tọa độ code — bỏ chỉnh tay)
+Sơ đồ: người dùng sửa tab `so_do_vi_tri_vn` trong draw.io (kéo ký hiệu), Ctrl+S, chạy lại script.
 Không đồng bộ Z trong code (network_dir trống) — chép lên Z bằng Core/Tools/ai_files.py (AGENTS mục 0).
 """
 
@@ -84,18 +114,20 @@ from Core.Tools.cleanroom_calc import CleanroomCalcBook, LEFT
 from Core.Tools.kqtn_late import tre_han_text
 from Core.Tools.qa_check import check_single_docx
 from Core.Tools.equipment_names import eq  # tên máy chuẩn (AGENTS mục 14)
+from Core.Tools.wording import customer_source  # "do đại diện <tên KH> cung cấp" (AGENTS mục 3)
 
 CODE = "Q326D143038"
 CODE6 = "143038"
 REG_DATE = "09/11/2026"            # PYC / BBLM mục 1
 SAMPLE_DATE = "17/11/2026"         # BBLM, ghi chép
 START, END = "10:00", "11:30"      # BBLM mục 6 (ghi chép ghi kết thúc 14:30 — chờ người dùng)
-CERT_DATE = PLACEHOLDER            # chưa có KQTN -> ngày KQTN muộn nhất khi có (AGENTS mục 2)
+CERT_DATE = ""                     # Dossier tự đặt = ngày dựng (AGENTS mục 2)
 INPUT_DIR = os.path.join(WORKSPACE, "Input", CODE6)
+DIAGRAM_DIR = os.path.join(INPUT_DIR, "TBKQ", "_diagrams", "vi_tri")
 PHOTO_DIR = os.path.join(INPUT_DIR, "Photos-1-001 (7)", "Use")
 SCAN_FIELD = os.path.join(INPUT_DIR, "20261117173611826.pdf")          # tr. 1–2 BBLM, 3–6 ghi chép
 SCAN_PYC = os.path.join(INPUT_DIR, "Scan", "Q326D143038 - Opella Healthcare Việt Nam - Scan PYC.pdf")
-NGAY_YC_KQTN = "25/11/2026"        # TẠM: ngày lấy mẫu + 8 (PYC trống "Ngày dự kiến trả kết quả" — AGENTS mục 13)
+NGAY_YC_KQTN = "30/11/2026"        # = ngày KQTN (bản 01/12 người dùng duyệt; PYC trống "Ngày dự kiến trả kết quả")
 
 CLIENT = ClientInfo(
     name_vn="Công ty Cổ phần Opella Healthcare Việt Nam",
@@ -116,32 +148,37 @@ ROOMS = {"DC 10": ("Phòng pha chế hóa chất DC 10", "Chemical preparation r
 VS_FLOW_LPM, VS_MINUTES, BUCK_HOLES = 100, 2, 380    # ghi chép; bảng Conversion Buck B30120 (như 135843)
 VS_LIT = VS_FLOW_LPM * VS_MINUTES                    # 200 L
 AIR_LOD = round(1000 / VS_LIT)                       # KQTN '< 1' CFU/đĩa -> '< 5' CFU/m³
-KQTN_VSKK = {"so": PLACEHOLDER, "ngay": PLACEHOLDER, "ngay_nhan_mau": PLACEHOLDER}
-KQTN_VSBM = {"so": PLACEHOLDER, "ngay": PLACEHOLDER, "ngay_nhan_mau": PLACEHOLDER}
-# (ký hiệu TBKQ, số mẫu BBLM, phòng, vị trí VN, vị trí EN, KQTN CFU/đĩa — None = chưa có)
+KQTN_VSKK = {"so": "VSTN26030266.01~.10", "ngay": "30/11/2026", "ngay_nhan_mau": "17/11/2026"}
+KQTN_VSBM = {"so": "VSTN26030266.11~.17", "ngay": "30/11/2026", "ngay_nhan_mau": "17/11/2026"}
+BLANK_KQTN = "< 1 CFU/ đĩa"                            # .10 (không khí), .17 (bề mặt)
+# (ký hiệu TBKQ, số mẫu BBLM, phòng, vị trí VN, vị trí EN, KQTN CFU/đĩa)
 AIR = [
-    ("K1", 1, "DC 10", "Vị trí 1", "Location 1", None),
-    ("K2", 2, "DC 10", "Vị trí 2", "Location 2", None),
-    ("K3", 3, "DC 10", "Vị trí 3", "Location 3", None),
-    ("K4", 4, "DC 35", "Vị trí 1", "Location 1", None),
-    ("K5", 5, "DC 35", "Vị trí 2", "Location 2", None),
-    ("K6", 6, "DC 35", "Vị trí 3", "Location 3", None),
-    ("K7", 7, "DC 38", "Vị trí 1", "Location 1", None),
-    ("K8", 8, "DC 38", "Vị trí 2", "Location 2", None),
-    ("K9", 9, "DC 38", "Vị trí 3", "Location 3", None),
+    ("K1", 1, "DC 10", "Vị trí 1", "Location 1", 2),
+    ("K2", 2, "DC 10", "Vị trí 2", "Location 2", 3),
+    ("K3", 3, "DC 10", "Vị trí 3", "Location 3", 3),
+    ("K4", 4, "DC 35", "Vị trí 1", "Location 1", 4),
+    ("K5", 5, "DC 35", "Vị trí 2", "Location 2", 1),
+    ("K6", 6, "DC 35", "Vị trí 3", "Location 3", "< 1"),
+    ("K7", 7, "DC 38", "Vị trí 1", "Location 1", 4),
+    ("K8", 8, "DC 38", "Vị trí 2", "Location 2", "< 1"),
+    ("K9", 9, "DC 38", "Vị trí 3", "Location 3", 5),
 ]
 AIR_BLANK = 10
 SWAB = [  # kết quả ghi như KQTN (AGENTS mục 13)
-    ("BM1", 11, "DC 10", "Vách trái", "Left wall", None),
-    ("BM2", 12, "DC 10", "Vách phải", "Right wall", None),
-    ("BM3", 13, "DC 35", "Vách trước", "Front wall", None),
-    ("BM4", 14, "DC 35", "Vách sau", "Rear wall", None),
-    ("BM5", 15, "DC 38", "Vách ngay cửa ra vào", "Wall next to the door", None),
-    ("BM6", 16, "DC 38", "Vách đối diện cửa ra vào", "Wall opposite the door", None),
+    ("BM1", 11, "DC 10", "Vách trái", "Left wall", "4,0 × 10⁰"),
+    ("BM2", 12, "DC 10", "Vách phải", "Right wall", "< 1"),
+    ("BM3", 13, "DC 35", "Vách trước", "Front wall", "< 1"),
+    ("BM4", 14, "DC 35", "Vách sau", "Rear wall", "< 1"),
+    ("BM5", 15, "DC 38", "Vách ngay cửa ra vào", "Wall next to the door", "2,0 × 10⁰"),
+    ("BM6", 16, "DC 38", "Vách đối diện cửa ra vào", "Wall opposite the door", "< 1"),
 ]
 SWAB_BLANK = 17
-UNIT_BM, UNIT_BM_EN = "CFU/ đĩa", "CFU/ plate"         # TẠM — đĩa tiếp xúc Rodac; chờ KQTN
-BM_LOD = "1"                                          # TẠM — LOD theo KQTN
+UNIT_BM, UNIT_BM_EN = "CFU/ đĩa", "CFU/ plate"         # như KQTN (đĩa tiếp xúc Rodac) — BCKQ
+UNIT_BM_TB = "CFU/25 cm²"                             # TBKQ VN/EN: 01 đĩa Rodac = 25 cm² (người dùng 03/12/2026)
+BM_LOD = "1"
+# Mức quy định của khách hàng — Bảng 2 "Tiêu chuẩn/ Specification" (TAMC, trạng thái hoạt động và nghỉ)
+LIM = {"air": {"alarm": 160, "accept": 400, "unit": "CFU/m³", "unit_en": "CFU/m³"},
+       "bm": {"alarm": 50, "accept": 100, "unit": "CFU/25 cm²", "unit_en": "CFU/25 cm²"}}
 ITEM_VN, ITEM_EN = "Tổng số vi sinh vật hiếu khí", "Total aerobic plate count"
 CONTENT = {"air": ("Lấy mẫu và xác định tổng số vi sinh vật hiếu khí trong không khí",
                    "Sampling and determining total aerobic plate count in workplace air"),
@@ -152,8 +189,6 @@ NOTES = {False: ("Phương pháp thử nghiệm được công nhận ISO 17025 
                  "Lĩnh vực thực hiện được công nhận ISO 17020 - VIAS 004."),
          True: ("The test method is accredited to ISO 17025 - VILAS 004.",
                 "The performance field is accredited to ISO 17020 - VIAS 004.")}
-EQUIP_BM_VN = "Dụng cụ lấy mẫu vi sinh bề mặt chuyên dụng"            # ghi chép (TẠM)
-EQUIP_BM_EN = "Dedicated surface microbial sampling kit"
 BCKQ_PHOTO_W2 = Cm(7.0)
 
 
@@ -178,6 +213,129 @@ def bm_value(v, is_en=False) -> str:
     if v is None:
         return PLACEHOLDER
     return v.replace(",", ".") if is_en else v
+
+
+_SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")
+
+
+def num(text: str) -> float:
+    """Số để đánh giá: '< LOD' (không phát hiện) -> 0; '4,0 × 10⁰' -> 4.0; '25' -> 25."""
+    t = text.strip()
+    if t.startswith("<"):
+        return 0.0
+    m = re.match(r"^([\d.,]+)\s*×\s*10(\S+)$", t)
+    if m:
+        return float(m.group(1).replace(",", ".")) * 10 ** int(m.group(2).translate(_SUP))
+    return float(t.replace(",", "."))
+
+
+def results(kind: str) -> list:
+    return [air_value(r[5]) for r in AIR] if kind == "air" else [bm_value(r[5]) for r in SWAB]
+
+
+def all_ok(kind: str) -> bool:
+    return all(num(v) <= LIM[kind]["accept"] for v in results(kind))
+
+
+def below_alarm(kind: str) -> bool:
+    return all(num(v) < LIM[kind]["alarm"] for v in results(kind))
+
+
+def fmt_num(x, is_en=False) -> str:
+    s = f"{x:g}"
+    return s if is_en else s.replace(".", ",")
+
+
+def limit_text(kind: str, is_en: bool) -> str:
+    L = LIM[kind]
+    u = L["unit_en"] if is_en else L["unit"]
+    return f"≤ {L['accept']} {u}"   # chỉ giới hạn chấp nhận (người dùng 03/12/2026), không ghi giới hạn báo động
+
+
+def assessment_text(kind: str, is_en: bool) -> str:
+    """Câu Đánh giá theo giới hạn chấp nhận của khách hàng (AGENTS mục 3) — nguồn mức ghi "do đại diện <tên KH>
+    cung cấp" (người dùng chốt 04/12/2026)."""
+    from Core.Tools.wording import customer_source
+    from Core.Builders.tag_context import verdict
+    L, data = LIM[kind], (AIR if kind == "air" else SWAB)
+    u = L["unit_en"] if is_en else L["unit"]
+    codes = f"{data[0][0]} – {data[-1][0]}"
+    ok = all_ok(kind)               # chỉ đánh giá theo giới hạn chấp nhận (người dùng 03/12/2026)
+    if is_en:
+        where = "in workplace air" if kind == "air" else "on surface"
+        return (f"The results of total aerobic plate count {where} at locations {codes} {verdict(ok, True)} with "
+                f"the acceptable limit (≤ {L['accept']} {u}) {customer_source(CLIENT.name_en, True)}.")
+    where = "trong không khí" if kind == "air" else "trên bề mặt"
+    return (f"Kết quả tổng số vi sinh vật hiếu khí {where} tại các vị trí {codes} {verdict(ok, False)} với "
+            f"giới hạn chấp nhận (≤ {L['accept']} {u}) {customer_source(CLIENT.name_vn, False)}.")
+
+
+# ---------------------------------------------------------------------------
+# Sơ đồ vị trí lấy mẫu — vẽ lại vi tính từ sơ đồ tay trang 4 ghi chép (draw.io, AGENTS 8C)
+# ---------------------------------------------------------------------------
+PLAN_W, PLAN_H = 2150, 1250
+# phòng / khoang (x0, y0, x1, y1) theo pixel ảnh mặt bằng — tỉ lệ theo sơ đồ tay (không theo kích thước thật)
+PLAN_BOXES = {"DC 38": (930, 120, 1770, 435), "TD2": (930, 435, 1185, 700), "DC 35": (1185, 435, 1770, 700),
+              "TD1": (555, 535, 810, 700), "DC 10": (414, 700, 825, 1210)}
+PLAN_LINES = [((825, 700), (930, 700)), ((930, 700), (930, 1210))]      # lối hẹp giữa DC 10 và TD / DC 35
+AIR_XY = {"K1": (540, 790), "K2": (650, 930), "K3": (765, 1060),         # +1 +2 +3 theo sơ đồ tay
+          "K4": (1625, 615), "K5": (1290, 560), "K6": (1460, 510),
+          "K7": (1530, 355), "K8": (1080, 270), "K9": (1335, 200)}
+# bề mặt: (điểm trên vách, chỗ đặt nhãn) — mũi tên dẫn từ nhãn vào vách
+SWAB_XY = {"BM1": ((414, 830), (300, 830)), "BM2": ((825, 830), (715, 830)),
+           "BM3": ((1460, 700), (1460, 775)), "BM4": ((1380, 435), (1380, 645)),
+           "BM5": ((1200, 435), (1200, 360)), "BM6": ((1180, 120), (1180, 52))}
+ROOM_TEXT = {"vn": [(230, 960, "Phòng DC 10"), (1975, 570, "Phòng DC 35"), (1560, 55, "Phòng DC 38"),
+                    (682, 618, "Thay đồ"), (1057, 568, "Thay đồ")],
+             "en": [(230, 960, "Room DC 10"), (1975, 570, "Room DC 35"), (1560, 55, "Room DC 38"),
+                    (682, 618, "Gowning"), (1057, 568, "Gowning")]}
+SYM_AIR = {"shape": "rect", "extra": {"shape": "rhombus"}, "fill": "#66D95B", "stroke": "#2E7D32",
+           "stroke_width": 3, "color": "#000000", "bold": False, "font_size": 30, "w": 96, "h": 96}
+SYM_BM = {"shape": "rect", "fill": "#FFFFFF", "stroke": "#C80000", "stroke_width": 3, "color": "#C80000",
+          "bold": True, "font_size": 32}
+CAPTION = ("Sơ đồ 1: Vị trí lấy mẫu vi sinh vật", "Diagram 1: Microbial sampling locations")
+
+
+def _make_plan():
+    from PIL import Image, ImageDraw
+    im = Image.new("RGB", (PLAN_W, PLAN_H), "white")
+    dr = ImageDraw.Draw(im)
+    for x0, y0, x1, y1 in PLAN_BOXES.values():     # nét căn giữa đường vách -> vách chung không dày gấp đôi
+        dr.line([(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)], fill="black", width=6, joint="curve")
+    for a, z in PLAN_LINES:
+        dr.line([a, z], fill="black", width=6)
+    return im
+
+
+def build_layout(overwrite: bool = False) -> dict:
+    """Tạo / đồng bộ / xuất so_do_vi_tri.drawio -> {'vn': png, 'en': png}."""
+    from Core.Tools.drawio_layout import ensure_layout
+    markers = [{**SYM_AIR, "text": k, "x": x, "y": y} for k, (x, y) in AIR_XY.items()]
+    markers += [{**SYM_BM, "text": k, "x": p[0], "y": p[1], "callout": lab} for k, (p, lab) in SWAB_XY.items()]
+    sym_air = {**SYM_AIR, "text": "K", "w": 76, "h": 76, "font_size": 26}
+    legend = {"vn": [(sym_air, "Vị trí lấy mẫu vi sinh vật trong không khí (K1 – K9)"),
+                     ({**SYM_BM, "text": "BM"}, "Vị trí lấy mẫu vi sinh vật trên bề mặt (BM1 – BM6)")],
+              "en": [(sym_air, "Microbial sampling location in workplace air (K1 – K9)"),
+                     ({**SYM_BM, "text": "BM"}, "Microbial sampling location on surface (BM1 – BM6)")]}
+    return ensure_layout(DIAGRAM_DIR, _make_plan, markers, rooms=ROOM_TEXT, legend=legend,
+                         legend_cols={"vn": 1, "en": 1}, overwrite=overwrite, row_h=90, legend_font_size=40)
+
+
+def diagram_block(b, png: str, is_en: bool, width=Cm(15.0)):
+    """'- Sơ đồ vị trí lấy mẫu:' + ảnh sơ đồ (căn giữa) + chú thích 13pt nghiêng (AGENTS mục 3)."""
+    b.para("- Sampling location diagram:" if is_en else "- Sơ đồ vị trí lấy mẫu:", keep_next=True, space_before=6)
+    p = b.para("", keep_next=True)
+    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    pf = p.paragraph_format
+    pf.left_indent = pf.first_line_indent = Cm(0)
+    pf.space_before, pf.space_after = Pt(3), Pt(0)
+    p.add_run().add_picture(png, width=width)
+    cap = b.para(CAPTION[1 if is_en else 0], italic=True)
+    cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    pf = cap.paragraph_format
+    pf.left_indent = pf.first_line_indent = Cm(0)
+    pf.space_before, pf.space_after = Pt(3), Pt(6)
+    return cap
 
 
 # ---------------------------------------------------------------------------
@@ -630,15 +788,16 @@ def build_dossier() -> Dossier:
                   "- Sampling and determining microbial contamination on surface."),
         location_desc_vn=LOCATION_VN, location_desc_en=LOCATION_EN,
         procedure_vn="QUATEST 3 3030:2025, N2.TC.09", procedure_en="QUATEST 3 3030:2025, N2.TC.09",
-        standards_vn="-", standards_en="-",                         # không có mức quy định
+        standards_vn=f"Mức quy định {customer_source(CLIENT.name_vn, False)}",         # Bảng 2 Tiêu chuẩn của khách hàng
+        standards_en=f"The limits {customer_source(CLIENT.name_en, True)}",
         client=CLIENT, personnel=PersonnelInfo(executor=EXECUTOR),
-        equipments=[eq("buck_b30120"), Equipment(name_vn=EQUIP_BM_VN, name_en=EQUIP_BM_EN)],
+        equipments=[eq("buck_b30120"), eq("dia_rodac")],
         locations=[], photos=[], results_data={"bckq_label": "vi sinh"},
         input_dir=INPUT_DIR, output_dir="", network_dir="",
     )
 
 
-def build_tbkq(d: Dossier, is_en: bool) -> str:
+def build_tbkq(d: Dossier, is_en: bool, layout: dict) -> str:
     src = CleanroomHandler(d).build_tbkq(is_en=is_en)
     doc = Document(src)
     body_el = doc.element.body
@@ -651,6 +810,9 @@ def build_tbkq(d: Dossier, is_en: bool) -> str:
     text_proto = copy.deepcopy(heading.getnext())
     note_proto = copy.deepcopy(next(el for el in after if _is_note_table(el)))
     head_proto = copy.deepcopy(heading)
+    ah = next((el for el in after if el.tag == qn("w:p")
+               and _ptext(el).strip() in ("Đánh giá:", "Assessment:")), None)
+    assess_proto = (copy.deepcopy(ah), copy.deepcopy(ah.getnext())) if ah is not None else None
     for el in after:
         if el.tag != qn("w:sectPr"):
             body_el.remove(el)
@@ -678,7 +840,8 @@ def build_tbkq(d: Dossier, is_en: bool) -> str:
     location_table(b, is_en=is_en)
     b.para("- Photo of sampling process:" if is_en else "- Hình ảnh quá trình lấy mẫu:", keep_next=True,
            space_before=6)
-    photo_grid2(b, PHOTOS)
+    photo_grid2(b, PHOTOS, width=Cm(7.0))         # ảnh trước sơ đồ: lấp chỗ trống dưới bảng vị trí (AGENTS mục 3)
+    diagram_block(b, layout["en" if is_en else "vn"], is_en)
 
     # 9.2
     head("Inspection result" if is_en else "Kết quả giám định")
@@ -694,17 +857,17 @@ def build_tbkq(d: Dossier, is_en: bool) -> str:
         ("bm", SWAB, "Microbiological contamination on surface" if is_en else
          "9.2.2 Độ nhiễm bẩn vi sinh trên bề mặt",
          ("Colony-forming units on surface, " if is_en else "Số khuẩn lạc có trên bề mặt, "),
-         UNIT_BM_EN if is_en else UNIT_BM,
-         (f"The result is expressed as “< {BM_LOD} {UNIT_BM_EN}” when no target organism is detected on the "
-          "sampled surface." if is_en else
-          f"Kết quả được biểu thị “< {BM_LOD} {UNIT_BM}” khi không phát hiện vi sinh vật mục tiêu trên bề mặt "
-          "được lấy mẫu.")),
+         UNIT_BM_TB,
+         (f"The result is expressed as “< {BM_LOD} {UNIT_BM_TB}” when no target organism is detected in the "
+          "sampled surface area." if is_en else
+          f"Kết quả được biểu thị “< {BM_LOD} {UNIT_BM_TB}” khi không phát hiện vi sinh vật mục tiêu trên diện tích "
+          "bề mặt được lấy mẫu.")),
     ]
     for n, (kind, data, title, hdr, unit, lod_note) in enumerate(blocks):
         if is_en:
             title = f"9.2.{n + 1} {title}"
         b.para(title, bold=True, keep_next=True, space_before=6 if n else None)
-        t = b.table(2 + len(data), 2, [40, 60], header_rows=2, size=13)
+        t = b.table(3 + len(data), 2, [40, 60], header_rows=2, size=13)
         r0 = t.rows[0].cells
         cell_text(t, r0[0].merge(t.rows[1].cells[0]), "Sampling location" if is_en else "Vị trí lấy mẫu")
         unit_header(t, r0[1], hdr, unit)
@@ -713,10 +876,34 @@ def build_tbkq(d: Dossier, is_en: bool) -> str:
         for k, (sym, _no, _room, _pv, _pe, v) in enumerate(data, start=2):
             cell_text(t, t.rows[k].cells[0], sym)
             cell_text(t, t.rows[k].cells[1], air_value(v, is_en) if kind == "air" else bm_value(v, is_en))
-        _keep_rows(t._tbl.findall(qn("w:tr")))
+        # dòng cuối: mức quy định của khách hàng (AGENTS mục 3)
+        foot = t.rows[-1].cells[0].merge(t.rows[-1].cells[1])
+        cell_text(t, foot, ("Specified limit" if is_en else "Mức quy định"), align="left")
+        add_runs(foot.paragraphs[0], "(1)", t._size)
+        foot.paragraphs[0].runs[-1].font.superscript = True
+        add_runs(foot.paragraphs[0], f": {limit_text(kind, is_en)}", t._size)
+        rows = t._tbl.findall(qn("w:tr"))
+        _keep_rows(rows[:4])                       # tiêu đề + 2 dòng đầu; 2 dòng cuối + Ghi chú + Đánh giá
+        _keep_rows(rows[-3:])
         vilas, vias = NOTES[is_en]
-        nt = b.emit(note_rows(note_proto, [("●", lod_note), ("●", vilas), ("●", vias)]))
-        _keep_rows(nt.findall(qn("w:tr"))[:-1])
+        lines = [("●", lod_note),
+                 ("(1)", f"The specified limit is {customer_source(CLIENT.name_en, True)}." if is_en else
+                  f"Mức quy định {customer_source(CLIENT.name_vn, False)}.")]
+        nt = b.emit(note_rows(note_proto, lines + [("●", vilas), ("●", vias)]))
+        _keep_rows(nt.findall(qn("w:tr")))
+        # Đánh giá
+        if assess_proto is not None:
+            ah_el, as_el = copy.deepcopy(assess_proto[0]), copy.deepcopy(assess_proto[1])
+            b.emit(ah_el)
+            _keep(ah_el)
+            b.emit(as_el)
+            from Core.Styling.paragraphs import set_assessment_paragraph
+            set_assessment_paragraph(Paragraph(as_el, doc._body), assessment_text(kind, is_en),
+                                     font_size=13, keep_next=False)
+        else:
+            b.para("Assessment:" if is_en else "Đánh giá:", bold=True, keep_next=True, space_before=6)
+            from Core.Styling.paragraphs import set_assessment_paragraph
+            set_assessment_paragraph(b.para(""), assessment_text(kind, is_en), font_size=13, keep_next=False)
 
     _fix_cover_lists(doc)
     add_document_ending_line(doc)
@@ -732,7 +919,7 @@ def build_tbkq(d: Dossier, is_en: bool) -> str:
     return dst
 
 
-def build_bckq(d: Dossier) -> str:
+def build_bckq(d: Dossier, layout: dict) -> str:
     out = BCKQBuilder(d).build(out_name=f"BCKQ - 1 - vi sinh - {CODE}.docx")
     doc = Document(out)
     body_el = doc.element.body
@@ -758,6 +945,7 @@ def build_bckq(d: Dossier) -> str:
            "trên xuống, hồi tường.")
     b.para("- Hình ảnh các vị trí lấy mẫu:", keep_next=True)
     photo_grid2(b, PHOTOS, width=BCKQ_PHOTO_W2)
+    diagram_block(b, layout["vn"], False, width=Cm(12.5))    # 12,5 cm: BCKQ vừa 4 trang
 
     b.sect = gdv
     b.para("4.6.1 Kết quả lấy mẫu vi sinh không khí", bold=True, keep_next=True)
@@ -778,7 +966,7 @@ def build_bckq(d: Dossier) -> str:
            f"tích không khí được lấy mẫu ({VS_LIT} lít).", space_before=6)
     b.para("- KQTN được biểu thị < 1 CFU/ đĩa → không phát hiện vi sinh vật mục tiêu trong thể tích không khí được "
            f"lấy mẫu ({VS_LIT} lít) ~ < {AIR_LOD} CFU/ m³.")
-    b.para(f"- KQTN của mẫu Blank (đĩa {AIR_BLANK}): {PLACEHOLDER}")
+    b.para(f"- KQTN của mẫu Blank (đĩa {AIR_BLANK}): {BLANK_KQTN}")
     b.para("4.6.2 Kết quả lấy mẫu vi sinh trên bề mặt", bold=True, keep_next=True, space_before=6)
     t = b.table(3, 3, [34, 26, 40], header_rows=1, size=13)
     for j, h in enumerate(["Nội dung", "Ký hiệu mẫu", f"KQTN ({UNIT_BM})"]):
@@ -790,7 +978,21 @@ def build_bckq(d: Dossier) -> str:
     cell_text(t, t.rows[1].cells[2].merge(t.rows[2].cells[2]),
               f"Xem tại phiếu KQTN số {KQTN_VSBM['so']} ngày {KQTN_VSBM['ngay']}")
     _keep_rows(t._tbl.findall(qn("w:tr")))
-    b.para(f"- KQTN của mẫu Blank (đĩa {SWAB_BLANK}): {PLACEHOLDER}", space_before=6)
+    b.para(f"- KQTN của mẫu Blank (đĩa {SWAB_BLANK}): {BLANK_KQTN}", space_before=6)
+    b.para(f"- KQTN vi sinh bề mặt biểu thị theo {UNIT_BM}; đĩa Rodac có diện tích tiếp xúc 25 cm² → kết quả "
+           f"{UNIT_BM} tương ứng {UNIT_BM_TB} (TBKQ ghi kết quả theo {UNIT_BM_TB}).")
+    # Đánh giá — khớp TBKQ, ghi căn cứ (AGENTS mục 7)
+    from Core.Styling.paragraphs import set_assessment_paragraph
+    b.para(f"- Đánh giá: theo mức quy định do đại diện {CLIENT.name_vn} cung cấp (Bảng 2 Tiêu chuẩn — tổng số vi sinh vật hiếu "
+           "khí, trạng thái hoạt động và nghỉ):", keep_next=True, space_before=6)
+    for kind, name in (("air", "Vi sinh không khí"), ("bm", "Vi sinh bề mặt")):
+        vals = [num(v) for v in results(kind)]
+        lo = next((v for v in results(kind) if v.strip().startswith("<")), None) if min(vals) == 0 else None
+        rng = f"{lo or fmt_num(min(vals))} – {fmt_num(max(vals))} {'CFU/m³' if kind == 'air' else UNIT_BM_TB}"
+        p = b.para("", indent_cm=1.0)
+        set_assessment_paragraph(p, f"+ {name} (kết quả {rng}): " + assessment_text(kind, False)[0].lower()
+                                 + assessment_text(kind, False)[1:], font_size=13, keep_next=False)
+        p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Cm(1.0), Cm(0)
     b.para("Gửi mẫu thử nghiệm:", bold=True, keep_next=True, space_before=6)
     for stt, k in zip("ab", (KQTN_VSKK, KQTN_VSBM)):
         b.para(f"{stt}. Phiếu KQTN số {k['so']} ngày {k['ngay']}", keep_next=True)
@@ -816,12 +1018,13 @@ def build_excel() -> str:
     sheet = "BuckConversion"
     book = CleanroomCalcBook()
     ws = book.extra_sheet("Vi sinh", so=f"{CODE}/Vi sinh", date=SAMPLE_DATE,
-                          widths=(5, 44, 9, 8, 9, 8, 7, 12, 14, 11),
+                          widths=(5, 40, 8, 8, 9, 8, 7, 12, 14, 11, 12, 10),
                           title="TÍNH TOÁN KẾT QUẢ VI SINH VẬT TRONG KHÔNG KHÍ", title_rows="1:2")
     for c, lbl in enumerate(("STT", "Vị trí lấy mẫu", "Ký hiệu mẫu", "Số đĩa (BBLM)", "Lưu lượng, L/phút",
                              "Thời gian, phút", "Thể tích, L",
                              "KQTN tổng số VSV hiếu khí, CFU/đĩa",
-                             "Sau hiệu chỉnh theo bảng Conversion Buck B30120, CFU/đĩa", "Kết quả, CFU/m³"), 1):
+                             "Sau hiệu chỉnh theo bảng Conversion Buck B30120, CFU/đĩa", "Kết quả, CFU/m³",
+                             "Mức quy định (KH), CFU/m³", "Đánh giá"), 1):
         book.put(ws, 1, c, lbl, bold=True)
     ws.row_dimensions[1].height = 78
     tbl = f"{sheet}!$A$2:$B${BUCK_HOLES + 1}"
@@ -838,6 +1041,9 @@ def build_excel() -> str:
         book.put(ws, r, 9, f'=IF(H{r}="","",IF(OR(H{r}="< 1",H{r}=0),"< 1",VLOOKUP(H{r},{tbl},2,FALSE)))')
         book.put(ws, r, 10, f'=IF(I{r}="","",IF(I{r}="< 1","< "&ROUND(1000/$G{r},0),ROUND(I{r}*1000/$G{r},0)))',
                  fmt="0")
+        book.put(ws, r, 11, f"≤ {LIM['air']['accept']}")
+        book.put(ws, r, 12, f'=IF(J{r}="","",IF(ISNUMBER(J{r}),IF(J{r}<={LIM["air"]["accept"]},"Đạt","Không đạt"),'
+                            f'"Đạt"))')
     wb_ = book.wb.create_sheet(sheet)
     wb_["A1"], wb_["B1"], wb_["C1"], wb_["D1"], wb_["E1"] = "r (CFU/đĩa)", "Pr (sau hiệu chỉnh)", "Σ 1/(N-i+1)", "N (số lỗ)", BUCK_HOLES
     for k in range(1, BUCK_HOLES + 1):
@@ -877,11 +1083,16 @@ def split_edoc() -> list:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", action="store_true", help="Xuất PDF (Word/Excel COM) + chèn giấy tiêu đề UpChungThu")
+    ap.add_argument("--chi-so-do", action="store_true", help="Chỉ dựng / xuất sơ đồ vị trí (draw.io)")
+    ap.add_argument("--tao-lai-so-do", action="store_true", help="Dựng lại .drawio từ tọa độ code (bỏ chỉnh tay)")
     args = ap.parse_args()
+    layout = build_layout(overwrite=args.tao_lai_so_do)
+    if args.chi_so_do:
+        return
     d = build_dossier()
     d.ensure_output_directories()
     split_edoc()
-    docs = [build_bckq(d), build_tbkq(d, is_en=False), build_tbkq(d, is_en=True)]
+    docs = [build_bckq(d, layout), build_tbkq(d, False, layout), build_tbkq(d, True, layout)]
     xlsx = build_excel()
     if args.pdf:
         from Core.Exporters.pdf_exporter import PDFExporter
