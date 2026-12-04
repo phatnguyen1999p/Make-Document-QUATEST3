@@ -724,8 +724,8 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
             if j > i and rows[i]["method"] != PLACEHOLDER:
                 merge_same_vertical(t, cols.index("method") + 1, i + 1, j + 1)
             i = j + 1
-    if has_lim and "limit" in cols:
-        merge_text_runs(t, cols.index("limit") + 1, 1)
+    if has_lim and "limit" in cols and sample.get("merge_limit", True):   # False: mức chữ ghi từng dòng để bảng
+        merge_text_runs(t, cols.index("limit") + 1, 1)                     # ngắt được giữa nhóm vi sinh (145067/4)
         if has_lim2:
             merge_text_runs(t, cols.index("limit2") + 1, 1)
         if sample.get("hl_limits"):                 # mức lấy theo hồ sơ cũ — tô vàng để người dùng soát

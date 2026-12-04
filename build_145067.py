@@ -67,7 +67,8 @@ def nu(n, vi_tri, time):
     s = H.mau(n, vi_tri)
     s.update(cert_no=n, ky_hieu=f"145067 - N{n}", kqtn_key=f"N{n}", time=time, params=NU_PARAMS, chi_tieu=None,
              procedure="QUATEST 3 3030:2025, N2.TC.N.07", scope_vn="Lấy mẫu và giám định chất lượng nước uống",
-             equip=[], photo=PH(f"N{n}"))
+             equip=[], photo=PH(f"N{n}"),
+             merge_limit=False)   # 04/12/2026 người dùng: /4 trang 2/3 trống nhiều -> "Không phát hiện" từng dòng, cho ngắt
     return s
 
 
