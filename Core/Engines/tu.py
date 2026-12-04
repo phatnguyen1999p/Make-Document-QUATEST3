@@ -35,7 +35,8 @@ Thay ``build_<6 số>.py`` riêng (người dùng yêu cầu 02/12/2026, AGENTS 
                 an_dong: {sheet: ["32-62", 71]}, cao_dong: {sheet: {"101-105": 27}},
                 thay: [{sheets, khop: bang | strip_trong | chua | doi, cu, moi}], dau_trang: {sheet: {trai, phai}}}
         tbkq_sau: {bia_gon: true | 2 | tight, dam_khong_dat: true, anh_3cot_cm: 4.2,
-                   de_muc_10_thanh_9: true, bui_mot_dong: true, bo_doan_trong_cuoi: true}
+                   de_muc_10_thanh_9: true, bui_mot_dong: true, bo_doan_trong_cuoi: true,
+                   tieu_de_anh_gon: true}
 
 Chuỗi trong ô Excel / BCKQ được thay ``{ref}`` (ký hiệu ghi chú hình thái dòng khí), ``{procedure_vn}``,
 ``{cert_no_vn}``, ``{cert_date}``, ``{code}``.
@@ -471,6 +472,23 @@ def _shrink_photos(doc, width_cm: float):
                     a_ext.set("cx", str(new_cx)); a_ext.set("cy", str(ncy))
 
 
+def _tight_photo_heading(doc):
+    """Tiêu đề mục ảnh ("9.4. Hình ảnh…" / "Photos of…"): giãn dòng 1,0, trước 0 pt — đủ chỗ cho tiêu đề + hàng ảnh đầu
+    ở cuối trang bảng kết quả, VN = EN cùng số trang (143231: ghi chú ⁽³⁾ NSX đẩy mục ảnh VN sang trang mới)."""
+    from docx.oxml.ns import qn
+    for p in doc.paragraphs:
+        t = p.text.strip()
+        if re.match(r"^\d+(\.\d+)+\.?\s+(Hình ảnh|Photos?)", t):
+            sp = p._p.get_or_add_pPr().find(qn("w:spacing"))
+            if sp is not None:
+                sp.set(qn("w:line"), "240")
+                sp.set(qn("w:lineRule"), "auto")
+                sp.set(qn("w:before"), "0")
+            else:
+                p.paragraph_format.line_spacing = 1.0
+                p.paragraph_format.space_before = 0
+
+
 def _cover(doc, compact):
     from docx.oxml.ns import qn
     from Core.Builders.tag_context import shrink_cover_break
@@ -546,6 +564,8 @@ def tbkq_post(path: str, ops: dict):
         _dust_one_line(doc)
     if ops.get("bo_doan_trong_cuoi"):
         _drop_last_empty(doc)
+    if ops.get("tieu_de_anh_gon"):
+        _tight_photo_heading(doc)
     doc.save(path)
 
 

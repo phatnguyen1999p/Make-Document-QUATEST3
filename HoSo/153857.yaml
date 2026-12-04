@@ -1,0 +1,195 @@
+bo_dung: tu
+mo_ta: |
+  Hồ sơ Q326D153857 - Công ty Ajinomoto Việt Nam (04/12/2026) — 1 tủ an toàn sinh học cấp II Kewaunee.
+
+  1 chứng thư (mã trần): Tủ an toàn sinh học cấp 2 Kewaunee (The Interceptor), S/N 00024, mã quản lý LQC-M15
+  -> BSCHandler đầy đủ (inflow Kanomax theo công thức NSX, downflow, lux, ồn, HEPA cấp + thải, hình thái dòng khí, UVC;
+  không đo bụi).
+
+  Nguồn (chép từ Z "Q326D153857 - Ajinomoto Việt Nam - BSC", chỉ đọc):
+    - 20261204104613759.pdf (8 tr.): 1–2 BBLM (PYC Q326D153857 ngày 30/11/2026; 09:30–11:00 ngày 01/12/2026;
+      người thực hiện Nguyễn Tiến Phát; địa điểm "Nhà máy Ajinomoto Long Thành - đường số 9, Khu công nghiệp Long Thành,
+      xã An Phước, tỉnh Đồng Nai"; tủ KEWAUNEE, S/N 00024, model "INT-1400A2-230", mã quản lý LQC-M15),
+      3 phiếu ghi chép BM3030.01, 4–6 Ghi chép các thông số tủ, 7 phiếu in ATI 2i, 8 trắng.
+    - Không có scan PYC / báo giá (BBLM: báo giá "QONV2……" để trống) -> chưa có ngôn ngữ chứng thư (PYC mục 15), chưa có MST.
+    - Ảnh nhãn tủ: Photo/20261201_110522.jpg (Model INT-1400-2-230, Type Class II A2; Set Points: sash 10" × 49.1",
+      inflow 358 CFM, min 100 FPM / max 110 FPM, downflow 55 FPM ± 5 FPM; công thức "V[ALT] = 3/10 × 1.29 × V[AV]"),
+      20261201_110558.jpg (Part No. INT-1400A2-230, Serial 00024, MFG 10-06-2020),
+      20261201_110518.jpg (nhãn tài sản: Control code LQC-LF-0010; nhãn dán LQC-M15). Ảnh chèn: Photo/Use.
+    - Hồ sơ năm trước cùng tủ (chỉ tham khảo): Z:\...\2025\1127N2.25DG - Ajinomoto VN - BSC (TBKQ chỉ tiếng Việt;
+      model INT-1400-2-230, mã LQC-LF-0010; đánh giá theo NSF 49 + mức NSX: inflow ≥ 0,51, downflow 0,25–0,30,
+      lux ≥ 650, ồn ≤ 67 dBA; tên EN "Ajinomoto Vietnam Company").
+    - Số đọc (phiếu ghi chép, Testo 440 máy 1):
+      inflow Kanomax mép trên cửa kính 8 vị trí 1,49 1,50 1,60 1,55 1,53 1,54 1,55 1,60 (TB 1,545), khoảng mở 250 mm,
+      rộng 1240 mm; V = 3/10 × 1,29 × V_TB = 0,598 m/s (phiếu ghi 0,597);
+      downflow 3 × 7 (1240 × 610 mm) TB 0,27; lux 3 × 4 TB 1006; ồn nền 62,0 dBA (file 0265), vận hành 65,9 dBA
+      (file 0264) -> ΔN 3,9 ≈ 4 -> trừ 2 -> 63,9 dBA; UVC 140 / 187 / 156 µW/cm²; nồng độ phun 24 µg/L (6 jet).
+    - HEPA: phiếu ghi chép "lọc khí cấp 0,0019 %, lọc khí thải 0,0054 %"; phiếu in ATI 2i ghi tay "Cấp" gasket 0,0053 /
+      media 0,0054 %, "Xả" gasket 0,0010 / media 0,0019 % -> hai nguồn ngược nhau; theo phiếu ATI (người dùng chốt).
+    - MST 3600244645 (người dùng cung cấp): tra 04/12/2026 — tên "CÔNG TY AJINOMOTO VIỆT NAM" khớp; tên quốc tế
+      "AJINOMOTO VIETNAM CO., LTD"; địa chỉ trụ sở theo MST "53A, Đường Lê Văn Duyệt, Phường Trấn Biên, TP Đồng Nai"
+      khác BBLM "Khu công nghiệp Biên Hòa I, phường Trấn Biên, tỉnh Đồng Nai" -> theo MST (người dùng chốt).
+    -> Edoc: BBLM = tr. 1–2; Ghi Chep = tr. 3–7; không có Khac.
+
+  Quyết định của người dùng (04/12/2026):
+    - "1 sử dụng mức đánh giá NSF 49, với inflow áp ngưỡng NSF" -> Căn cứ NSF/ANSI 49; inflow ≥ 0,51 m/s, downflow
+      0,25–0,30 m/s, lux ≥ 650, ồn ≤ 67 dBA, HEPA ≤ 0,01 % (như chứng thư 2025 theo NSF 49).
+    - "2 ghi theo phiếu ATI" -> lọc khí cấp 0,0054 % (gasket 0,0053 / media 0,0054), lọc khí thải 0,0019 %
+      (gasket 0,0010 / media 0,0019).
+    - "3 3600244645 - CÔNG TY AJINOMOTO VIỆT NAM" -> MST; tên EN theo tên quốc tế MST "Ajinomoto Vietnam Co., Ltd".
+    - "4 Ghi theo tem nhãn" -> model INT-1400-2-230.
+    - "5 đúng 140 và 876,4" -> UVC vị trí 1 = 140, lux hàng 2 ô 4 = 876,4. "sử dụng LQC - M15" -> mã thiết bị LQC-M15.
+    - Địa chỉ Table 0 mục 1: "Theo mã số thuế" -> 53A đường Lê Văn Duyệt, phường Trấn Biên, Thành phố Đồng Nai
+      (Địa điểm giám định vẫn theo BBLM).
+    - Ngôn ngữ: "Giữ VN + EN" -> dựng cả TBKQ VN và EN (không có PYC).
+
+    - "hồ sơ 153857 chỉ tiêu UV dải C đặt ngưỡng 40uW/cm2", "ngưỡng này do khách hàng yêu cầu" -> UVC ≥ 40 µW/cm²,
+      đánh giá theo số đo; ghi chú ⁽²⁾ "Mức quy định do đại diện Công ty Ajinomoto Việt Nam cung cấp."; Căn cứ thêm
+      "Mức quy định do đại diện … cung cấp" (AGENTS mục 3); Excel F122 = 40, J122 công thức.
+
+  Suy luận của AI (cần người dùng xác nhận):
+    - Hình thái dòng khí giữ cách ghi như tủ cấp II thường.
+
+  Chạy:  python lam.py 153857            (DOCX + XLSX, không PDF)
+         python lam.py 153857 --pdf      (thêm PDF qua Word/Excel COM + UpChungThu, chỉ Windows)
+  Không đồng bộ ổ mạng Z: (chép lên Z bằng ai_files.py theo AGENTS mục 0).
+cau_hinh:
+  code: Q326D153857
+  reg_date: 30/11/2026
+  sample_date: 01/12/2026
+  start: 09:30
+  end: '11:00'
+  client:
+    name_vn: Công ty Ajinomoto Việt Nam
+    name_en: Ajinomoto Vietnam Co., Ltd
+    address_vn: 53A đường Lê Văn Duyệt, phường Trấn Biên, Thành phố Đồng Nai
+    address_en: 53A Le Van Duyet street, Tran Bien ward, Dong Nai City
+  location_vn: Nhà máy Ajinomoto Long Thành - đường số 9, Khu công nghiệp Long Thành, xã An Phước, tỉnh Đồng Nai
+  location_en: Ajinomoto Long Thanh Factory - Road No. 9, Long Thanh Industrial Park, An Phuoc commune, Dong Nai province
+  executor: Phát
+  edoc:
+    BBLM:
+    - - 20261204104613759.pdf
+      - [1, 2]
+    Ghi Chep:
+    - - 20261204104613759.pdf
+      - [3, 4, 5, 6, 7]
+  tu:
+  - loai: bsc
+    anh: Photo/Use
+    dossier:
+      standards_vn: NSF/ANSI 49; Mức quy định do đại diện Công ty Ajinomoto Việt Nam cung cấp
+      standards_en: NSF/ANSI 49; The limits provided by the representative of Ajinomoto Vietnam Co., Ltd
+      basis_vn: NSF/ANSI 49; Mức quy định do đại diện Công ty Ajinomoto Việt Nam cung cấp
+      basis_en: NSF/ANSI 49; The limits provided by the representative of Ajinomoto Vietnam Co., Ltd
+      equipments: [kanomax_6501, ati_6d_2i, smoke, testo_440, rion_nl53, extech_sdl470]
+      assessment:
+        basis_vn: NSF/ANSI 49; mức quy định do đại diện Công ty Ajinomoto Việt Nam cung cấp (UVC)
+      procedure_vn: QUATEST 3 3030:2025, N2.TC.BSC.02
+      procedure_en: QUATEST 3 3030:2025, N2.TC.BSC.02
+      scope_vn: Giám định tủ an toàn sinh học cấp 2
+      scope_en: Inspection of Biosafety cabinet class II
+      locations:
+      - name_vn: Tủ an toàn sinh học cấp 2 Kewaunee INT-1400-2-230
+        name_en: Biosafety cabinet class II Kewaunee INT-1400-2-230
+    results_data:
+      file_label: BSC
+      limit_basis: NSF/ANSI 49
+      seal_standard: NSF/ANSI 49
+      bckq_label: bsc
+      cabinet:
+        cabinet_name: Tủ an toàn sinh học cấp 2
+        cabinet_name_en: Biosafety cabinet class II
+        cap_tu: II
+        bsc_class: 2
+        brand: Kewaunee
+        model: INT-1400-2-230
+        serial: '00024'
+        device_id: LQC-M15
+        seal_item_name: “Tủ an toàn sinh học cấp 2”
+      inflow:
+        method: 2
+        method_name: Kanomax Climomaster 6501
+        readings: [1.49, 1.50, 1.60, 1.55, 1.53, 1.54, 1.55, 1.60]
+        k_factor: 0.387
+        width_mm: 1240
+        height_mm: 250
+        limit_min: 0.51
+      downflow:
+        readings:
+        - [0.27, 0.26, 0.29, 0.28, 0.27, 0.29, 0.26]
+        - [0.28, 0.24, 0.27, 0.26, 0.23, 0.28, 0.26]
+        - [0.25, 0.25, 0.28, 0.28, 0.28, 0.28, 0.26]
+        tolerance_pct: 20
+        width_mm: 1240
+        depth_mm: 610
+        limit_range: [0.25, 0.30]
+      lux:
+        readings:
+        - [832.7, 919.5, 920.6, 834.6]
+        - [842.6, 971.1, 950.3, 876.4]
+        - [1195.6, 1250.1, 1274.1, 1205.3]
+        limit_min: 650
+      noise:
+        ambient: 62.0
+        operating: 65.9
+        file_ambient: '0265'
+        file_operating: '0264'
+        limit_max: 67
+      hepa:
+        downflow_pct: 0.0054
+        exhaust_pct: 0.0019
+        aerosol_conc: 24
+        downflow_gasket_pct: 0.0053
+        downflow_media_pct: 0.0054
+        exhaust_gasket_pct: 0.001
+        exhaust_media_pct: 0.0019
+      airflow_pattern: {}
+      uvc:
+        readings: [140, 187, 156]
+        # Mức do khách hàng yêu cầu (người dùng chốt 04/12/2026)
+        limit_min: 40
+        limit_source: kh
+      tasks_vn: [Đo tốc độ dòng khí qua cửa làm việc;, Đo tốc độ dòng khí cấp qua lọc HEPA;, Đo cường độ sáng bên trong tủ;,
+        Đo độ ồn của tủ khi vận hành;, Kiểm tra độ rò rỉ của các lọc HEPA;, Kiểm tra hình thái dòng khí của tủ;, Đo cường
+          độ tia UV dải C trong khoang làm việc.]
+    cals:
+      downflow: [MT01-1, Tốc độ gió, Kanomax Climomaster 6501 (MT01-1), m/s]
+      inflow_kanomax: [MT01-1, Tốc độ gió, Kanomax Climomaster 6501 (MT01-1), m/s]
+      lux: [MT38-1, Độ rọi, Testo 440 (MT38-1), lux]
+      uvc: [MT25, UVC, Extech SDL470 (MT25), µW/cm²]
+    excel:
+      ten: BSC
+      # Không đo bụi: khung "8. Đo nồng độ hạt bụi" gạch chéo, xóa giới hạn ISO 5 (AGENTS 8B)
+      bo_gop:
+        Bảng tính: [D130:E132, F130:G132, H130:I132, J130:K132, D133:E135, F133:G135, H133:I135, J133:K135]
+      vung:
+        Bảng tính:
+        - o: D130:K135
+          vien: xoa
+      gach_cheo:
+        Bảng tính: [D130:K135]
+      o:
+        Bảng tính:
+          B4: II
+          A79: null
+          L23: =3/10*1.29
+          # Mức NSF/ANSI 49 (người dùng chốt 04/12/2026)
+          F31: {v: 0.51, fmt: '0.00', font: {name: Times New Roman, size: 12}}
+          F46: {v: 0.25, fmt: '0.00'}
+          H46: {v: 0.30, fmt: '0.00'}
+          F62: 650
+          H76: 67
+          F29: Mức quy định NSF/ANSI 49
+          F44: Mức quy định NSF/ANSI 49
+          F60: Mức quy định NSF/ANSI 49
+          F74: Mức quy định NSF/ANSI 49
+          H99: Mức quy định tại NSF/ANSI 49
+          F82: Mức quy định tại NSF/ANSI 49
+          # UVC ≥ 40 µW/cm² do khách hàng yêu cầu (người dùng chốt 04/12/2026)
+          F120: Mức quy định của khách hàng
+          F122: 40
+          H122: KQD
+          J122: '=IF(D122="N/A","N/A",IF(D122>=F122,"Đạt","Không đạt"))'
+    tbkq_sau:
+      bia_gon: 2

@@ -1011,7 +1011,9 @@ def build_tem_tu_doc(d: Dossier, template_path: str, out_name: str, so_tem: str 
         "model": cab.get("model", ""),
         "nhan_hieu": cab.get("brand", ""),
         "ngay_kiem_tra": ngay,
-        "ngay_kiem_tra_tiep": next_year(ngay),
+        # cabinet["seal_next_date"] = "-" khi PYC ghi "Không ghi ngày hiệu chuẩn kế tiếp" (143231, người dùng chốt
+        # 04/12/2026: "bỏ ngày HC kế tiếp, đổi thành '-'"); mặc định +1 năm
+        "ngay_kiem_tra_tiep": cab.get("seal_next_date") or next_year(ngay),
     }
     render(doc, ctx, label=label)
     from ..Styling import strip_all_highlights
