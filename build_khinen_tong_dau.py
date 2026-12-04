@@ -255,9 +255,11 @@ def finalize_workbook(c: Case, path: str):
     ws["H9"].value = "=D9"
     a = ws["H2"].alignment
     ws["H2"].alignment = Alignment(horizontal=a.horizontal, vertical=a.vertical, wrap_text=True, shrink_to_fit=True)
-    if not c.kqtn:                                # chưa có KQTN -> không để số mẫu của template (AGENTS 13)
+    pending = (("C46", "D46", "I43", "J43", "I44", "J44", "C49", "F9") if not c.kqtn else
+               ("C46", "I44", "J44", "C49", "F9") if not c.kqtn.get("so_hat") else ())   # mới có KQTN dầu hơi
+    if pending:                                   # chưa có KQTN -> không để số mẫu của template (AGENTS 13)
         yellow = PatternFill("solid", fgColor="FFFF00")
-        for ref in ("C46", "D46", "I43", "J43", "I44", "J44", "C49", "F9"):
+        for ref in pending:
             ws[ref].value = PLACEHOLDER
             ws[ref].fill = yellow
     if "DiemSuong" in wb.sheetnames:
@@ -315,7 +317,7 @@ def make_dossier(c: Case, xlsx: str, cert_date: str):
         pp["dewpoint"]["requirement"] = pp["particles"]["requirement"] = ""
         pp["total_oil"]["requirement"] = ""
     k = c.kqtn
-    if not k:
+    if not k or not k.get("so_hat"):              # chưa đủ KQTN (dầu hạt chưa về) -> tổng dầu để trống
         rd["oil"]["rows"] = [{"loc": c.sym, "val": PLACEHOLDER, "class": PLACEHOLDER}]
     rd["system_status_vn"], rd["system_status_en"] = "Đang hoạt động", "In operation"     # phiếu ghi chép
     rd["factory_status_vn"], rd["factory_status_en"] = c.factory_status_vn, c.factory_status_en
@@ -331,9 +333,13 @@ def make_dossier(c: Case, xlsx: str, cert_date: str):
         # "yc_theo_kqtn": ngày yêu cầu cấp KQTN = ngày từng phiếu (người dùng sửa tay BCKQ trên Z 01/12/2026)
         gui = k.get("ngay_gui") or k["ngay_nhan_mau"]
         ycf = (lambda ng: ng) if k.get("yc_theo_kqtn") else (lambda ng: yc)
-        ent = lambda so, ng: {"so": so, "ngay": ng, "ngay_gui": gui, "ngay_nhan": ng,
+        ent = lambda so, ng: {"so": re.sub(r"(\d{8})\..*$", r"\1", so), "ngay": ng, "ngay_gui": gui, "ngay_nhan": ng,
                               "ngay_yc": ycf(ng), "tre_han": tre_han_text(ng, gui, ycf(ng), PLACEHOLDER)}
         rd["kqtn"] = [ent(so_hoi, k.get("ngay_hoi", k["ngay"])), ent(so_hat, k.get("ngay_hat", k["ngay"]))]
+        if not k.get("so_hat"):                   # mới có KQTN dầu hơi: mục dầu hạt để trống
+            rd["kqtn"][1] = {"so": f"HDTN{PLACEHOLDER}", "ngay": PLACEHOLDER, "ngay_gui": k["ngay_nhan_mau"],
+                             "ngay_nhan": PLACEHOLDER, "ngay_yc": yc, "tre_han": PLACEHOLDER}
+            rd["kqtn_by_location"] = {c.sym: f"- Dầu hơi: xem tại phiếu {so_hoi}\n- Dầu hạt: xem tại phiếu HDTN{PLACEHOLDER}"}
     else:
         rd["kqtn"] = [{"so": PLACEHOLDER, "ngay": PLACEHOLDER, "ngay_gui": PLACEHOLDER, "ngay_nhan": PLACEHOLDER,
                        "ngay_yc": yc, "tre_han": PLACEHOLDER}] * 2
@@ -400,6 +406,7 @@ def build_tbkq(c: Case, d, is_en: bool) -> str:
     while el is not None and el.tag == qn("w:p"):
         _keep(el)
         el = el.getnext()
+    _add_method_note(doc, is_en)
     _superscript_note_marks(doc)
     _highlight_placeholders(doc)
     style_note_tables(doc)
@@ -434,6 +441,18 @@ def build_bckq(c: Case, d) -> str:
                 for t in ts[1:]:
                     t.text = ""
                 break
+    blank = (c.kqtn or {}).get("blank")           # KQTN mẫu Blank (AGENTS mục 13): dòng ngay trước "Gửi mẫu thử nghiệm:"
+    if blank:
+        import copy
+        gui = next((p for p in body.iterchildren(qn("w:p")) if _ptext(p).strip().startswith("Gửi mẫu thử nghiệm")), None)
+        proto = next((p for p in body.iterchildren(qn("w:p")) if _ptext(p).strip().startswith("- Sơ đồ hệ thống")), None)
+        if gui is not None and proto is not None:
+            el = copy.deepcopy(proto)
+            ts = list(el.iter(qn("w:t")))
+            ts[0].text = f"- KQTN của mẫu Blank: {blank}"
+            for t in ts[1:]:
+                t.text = ""
+            gui.addprevious(el)
     _keep_headings_with_tables(doc)
     for t in doc.tables[1:]:
         if len(t.rows) > 1 and t.rows[0].cells[0].text.strip().startswith("Vị trí"):

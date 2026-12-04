@@ -20,6 +20,8 @@ Thẻ YAML (đường dẫn viết tương đối, chạy được trên mọi m
     !draft_params <file>    -> nuoc_common.params_from_draft(file); chuỗi trần tương đối Input\<6 số>, hoặc mapping
                                {path: !in|!ws …, with_limit: true}
     !draft_limits <file>    -> nuoc_common.limits_from_draft(file) (cùng cách ghi đường dẫn)
+    !draft_methods <file>   -> {tên chỉ tiêu: phương pháp} theo khung (vd áp phương pháp của chứng thư tháng trước —
+                               139584); tùy chọn ``chuan_amp: true`` viết " & " quanh dấu &
     tùy chọn trong mapping: !draft_params {…, method_sub: {chuỗi con tên: phương pháp}};
                             !draft_limits {…, replace: [[cũ, mới]], ghi_de: {tên: mức}}
 
@@ -63,6 +65,11 @@ class RealResolver:
             lim = {n: v.replace(a, b) for n, v in lim.items()}
         return dict(lim, **((opts or {}).get("ghi_de") or {}))
 
+    def draft_methods(self, path, opts=None):
+        from nuoc_common import params_from_draft
+        amp = (opts or {}).get("chuan_amp")
+        return {r[0]: (re.sub(r"\s*&\s*", " & ", r[2]) if amp else r[2]) for r in params_from_draft(path)}
+
     def nsh_base(self, draft):
         from nuoc_common import nsh_base
         return nsh_base(draft)
@@ -77,7 +84,7 @@ class RealResolver:
         return pyc_sample(a.pop("code6"), a.pop("key"), pyc, a.pop("time"), a.pop("vi_tri"), **a)
 
     def glob1(self, pattern):
-        f = sorted(_glob.glob(pattern))
+        f = sorted(_glob.glob(pattern, recursive=True))   # "**" = mọi thư mục con (138952 ảnh theo giếng)
         return f[0] if f else None
 
 
@@ -124,11 +131,16 @@ def _make_loader(code6: str, resolver):
         p, _wl, opts = _path(loader, node)
         return resolver.draft_limits(p, opts)
 
+    def c_draft_methods(loader, node):
+        p, _wl, opts = _path(loader, node)
+        return resolver.draft_methods(p, opts)
+
     L.add_constructor("!in", c_in)
     L.add_constructor("!ws", c_ws)
     L.add_constructor("!glob1", c_glob1)
     L.add_constructor("!draft_params", c_draft_params)
     L.add_constructor("!draft_limits", c_draft_limits)
+    L.add_constructor("!draft_methods", c_draft_methods)
     return L
 
 
@@ -182,6 +194,13 @@ def config(code6: str, phan: str | None = None) -> dict:
     if len(fs) != 1:
         raise FileNotFoundError(f"HoSo/{code6}{' - ' + phan if phan else ''}.yaml: tìm thấy {len(fs)} file")
     return load(fs[0])["cau_hinh"]
+
+
+def sample(code6: str, i: int = 0, phan: str | None = None) -> dict:
+    """Bản sao mẫu thứ ``i`` trong ``samples`` của hồ sơ — script hồ sơ khác dùng lại khung chỉ tiêu / mức (trước đây
+    ``import build_<6 số>``, vd 145046 lấy mẫu nước uống của 139854)."""
+    import copy
+    return copy.deepcopy(config(code6, phan)["samples"][i])
 
 
 def find(code6: str, phan: str | None = None) -> list:

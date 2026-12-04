@@ -22,12 +22,22 @@ mo_ta: |
     2. Tên vị trí "Vòi rửa rau số 3 / số 4" đọc từ chữ viết tay.
     3. Không có PYC thử nghiệm -> ngày yêu cầu cấp KQTN "………"; chứng thư tiếng Việt.
 
+  KQTN MTTN26021359.01, .02 (23/11/2026) về 25/11/2026 (người dùng: "chạy hồ sơ … 139854 … có KQTN rồi"):
+    4. Ghép .01 -> NU1, .02 -> NU2 theo thứ tự (2 phiếu cùng tên "Nước uống (28 chỉ tiêu) - 02 vị trí", không niêm) — hỏi.
+    5. KQTN nhận mẫu 06/11/2026 trước ngày lấy mẫu BBLM 09/11/2026 — lệch, hỏi; ngày gửi mẫu tạm 09/11; ngày yêu cầu cấp
+       KQTN tạm 17/11 (lấy mẫu + 8, không có PYC thử nghiệm).
+    26/11/2026 người dùng: "ngày yêu cầu cấp KQTN để ngày nhận KQTN" -> req_date = 23/11/2026.
+
   Chạy:  python lam.py 139854 [--pdf] [--only 1,2]
 cau_hinh:
   code6: '139854'
   loai: nuoc uong
   kind: nu
   word: chỉ tiêu
+  kqtn_map:
+    MTTN26021359.01: NU1
+    MTTN26021359.02: NU2
+  send_date: 09/11/2026
   client_vn: Công ty Cổ phần Hadico
   address_vn: 14 đường 46, phường Tân Tạo, Thành phố Hồ Chí Minh
   reg_date: 03/11/2026
@@ -40,7 +50,7 @@ cau_hinh:
   equip: []
   executor: Quân
   witness_vn: anh Nguyễn Ngọc Long – giám sát
-  req_date: ………
+  req_date: 23/11/2026
   samples:
   - kind: nu
     cert_no: 1
@@ -109,6 +119,8 @@ cau_hinh:
       Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
       Tổng hoạt độ phóng xạ α: 0,5
       Tổng hoạt độ phóng xạ β: '1'
+      Hoạt độ phóng xạ alpha tổng: 0,5
+      Hoạt độ phóng xạ beta tổng: '1'
     chi_tieu: 21 chỉ tiêu hóa lý, tổng hoạt độ phóng xạ α, β và 05 chỉ tiêu vi sinh tại QCVN 06-1:2010/BYT, phụ lục II và
       phụ lục III
     photo: !in 'Photo/NU1.jpg'
@@ -185,6 +197,8 @@ cau_hinh:
       Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
       Tổng hoạt độ phóng xạ α: 0,5
       Tổng hoạt độ phóng xạ β: '1'
+      Hoạt độ phóng xạ alpha tổng: 0,5
+      Hoạt độ phóng xạ beta tổng: '1'
     chi_tieu: 21 chỉ tiêu hóa lý, tổng hoạt độ phóng xạ α, β và 05 chỉ tiêu vi sinh tại QCVN 06-1:2010/BYT, phụ lục II và
       phụ lục III
     photo: !in 'Photo/NU2.jpg'

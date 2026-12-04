@@ -397,6 +397,15 @@ class PDFExporter:
                 pdf_target = os.path.join(d.pdf_dir, pdf_name)
                 pdf_out = os.path.join(d.output_dir, pdf_name)
 
+                if "TinhToanKhiNen" in fname:
+                    # dòng 'Số: … / ngày' của header trang in -> ô thật trên cùng sheet, sửa được trong Excel
+                    # (người dùng 23–25/11/2026); làm ở bước xuất vì script đã đọc phiếu theo địa chỉ ô cũ xong
+                    try:
+                        from ..Tools.khinen_calc import print_header_to_cells
+                        if print_header_to_cells(abs_xlsx):
+                            print(f"[PDFExporter] {fname}: header trang in -> dòng 1 của sheet")
+                    except Exception as e:
+                        print(f"[PDFExporter] [WARNING] {fname}: không chuyển được header trang in ({e})")
                 print(f"[PDFExporter] Converting Excel {fname} -> PDF in /pdf/ folder...")
                 wb = None
                 try:

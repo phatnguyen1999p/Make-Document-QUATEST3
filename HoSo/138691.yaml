@@ -1,7 +1,7 @@
 bo_dung: nuoc
 mo_ta: |
   Q326D138691 — Công ty Cổ phần Nhà máy Thủy sản Việt Úc (Cà Mau, MST 1900698808) — nước thải tại mương quan trắc,
-  1 chứng thư (mã trần), tiếng Việt. BẢN KHUNG: CHƯA CÓ KQTN. Khuôn chung + nguồn chung: xem docstring `build_138689.py`.
+  1 chứng thư (mã trần), tiếng Việt. KQTN MTTN26020867 ngày 29/11/2026. Khuôn chung + nguồn chung: xem docstring `build_138689.py`.
 
   Nguồn riêng:
     - BBLM 18/11/2026, 09:20 – 10:00; "theo QCVN 11:2015/BTNMT, (Cột B, Kq = 0,9; Kf = 1)"; địa điểm viết tay "Khu xử lý
@@ -33,15 +33,15 @@ cau_hinh:
   equip: [mettler_s2, hach_dr900]
   executor: Huy
   witness_vn: anh Trần Thanh Liêm – chuyên viên kỹ thuật
-  req_date: 30/11/2026
+  req_date: null
   field_devices:
     pH: Mettler Toledo Seven2Go S2
     Nhiệt độ: Mettler Toledo Seven2Go S2
     Clo dư: Hach DR900
   chi_dinh: true
   bckq_notes: ['- Nhiệt độ nước thải đo tại hiện trường: 30,4 °C.', '- Clo dư đọc trên máy 0,07 mg/L -> ghi "< 0,1".', '-
-      Hiện trạng (BBLM): nước chảy chậm, nước trong không màu; trời nắng.', '- Dầu mỡ: PYC khách hàng ghi "tổng dầu mỡ khoáng",
-      phiếu YCTN ghi "dầu mỡ động thực vật" — ghi theo PYC khách hàng.']
+      Hiện trạng (BBLM): nước chảy chậm, nước trong không màu; trời nắng.', '- Dầu mỡ: PYC khách hàng ghi "tổng dầu mỡ khoáng";
+      YCTN và KQTN ghi "dầu mỡ động thực vật" — ghi theo KQTN.']
   highlight: ['QCVN 11-MT:2015/BTNMT']
   samples:
   - ky_hieu: 138691 - CM
@@ -57,7 +57,7 @@ cau_hinh:
     - [Amoni (tính theo Nitơ), mg/L, ………]
     - [Tổng nitơ, mg/L, ………]
     - [Tổng phốt pho, mg/L, ………]
-    - [Dầu mỡ khoáng, mg/L, ………]
+    - [Dầu mỡ động thực vật, mg/L, ………]
     - [Tổng coliforms, MPN/ 100 mL, ………]
     standard_vn: QCVN 11-MT:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải chế biến thủy sản
     limits:
@@ -65,7 +65,7 @@ cau_hinh:
       Clo dư: 1,8
       Tổng coliforms: 5 000
       Amoni (tính theo Nitơ): '18'
-      Dầu mỡ khoáng: '-'
+      Dầu mỡ động thực vật: '18'
       Tổng nitơ: '54'
       Chất rắn lơ lửng (TSS): '90'
       Nhu cầu oxy hóa học (COD) quy về O₂: '135'
@@ -76,10 +76,31 @@ cau_hinh:
     col_widths: [7, 27, 12, 24, 14, 16]
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên với giá trị tối đa cho phép tương ứng tại QCVN
       11-MT:2015/BTNMT, cột B (Kq = 0,9; Kf = 1):'
-    chi_tieu: pH, clo dư, TSS, BOD₅, COD, amoni, tổng nitơ, tổng phốt pho, dầu mỡ khoáng, tổng coliforms
+    chi_tieu: pH, clo dư, TSS, BOD₅, COD, amoni, tổng nitơ, tổng phốt pho, dầu mỡ động thực vật, tổng coliforms
     field:
       pH: 7,85
       Clo dư: < 0,1
     photo: !in 'Q326D138691 - Photo/0. Photo/Vị trí lấy mẫu.jpg'
+    rename:
+    - [lơ lửng, Chất rắn lơ lửng (TSS)]
+    - [sinh hóa, Nhu cầu oxy sinh hoá (BOD₅) quy về O₂]
+    - [oxy hóa học, Nhu cầu oxy hóa học (COD) quy về O₂]
+    - [amoni, Amoni (tính theo Nitơ)]
+    - [nitơ tổng, Tổng nitơ]
+    - [phospho, Tổng phốt pho]
+    - [dầu mỡ khoáng, Dầu mỡ khoáng]
+    - [dầu mỡ động, Dầu mỡ động thực vật]
+    - [coliform, Tổng coliforms]
+    order:
+    - pH
+    - Clo dư
+    - Chất rắn lơ lửng (TSS)
+    - Nhu cầu oxy sinh hoá (BOD₅) quy về O₂
+    - Nhu cầu oxy hóa học (COD) quy về O₂
+    - Amoni (tính theo Nitơ)
+    - Tổng nitơ
+    - Tổng phốt pho
+    - Dầu mỡ động thực vật
+    - Tổng coliforms
     hl_limits: true
-    highlight: [Dầu mỡ khoáng]
+    highlight: [Dầu mỡ động thực vật]

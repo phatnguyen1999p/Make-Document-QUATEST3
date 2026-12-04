@@ -827,3 +827,49 @@ def create_dossier_from_compressed_air_workbooks(
         results_data=results_data
     )
     return dossier
+
+
+def print_header_to_cells(xlsx_path: str, sheet: str = "Tinh_Toan_Khi_Co_Ap_V6") -> bool:
+    """Dòng 'Số: <mã> - <ký hiệu>' / ngày của header trang in -> dòng ô thật trên cùng của sheet (thấy và sửa được
+    trong Excel), bỏ header trang in của sheet đó (người dùng yêu cầu 23/11/2026, hồ sơ 136248).
+
+    Chèn 1 dòng bằng Excel COM để công thức, ảnh, vùng in tự dời theo; vì địa chỉ ô dời xuống 1 dòng nên chỉ gọi
+    SAU KHI đã đọc phiếu (parse_compressed_air_workbook / create_dossier_…). Trả False nếu sheet không có header."""
+    wb = openpyxl.load_workbook(xlsx_path)
+    if sheet not in wb.sheetnames:
+        return False
+    hf = wb[sheet].oddHeader
+    left, right = (hf.left.text or "").strip(), (hf.right.text or "").strip()
+    wb.close()
+    if not (left or right):
+        return False
+    import win32com.client
+    xl = win32com.client.DispatchEx("Excel.Application")
+    xl.Visible = False
+    xl.DisplayAlerts = False
+    try:
+        x = xl.Workbooks.Open(os.path.abspath(xlsx_path))
+        ws = x.Worksheets(sheet)
+        ws.Rows(1).Insert()
+        ws.Rows(1).RowHeight = 20
+        ws.Range("B1").Value = left
+        ws.Range("B1").HorizontalAlignment = -4131          # xlLeft
+        ws.Range("J1").Value = right
+        ws.Range("J1").NumberFormat = "@"
+        ws.Range("J1").Value = right
+        ws.Range("J1").HorizontalAlignment = -4152          # xlRight
+        for a in ("B1", "J1"):
+            ws.Range(a).Font.Name = "Times New Roman"
+            ws.Range(a).Font.Size = 11
+            ws.Range(a).Font.Bold = True
+        ws.Range("A1:J1").Borders.LineStyle = -4142        # không viền
+        ps = ws.PageSetup
+        ps.LeftHeader = ps.CenterHeader = ps.RightHeader = ""
+        area = str(ps.PrintArea or "")                      # Excel dời vùng in xuống dòng 2 -> lấy lại từ dòng 1
+        if area.replace("$", "").split("!")[-1].startswith("A2:"):
+            ps.PrintArea = "$A$1:" + area.split(":")[-1]
+        x.Save()
+        x.Close()
+    finally:
+        xl.Quit()
+    return True

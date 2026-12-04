@@ -48,6 +48,8 @@ def main():
     ap.add_argument("--ds", action="store_true", help="liệt kê file HoSo")
     ap.add_argument("--bckq-rieng", action="store_true", help="hồ sơ nhiều tủ: BCKQ từng tủ (mặc định gộp)")
     ap.add_argument("--khac-phuc", action="store_true", help="dựng thêm chứng thư thay thế /n/R (khóa khac_phuc)")
+    ap.add_argument("--bckq", action="store_true", help="chỉ dựng BCKQ (= --only 999), không đụng TBKQ")
+    ap.add_argument("--dung-lai", action="store_true", help="dựng đè cả hồ sơ có khóa chot_ban_z (bản Z người dùng sửa)")
     a = ap.parse_args()
 
     if a.ds or not a.code6:
@@ -63,8 +65,8 @@ def main():
     if len(files) > 1:
         names = ", ".join(os.path.basename(f) for f in files)
         die(f"[LỖI] {code6} có nhiều file ({names}) — ghi thêm <phần>, vd: python lam.py {code6} nuoc")
-    only = {int(x) for x in a.only.split(",") if x.strip()} or None
-    run_file(files[0], pdf=a.pdf, only=only, bckq_rieng=a.bckq_rieng, khac_phuc=a.khac_phuc)
+    only = {999} if a.bckq else ({int(x) for x in a.only.split(",") if x.strip()} or None)
+    run_file(files[0], pdf=a.pdf, only=only, bckq_rieng=a.bckq_rieng, khac_phuc=a.khac_phuc, dung_lai=a.dung_lai)
 
 
 if __name__ == "__main__":

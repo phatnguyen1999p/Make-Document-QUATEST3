@@ -162,7 +162,9 @@ def has_letterhead_background(pdf_path: str) -> bool:
             return False
         p0 = reader.pages[0].extract_text() or ""
         has_vn = any(kw in p0 for kw in ["ỦY BAN TIÊU CHUẨN", "TRUNG TÂM KỸ THUẬT TIÊU CHUẨN", "COMMISSION FOR THE STANDARDS", "QUALITY ASSURANCE AND TESTING"])
-        has_addr = "49 Pasteur" in p0
+        # chân giấy tiêu đề ("Trụ sở chính: 49 Pasteur … Head Office") — không xét "49 Pasteur" trần: mẫu khách gửi ghi
+        # địa điểm giám định "… 49 Pasteur" trên bìa (147766, 02/12/2026) làm bỏ qua chèn giấy tiêu đề
+        has_addr = "Trụ sở chính" in p0 or "Head Office" in p0
         return has_vn or has_addr
     except Exception:
         return False

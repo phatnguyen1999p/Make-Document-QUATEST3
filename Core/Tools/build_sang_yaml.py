@@ -72,6 +72,9 @@ class StubResolver:
     def draft_limits(self, path, opts=None):
         return DraftL(path, opts)
 
+    def draft_methods(self, path, opts=None):
+        return ("$dm", path, dict(opts or {}))
+
     def nsh_base(self, draft):
         return {NSH_KEY: draft}
 

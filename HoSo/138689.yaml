@@ -47,7 +47,7 @@ cau_hinh:
   equip: [mettler_s2, hach_dr900]
   executor: Huy
   witness_vn: anh Trần Thanh Liêm – chuyên viên kỹ thuật
-  req_date: 30/11/2026
+  req_date: null
   field_devices:
     pH: Mettler Toledo Seven2Go S2
     Nhiệt độ: Mettler Toledo Seven2Go S2
@@ -93,5 +93,26 @@ cau_hinh:
       pH: 8,74
       Clo dư: 0,18
     photo: !in 'Q326D138689 - Photo/0.Photo/Vị trí lấy mẫu.jpg'
+    rename:
+    - [lơ lửng, Chất rắn lơ lửng (TSS)]
+    - [sinh hóa, Nhu cầu oxy sinh hoá (BOD₅) quy về O₂]
+    - [oxy hóa học, Nhu cầu oxy hóa học (COD) quy về O₂]
+    - [amoni, Amoni (tính theo Nitơ)]
+    - [nitơ tổng, Tổng nitơ]
+    - [phospho, Tổng phốt pho]
+    - [dầu mỡ khoáng, Dầu mỡ khoáng]
+    - [dầu mỡ động, Dầu mỡ động thực vật]
+    - [coliform, Tổng coliforms]
+    order:
+    - pH
+    - Clo dư
+    - Chất rắn lơ lửng (TSS)
+    - Nhu cầu oxy sinh hoá (BOD₅) quy về O₂
+    - Nhu cầu oxy hóa học (COD) quy về O₂
+    - Amoni (tính theo Nitơ)
+    - Tổng nitơ
+    - Tổng phốt pho
+    - Dầu mỡ khoáng
+    - Tổng coliforms
     hl_limits: true
     highlight: []

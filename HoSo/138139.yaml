@@ -54,7 +54,6 @@ cau_hinh:
   equip: [hanna_hi98190]
   executor: Quân
   witness_vn: anh Nguyễn Anh Tuấn – nhân viên
-  kph_lod: true
   req_date: 20/11/2026
   kqtn_map:
     MTTN26020975.01: NT1

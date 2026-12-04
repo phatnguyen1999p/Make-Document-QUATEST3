@@ -35,7 +35,7 @@ cau_hinh:
   equip: [mettler_s2, hanna_hi98192]
   executor: Huy
   witness_vn: anh Đào Trung Trí – nhân viên
-  req_date: 30/11/2026
+  req_date: null
   field_devices:
     pH: Mettler Toledo Seven2Go S2
     Nhiệt độ: Mettler Toledo Seven2Go S2
@@ -77,3 +77,6 @@ cau_hinh:
       pH: 5,06
       Nhiệt độ: 31,2
     photo: !in 'Q326D140348 - Photo/0. photo/NT2 - Vị trí lấy mẫu.jpg'
+  form_ketqua:                # điền kết quả vào form làm sẵn (fill_form_ketqua.run_with_form; AGENTS 13)
+    1: !in '3. TBKQ - 1 - Q326D140348.docx'
+    2: !in '3. TBKQ - 2 - Q326D140348.docx'

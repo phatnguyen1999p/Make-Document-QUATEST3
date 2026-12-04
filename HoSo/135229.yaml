@@ -50,7 +50,7 @@ cau_hinh:
   witness_vn: anh Trần Huỳnh Chiêu – chuyên viên
   req_date: ' '
   tre_han: "[  ] có\t\t[  ] không"
-  highlight: ['< 0,1']
+  no_highlight: true
   field_devices:
     pH: Mettler Toledo Seven2Go S2
     Nhiệt độ: Mettler Toledo Seven2Go S2

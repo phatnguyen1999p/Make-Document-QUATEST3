@@ -2,7 +2,9 @@ bo_dung: nuoc
 mo_ta: |
   Q326D138952 — Công ty TNHH MTV Phát triển Đô thị và Khu công nghiệp IDICO — nước dưới đất tháng 11 (QCVN 09:2023/BTNMT),
   32 giếng: N1 – N18 (02/11/2026) và M1 – M14 (03/11/2026), 32 chứng thư (/1 – /18 = N1 – N18, /19 – /32 = M1 – M14).
-  CHƯA CÓ KQTN -> bản khung, kết quả phòng thí nghiệm "………" tô vàng.
+  KQTN (25/11/2026): MTTN26020754.01 – .18 = N1 – N18, .19 – .20 = QC; MTTN26020850.01 – .14 = M1 – M14, .15 – .16 = QC;
+  ngày KQTN 23/11/2026. Ghép theo tên mẫu "138952 - Nn/Mn" + ngày lấy mẫu (phiếu không ghi số niêm). M13 có trong KQTN
+  -> giếng KT18 = M13 (đã khớp, bỏ tô vàng). Chép từ Z `TBKQ\Edoc\KQ-*.pdf` về Input\138952\KQTN.
 
   Nguồn (chép từ Z `0.VIMCERTS078\Q326D138952 - IDICO Tuy Hạ - Nước dưới đất tháng 11` về Input\138952, chỉ đọc):
     - `0. BBLM\0. BBLM nhóm 1 ngày 02.11.pdf` (Nguyễn Hoàng Việt): PYC Q326D138952 ngày 30/10/2026, 08:30 – 11:20; "Lấy mẫu,
@@ -25,10 +27,17 @@ mo_ta: |
   Quyết định của người dùng (16/11/2026):
     - 41 chỉ tiêu (giữ); BBLM "ghi đúng hết", khoan sửa — chỉ tô vàng (KT18 = M13 giữ, tô vàng).
     - Tên giếng ghi theo khách: 45-3A, 45-2. Giữ nguyên địa điểm như BBLM, không sửa chữ "Tuy Hạ".
-    - Ảnh chưa đặt tên thì để trống, không thêm; ghi chú "ảnh chưa đặt tên nên chưa thêm".
+    - Ảnh chưa đặt tên thì để trống, không thêm; ghi chú "ảnh chưa đặt tên nên chưa thêm" (25/11/2026: ảnh nhóm Việt đã
+      đặt tên đủ -> chèn ảnh cả 32 giếng, bỏ ghi chú).
+  Quyết định 25/11/2026: "chạy hồ sơ Q326D138952, có KQTN rồi".
+
+  Quyết định 02/12/2026: "hồ sơ 139923, 138952 sửa lại BCKQ" -> chỉ dựng lại BCKQ (`--bckq --pdf`); TBKQ theo form
+  (`fill_138952_form.py`) giữ nguyên.
 
   Suy luận của AI (cần người dùng xác nhận):
-    1. 41 thông số, phương pháp, mức QCVN 09:2023/BTNMT theo khung Q326D100302 (tô vàng cột mức); TDS theo PYC (phòng thí
+    0. BCKQ: người báo cáo "Huy + Việt + Nam" (bỏ Minh như 139925, 140067, 139920); ngày gửi mẫu = ngày nhận mẫu KQTN.
+    1. 41 thông số, mức QCVN 09:2023/BTNMT theo khung Q326D100302 của người dùng (bản hoàn tất bỏ tô vàng cột mức, 25/11);
+       tên / phương pháp theo KQTN; TDS theo PYC (phòng thí
        nghiệm, SMEWW 2540C:2023) thay vì đo hiện trường.
     2. Giếng KT18 = M13 (BBLM ghi "M14" hai lần; ảnh có M13) — tô vàng.
     4. Địa điểm theo BBLM: ngày 02/11 KCN Nhơn Trạch 1, ngày 03/11 KCN Nhơn Trạch 5 (thư mục Z ghi "Tuy Hạ").
@@ -38,6 +47,7 @@ cau_hinh:
   code6: '138952'
   loai: nuoc duoi dat
   kind: nt
+  kqtn_drop_groups: ^Dư lượng thuốc bảo vệ thực vật
   client_vn: Công ty TNHH MTV Phát triển Đô thị và Khu công nghiệp IDICO
   address_vn: Đường Tôn Đức Thắng, Khu công nghiệp Nhơn Trạch 1, phường Nhơn Trạch, Thành phố Đồng Nai
   reg_date: 30/10/2026
@@ -51,8 +61,13 @@ cau_hinh:
   equip: [mettler_s2]
   executor: Huy + Việt
   witness_vn: chị Bùi Thị Thủy – nhân viên
-  req_date: 16/11/2026
-  highlight: [Giếng KT18, ảnh chưa đặt tên nên chưa thêm]
+  reporter: Huy + Việt + Nam
+  bckq_group_eval: true
+  bckq_site_cols: [19, 18, 11, 52]
+  bckq_rotate: true
+  bckq_site_merge: [14]
+  req_date: null
+  send_text: 02/11/2026 và 03/11/2026
   field_devices:
     pH: Mettler Toledo Seven2Go S2
     Nhiệt độ: Mettler Toledo Seven2Go S2
@@ -69,19 +84,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,69
       Nhiệt độ: 30,2
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 02.11/N1 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 02.11/**/N1 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-N2
     kqtn_key: N2
     time: 09:05
@@ -92,19 +147,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,66
       Nhiệt độ: 30,3
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 02.11/N2 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 02.11/**/N2 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-N3
     kqtn_key: N3
     time: 09:20
@@ -115,19 +210,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 5,13
       Nhiệt độ: 30,1
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 02.11/N3 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 02.11/**/N3 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-N4
     kqtn_key: N4
     time: 09:35
@@ -138,19 +273,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,57
       Nhiệt độ: 30,0
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 02.11/N4 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 02.11/**/N4 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-N5
     kqtn_key: N5
     time: 09:50
@@ -161,19 +336,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,51
       Nhiệt độ: 30,0
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 02.11/N5 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 02.11/**/N5 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-N6
     kqtn_key: N6
     time: '10:05'
@@ -184,19 +399,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 5,58
       Nhiệt độ: 29,7
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 02.11/N6 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 02.11/**/N6 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-N7
     kqtn_key: N7
     time: '10:20'
@@ -207,19 +462,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,33
       Nhiệt độ: 30,1
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 02.11/N7 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 02.11/**/N7 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-N8
     kqtn_key: N8
     time: '10:30'
@@ -230,19 +525,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,31
       Nhiệt độ: 30,2
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 02.11/N8 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 02.11/**/N8 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-N9
     kqtn_key: N9
     time: '10:40'
@@ -253,19 +588,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,70
       Nhiệt độ: 29,9
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 02.11/N9 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 02.11/**/N9 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-N10
     kqtn_key: N10
     time: '10:25'
@@ -276,19 +651,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,28
       Nhiệt độ: 30,4
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 02.11/N10 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 02.11/**/N10 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-N11
     kqtn_key: N11
     time: 08:55
@@ -299,19 +714,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,37
       Nhiệt độ: 29,9
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 02.11/N11 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 02.11/**/N11 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-N12
     kqtn_key: N12
     time: 09:15
@@ -322,19 +777,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,71
       Nhiệt độ: 29,8
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 02.11/N12 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 02.11/**/N12 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-N13
     kqtn_key: N13
     time: 09:25
@@ -345,19 +840,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,26
       Nhiệt độ: 30,3
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 02.11/N13 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 02.11/**/N13 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-N14
     kqtn_key: N14
     time: 09:30
@@ -368,19 +903,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,27
       Nhiệt độ: 30,0
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 02.11/N14 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 02.11/**/N14 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-N15
     kqtn_key: N15
     time: 09:40
@@ -391,19 +966,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,44
       Nhiệt độ: 30,0
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 02.11/N15 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 02.11/**/N15 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-N16
     kqtn_key: N16
     time: 09:50
@@ -414,19 +1029,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,70
       Nhiệt độ: 30,1
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 02.11/N16 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 02.11/**/N16 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-N17
     kqtn_key: N17
     time: '10:10'
@@ -437,19 +1092,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,49
       Nhiệt độ: 30,3
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 02.11/N17 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 02.11/**/N17 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-N18
     kqtn_key: N18
     time: '10:20'
@@ -460,19 +1155,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,13
       Nhiệt độ: 30,4
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 02.11/N18 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 02.11/**/N18 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-M1
     kqtn_key: M1
     time: 09:05
@@ -483,19 +1218,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,19
       Nhiệt độ: 29,6
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 03.11/M1 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 03.11/**/M1 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-M2
     kqtn_key: M2
     time: 09:15
@@ -506,19 +1281,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 3,43
       Nhiệt độ: 29,7
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 03.11/M2 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 03.11/**/M2 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-M3
     kqtn_key: M3
     time: 09:23
@@ -529,19 +1344,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,42
       Nhiệt độ: 29,9
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 03.11/M3 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 03.11/**/M3 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-M4
     kqtn_key: M4
     time: 09:30
@@ -552,19 +1407,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,52
       Nhiệt độ: 29,7
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 03.11/M4 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 03.11/**/M4 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-M5
     kqtn_key: M5
     time: 09:40
@@ -575,19 +1470,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,12
       Nhiệt độ: 30,1
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 03.11/M5 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 03.11/**/M5 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-M6
     kqtn_key: M6
     time: 09:45
@@ -598,19 +1533,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 6,80
       Nhiệt độ: 30,3
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 03.11/M6 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 03.11/**/M6 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-M7
     kqtn_key: M7
     time: '10:15'
@@ -621,19 +1596,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,55
       Nhiệt độ: 30,6
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 03.11/M7 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Việt - ngày 03.11/**/M7 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-M8
     kqtn_key: M8
     time: 09:10
@@ -644,19 +1659,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 3,76
       Nhiệt độ: 30,4
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 03.11/M8 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 03.11/**/M8 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-M9
     kqtn_key: M9
     time: 09:20
@@ -667,19 +1722,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 5,06
       Nhiệt độ: 29,9
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 03.11/M9 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 03.11/**/M9 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-M10
     kqtn_key: M10
     time: 09:30
@@ -690,19 +1785,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 5,35
       Nhiệt độ: 30,1
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 03.11/M10 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 03.11/**/M10 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-M11
     kqtn_key: M11
     time: 09:40
@@ -713,19 +1848,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 5,24
       Nhiệt độ: 30,0
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 03.11/M11 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 03.11/**/M11 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-M12
     kqtn_key: M12
     time: 09:50
@@ -736,19 +1911,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 5,12
       Nhiệt độ: 30,6
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 03.11/M12 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 03.11/**/M12 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-M13
     kqtn_key: M13
     time: '10:00'
@@ -759,19 +1974,59 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,57
       Nhiệt độ: 30,6
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 03.11/M13 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 03.11/**/M13 - Vị trí lấy m*.jpg'
   - ky_hieu: 138952-M14
     kqtn_key: M14
     time: '10:10'
@@ -782,16 +2037,56 @@ cau_hinh:
       path: !in '3. TBKQ - 1.docx'
       method_sub:
         TDS: SMEWW 2540C:2023
-    limits: !draft_limits {path: !in '3. TBKQ - 1.docx'}
-    hl_limits: true
+    limits:
+      pH: 5,8 – 8,5
+      Chỉ số permanganate: '4'
+      Escherichia coli: Không phát hiện
+      Hàm lượng amoni (NH₄⁺ tính theo N): '1'
+      Hàm lượng asen (As): 0,05
+      Hàm lượng cadmi (Cd): 0,005
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng clorua (Cl⁻): '250'
+      Hàm lượng florua (F⁻): '1'
+      Hàm lượng kẽm (Zn): '3'
+      Hàm lượng mangan (Mn): 0,5
+      Hàm lượng niken (Ni): 0,02
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '15'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): '1'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Hàm lượng sắt (Fe): '5'
+      Hàm lượng thủy ngân (Hg): 0,001
+      Hàm lượng tổng crom (Cr): 0,05
+      Hàm lượng xyanua tổng (CN⁻): 0,01
+      Hàm lượng đồng (Cu): '1'
+      Phenol: 0,001
+      Tổng hàm lượng cặn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Hàm lượng aldrin: 0,1
+      Hàm lượng dichloro diphenyl trichloroethane (DDTs): '1'
+      Hàm lượng dieldrin: 0,1
+      Hàm lượng heptachlor và heptachlor epoxide: '1'
+      Hàm lượng γ-HCH (lindan): 0,02
+      Diazinon: '20'
+      Parathion ethyl (parathion): '60'
+      Hoạt độ phóng xạ alpha tổng: 0,1
+      Hoạt độ phóng xạ beta tổng: '1'
+      Hàm lượng 1,1,1-triclo etan: 0,15
+      Hàm lượng tetrachloroethylene (PCE): 0,01
+      Hàm lượng trichloroethylene: 0,03
+      Hàm lượng benzen: 0,015
+      Hàm lượng ethylbenzen: 0,45
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: 0,75
+      Coliforms: '3'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
       09:2023/BTNMT:'
-    chi_tieu: 41 thông số tại bảng 1, QCVN 09:2023/BTNMT
+    chi_tieu: 41 thông số tại QCVN 09:2023/BTNMT
+    ct_form: true
     field:
       pH: 4,28
       Nhiệt độ: 29,8
-    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 03.11/M14 - Vị trí lấy m*.jpg'
-    photo_note: ảnh chưa đặt tên nên chưa thêm
+    photo: !glob1 'Q326D138952 - Photo/Nhóm Huy ngày 03.11/**/M14 - Vị trí lấy m*.jpg'

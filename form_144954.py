@@ -12,6 +12,11 @@ ngày, khách, địa chỉ, ngày PYC, nội dung, thời gian, địa điểm,
 hiện trường) theo BBLM 16/11/2026 và các quyết định người dùng 17/11/2026 (`mo_ta` của `HoSo/144954.yaml`).
 CHƯA CÓ KQTN: kết quả + phương pháp phòng thí nghiệm, Đánh giá "………" tô vàng (AGENTS mục 13); ngày ban hành = ngày dựng.
 KQTN về: ghép theo tên mẫu + số niêm, chỉ điền KQ + phương pháp (AGENTS mục 13, mẫu `fill_131873.py`).
+25/11/2026 (người dùng: "kiểm tra hồ sơ 144954 … có KQTN chưa, nếu có thì dựng"): về MTTN26022134.01-.02 ngày
+24/11/2026 = "144954 - N4", "144954 - N5" (phiếu không ghi niêm, form ghi số niêm "-" -> ghép theo tên mẫu) ->
+`Input\144954\KQTN\`; /4, /5 điền KQ + phương pháp + Đánh giá, ngày ban hành 24/11/2026; N4 clo dư tự do "< 0,1" ngoài
+khoảng 0,2 – 1,0 -> không đạt (145103). MTTN26022136 (N1–N3) chưa về -> /1–/3 vẫn "………". Ô Chỉ tiêu thử nghiệm ghi đủ
+từng thông số theo bảng kết quả (AGENTS 8C, 21/11) -> /1–/3 nới cột, ảnh 7 cm; footer phụ lục ghi cứng "/2" -> trường.
 
 Chạy:  python form_144954.py [--pdf]
 """
@@ -169,15 +174,116 @@ def replace_images(d, paths):
             sr.attrib.clear()
 
 
-def fix_header(d, n_label):
+def fix_header(d, n_label, date=None):
     for s in d.sections:
         for hp in (s.header, s.first_page_header):
             for p in hp.paragraphs:
                 t = txt(p._p)
                 if "Số:" in t and re.search(r"Q3\d{2}[A-D]\d{6}", t):
                     t2 = re.sub(r"Q3\d{2}[A-D]\d{6}(/[\d.]+)?", n_label, t)
-                    t2 = re.sub(r"\d{2}/\d{2}/\d{4}", TODAY, t2)
+                    t2 = re.sub(r"\d{2}/\d{2}/\d{4}", date or TODAY, t2)
                     para_set(p._p, t2)
+
+
+# ---- KQTN (25/11/2026: về MTTN26022134.01-.02 = N4, N5; MTTN26022136 N1–N3 chưa về) ----
+KQ_DIR = os.path.join(IN, "KQTN")
+# tên chỉ tiêu của khuôn -> từ khóa tên trên phiếu KQTN (chữ thường)
+KQ_KEY = {"màu sắc": "độ màu", "độ đục": "độ đục", "asen": "asen", "permanganat": "permanganate",
+          "amoni": "amoni", "coliform": "coliforms", "escherichia": "escherichia",
+          "staphylococcus": "staphylococcus", "pseudomonas": "pseudomonas",
+          # N1–N3 nước uống (KQTN MTTN26022136, 29/11/2026) — tên khuôn 124254 -> tên KQTN
+          "stibi": "stibi", "arsen": "asen", "bari": "bari", "bor (b)": "bor (b)", "bromat": "bromat", "cadmi": "cadmi",
+          "clorat": "clorate", "clorit": "clorit", "clor (cl2)": "tổng clo", "crom (cr)": "crom (cr)", "đồng": "đồng",
+          "cyanid": "cyanid", "fluorid": "fluorid", "chì": "chì", "mangan": "mangan", "thủy ngân": "thủy ngân",
+          "molybden": "molybden", "nickel": "niken", "nitrat": "nitrat", "nitrit": "nitrit", "selen": "selen",
+          "streptococci": "enterococci", "bào tử": "bào tử"}
+
+
+def load_kqtn():
+    """{N4: (số phiếu, ngày, {tên KQTN thường: KqRow})} — ghép theo tên mẫu "144954 - N<n>" (form ghi số niêm "-")."""
+    import glob
+    from Core.Tools.kqtn_reader import read_kqtn_all
+    out = {}
+    for f in sorted(glob.glob(os.path.join(KQ_DIR, "KQ-*.pdf"))):
+        for k in read_kqtn_all(f):
+            m = re.search(r"144954\s*-\s*(N\d+)$", k["ten_mau"])
+            if m:
+                out[m.group(1)] = (k["so_phieu"], k["ngay"], {r.name.lower(): r for r in k["rows"]})
+    return out
+
+
+KQTN = load_kqtn() if os.path.isdir(KQ_DIR) else {}
+RESULTS = {}                                                # n -> (đạt, không đạt), cho bảng Đánh giá BCKQ
+CT = {}                                                     # n -> danh sách chỉ tiêu thử nghiệm (ô bảng vị trí)
+
+
+def kq_row(rows, form_name):
+    fn = form_name.lower()
+    key = next((v for k, v in KQ_KEY.items() if k in fn), None)
+    if key is None:
+        return None
+    hit = [r for n, r in rows.items() if key in n]
+    if len(hit) != 1:
+        raise SystemExit(f"[DỪNG] không ghép được '{form_name}' với KQTN ({len(hit)} dòng)")
+    return hit[0]
+
+
+def lc_list(names):
+    """Danh sách giữa câu: chữ thường tên tiếng Việt ("Màu sắc" -> "màu sắc"), giữ tên vi sinh / ký hiệu."""
+    out = []
+    for s in names:
+        if s[:1].isupper() and s[1:2].islower() and not re.match(r"(Coliform|Escherichia|Staph|Pseudo|Strepto)", s):
+            s = s[:1].lower() + s[1:]
+        out.append(s)
+    return ", ".join(out)
+
+
+def kq_value(r):
+    """KPH -> '< LOD'; '< 1,5 (LOQ)' -> '< 1,5' + loq; '<1⁽ᶜ⁾' -> '< 1' (AGENTS mục 13)."""
+    v, loq, kph = r.ket_qua()
+    v = re.sub(r"⁽[^⁾]*⁾", "", v).strip()
+    v = re.sub(r"^<\s*", "< ", v)
+    return v, loq
+
+
+def _num(s):
+    m = re.search(r"\d+(?:,\d+)?", s or "")
+    return float(m.group(0).replace(",", ".")) if m else None
+
+
+def passes(value, limit):
+    """Đạt / không đạt theo mức của khuôn; '< x' coi là dưới x (ngoài khoảng là không đạt — 145103)."""
+    lim = re.sub(r"\s+", " ", limit).strip()
+    if lim.lower() == "không phát hiện":                   # vi sinh QCVN 06-1: "< 1" (KPH) là đạt
+        return value.strip().startswith("<") or value.strip() in ("0", "KPH")
+    lt = value.strip().startswith("<")
+    v = _num(value)
+    if "khoảng" in lim:
+        a, b = [float(x.replace(",", ".")) for x in re.findall(r"\d+(?:,\d+)?", lim)[:2]]
+        return (not lt) and v is not None and a <= v <= b
+    if not re.search(r"\d", lim):
+        return value.strip().lower() == lim.lower()
+    L = _num(lim)
+    if lim.startswith("<"):
+        return lt and v is not None and v <= L
+    return v is not None and (v <= L if not lt else v <= L)
+
+
+def set_result(tc, value, loq=False, bold=False):
+    cell_set(tc, value)
+    p = tc.findall(qn("w:p"))[0]
+    r = p.findall(qn("w:r"))[-1]
+    if bold:
+        rp = r.find(qn("w:rPr"))
+        if rp is None:
+            rp = OxmlElement("w:rPr"); r.insert(0, rp)
+        rp.append(OxmlElement("w:b"))
+    if loq:
+        r2 = copy.deepcopy(r)
+        r2.find(qn("w:t")).text = "(2)"
+        rp = r2.find(qn("w:rPr"))
+        va = OxmlElement("w:vertAlign"); va.set(qn("w:val"), "superscript"); rp.append(va)
+        r.addnext(r2)
 
 
 def add_tds_row(rt):
@@ -216,12 +322,47 @@ def add_assessment(d):
         prev.addnext(p); prev = p
 
 
+def total_field(d):
+    """Footer phụ lục khuôn ghi cứng 'Trang {PAGE}/2' -> tổng trang là trường {= {NUMPAGES} - 1} (AGENTS mục 4)."""
+    from Core.Builders.tag_context import appendix_total_field
+    for s in d.sections[1:]:
+        f = s.footer
+        if f.is_linked_to_previous:
+            continue
+        ts = [t for t in f._element.iter(qn("w:t"))]
+        for a, b in zip(ts, ts[1:]):
+            if a.text == "/" and re.fullmatch(r"\d+", b.text or ""):
+                r = b.getparent()
+                rp = r.find(qn("w:rPr"))
+                runs = []
+                for kind, val in (("begin", None), ("instr", " SECTIONPAGES "), ("separate", None),
+                                  ("text", b.text), ("end", None)):
+                    nr = OxmlElement("w:r")
+                    if rp is not None:
+                        nr.append(copy.deepcopy(rp))
+                    if kind == "instr":
+                        e = OxmlElement("w:instrText"); e.text = val
+                        e.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+                    elif kind == "text":
+                        e = OxmlElement("w:t"); e.text = val
+                    else:
+                        e = OxmlElement("w:fldChar"); e.set(qn("w:fldCharType"), kind)
+                    nr.append(e); runs.append(nr)
+                for nr in reversed(runs):
+                    r.addnext(nr)
+                r.getparent().remove(r)
+                break
+    appendix_total_field(d)
+
+
 def tbkq(n):
     form = "3. TBKQ - 1.docx" if n <= 3 else "3. TBKQ - 4.docx"
     nu = n <= 3
     d = docx.Document(os.path.join(IN, form))
     vi_tri, field = SAMPLES[n]
-    fix_header(d, f"{CODE}/{n}")
+    kq = KQTN.get(f"N{n}")
+    fix_header(d, f"{CODE}/{n}", kq[1] if kq else None)    # có KQTN -> ngày ban hành = ngày KQTN (AGENTS mục 2)
+    ok, bad = [], []
     for row in d.tables[0].rows:
         lab = row.cells[0].text.strip()
         val = row.cells[-1]._tc
@@ -267,22 +408,101 @@ def tbkq(n):
         m = txt(tcs[3]).strip()
         if m:
             group = m
+        label = txt(tcs[1]).strip()
+        limit = txt(tcs[5]).strip() if len(tcs) > 5 else ""
         if "hiện trường" in group:                         # số đo / cảm quan hiện trường theo BBLM
             key = "ph" if name == "ph" else ("tds" if "tds" in name else ("clo" if "clo" in name else
                                                                            ("mùi" if "mùi" in name else None)))
             if key in field:
-                cell_set(tcs[4], field[key])
+                ev = bool(kq and limit and limit.lower() != "không quy định")   # pH, TDS nước uống: không đánh giá
+                good = passes(field[key], limit) if ev else True
+                set_result(tcs[4], field[key], bold=not good)
+                if ev:
+                    (ok if good else bad).append(label)
+            continue
+        r = kq_row(kq[2], label) if kq else None
+        if r is not None:                                   # KQTN: chỉ điền KQ + phương pháp (AGENTS mục 13)
+            v, loq = kq_value(r)
+            good = passes(v, limit)
+            if m:
+                cell_set(tcs[3], r.method)
+            set_result(tcs[4], v, loq, bold=not good)
+            (ok if good else bad).append(label)
             continue
         if m:
             cell_set(tcs[3], PH, yellow=True)              # phương pháp phòng thí nghiệm: chờ KQTN
         cell_set(tcs[4], PH, yellow=True)
+    if nu and kq:                                           # người dùng 30/11: "thêm dòng TDS đi" — TDS PTN theo KQTN, tô vàng
+        tr_ = [r_ for n_, r_ in kq[2].items() if "chất rắn hòa tan" in n_]
+        if len(tr_) == 1:
+            add_tds_row(rt)
+            new = next(x for x in rt._tbl.findall(qn("w:tr"))
+                       if txt(x.findall(qn("w:tc"))[1]).strip().startswith("Tổng chất rắn hòa tan"))
+            tcs_ = new.findall(qn("w:tc"))
+            v_, loq_ = kq_value(tr_[0])
+            cell_set(tcs_[3], tr_[0].method, yellow=True)
+            set_result(tcs_[4], v_, loq_)
+            hl(tcs_[4].findall(qn("w:p"))[0].findall(qn("w:r"))[0])
+    # ô "Chỉ tiêu thử nghiệm" ghi đủ từng thông số theo bảng kết quả (người dùng chốt 21/11/2026, AGENTS mục 8C)
+    from nuoc_common import chi_tieu_text
+    CT[n] = chi_tieu_text([{"name": txt(tr.findall(qn("w:tc"))[1]).strip()}
+                           for tr in rt._tbl.findall(qn("w:tr"))[1:]])
+    cell_set(st[2], CT[n])
+    if nu:                                                  # danh sách dài -> nới cột Chỉ tiêu (vị trí / ký hiệu hẹp lại)
+        tbl = d.tables[1]._tbl
+        widths = [2440, 1250, 5380]                         # twips: 4,3 / 2,2 / 9,5 cm
+        for gc, w in zip(tbl.find(qn("w:tblGrid")).findall(qn("w:gridCol")), widths):
+            gc.set(qn("w:w"), str(w))
+        for tr in tbl.findall(qn("w:tr")):
+            for tc, w in zip(tr.findall(qn("w:tc")), widths):
+                tcw = tc.find(qn("w:tcPr")).find(qn("w:tcW"))
+                if tcw is not None:
+                    tcw.set(qn("w:w"), str(w)); tcw.set(qn("w:type"), "dxa")
     if not nu:                                              # người dùng 20/11: "xóa dòng TDS đi" -> không thêm hàng TDS
         add_assessment(d)
+        if kq:                                              # KQTN về -> viết Đánh giá theo số liệu, gỡ tô vàng
+            for p in d.element.body.iter(qn("w:p")):
+                t = txt(p).strip()
+                if t.startswith("+ Thông số không đạt"):
+                    para_set(p, "+ Thông số không đạt: " + (lc_list(bad) + "." if bad else "Không."))
+                elif t.startswith("+ Thông số đạt"):
+                    para_set(p, "+ Thông số đạt: " + lc_list(ok) + ".")
+                elif t.startswith(("Đánh giá", "So sánh kết quả thử nghiệm")):
+                    unhl(p)
+            print(f"    N{n} KQTN {kq[0]} {kq[1]}: không đạt {bad or '-'}")
+            RESULTS[n] = (ok, bad)
     for p in d.paragraphs:
         t = p.text
         if nu and (t.strip().startswith("+ Chỉ tiêu") or t.strip().startswith("+ Thông số")):
-            label_ph(p._p, t.split(":")[0] + ": ")
+            if not kq:
+                label_ph(p._p, t.split(":")[0] + ": ")
+            elif "không đạt" in t.split(":")[0]:            # KQTN về (29/11): giữ nhãn + tab của khuôn, chỉ thay phần sau ":"
+                replace_span(p._p, r":.*$", ": " + (lc_list(bad) if bad else "-"))
+            else:
+                replace_span(p._p, r":.*$", ": " + ("tất cả các chỉ tiêu" if not bad else "các chỉ tiêu còn lại"))
+    if nu and kq:                                           # khối Đánh giá đi liền nhau (thêm dòng TDS 30/11 làm "Đánh giá:" rớt cuối trang)
+        for p in d.paragraphs:
+            t = p.text.strip()
+            if t.startswith(("Đánh giá", "So sánh kết quả thử nghiệm", "+ Chỉ tiêu không đạt")):
+                p.paragraph_format.keep_with_next = True
+                p.paragraph_format.keep_together = True
+        print(f"    N{n} KQTN {kq[0]} {kq[1]}: không đạt {bad or '-'}")
+        RESULTS[n] = (ok, bad)
     replace_images(d, [os.path.join(IN, "0. vi tri", f"N{n}.jpg")])
+    if nu:                                                  # 25/11: ô chỉ tiêu ghi đủ 28 thông số -> ảnh 8 -> 7 cm
+        from docx.shared import Cm                          # (khung 7–8 cm) để phụ lục còn 2 trang
+        for sh in d.inline_shapes:
+            f = Cm(7.0) / sh.width
+            sh.width, sh.height = Cm(7.0), int(sh.height * f)
+        nxt = d.tables[1]._tbl.getnext()                    # đoạn trống dưới bảng vị trí: bỏ để phụ lục còn 2 trang
+        if nxt is not None and nxt.tag == qn("w:p") and not txt(nxt).strip():
+            nxt.getparent().remove(nxt)
+    for t in d.tables:                                      # ký hiệu ghi chú khuôn "(1) ..." -> "(1)"
+        if t.rows and t.rows[0].cells[0].text.strip().startswith("Ghi chú"):
+            for gp in t._tbl.iter(qn("w:p")):
+                if "..." in txt(gp):
+                    replace_span(gp, r"\s*\.\.\.", "")
+    total_field(d)
     out = os.path.join(IN, "TBKQ", f"TBKQ - viet - {n} - {'nuoc uong' if nu else 'nuoc cap'} - {CODE}.docx")
     d.save(out)
     print(f"[OK] /{n} N{n} <- {form}")
@@ -315,12 +535,16 @@ def bckq():
         cell_set(tc, SAMPLES[n][0])
         for b in list(tc.iter(qn("w:b"))) + list(tc.iter(qn("w:bCs"))):   # dòng N4, N5 người dùng thêm: chữ đậm
             b.getparent().remove(b)
+        tcs = tr.findall(qn("w:tc"))
+        if n in CT and txt(tcs[-1]).strip():                 # ô gộp dọc (N5 nối N4) để trống -> bỏ qua
+            cell_set(tcs[-1], CT[n])
     replace_images(d, [os.path.join(IN, "0. vi tri", f"N{n}.jpg") for n in range(1, 6)])
     from docx.shared import Cm
     for sh in d.inline_shapes:                               # 4,3 cm (khung 3 cột 4–5 cm) để BCKQ còn 2 trang
         f = Cm(4.3) / sh.width
         sh.width, sh.height = Cm(4.3), int(sh.height * f)
     a_b = [("MTTN26022136", "30/11/2026"), ("MTTN26022134", "24/11/2026")]   # a: N1–N3, b: N4–N5 (PYC thử nghiệm)
+    got = {so.split(".")[0]: ngay for so, ngay, _ in KQTN.values()}          # phiếu KQTN đã về -> ngày KQTN
     k = -1
     import unicodedata
     for p in d.element.body.iter(qn("w:p")):
@@ -336,19 +560,53 @@ def bckq():
                         "xem tại phiếu KQTN số MTTN26022134.01-02")
         elif re.match(r"^\s*[ab]\. Phiếu KQTN số", t):
             k += 1
-            label_ph(p, t.split("Phiếu")[0] + f"Phiếu KQTN số {a_b[k][0]} ngày ")
+            if a_b[k][0] in got:
+                para_set(p, t.split("Phiếu")[0] + f"Phiếu KQTN số {a_b[k][0]} ngày {got[a_b[k][0]]}")
+            else:
+                label_ph(p, t.split("Phiếu")[0] + f"Phiếu KQTN số {a_b[k][0]} ngày ")
         elif t.strip().startswith("Ngày gửi mẫu"):
             para_set(p, f"Ngày gửi mẫu: {DATE}")                # người dùng 20/11: theo ngày trên BBLM
         elif t.strip().startswith("Ngày yêu cầu cấp KQTN") and k >= 0:
-            para_set(p, f"Ngày yêu cầu cấp KQTN: {a_b[k][1]}")
+            para_set(p, f"Ngày yêu cầu cấp KQTN: {got.get(a_b[k][0], a_b[k][1])}")   # = ngày KQTN (người dùng 26/11)
         elif t.strip().startswith("Ngày nhận KQTN"):
-            label_ph(p, "Ngày nhận KQTN: ")
+            if k >= 0 and a_b[k][0] in got:
+                para_set(p, f"Ngày nhận KQTN: {got[a_b[k][0]]}")
+            else:
+                label_ph(p, "Ngày nhận KQTN: ")
         elif t.strip().startswith(("Ngày kết thúc hồ sơ thực tế", "Ngày báo cáo")):
             replace_span(p, r"\d{1,2}/\d{1,2}/\d{4}", TODAY)   # chỉ thay ngày (chữ chia nhiều run), giữ tab
     et = next(t for t in d.tables if t.rows[0].cells[0].text.strip() == "Ký hiệu mẫu" and len(t.rows[0].cells) == 3)
-    for tr in et._tbl.findall(qn("w:tr"))[1:]:
+    trs = et._tbl.findall(qn("w:tr"))[1:]
+    for tr in trs:
         for tc in tr.findall(qn("w:tc")):
             cell_set(tc, PH, yellow=True)
+    done = [n for n in range(1, 6) if n in RESULTS]       # mỗi mẫu đã có KQTN một hàng (29/11: đủ N1–N5)
+    tmpl = trs[-1]
+    if len(done) == 5:
+        for tr in trs:
+            if tr is not tmpl:
+                tr.getparent().remove(tr)
+        trs = [tmpl]
+        prev = None
+        for i, n in enumerate(done):
+            tr = tmpl if i == 0 else copy.deepcopy(tmpl)
+            if prev is not None:
+                prev.addnext(tr)
+            prev = tr
+            ok, bad = RESULTS[n]
+            for tc, v in zip(tr.findall(qn("w:tc")), (f"N{n}", "Tất cả các chỉ tiêu" if not bad else lc_list(ok),
+                                                      lc_list(bad) or "Không")):
+                cell_set(tc, v)
+        done = []
+    prev = trs[-1]
+    for i, n in enumerate(done):
+        tr = trs[1] if i == 0 else copy.deepcopy(trs[1])
+        if i:
+            prev.addnext(tr)
+        prev = tr
+        ok, bad = RESULTS[n]
+        for tc, v in zip(tr.findall(qn("w:tc")), (f"N{n}", lc_list(ok), lc_list(bad) or "Không")):
+            cell_set(tc, v)
     out = os.path.join(IN, "ThucHien", f"BCKQ - nuoc - {CODE}.docx")
     d.save(out)
     print("[OK] BCKQ <- 2. BCKQTD.docx")
@@ -359,13 +617,20 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", action="store_true")
+    ap.add_argument("--dung-lai", action="store_true", help="dựng đè bản người dùng sửa trên Z")
     a = ap.parse_args()
+    if not a.dung_lai:   # người dùng 01/12/2026 "Có, làm luôn": bản trên Z (người dùng sửa tay 30/11–01/12) là bản chuẩn
+        print("[CHỐT] 144954: TBKQ/BCKQ là bản người dùng sửa trên Z (đã chép về Input 01/12/2026) — không dựng đè. "
+              "Dựng lại từ đầu (mất chỗ sửa tay): thêm --dung-lai")
+        sys.exit(0)
     docs = [tbkq(n) for n in range(1, 6)] + [bckq()]
+    # /4, /5: bản trên Z người dùng đã sửa (bỏ Đánh giá — "Cố ý, giữ nguyên" 26/11) -> không xuất lại PDF /4, /5
+    docs = [p for p in docs if not re.search(r" - [45] - nuoc cap - ", p)]
     if a.pdf:
         from Core.Engines.hoso_yaml import config
         from nuoc_common import make_dossier
         from Core.Exporters.pdf_exporter import PDFExporter
-        PDFExporter(make_dossier(dict(config("144954"), cert_date=TODAY), None, None, False)).export_files(docs)
+        PDFExporter(make_dossier(dict(config("144954"), cert_date="29/11/2026"), None, None, False)).export_files(docs)
     from Core.Tools.qa_check import check_single_docx
     for p in docs:
         r = check_single_docx(p, code=CODE)

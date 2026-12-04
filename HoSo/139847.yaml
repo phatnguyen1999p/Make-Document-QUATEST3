@@ -2,7 +2,7 @@ bo_dung: nuoc
 mo_ta: |
   Q326D139847 — Văn phòng đại diện của British-American Tobacco Marketing (Singapore) Private Limited tại Thành phố
   Hồ Chí Minh — 1 mẫu nước uống tại máy RO (QCVN 06-1:2010/BYT), 1 chứng thư (mã trần) + BCKQ.
-  CHƯA CÓ KQTN -> bản khung, kết quả "………" tô vàng.
+  KQTN MTTN26021097 (20/11/2026) về 23/11/2026: TBKQ điền vào bản khung bằng `fill_139847.py`; script này dựng BCKQ.
 
   Nguồn (chép từ Z `Q326D139847 - Văn phòng đại diện của British-American Tobacco …` về Input\139847, chỉ đọc):
     - `BBLM.pdf` (2 trang, scan): BBLM ngày 05/11/2026, PYC Q326D139847 ngày 09/11/2026 (sau ngày BBLM — lệch); địa chỉ
@@ -29,6 +29,8 @@ cau_hinh:
   loai: nuoc uong
   kind: nu
   word: chỉ tiêu
+  kqtn_map:
+    MTTN26021097: NU1
   client_vn: Văn phòng đại diện của British-American Tobacco Marketing (Singapore) Private Limited tại Thành phố Hồ Chí Minh
   address_vn: Phòng 18.02, tầng 18, tòa nhà The Hallmark, số 15, đường Trần Bạch Đằng, phường An Khánh, Thành phố Hồ Chí Minh
   reg_date: 09/11/2026
@@ -41,12 +43,13 @@ cau_hinh:
   equip: []
   executor: Quân
   witness_vn: anh Bùi Nguyễn Nhựt Anh – CHT
-  req_date: ………
-  highlight: [NU1, 09/11/2026, 05/11/2026]
+  req_date: 23/11/2026
+  send_date: 05/11/2026
+  highlight: []
   samples:
   - kind: nu
     cert_no: null
-    ky_hieu: NU1
+    ky_hieu: NU
     kqtn_key: NU1
     vi_tri: Nước uống tại máy RO
     time: '-'
@@ -111,6 +114,8 @@ cau_hinh:
       Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
       Tổng hoạt độ phóng xạ α: 0,5
       Tổng hoạt độ phóng xạ β: '1'
+      Hoạt độ phóng xạ alpha tổng: 0,5
+      Hoạt độ phóng xạ beta tổng: '1'
     chi_tieu: 21 chỉ tiêu hóa lý, tổng hoạt độ phóng xạ α, β và 05 chỉ tiêu vi sinh tại QCVN 06-1:2010/BYT, phụ lục II và
       phụ lục III
     photo: !glob1 'Photo/*.jpg'

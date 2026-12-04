@@ -24,6 +24,21 @@ mo_ta: |
     4. Clo dư đọc dưới 0,1 mg/L (N4 0,08; N6 0,09; N14 0,00) -> "< 0,1".
     5. Nước thải: chỉ tiêu theo PYC, không đánh giá (không có cột / hệ số QCVN 40:2011).
 
+  26/11/2026: KQTN MTTN26021087 .01 – .13 (N1 – N13) + QC1, QC2 ngày 26/11/2026 về -> dựng bản có kết quả; KQTN
+  MTTN26021475 (N14, 19/11/2026) cũng về nhưng người dùng đã chốt không có chứng thư /14 -> không dùng (báo lại).
+
+  27/11/2026: người dùng "dựng hồ sơ … 139920" + quy tắc form (AGENTS 13) -> bảng kết quả theo form `3. TBKQ - n.docx`.
+
+  27/11/2026: người dùng sửa tên N8 "Công ty Cổ phần MTK Hữu Thành" (BBLM / bản cũ ghi "Hữu Thạnh").
+
+  02/12/2026: người dùng "sửa BCKQ 139920" -> sửa theo 139925 / 140067: yêu cầu cấp = ngày KQTN (không trễ hạn), bỏ tô vàng
+    clo dư "< 0,1" (TBKQ trên Z không còn tô vàng). SUY LUẬN của AI: ngày gửi mẫu 10/11/2026 (= ngày lấy mẫu; KQTN ghi nhận mẫu
+    04/11, trước ngày lấy mẫu), Người báo cáo "Huy + Việt + Nam" (bỏ Minh như hai hồ sơ kia).
+
+  02/12/2026: người dùng "Giữ theo form" -> /4, /5 không thêm heptachlor, heptaclo epoxit (KQTN có, form không có).
+
+  02/12/2026: người dùng "Giữ nguyên" -> chốt ngày gửi mẫu 10/11, Người báo cáo bỏ Minh, BCKQ Đánh giá "-".
+
   Chạy:  python lam.py 139920 [--pdf] [--only 1,3]
 cau_hinh:
   code6: '139920'
@@ -38,12 +53,15 @@ cau_hinh:
   scope_vn: Lấy mẫu và giám định chất lượng nước thải
   scope_bckq: Lấy mẫu và giám định chất lượng nước sinh hoạt, nước thải
   procedure: QUATEST 3 3030:2025, N2.TC.N.06
-  procedure_bckq: QUATEST 3 3030:2025, ………, N2.TC.N.06
+  procedure_bckq: QUATEST 3 3030:2025, N2.TC.N.01, N2.TC.N.06
   equip: [mettler_s2, hach_dr900]
   executor: Huy + Việt
   witness_vn: anh Võ Văn Chí Công – quản đốc nhà máy
-  req_date: 20/11/2026
-  highlight: ['< 0,1']
+  send_date: 10/11/2026
+  reporter: Huy + Việt + Nam
+  req_date: 26/11/2026
+  cert_date: 27/11/2026
+  keep_cert_date: true
   field_devices:
     pH: Mettler Toledo Seven2Go S2
     Nhiệt độ: Mettler Toledo Seven2Go S2
@@ -57,7 +75,7 @@ cau_hinh:
     kqtn_key: N1
     time: 09:40
     vi_tri: 'Mẫu nước sinh hoạt: Đường N2, KCN Hựu Thạnh'
-    procedure: QUATEST 3 3030:2025, ………
+    procedure: QUATEST 3 3030:2025, N2.TC.N.01
     equip: [mettler_s2, hach_dr900]
     photo: !in '0. vi tri/N1 - Vị trí lấy mẫu.jpg'
     field:
@@ -71,7 +89,7 @@ cau_hinh:
     kqtn_key: N2
     time: '10:05'
     vi_tri: 'Mẫu nước sinh hoạt: Đường D5, KCN Hựu Thạnh'
-    procedure: QUATEST 3 3030:2025, ………
+    procedure: QUATEST 3 3030:2025, N2.TC.N.01
     equip: [mettler_s2, hach_dr900]
     photo: !in '0. vi tri/N2 - Vị trí lấy mẫu.jpg'
     field:
@@ -86,7 +104,7 @@ cau_hinh:
     time: '10:20'
     vi_tri: 'Mẫu nước sinh hoạt: Đường D6, KCN Hựu Thạnh (vị trí cấp nước Công ty TNHH Nước giải khát Suntory PepsiCo Việt
       Nam - CN LA)'
-    procedure: QUATEST 3 3030:2025, ………
+    procedure: QUATEST 3 3030:2025, N2.TC.N.01
     equip: [mettler_s2, hach_dr900]
     photo: !in '0. vi tri/N3 - Vị trí lấy mẫu.jpg'
     field:
@@ -134,7 +152,7 @@ cau_hinh:
         pH: 7,49
         Nhiệt độ: 32,2
         Clo dư: < 0,1
-      tbkq: [pH, Clo dư]
+      tbkq: [Nhiệt độ, pH, Clo dư]
       equip: [mettler_s2, hach_dr900]
       photo: !in '0. vi tri/N6 - Vị trí lấy mẫu.jpg'
       kind: nt
@@ -148,7 +166,7 @@ cau_hinh:
       field:
         pH: 8,86
         Nhiệt độ: 32,6
-      tbkq: [pH]
+      tbkq: [Nhiệt độ, pH]
       equip: [mettler_s2]
       photo: !in '0. vi tri/N7 - Vị trí lấy mẫu.jpg'
       kind: nt
@@ -157,11 +175,11 @@ cau_hinh:
       key: N8
       pyc: !in 'PYC-Q326D139920.N2.1.pdf'
       time: '10:10'
-      vi_tri: Mẫu nước thải Công ty Cổ phần MTK Hữu Thạnh
+      vi_tri: Mẫu nước thải Công ty Cổ phần MTK Hữu Thành
       field:
         pH: 9,19
         Nhiệt độ: 31,1
-      tbkq: [pH]
+      tbkq: [Nhiệt độ, pH]
       equip: [mettler_s2]
       photo: !in '0. vi tri/N8 - Vị trí lấy mẫu.jpg'
       kind: nt
@@ -174,7 +192,7 @@ cau_hinh:
       field:
         pH: 8,42
         Nhiệt độ: 30,7
-      tbkq: [pH]
+      tbkq: [Nhiệt độ, pH]
       equip: [mettler_s2]
       photo: !in '0. vi tri/N9 - Vị trí lấy mẫu.jpg'
       kind: nt
@@ -187,7 +205,7 @@ cau_hinh:
       field:
         pH: 7,32
         Nhiệt độ: 31,7
-      tbkq: [pH]
+      tbkq: [Nhiệt độ, pH]
       equip: [mettler_s2]
       photo: !in '0. vi tri/N10 - Vị trí lấy mẫu.jpg'
       kind: nt
@@ -200,7 +218,7 @@ cau_hinh:
       field:
         pH: 6,82
         Nhiệt độ: 30,9
-      tbkq: [pH]
+      tbkq: [Nhiệt độ, pH]
       equip: [mettler_s2]
       photo: !in '0. vi tri/N11 - Vị trí lấy mẫu.jpg'
       kind: nt
@@ -213,7 +231,7 @@ cau_hinh:
       field:
         pH: 5,93
         Nhiệt độ: 31,9
-      tbkq: [pH]
+      tbkq: [Nhiệt độ, pH]
       equip: [mettler_s2]
       photo: !in '0. vi tri/N12 - Vị trí lấy mẫu.jpg'
       kind: nt
@@ -226,7 +244,21 @@ cau_hinh:
       field:
         pH: 6,11
         Nhiệt độ: 30,8
-      tbkq: [pH]
+      tbkq: [Nhiệt độ, pH]
       equip: [mettler_s2]
       photo: !in '0. vi tri/N13 - Vị trí lấy mẫu.jpg'
       kind: nt
+  form_ketqua:                # điền kết quả vào form làm sẵn (fill_form_ketqua.run_with_form; AGENTS 13)
+    1: !in '3. TBKQ - 1.docx'
+    2: !in '3. TBKQ - 1.docx'
+    3: !in '3. TBKQ - 1.docx'
+    4: !in '3. TBKQ - 4.docx'
+    5: !in '3. TBKQ - 4.docx'
+    6: !in '3. TBKQ - 6.docx'
+    7: !in '3. TBKQ - 7.docx'
+    8: !in '3. TBKQ - 7.docx'
+    9: !in '3. TBKQ - 7.docx'
+    10: !in '3. TBKQ - 7.docx'
+    11: !in '3. TBKQ - 11.docx'
+    12: !in '3. TBKQ - 11.docx'
+    13: !in '3. TBKQ - 11.docx'

@@ -15,7 +15,9 @@ mo_ta: |
       nước thô của khách hàng `Bang chi tieu gioi han ve nguon nuoc tho.pdf`).
     - Ảnh `Q326D140604 - Photo\0. Photo\Vị trí lấy mẫu.jpg`.
 
-  Quyết định của người dùng: (chưa có)
+  Quyết định của người dùng (27/11/2026): "dựng hồ sơ … 140604"; có form làm sẵn thì làm theo form, chỉ điền kết quả +
+  phương pháp (AGENTS 13) -> khuôn bảng kết quả = chứng thư 131874 ở gốc thư mục (giữ dòng có trong KQTN / đo hiện trường).
+  KQTN MTTN26022164 .01 (NM, 8 chỉ tiêu) + .02 (QC) ngày 26/11/2026.
 
   Suy luận của AI (cần người dùng xác nhận):
     1. Chỉ tiêu theo PYC thử nghiệm (8 chỉ tiêu + pH, DO đo hiện trường) — chứng thư 131874 có 49 chỉ tiêu.
@@ -73,7 +75,6 @@ cau_hinh:
       Hàm lượng nitơ tổng: ≤ 0,6
       Coliforms: ≤ 1 000
       Escherichia coli: '20'
-    hl_limits: true
     standard_vn: QCVN 08:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước mặt
     field:
       pH: 6,99
@@ -84,3 +85,5 @@ cau_hinh:
     limit_note: Giới hạn theo bảng chỉ tiêu giới hạn về nguồn nước thô do khách hàng cung cấp (QCVN 08:2023/BTNMT).
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước mặt nêu trên với mức giới hạn tương ứng:'
     photo: !in 'Q326D140604 - Photo/0. Photo/Vị trí lấy mẫu.jpg'
+  form_ketqua:                # điền kết quả vào form làm sẵn (fill_form_ketqua.run_with_form; AGENTS 13)
+    '*': !in '3. TBKQ - Q326D131874.docx'

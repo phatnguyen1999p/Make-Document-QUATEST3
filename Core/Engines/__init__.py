@@ -23,9 +23,29 @@ if WORKSPACE not in sys.path:
 os.environ.setdefault("QUATEST3_NETWORK_ROOT", r"C:\__khong_dong_bo_Z__")   # không đồng bộ Z từ code (AGENTS 0)
 
 
-def _nuoc(cfg, pdf=False, only=None, **_):
+def _form_map(form):
+    """``form_ketqua`` của YAML -> {số chứng thư | '*': đường dẫn form} cho ``fill_form_ketqua.run_with_form``."""
+    if isinstance(form, str):
+        return {"*": form}
+    return {int(k) if str(k).isdigit() else k: v for k, v in dict(form).items()}
+
+
+def _nuoc(cfg, pdf=False, only=None, dung_lai=False, **_):
+    """Khóa riêng của bộ dựng (không truyền vào nuoc_common):
+    ``form_ketqua``: {n: form, '*': form} — có form TBKQ làm sẵn thì dựng rồi điền kết quả vào form (AGENTS mục 13,
+    ``fill_form_ketqua.run_with_form``); ``--only 999`` (chỉ BCKQ) thì bỏ bước form.
+    ``chot_ban_z``: lý do — bản trên Z người dùng sửa tay là bản chuẩn, không dựng đè trừ khi chạy ``--dung-lai``."""
     from nuoc_common import run
-    return run(cfg, pdf=pdf, only=only)
+    c = dict(cfg)
+    form = c.pop("form_ketqua", None)
+    chot = c.pop("chot_ban_z", None)
+    if chot and not dung_lai:
+        print(f"[CHỐT] {c.get('code6')}: {chot}. Dựng lại từ đầu (mất chỗ sửa tay): thêm --dung-lai")
+        return None
+    if form and only != {999}:
+        from fill_form_ketqua import run_with_form
+        return run_with_form(c, _form_map(form), pdf=pdf, only=only)
+    return run(c, pdf=pdf, only=only)
 
 
 def khinen_case(cfg):

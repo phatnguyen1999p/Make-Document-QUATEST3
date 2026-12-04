@@ -25,6 +25,9 @@ cau_hinh:
   code6: '138944'
   loai: nuoc thai
   kind: nt
+  kqtn_map:
+    MTTN26021650.01: NT1
+    MTTN26021650.02: QC
   client_vn: Công ty TNHH Bosch Việt Nam
   address_vn: Khu công nghiệp Long Thành, xã An Phước, Thành phố Đồng Nai
   reg_date: 30/10/2026
@@ -36,8 +39,8 @@ cau_hinh:
   equip: [hanna_hi98190, hach_dr300, hanna_hi98192]
   executor: Quân
   witness_vn: anh Lương Hiếu Trúc – FCM
-  req_date: ………
-  hl_can_cu: true
+  no_highlight: true
+  req_date: 26/11/2026
   field_devices:
     pH: Hanna HI 98190
     Nhiệt độ: Hanna HI 98190
@@ -93,5 +96,122 @@ cau_hinh:
     - [Sắt (Fe), mg/L, ………]
     - [Tổng chất rắn lơ lửng (TSS), mg/L, ………]
     - [BOD₅, mg/L, ………]
-    chi_tieu: pH, nhiệt độ, TDS, clo dư (đo tại hiện trường) và 30 thông số theo yêu cầu khách hàng
+    chi_tieu: null
+    rename:
+    - [sinh hóa, Nhu cầu oxy sinh hoá (BOD₅) quy về O₂]
+    - [oxy hóa học, Nhu cầu oxy hóa học (COD) quy về O₂]
+    - [lơ lửng, Chất rắn lơ lửng (TSS)]
+    - [tds, Chất rắn hòa tan (TDS)]
+    - [độ màu, Độ màu]
+    - [asen, Asen]
+    - [thủy ngân, Thủy ngân]
+    - [chì, Chì]
+    - [cadmi, Cadimi]
+    - [crom vi, Crom (VI)]
+    - [crom iii, Crom (III)]
+    - [đồng (cu), Đồng]
+    - [kẽm, Kẽm]
+    - [niken, Niken]
+    - [mangan, Mangan]
+    - [sắt, Sắt]
+    - [xyanua, Xyanua]
+    - [phenol, Phenol]
+    - [dầu mỡ khoáng, Dầu mỡ khoáng]
+    - [dầu mỡ động, Dầu mỡ động thực vật]
+    - [polychlorinated, Poly chlorinated biphenyls (PCBs)]
+    - [phospho hữu cơ, Hóa chất bảo vệ thực vật phospho hữu cơ]
+    - [sunfua, Sunfua]
+    - [florua, Florua]
+    - [clorua, Clorua]
+    - [amoni, Amoni (tính theo Nitơ)]
+    - [nitơ tổng, Tổng nitơ]
+    - [tổng phospho, Tổng photpho]
+    - [coliform, Coliform]
+    - [alpha, Tổng hoạt độ phóng xạ α]
+    - [beta, Tổng hoạt độ phóng xạ β]
+    order:
+    - pH
+    - Nhiệt độ
+    - Độ màu
+    - Nhu cầu oxy sinh hoá (BOD₅) quy về O₂
+    - Nhu cầu oxy hóa học (COD) quy về O₂
+    - Chất rắn lơ lửng (TSS)
+    - Chất rắn hòa tan (TDS)
+    - Asen
+    - Thủy ngân
+    - Chì
+    - Cadimi
+    - Crom (VI)
+    - Crom (III)
+    - Đồng
+    - Kẽm
+    - Niken
+    - Mangan
+    - Sắt
+    - Xyanua
+    - Phenol
+    - Dầu mỡ khoáng
+    - Dầu mỡ động thực vật
+    - Clo dư
+    - Poly chlorinated biphenyls (PCBs)
+    - Hóa chất bảo vệ thực vật phospho hữu cơ
+    - Sunfua
+    - Florua
+    - Clorua
+    - Amoni (tính theo Nitơ)
+    - Tổng nitơ
+    - Tổng photpho
+    - Coliform
+    - Tổng hoạt độ phóng xạ α
+    - Tổng hoạt độ phóng xạ β
+    limits:
+      pH: 5,0 – 10
+      Nhiệt độ: '-'
+      Độ màu: '100'
+      Nhu cầu oxy sinh hoá (BOD₅) quy về O₂: '100'
+      Nhu cầu oxy hóa học (COD) quy về O₂: '300'
+      Chất rắn lơ lửng (TSS): '100'
+      Chất rắn hòa tan (TDS): '-'
+      Asen: 0,041
+      Thủy ngân: 0,004
+      Chì: 0,081
+      Cadimi: 0,041
+      Crom (VI): 0,041
+      Crom (III): 0,162
+      Đồng: 1,62
+      Kẽm: '1'
+      Niken: 0,162
+      Mangan: 0,405
+      Sắt: 0,81
+      Xyanua: 0,057
+      Phenol: 0,081
+      Dầu mỡ khoáng: '20'
+      Dầu mỡ động thực vật: '-'
+      Clo dư: 0,81
+      Poly chlorinated biphenyls (PCBs): 0,00243
+      Hóa chất bảo vệ thực vật phospho hữu cơ: 0,243
+      Sunfua: '2'
+      Florua: 4,05
+      Clorua: '405'
+      Amoni (tính theo Nitơ): '20'
+      Tổng nitơ: '40'
+      Tổng photpho: '10'
+      Coliform: '-'
+      Tổng hoạt độ phóng xạ α: 0,1
+      Tổng hoạt độ phóng xạ β: '1'
+    standard_vn: Mức giới hạn đối với nước thải lấy tại hố xả ra Sonadezi cung cấp bởi đại diện Công ty TNHH Bosch Việt Nam
+    limit_head: Giới hạn tối đa ^(1)
+    no_eval_line: false
+    all_ok_text: true
+    col_widths: [6, 30, 9, 20, 19, 16]
+    limit_note: Mức giới hạn đối với nước thải lấy tại hố xả ra Sonadezi được cung cấp bởi đại diện Công ty TNHH Bosch Việt
+      Nam.
+    notes:
+    - [●, Các thông số được chứng nhận VIMCERTS 078., Parameters are accredited to VIMCERTS 078.]
+    - [(1), Mức giới hạn đối với nước thải lấy tại hố xả ra Sonadezi được cung cấp bởi đại diện Công ty TNHH Bosch Việt Nam.,
+      '']
+    - [(-), Không quy định., '']
+    - [(2), Giới hạn định lượng của phương pháp thử., '']
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên với mức giới hạn tương ứng do Công ty TNHH
+      Bosch Việt Nam cung cấp:'
     photo: !in 'Photo/image_10.jpg'

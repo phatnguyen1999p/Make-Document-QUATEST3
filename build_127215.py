@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """
 Hồ sơ Q326D127215 - Công ty Cổ phần Ánh Sáng Châu Á (phòng sạch "Phòng LAF", 10/11/2026) — 1 chứng thư (mã trần).
 
@@ -108,7 +108,7 @@ CLIENT = ClientInfo(
     address_en="338 Nguyen Trong Tuyen Street, Tan Son Hoa Ward, Ho Chi Minh City",
 )
 SITE_VN = "Khu C, Lô 3D-1, đường số 10, Khu công nghiệp Long Hậu, xã Cần Giuộc, tỉnh Tây Ninh"
-SITE_EN = "Area C, Lot 3D-1, Road No. 10, Long Hau Industrial Park, Can Giuoc Commune, Tay Ninh Province"
+SITE_EN = "Area C, Lot 3D-1, Road No. 10, Long Hau Industrial Park, Can Giuoc commune, Tay Ninh province"   # viết thường theo AGENTS mục 14 (người dùng 27/11/2026: "Ghi đè theo quy tắc")
 LOCATION_VN = f"Phòng sạch của {CLIENT.name_vn} - {SITE_VN}"
 LOCATION_EN = f"Cleanroom of {CLIENT.name_en} - {SITE_EN}"
 

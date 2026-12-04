@@ -543,6 +543,9 @@ def main():
     assign_cert_numbers([d])        # 1 chứng thư -> mã trần (AGENTS mục 2)
     # đọc phiếu trước khi gạch chéo khung không đo (parser cần ô điểm sương)
     prepare_workbook(xlsx)
+    # header trang in 'Số: … - KN' / ngày -> dòng ô thật trên cùng, sửa được trong Excel (người dùng 23/11/2026)
+    from Core.Tools.khinen_calc import print_header_to_cells
+    print_header_to_cells(xlsx)
     d.ensure_output_directories()
     split_edoc()
     docs = [build_bckq(d), build_tbkq(d, False), build_tbkq(d, True)]

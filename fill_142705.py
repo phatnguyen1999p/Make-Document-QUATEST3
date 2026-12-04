@@ -16,6 +16,10 @@ Quyết định của người dùng (19/11/2026): "hồ sơ 142705 đã có KQT
   nếu không có thông tin gì thì xóa luôn bảng đó đi, để dòng phía trên là đủ rồi (thông tin về quá trình lấy mẫu và niêm
   phong)" -> bảng Người chứng kiến toàn "-" bị xóa (TBKQ và BCKQ), giữ dòng "- Thông tin về quá trình lấy mẫu …: -".
 
+Người dùng 25/11/2026: "phần chữ kí bị đẩy lên, đẩy xuống theo các hồ sơ khác giúp tôi, toàn bộ TBKQ của hồ sơ này
+  đều bị hết" -> fix_signature (GIÁM ĐỊNH VIÊN dòng 2, khoảng ký 3 cm), áp lên bản TBKQ người dùng lưu trên Z 25/11 11:06
+  (bản đó đổi ngày ban hành header 19/11 -> 25/11/2026). Người dùng chốt "Giữ 25/11" -> script ghi cứng ngày 25/11/2026.
+
 Suy luận của AI (cần người dùng xác nhận):
   1. Kết quả "<1⁽ᶜ⁾" ghi "< 1" (như 131229 đã duyệt, AGENTS mục 13); hồ sơ quý trước 050153 ghi "Không phát hiện".
      Người dùng 19/11/2026: "mục 1 cứ giữ <1 trước, tô vàng lên là được", sau đó "bỏ tô vàng tất cả đi" -> giữ "< 1",
@@ -60,6 +64,21 @@ CONFIG = dict(code6="142705", client_vn="Công ty TNHH On Semiconductor Việt N
               equip=[], executor="Tuấn")
 
 
+
+def expand_kv(d):
+    """'KV' viết tắt -> 'Khu vực' (người dùng 20/11/2026: "những chữ KV đổi thành Khu vực hết luôn")."""
+    for p in d.element.body.iter(qn("w:p")):
+        ts = [t for t in p.iter(qn("w:t")) if t.text]
+        joined = "".join(t.text for t in ts)
+        for m in reversed(list(re.finditer(r"KV", joined))):
+            pos = 0
+            for t in ts:
+                a, b = pos, pos + len(t.text)
+                pos = b
+                lo, hi = max(a, m.start()), min(b, m.end())
+                if lo < hi:
+                    t.text = t.text[:lo - a] + ("Khu vực" if a <= m.start() < b else "") + t.text[hi - a:]
+
 def clean(v):
     v = re.sub(r"⁽[^⁾]*⁾", "", v).strip()
     return re.sub(r"^<\s*", "< ", v)
@@ -90,6 +109,53 @@ def bold(cell):
         if rp is not None and rp.find(qn("w:b")) is None:
             from docx.oxml import OxmlElement
             rp.insert(0, OxmlElement("w:b"))
+
+
+def fix_signature(d):
+    """Khối chữ ký Table 0 theo AGENTS mục 3 (người dùng báo 25/11/2026: chữ ký bị đẩy lên / xuống khác các hồ sơ):
+    GIÁM ĐỊNH VIÊN ở dòng 2 (ngang PHÓ GIÁM ĐỐC, dòng 1 trống), họ tên hai bên cách chức danh 3 cm (1701 twips)."""
+    from docx.oxml import OxmlElement
+    tr = d.tables[0]._tbl.findall(qn("w:tr"))[-1]
+    tcs = [tc for tc in tr.findall(qn("w:tc")) if txt(tc).strip()]
+    if len(tcs) < 2:
+        return False
+
+    def spacing(p, before):
+        ppr = p.find(qn("w:pPr"))
+        if ppr is None:
+            ppr = OxmlElement("w:pPr")
+            p.insert(0, ppr)
+        for e in ppr.findall(qn("w:spacing")):
+            ppr.remove(e)
+        sp = OxmlElement("w:spacing")
+        sp.set(qn("w:before"), str(before))
+        sp.set(qn("w:after"), "0")
+        sp.set(qn("w:line"), "240")
+        sp.set(qn("w:lineRule"), "auto")
+        nxt = ppr.find(qn("w:ind")) if ppr.find(qn("w:ind")) is not None else ppr.find(qn("w:jc"))
+        if nxt is not None:
+            nxt.addprevious(sp)
+        else:
+            ppr.append(sp)
+
+    left, right = tcs[0], tcs[-1]
+    lp = [p for p in left.findall(qn("w:p")) if txt(p).strip()]
+    rp = [p for p in right.findall(qn("w:p")) if txt(p).strip()]
+    for p in left.findall(qn("w:p")) + right.findall(qn("w:p")):   # bỏ đoạn trống thừa trong ô chữ ký
+        if not txt(p).strip():
+            p.getparent().remove(p)
+    two_titles = len(rp) >= 3
+    if two_titles and len(lp) == 2:                                   # thêm dòng 1 trống bên trái
+        blank = copy.deepcopy(lp[0])
+        for t in blank.iter(qn("w:t")):
+            t.text = ""
+        lp[0].addprevious(blank)
+        lp = [blank] + lp
+    for p in lp[:-1] + rp[:-1]:
+        spacing(p, 0)
+    for p in (lp[-1], rp[-1]):
+        spacing(p, 1701)
+    return True
 
 
 def fill_tbkq(n, kqs, date):
@@ -148,6 +214,8 @@ def fill_tbkq(n, kqs, date):
     w = drop_empty_witness(d)
     os.makedirs(os.path.join(IN, "TBKQ"), exist_ok=True)
     out = os.path.join(IN, "TBKQ", f"TBKQ - viet - {n} - nuoc uong - {CODE}.docx")
+    expand_kv(d)                                         # người dùng 20/11/2026: KV -> Khu vực
+    fix_signature(d)                                     # người dùng 25/11/2026: khối chữ ký
     d.save(out)
     print(f"[OK] /{n} {ky}  không đạt: {fails or '-'}  xóa bảng người chứng kiến: {w}")
     for x in report:
@@ -219,6 +287,7 @@ def fill_bckq(kqs, date, results):
         h.getparent().remove(h)
     os.makedirs(os.path.join(IN, "ThucHien"), exist_ok=True)
     out = os.path.join(IN, "ThucHien", f"BCKQ - nuoc uong - {CODE}.docx")
+    expand_kv(d)                                         # người dùng 20/11/2026: KV -> Khu vực
     d.save(out)
     print(f"[OK] BCKQ  không đạt: {fail_keys or '-'}")
     return out
@@ -232,7 +301,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
     only = {int(x) for x in a.only.split(",") if x.strip()}
     kqs = kqtn()
-    date = max(k["ngay"] for k in kqs.values())
+    date = "25/11/2026"   # người dùng 25/11/2026: "Giữ 25/11" (ngày KQTN muộn nhất là 19/11/2026)
     res = [fill_tbkq(n, kqs, date) for n in range(1, 16) if not only or n in only]
     docs = [r[0] for r in res]
     if not only:

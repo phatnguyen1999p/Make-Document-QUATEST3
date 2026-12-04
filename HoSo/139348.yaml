@@ -32,6 +32,8 @@ mo_ta: |
     - Ảnh DP510: "Giữ chỉ tổng dầu" (chỉ lấy nhiệt độ khí cho N*, không mục điểm sương, thiết bị chỉ bộ lấy mẫu dầu).
     - Tên vị trí: "Giữ có mã" (mã phòng / mã điểm như BBLM tr. 2).
     - Chép Z: "Chờ KQTN".
+    - 28/11/2026: "Điền dầu hơi trước" -> điền MTTN26022214 (dầu hơi KPH), dầu hạt + tổng dầu ………, ngày ban hành = ngày dựng;
+      ngày gửi mẫu theo BBLM 12/11/2026; chép Z.
 
   Suy luận của AI (cần người dùng xác nhận):
     - Chỉ tiêu tổng dầu; thiết bị chỉ bộ lấy mẫu tổng dầu; DP510 chỉ để lấy nhiệt độ khí cho N*.

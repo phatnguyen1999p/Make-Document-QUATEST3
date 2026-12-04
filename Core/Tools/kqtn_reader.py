@@ -36,11 +36,9 @@ class KqRow:
         return self.result.upper().startswith("KPH")
 
     def ket_qua(self):
-        """Quy tắc từ 19/11/2026 (người dùng, hồ sơ 131873): KPH -> ghi GIỚI HẠN PHÁT HIỆN, KHÔNG dấu "<"
-        ('KPH', LOD 0,5 -> '0,5'); còn lại như value() ('< 0,6' kèm loq=True khi LOQ). Trả (chuỗi, loq, kph).
-        Đánh giá đạt / không đạt phải xét cờ kph (KPH luôn coi là dưới mức), không so số LOD với mức."""
-        if self.kph and self.lod not in ("", "-"):
-            return self.lod, False, True
+        """Trả (chuỗi, loq, kph). Người dùng 20/11/2026 bỏ quy tắc 19/11 (ghi đúng giới hạn): KPH -> "< LOD"
+        như trước ('KPH', LOD 0,5 -> '< 0,5'); '< 0,6 (LOQ)' -> '< 0,6' kèm loq=True. Đánh giá xét cờ kph
+        (KPH luôn coi là dưới mức)."""
         v, loq = self.value()
         return v, loq, self.kph
 
@@ -60,7 +58,41 @@ def _norm(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
+_CACHE_VER = 1
+
+
 def read_kqtn_all(path):
+    """Như ``_read_kqtn_all`` nhưng có cache theo SHA-256 file (``find_tables`` ~60 s / phiếu, 138952 có 36 phiếu):
+    ``%LOCALAPPDATA%\\lamkq\\kqtn_cache\\<sha>.pkl`` — riêng từng máy, file đổi thì tự đọc lại. Tắt: ``LAMKQ_KQTN_CACHE=0``."""
+    import hashlib
+    import os
+    import pickle
+    if os.environ.get("LAMKQ_KQTN_CACHE") == "0":
+        return _read_kqtn_all(path)
+    with open(path, "rb") as f:
+        sha = hashlib.sha256(f.read()).hexdigest()
+    cdir = os.path.join(os.environ.get("LOCALAPPDATA") or os.path.expanduser("~"), "lamkq", "kqtn_cache")
+    cf = os.path.join(cdir, f"{sha}_{_CACHE_VER}.pkl")
+    try:
+        with open(cf, "rb") as f:
+            out = pickle.load(f)
+        for k in out:
+            k["path"] = path
+        return out
+    except Exception:
+        pass
+    out = _read_kqtn_all(path)
+    try:
+        os.makedirs(cdir, exist_ok=True)
+        with open(cf + ".tmp", "wb") as f:
+            pickle.dump(out, f)
+        os.replace(cf + ".tmp", cf)
+    except Exception:
+        pass
+    return out
+
+
+def _read_kqtn_all(path):
     """Một file có thể gộp nhiều phiếu (134486: `KQ-…-MTTN26020478 (M4-M12).pdf` chứa .04 – .12) -> tách theo số phiếu
     đuôi `.nn` in trên từng trang, đọc từng phiếu; file một phiếu -> [read_kqtn(path)]."""
     doc = pymupdf.open(path)

@@ -11,6 +11,7 @@ Checks:
 - Accreditation sentence (ISO 17020 - VIAS 004) in the note table under every TBKQ result-data table
 - keepNext / keepLines / cantSplit on 'Đánh giá:' / 'Assessment:' blocks (QUY-TAC Phần 5)
 - Word COM test-open + page count verification (Bẫy 11, 24, 27, 36)
+- Khoảng trắng mỗi trang PDF TBKQ/BCKQ < 20 % vùng in — [Page Blank] / [Page Gap] (AGENTS mục 3, 4)
 """
 import os
 import re
@@ -247,6 +248,142 @@ def check_layout_stale(docx_path: str) -> list:
             out.append(f"[Layout Stale] DOCX chưa chứa {os.path.basename(png)} hiện tại (xuất {fmt(os.path.getmtime(png))}) "
                        f"— dựng lại DOCX (chạy script hồ sơ không kèm --chi-so-do).")
     return out
+
+
+# --- Khoảng trắng trang (AGENTS mục 3 "Chừa trắng mỗi trang < 20 %", mục 4) -----------------
+PAGE_BLANK_MAX = 0.20   # tỉ lệ chiều cao vùng in được để trống tối đa (trừ trang cuối, trang bìa TBKQ)
+
+
+def is_page_fill_target(file_name_or_path: str) -> bool:
+    """TBKQ VN/EN và BCKQ (kể cả tên PDF Odoo `Q326D…​.01[-EN].pdf`); bỏ phiếu tính toán, tem tủ, Edoc."""
+    fn = os.path.basename(file_name_or_path).lower()
+    if not fn.endswith(".pdf") or fn.startswith("~$"):
+        return False
+    if any(k in fn for k in ("tinhtoan", "tinh toan", "calc", "tem tu", "bblm", "ghi chep", ".check.")):
+        return False
+    return "tbkq" in fn or "bckq" in fn or bool(re.match(r"q3\d{2}[a-d]\d{6}", fn))
+
+
+def _page_content_spans(page, footer_y: float):
+    """Các khoảng dọc (y0, y1) có nội dung thân trang: chữ, ảnh, nét vẽ (bỏ khung trang, vùng footer)."""
+    W, H = page.rect.width, page.rect.height
+    blocks = page.get_text("blocks")
+    # Footer đánh số `Trang X/Y` / `Page X/Y` (TBKQ phụ lục) -> mọi thứ từ đó trở xuống là chân trang
+    for b in blocks:
+        if b[1] > H * 0.8 and re.fullmatch(r"\s*(Trang|Page)\s*\d+\s*/\s*\d+\s*", b[4] or ""):
+            footer_y = min(footer_y, b[1] - 1)
+    spans = []
+    for b in blocks:
+        x0, y0, x1, y1, txt, _no, btype = b[:7]
+        if y0 >= footer_y:
+            continue
+        if btype == 1 or (txt or "").strip():
+            spans.append((y0, min(y1, footer_y)))
+    for im in page.get_image_info():                    # ảnh hiện trường, sơ đồ (blocks không trả ảnh)
+        y0, y1 = im["bbox"][1], im["bbox"][3]
+        if y0 < footer_y and (y1 - y0) < 0.9 * H:      # bỏ ảnh nền cả trang (giấy tiêu đề)
+            spans.append((y0, min(y1, footer_y)))
+    for d in page.get_drawings():
+        r = d.get("rect")
+        if r is None or r.y0 >= footer_y:
+            continue
+        if r.height > 0.5 * H and r.width > 0.5 * W:   # khung viền trang (BCKQ)
+            continue
+        fill = d.get("fill")
+        if d.get("color") is None and (fill is None or tuple(round(c, 2) for c in fill) == (1.0, 1.0, 1.0)):
+            continue                                    # hình nền trắng, không nhìn thấy
+        spans.append((r.y0, min(r.y1, footer_y)))
+    return spans
+
+
+def check_page_fill(pdf_path: str, max_blank: float = PAGE_BLANK_MAX) -> tuple[list, list]:
+    """Trang nào (trừ trang cuối và trang bìa TBKQ) để trống >= max_blank chiều cao vùng in
+    -> lỗi [Page Blank] (khoảng trắng cuối trang: nội dung bị đẩy sang trang sau) hoặc cảnh báo
+    [Page Gap] (khoảng trắng giữa trang). Đáy vùng in lấy theo trang đầy nhất của chính file."""
+    try:
+        import pymupdf
+    except ImportError:
+        import fitz as pymupdf
+    issues, warnings = [], []
+    doc = pymupdf.open(pdf_path)
+    try:
+        n = doc.page_count
+        if n < 2:
+            return issues, warnings
+        is_tbkq = not "bckq" in os.path.basename(pdf_path).lower()
+        pages = []
+        for p in doc:
+            H = p.rect.height
+            footer_y = H * 0.94                         # footer `Trang X/Y`, chân trang form
+            spans = _page_content_spans(p, footer_y)
+            text = to_nfc(p.get_text())
+            cover = p.number == 0 and is_tbkq and bool(re.search(r"GIÁM ĐỐC|DIRECTOR", text))
+            pages.append((p.number + 1, H, spans, cover))
+        body = [s for (_no, _H, spans, cover) in pages if not cover for s in spans]
+        if not body:
+            return issues, warnings
+        H = pages[0][1]
+        top = min(s[0] for s in body)
+        bottom = max(max(s[1] for s in body), H - 85)  # đáy vùng in: trang đầy nhất, tối thiểu lề dưới 3 cm
+        area = bottom - top
+        name = os.path.basename(pdf_path)
+        for no, _H, spans, cover in pages:
+            if cover or no == n or not spans:
+                continue
+            last = max(s[1] for s in spans)
+            blank = (bottom - last) / area
+            if blank >= max_blank:
+                issues.append(f"[Page Blank] {name} trang {no}/{n}: trống {blank:.0%} cuối trang (≥ {max_blank:.0%}) — "
+                              "dựng lại: chỉnh cỡ ảnh / sơ đồ trong khung, bỏ keepNext thừa, cho bảng ngắt trong trang (AGENTS mục 3).")
+                continue
+            ivs = sorted(s for s in spans if s[0] >= top - 1)
+            reach = ivs[0][1] if ivs else top
+            for y0, y1 in ivs[1:]:
+                if (y0 - reach) / area >= max_blank:
+                    warnings.append(f"[Page Gap] {name} trang {no}/{n}: khoảng trắng giữa trang {(y0 - reach) / area:.0%} "
+                                    f"(y {reach:.0f} → {y0:.0f} pt) — soát PDF.")
+                reach = max(reach, y1)
+    finally:
+        doc.close()
+    return issues, warnings
+
+
+def check_page_fill_targets(targets: list[str], max_blank: float = PAGE_BLANK_MAX) -> bool:
+    """In kết quả [Page Blank]/[Page Gap] cho các PDF TBKQ/BCKQ. Trả False nếu có lỗi."""
+    pdfs = []
+    for t in targets:
+        if os.path.isdir(t):
+            for root, _, files in os.walk(t):
+                pdfs += [os.path.join(root, f) for f in sorted(files) if is_page_fill_target(f)]
+        elif is_page_fill_target(t):
+            pdfs.append(t)
+    print(f"\n--- [Page Fill] Khoảng trắng trang < {max_blank:.0%} (AGENTS mục 3) — {len(pdfs)} PDF ---")
+    ok = True
+    for p in pdfs:
+        try:
+            iss, warn = check_page_fill(p, max_blank)
+        except Exception as e:
+            print(f"  [WARN]  [Page Fill Skipped] {os.path.basename(p)}: {e}")
+            continue
+        for i in iss:
+            print(f"  [ERROR] {i}")
+        for w in warn:
+            print(f"  [WARN]  {w}")
+        if not iss and not warn:
+            print(f"  [OK]    {os.path.basename(p)}")
+        ok = ok and not iss
+    return ok
+
+
+def _pdf_of_docx(docx_path: str):
+    """PDF xuất từ DOCX: `<hồ sơ>\\pdf\\<cùng tên>.pdf` (DOCX nằm trong ThucHien\\ hoặc TBKQ\\)."""
+    stem = os.path.splitext(os.path.basename(docx_path))[0] + ".pdf"
+    d = os.path.dirname(os.path.abspath(docx_path))
+    for base in (d, os.path.dirname(d)):
+        cand = os.path.join(base, "pdf", stem)
+        if os.path.isfile(cand):
+            return cand
+    return None
 
 
 def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = None) -> dict:
@@ -631,6 +768,25 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
                         issues.append(f"[Point Term] còn {bad_terms} — gọi 'vị trí đo' / 'vị trí', độ sáng ghi "
                                       f"'Cường độ sáng trung bình' không kèm số lượng (Core/Tools/wording.py)")
 
+                # Ô "Chỉ tiêu thử nghiệm" ghi đủ tên từng thông số, không gộp "n thông số" / "… nhóm A" — mẫu nước
+                # thải, nước cấp / sinh hoạt / uống, bùn thải (người dùng chốt 21/11/2026, 135225; AGENTS mục 8C)
+                if ent == "word/document.xml" and not is_tem:
+                    for tbl in root.iter(f"{{{W_NS}}}tbl"):
+                        trs = tbl.findall(f"{{{W_NS}}}tr")
+                        if not trs:
+                            continue
+                        heads = [to_nfc("".join(tc.itertext())).strip() for tc in trs[0].findall(f"{{{W_NS}}}tc")]
+                        col = next((i for i, h_ in enumerate(heads) if h_.startswith(("Chỉ tiêu thử nghiệm", "Test parameter"))), None)
+                        if col is None:
+                            continue
+                        for tr in trs[1:]:
+                            tcs = tr.findall(f"{{{W_NS}}}tc")
+                            if col < len(tcs):
+                                v = to_nfc("".join(tcs[col].itertext())).strip()
+                                if re.search(r"\b\d+\s*(thông số|chỉ tiêu|parameters?)\b", v, re.IGNORECASE):
+                                    issues.append(f"[Chi Tieu Gop] ô Chỉ tiêu thử nghiệm ghi gộp '{v[:60]}' -> ghi đủ tên "
+                                                  "từng thông số như bảng kết quả (AGENTS mục 8C)")
+
                 # Check standard QUATEST 3 ending double line (thinThick, 4.5pt, centered) - TBKQ only, not required for BCKQ or tem tu
                 if is_bckq or is_tem:
                     # Rule: BCKQ is created BEFORE TBKQ / Chứng thư giám định.
@@ -720,7 +876,22 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
     if not is_tem:
         warnings.extend(check_layout_stale(docx_path))
 
-    status = "CLEAN" if not issues else "ISSUES_FOUND"
+    # Khoảng trắng trang < 20 % (AGENTS mục 3, 4) — đo trên PDF đã xuất của chính DOCX này
+    if not is_tem:
+        pdf = _pdf_of_docx(docx_path)
+        if pdf is None:
+            warnings.append("[Page Fill Skipped] chưa có PDF trong pdf\\ — xuất PDF rồi chạy lại final-check để kiểm khoảng trắng trang.")
+        elif os.path.getmtime(pdf) + 1 < os.path.getmtime(docx_path):
+            warnings.append("[Page Fill Skipped] PDF cũ hơn DOCX — xuất lại PDF rồi chạy lại final-check.")
+        else:
+            try:
+                pi, pw = check_page_fill(pdf)
+                issues.extend(pi)
+                warnings.extend(pw)
+            except Exception as e:
+                warnings.append(f"[Page Fill Skipped] {e}")
+
+    status ="CLEAN" if not issues else "ISSUES_FOUND"
     print(f"\n=== QA Check: {os.path.basename(docx_path)} [{status}] ===")
     if issues:
         for iss in issues:
@@ -841,7 +1012,15 @@ def main():
     p_cp.add_argument("--date", help="Expected certificate date (dd/mm/yyyy)")
     p_cp.add_argument("--add-bg", action="store_true", help="Also apply background template if missing")
 
+    p_pf = sub.add_parser("page-fill", help="Kiểm khoảng trắng mỗi trang PDF TBKQ/BCKQ < 20 %% vùng in (AGENTS mục 3)")
+    p_pf.add_argument("target", help="PDF hoặc thư mục (hồ sơ / pdf\\)")
+    p_pf.add_argument("--max", type=float, default=PAGE_BLANK_MAX, help="Tỉ lệ trống tối đa (mặc định 0.20)")
+
     args = parser.parse_args()
+    if args.cmd == "page-fill":
+        if not check_page_fill_targets([args.target], args.max):
+            sys.exit(1)
+        return
     targets = []
     if os.path.isdir(args.target):
         for root, _, files in os.walk(args.target):
@@ -882,6 +1061,8 @@ def main():
             sys.exit(1)
     elif args.cmd == "check-pdf":
         ok = check_pdf_with_upchungthu(targets, cert_date=args.date, add_bg=args.add_bg)
+        # Khoảng trắng trang: cả TBKQ lẫn BCKQ (targets ở trên chỉ gồm TBKQ)
+        ok = check_page_fill_targets([args.target]) and ok
         if not ok:
             sys.exit(1)
 

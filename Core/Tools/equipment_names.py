@@ -176,10 +176,20 @@ EQUIPMENT: dict[str, tuple[str, str, str]] = {
         "Dissolved oxygen meter Hanna HI 9142, USA",
         r"hi\s*9142\b",
     ),
+    "ami_inspector_cond": (               # 121198 (23/11/2026): độ dẫn điện nước RO — AI thêm theo BBLM / form, cần người dùng duyệt tên
+        "Thiết bị đo độ dẫn điện AMI Inspector Conductivity",
+        "Conductivity meter AMI Inspector Conductivity",
+        r"ami\s*inspector",
+    ),
     "hanna_hi93703": (                    # 141523 (16/11/2026): độ đục nước sinh hoạt đo hiện trường
         "Thiết bị đo độ đục Hanna HI 93703, USA",
         "Turbidity meter Hanna HI 93703, USA",
         r"hi\s*93703",
+    ),
+    "kitagawa_asp1200": (                 # 146797 (01/12/2026): lấy mẫu kim loại MTLĐ — AI thêm theo BBLM, cần người dùng duyệt tên
+        "Thiết bị lấy mẫu khí Kitagawa ASP-1200, Japan",
+        "Air sampling pump Kitagawa ASP-1200, Japan",
+        r"asp[\s-]*1200",
     ),
 }
 

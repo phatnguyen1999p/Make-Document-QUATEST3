@@ -39,6 +39,13 @@ mo_ta: |
     6. Chỉ dựng TBKQ tiếng Việt (không có PYC giám định để xem mục 15; 124254 chỉ có bản VN).
     7. Nội dung yêu cầu: N1 – N3 "nước uống", N4 – N5 "nước cấp" (theo BBLM).
 
+  Bản chuẩn từ 01/12/2026 = bản người dùng sửa tay trên Z (chép về Input, bản AI 30/11 sao lưu ở scratchpad), build_144954.py
+  và form_144954.py có chốt `--dung-lai` (người dùng 01/12/2026 "Có, làm luôn"). Chỗ người dùng sửa so với bản AI 30/11:
+    - TBKQ /1 (30/11 14:36), /2 (15:34), /3 (01/12 08:13): bỏ dòng "Tổng chất rắn hòa tan (TDS)" PTN (AI thêm 30/11 theo "thêm dòng
+      TDS đi", tô vàng chờ soát) — giữ TDS đo hiện trường; ô Chỉ tiêu giữ chữ form "- pH, TDS; - 21 chỉ tiêu hóa lý và 05 chỉ tiêu
+      vi sinh nêu tại QCVN 06-1:2010/BYT, phụ lục II và phụ lục III"; Streptococci phương pháp "ISO 7899-2:2000".
+    - TBKQ /4 (30/11 14:26): không có Đánh giá ("Cố ý, giữ nguyên" 26/11), ô chỉ tiêu giữ chữ form; /5 giữ bản 25/11.
+    - BCKQ: người dùng làm file riêng `Q326D144954 - thuc hien\2. BCKQTD.docx` (01/12 08:12) — không dùng BCKQ AI.
   Chạy:  python lam.py 144954 [--pdf] [--only 1,4]
 cau_hinh:
   code6: '144954'
@@ -418,3 +425,4 @@ cau_hinh:
     limit_head: Ngưỡng giới hạn cho phép ^(1)
     limit_note: Ngưỡng giới hạn tối đa cho phép quy định tại QCVN 01-1:2024/BYT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước nêu trên so với mức quy định tương ứng tại QCVN 01-1:2024/BYT:'
+  chot_ban_z: "TBKQ/BCKQ là bản người dùng sửa trên Z (chép về Input 01/12/2026, người dùng 01/12: 'Có, làm luôn') — không dựng đè"

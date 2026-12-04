@@ -45,7 +45,7 @@ cau_hinh:
   equip: [mettler_s2, hach_dr300]
   executor: Việt
   witness_vn: anh Võ Duy Phương – Kỹ sư vận hành
-  req_date: 27/11/2026
+  req_date: 26/11/2026
   field_devices:
     pH: Mettler Toledo Seven2Go S2
     Nhiệt độ: Mettler Toledo Seven2Go S2

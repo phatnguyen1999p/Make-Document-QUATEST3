@@ -27,12 +27,66 @@ mo_ta: "Q326D141523 — Công ty TNHH Giấy Lee & Man Việt Nam (Cần Thơ) �
   \ danh sách KH), NSH1A, NSH2A, NSH1B, NSH2B = /35 – /38, nước thải = /39\n     (tô vàng /35 – /39).\n  2. Số đo hiện trường\
   \ = trung bình 3 lần đo (pH 2 số lẻ, độ đục 2 số lẻ, TDS số nguyên); clo dư dưới 0,1 -> \"< 0,1\".\n  3. Ngày yêu cầu cấp\
   \ KQTN tạm = 12/11 + 8 = 20/11/2026 (chưa có PYC thử nghiệm).\n  4. Ảnh NSH1.jpg dùng cho NSH1A và NSH1B, NSH2.jpg cho NSH2A\
-  \ và NSH2B.\n  5. Máy đo độ đục Hanna HI 93703 thêm vào danh mục (`hanna_hi93703`).\n\nChạy:  python lam.py 141523 [--pdf]\
-  \ [--only 1,35,39]\n"
+  \ và NSH2B.\n  5. Máy đo độ đục Hanna HI 93703 thêm vào danh mục (`hanna_hi93703`).\n  6. (25/11/2026) KQTN MTTN26021836.15\
+  \ – .34 tên \"Nước uống 15 … 34\" -> NU15 – NU34 (cùng số). (26/11/2026) .01 – .14 về\n     (NU1 – NU14, ghép cùng cách);\
+  \ bộ .15 – .34 trên Z được thay bản mới 16:27 -> dựng lại theo bản mới; NSH, NT chưa về.\n\nQuyết định của người dùng (02/12/2026):\
+  \ \"chạy hồ sơ 141523 lại giúp tôi, có KQTN đầy đủ rồi, thứ hai là có 3 form bên ngoài\ngồm Nước uống, Nước sinh hoạt và\
+  \ nước thải, dựa vào form đó bạn hãy làm TBKQ cho tôi nhé\" -> form ở gốc thư mục Z:\n`3. TBKQ - 1.docx` (nước uống, 26\
+  \ chỉ tiêu QCVN 06-1), `3. TBKQ - 35.docx` (nước sinh hoạt, 99 thông số nhóm A + B\nQCVN 01-1:2024/BYT, 1 chứng thư / mẫu),\
+  \ `3. TBKQ - 37.docx` (nước thải, 28 thông số, 2 cột mức QCVN 40 + QCVN 12 cột A,\nKq 1,2, Kf 0,9). Bảng kết quả theo form\
+  \ (fill_form_ketqua.apply_form), kết quả + phương pháp theo KQTN.\n  - KQTN nước sinh hoạt MTTN26021837 (30/11/2026): .01\
+  \ NSH1 nhóm A, .02 NSH2 nhóm A, .03 NSH1 nhóm B, .04 NSH2 nhóm B,\n    .05 QC -> mỗi mẫu 1 chứng thư gộp A + B: NSH1 /35,\
+  \ NSH2 /36 (theo số form 35 / 37 — suy luận 7).\n  - Nước thải NT1 – NT3 /37 – /39 (suy luận 7); KQTN MTTN26021838 (PYC\
+  \ N2.4, dự kiến 30/11/2026) CHƯA có trên Z -> khung.\n\n  02/12/2026: /1 – /34 trên Z người dùng đã sửa ngày ban hành 26/11/2026\
+  \ -> \"Giữ 26/11, ghi đè\"; số chứng thư NSH1 /35,\n    NSH2 /36, NT1 – NT3 /37 – /39: \"Đồng ý /35–/39\" (file cũ /40,\
+  \ /41, NSH nhóm B cũ trên Z người dùng tự xóa).\n\nSuy luận thêm (02/12/2026):\n  7. (Đã chốt 02/12/2026) Số chứng thư theo\
+  \ số trong tên form: /35 – /36, /37 – /39.\n  8. Độ đục nước sinh hoạt đo tại hiện trường (Hanna HI 93703; KQTN không có)\
+  \ -> phương pháp \"Đo tại hiện trường\";\n     TDS theo KQTN (104 / 102 mg/L), không dùng số đo nhanh 84 / 80.\n\nChạy:\
+  \  python lam.py 141523 [--pdf] [--only 1,35,37]\n"
 cau_hinh:
   code6: '141523'
   loai: nuoc
   kind: nu
+  kqtn_map:
+    MTTN26021836.01: NU1
+    MTTN26021836.02: NU2
+    MTTN26021836.03: NU3
+    MTTN26021836.04: NU4
+    MTTN26021836.05: NU5
+    MTTN26021836.06: NU6
+    MTTN26021836.07: NU7
+    MTTN26021836.08: NU8
+    MTTN26021836.09: NU9
+    MTTN26021836.10: NU10
+    MTTN26021836.11: NU11
+    MTTN26021836.12: NU12
+    MTTN26021836.13: NU13
+    MTTN26021836.14: NU14
+    MTTN26021836.15: NU15
+    MTTN26021836.16: NU16
+    MTTN26021836.17: NU17
+    MTTN26021836.18: NU18
+    MTTN26021836.19: NU19
+    MTTN26021836.20: NU20
+    MTTN26021836.21: NU21
+    MTTN26021836.22: NU22
+    MTTN26021836.23: NU23
+    MTTN26021836.24: NU24
+    MTTN26021836.25: NU25
+    MTTN26021836.26: NU26
+    MTTN26021836.27: NU27
+    MTTN26021836.28: NU28
+    MTTN26021836.29: NU29
+    MTTN26021836.30: NU30
+    MTTN26021836.31: NU31
+    MTTN26021836.32: NU32
+    MTTN26021836.33: NU33
+    MTTN26021836.34: NU34
+    MTTN26021837.01: NSH1A
+    MTTN26021837.02: NSH2A
+    MTTN26021837.03: NSH1B
+    MTTN26021837.04: NSH2B
+    MTTN26021837.05: QC
   client_vn: Công ty TNHH Giấy Lee & Man Việt Nam
   address_vn: Cụm Công nghiệp tập trung Phú Hữu A - giai đoạn 1, xã Châu Thành, Thành phố Cần Thơ
   reg_date: 05/11/2026
@@ -41,24 +95,24 @@ cau_hinh:
   site_vn: Cụm Công nghiệp tập trung Phú Hữu A - giai đoạn 1, xã Châu Thành, Thành phố Cần Thơ
   scope_vn: Lấy mẫu và giám định chất lượng nước uống
   scope_bckq: Lấy mẫu và giám định chất lượng nước uống, nước sinh hoạt, nước thải
-  procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-  procedure_bckq: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.06, N2.TC.N.07
-  equip: [mettler_s2, hanna_hi93703, hanna_hi98192, hach_dr300]
+  procedure: QUATEST 3 3030:2025, N2.TC.N.07
+  procedure_bckq: QUATEST 3 3030:2025, N2.TC.N.01, N2.TC.N.06, N2.TC.N.07
+  equip: [mettler_s2, hanna_hi93703, hach_dr300]
   executor: Quý
   witness_vn: chị Huỳnh Thị Thoa – Tổ trưởng hóa nghiệm
   req_date: 20/11/2026
-  highlight: ['< 0,1', Không xác định]
+  highlight_bckq: [Không xác định]
   field_devices:
     pH: Mettler Toledo Seven2Go S2
     Nhiệt độ: Mettler Toledo Seven2Go S2
     Clo dư: Hach DR300
-    TDS: Hanna HI 98192
+    Clo dư tự do: Hach DR300
+    Độ đục: Hanna HI 93703
     Mùi: '-'
-  bckq_notes: ['- Độ đục (đo hiện trường, Hanna HI 93703): NSH1A 0,35 NTU; NSH2A 0,12 NTU (theo BBLM).', '- Số đo hiện trường
-      ghi là trung bình 3 lần đo trên BBLM.', '- Chỉ tiêu thử nghiệm của các mẫu: để trống, chờ xác nhận.']
+  bckq_notes: ['- Số đo hiện trường ghi là trung bình 3 lần đo trên BBLM.']
   samples:
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -105,8 +159,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU1.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -153,8 +209,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU2.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -201,8 +259,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU3.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -249,8 +309,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU4.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -297,8 +359,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU5.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -345,8 +409,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU6.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -393,8 +459,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU7.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -441,8 +509,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU8.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -489,8 +559,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU9.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -537,8 +609,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU10.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -585,8 +659,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU11.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -633,8 +709,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU12.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -681,8 +759,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU13.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -729,8 +809,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU14.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -777,8 +859,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU15.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -825,8 +909,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU16.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -873,8 +959,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU17.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -921,8 +1009,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU18.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -969,8 +1059,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU19.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -1017,8 +1109,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU20.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -1065,8 +1159,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU21.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -1113,8 +1209,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU22.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -1161,8 +1259,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU23.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -1209,8 +1309,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU24.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -1257,8 +1359,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU25.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -1305,8 +1409,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU26.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -1353,8 +1459,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU27.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -1401,8 +1509,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU28.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -1449,8 +1559,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU29.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -1497,8 +1609,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU30.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -1545,8 +1659,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU31.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -1593,8 +1709,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU32.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -1641,8 +1759,10 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU33.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    chi_tieu: null
     standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
     limits:
       Hàm lượng asen (As): 0,01
@@ -1689,174 +1809,64 @@ cau_hinh:
     field: {}
     equip: []
     photo: !in '0. vi tri/NU34.jpg'
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    cert_date: 26/11/2026
+    keep_cert_date: true
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.01
     chi_tieu: ………
     standard_vn: QCVN 01-1:2024/BYT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước sạch sử dụng cho mục đích sinh hoạt
-    limits:
-      pH: |-
-        Trong khoảng
-        (6,0 – 8,5)
-      Clo dư: |-
-        Trong khoảng
-        (0,2 – 1,0)
-      Độ đục: '2'
-      Mùi: Không có mùi lạ
-      TDS: '1000'
-      Độ màu: '15'
-      Asen (As): 0,01
-      Chỉ số permanganate: '2'
-      Amoni (NH₃ và NH₄⁺ tính theo N): '1'
-      Coliforms: < 1
-      Escherichia coli: < 1
+    limits: !draft_limits {path: !in '3. TBKQ - 35.docx'}
     limit_head: Ngưỡng giới hạn cho phép ^(1)
     limit_note: Ngưỡng giới hạn tối đa cho phép quy định tại QCVN 01-1:2024/BYT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước nêu trên so với mức quy định tương ứng tại QCVN 01-1:2024/BYT:'
     kind: nsh
-    ky_hieu: NSH1A
-    kqtn_key: NSH1A
+    ky_hieu: NSH1
+    kqtn_key: NSH1
     cert_no: 35
     time: ………
-    vi_tri: Nước sinh hoạt 1 – Nhóm A
+    vi_tri: Nước sinh hoạt 1
     scope_vn: Lấy mẫu và giám định chất lượng nước sinh hoạt
-    params:
-    - [pH, '-', Đo tại hiện trường]
-    - [Mùi, '-', Cảm quan]
-    - [Độ đục, NTU, Đo tại hiện trường]
-    - [Clo dư, mg/L, Đo tại hiện trường]
-    - [………, ………, ………]
+    params: !draft_params {path: !in '3. TBKQ - 35.docx'}
     field:
       pH: 7,47
       Mùi: Không có mùi lạ
       Độ đục: 0,35
-      Clo dư: < 0,1
-    field_tbkq: [pH, Mùi, Độ đục, Clo dư]
+      Clo dư tự do: < 0,1
+    field_tbkq: [pH, Mùi, Độ đục, Clo dư tự do]
     equip: [mettler_s2, hanna_hi93703, hach_dr300]
     photo: !in '0. vi tri/NSH1.jpg'
-    hl_cert: true
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
+    rename:
+    - [bor tính chung, Bo (B) (tính chung cho cả Borat và axit Boric)]
+    highlight: [Không xác định]
+  - procedure: QUATEST 3 3030:2025, N2.TC.N.01
     chi_tieu: ………
     standard_vn: QCVN 01-1:2024/BYT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước sạch sử dụng cho mục đích sinh hoạt
-    limits:
-      pH: |-
-        Trong khoảng
-        (6,0 – 8,5)
-      Clo dư: |-
-        Trong khoảng
-        (0,2 – 1,0)
-      Độ đục: '2'
-      Mùi: Không có mùi lạ
-      TDS: '1000'
-      Độ màu: '15'
-      Asen (As): 0,01
-      Chỉ số permanganate: '2'
-      Amoni (NH₃ và NH₄⁺ tính theo N): '1'
-      Coliforms: < 1
-      Escherichia coli: < 1
+    limits: !draft_limits {path: !in '3. TBKQ - 35.docx'}
     limit_head: Ngưỡng giới hạn cho phép ^(1)
     limit_note: Ngưỡng giới hạn tối đa cho phép quy định tại QCVN 01-1:2024/BYT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước nêu trên so với mức quy định tương ứng tại QCVN 01-1:2024/BYT:'
     kind: nsh
-    ky_hieu: NSH2A
-    kqtn_key: NSH2A
+    ky_hieu: NSH2
+    kqtn_key: NSH2
     cert_no: 36
     time: ………
-    vi_tri: Nước sinh hoạt 2 – Nhóm A
+    vi_tri: Nước sinh hoạt 2
     scope_vn: Lấy mẫu và giám định chất lượng nước sinh hoạt
-    params:
-    - [pH, '-', Đo tại hiện trường]
-    - [Mùi, '-', Cảm quan]
-    - [Độ đục, NTU, Đo tại hiện trường]
-    - [Clo dư, mg/L, Đo tại hiện trường]
-    - [………, ………, ………]
+    params: !draft_params {path: !in '3. TBKQ - 35.docx'}
     field:
       pH: 7,44
       Mùi: Không có mùi lạ
       Độ đục: 0,12
-      Clo dư: < 0,1
-    field_tbkq: [pH, Mùi, Độ đục, Clo dư]
+      Clo dư tự do: < 0,1
+    field_tbkq: [pH, Mùi, Độ đục, Clo dư tự do]
     equip: [mettler_s2, hanna_hi93703, hach_dr300]
     photo: !in '0. vi tri/NSH2.jpg'
-    hl_cert: true
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
-    standard_vn: QCVN 01-1:2024/BYT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước sạch sử dụng cho mục đích sinh hoạt
-    limits:
-      pH: |-
-        Trong khoảng
-        (6,0 – 8,5)
-      Clo dư: |-
-        Trong khoảng
-        (0,2 – 1,0)
-      Độ đục: '2'
-      Mùi: Không có mùi lạ
-      TDS: '1000'
-      Độ màu: '15'
-      Asen (As): 0,01
-      Chỉ số permanganate: '2'
-      Amoni (NH₃ và NH₄⁺ tính theo N): '1'
-      Coliforms: < 1
-      Escherichia coli: < 1
-    limit_head: Ngưỡng giới hạn cho phép ^(1)
-    limit_note: Ngưỡng giới hạn tối đa cho phép quy định tại QCVN 01-1:2024/BYT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước nêu trên so với mức quy định tương ứng tại QCVN 01-1:2024/BYT:'
-    kind: nsh
-    ky_hieu: NSH1B
-    kqtn_key: NSH1B
-    cert_no: 37
-    time: ………
-    vi_tri: Nước sinh hoạt 1 – Nhóm B
-    scope_vn: Lấy mẫu và giám định chất lượng nước sinh hoạt
-    params:
-    - [TDS, mg/L, Đo tại hiện trường]
-    - [………, ………, ………]
-    field:
-      TDS: '84'
-    field_tbkq: [TDS]
-    equip: [hanna_hi98192]
-    photo: !in '0. vi tri/NSH1.jpg'
-    hl_cert: true
-  - procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07
-    chi_tieu: ………
-    standard_vn: QCVN 01-1:2024/BYT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước sạch sử dụng cho mục đích sinh hoạt
-    limits:
-      pH: |-
-        Trong khoảng
-        (6,0 – 8,5)
-      Clo dư: |-
-        Trong khoảng
-        (0,2 – 1,0)
-      Độ đục: '2'
-      Mùi: Không có mùi lạ
-      TDS: '1000'
-      Độ màu: '15'
-      Asen (As): 0,01
-      Chỉ số permanganate: '2'
-      Amoni (NH₃ và NH₄⁺ tính theo N): '1'
-      Coliforms: < 1
-      Escherichia coli: < 1
-    limit_head: Ngưỡng giới hạn cho phép ^(1)
-    limit_note: Ngưỡng giới hạn tối đa cho phép quy định tại QCVN 01-1:2024/BYT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước nêu trên so với mức quy định tương ứng tại QCVN 01-1:2024/BYT:'
-    kind: nsh
-    ky_hieu: NSH2B
-    kqtn_key: NSH2B
-    cert_no: 38
-    time: ………
-    vi_tri: Nước sinh hoạt 2 – Nhóm B
-    scope_vn: Lấy mẫu và giám định chất lượng nước sinh hoạt
-    params:
-    - [TDS, mg/L, Đo tại hiện trường]
-    - [………, ………, ………]
-    field:
-      TDS: '80'
-    field_tbkq: [TDS]
-    equip: [hanna_hi98192]
-    photo: !in '0. vi tri/NSH2.jpg'
-    hl_cert: true
+    rename:
+    - [bor tính chung, Bo (B) (tính chung cho cả Borat và axit Boric)]
+    highlight: [Không xác định]
   - kind: nt
     ky_hieu: NT1
     kqtn_key: NT1
-    cert_no: 39
+    cert_no: 37
     time: 10:15 – 10:30
     vi_tri: Nước thải trước hồ sinh học
     photo: !in '0. vi tri/NT1.jpg'
@@ -1922,18 +1932,14 @@ cau_hinh:
     intro2: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
       QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
     scope_vn: Lấy mẫu và giám định chất lượng nước thải
-    procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.06
-    params:
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [pH, '-', Đo tại hiện trường]
-    - [Clo dư, mg/L, Đo tại hiện trường]
-    - [………, ………, ………]
+    procedure: QUATEST 3 3030:2025, N2.TC.N.06
+    params: !draft_params {path: !in '3. TBKQ - 37.docx'}
     equip: [mettler_s2, hach_dr300]
-    hl_cert: true
+    highlight: [Không xác định]
   - kind: nt
     ky_hieu: NT2
     kqtn_key: NT2
-    cert_no: 40
+    cert_no: 38
     time: 10:40 – 10:50
     vi_tri: Nước thải sau hồ sinh học
     photo: !in '0. vi tri/NT2.jpg'
@@ -1999,18 +2005,14 @@ cau_hinh:
     intro2: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
       QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
     scope_vn: Lấy mẫu và giám định chất lượng nước thải
-    procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.06
-    params:
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [pH, '-', Đo tại hiện trường]
-    - [Clo dư, mg/L, Đo tại hiện trường]
-    - [………, ………, ………]
+    procedure: QUATEST 3 3030:2025, N2.TC.N.06
+    params: !draft_params {path: !in '3. TBKQ - 37.docx'}
     equip: [mettler_s2, hach_dr300]
-    hl_cert: true
+    highlight: [Không xác định]
   - kind: nt
     ky_hieu: NT3
     kqtn_key: NT3
-    cert_no: 41
+    cert_no: 39
     time: 11:00 – 11:15
     vi_tri: Nước thải hồ thu gom
     photo: !in '0. vi tri/NT3.jpg'
@@ -2076,11 +2078,45 @@ cau_hinh:
     intro2: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
       QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
     scope_vn: Lấy mẫu và giám định chất lượng nước thải
-    procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.06
-    params:
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [pH, '-', Đo tại hiện trường]
-    - [Clo dư, mg/L, Đo tại hiện trường]
-    - [………, ………, ………]
+    procedure: QUATEST 3 3030:2025, N2.TC.N.06
+    params: !draft_params {path: !in '3. TBKQ - 37.docx'}
     equip: [mettler_s2, hach_dr300]
-    hl_cert: true
+    highlight: [Không xác định]
+  form_ketqua:                # điền kết quả vào form làm sẵn (fill_form_ketqua.run_with_form; AGENTS 13)
+    1: !in '3. TBKQ - 1.docx'
+    2: !in '3. TBKQ - 1.docx'
+    3: !in '3. TBKQ - 1.docx'
+    4: !in '3. TBKQ - 1.docx'
+    5: !in '3. TBKQ - 1.docx'
+    6: !in '3. TBKQ - 1.docx'
+    7: !in '3. TBKQ - 1.docx'
+    8: !in '3. TBKQ - 1.docx'
+    9: !in '3. TBKQ - 1.docx'
+    10: !in '3. TBKQ - 1.docx'
+    11: !in '3. TBKQ - 1.docx'
+    12: !in '3. TBKQ - 1.docx'
+    13: !in '3. TBKQ - 1.docx'
+    14: !in '3. TBKQ - 1.docx'
+    15: !in '3. TBKQ - 1.docx'
+    16: !in '3. TBKQ - 1.docx'
+    17: !in '3. TBKQ - 1.docx'
+    18: !in '3. TBKQ - 1.docx'
+    19: !in '3. TBKQ - 1.docx'
+    20: !in '3. TBKQ - 1.docx'
+    21: !in '3. TBKQ - 1.docx'
+    22: !in '3. TBKQ - 1.docx'
+    23: !in '3. TBKQ - 1.docx'
+    24: !in '3. TBKQ - 1.docx'
+    25: !in '3. TBKQ - 1.docx'
+    26: !in '3. TBKQ - 1.docx'
+    27: !in '3. TBKQ - 1.docx'
+    28: !in '3. TBKQ - 1.docx'
+    29: !in '3. TBKQ - 1.docx'
+    30: !in '3. TBKQ - 1.docx'
+    31: !in '3. TBKQ - 1.docx'
+    32: !in '3. TBKQ - 1.docx'
+    33: !in '3. TBKQ - 1.docx'
+    34: !in '3. TBKQ - 1.docx'
+    35: !in '3. TBKQ - 35.docx'
+    36: !in '3. TBKQ - 35.docx'
+    '*': !in '3. TBKQ - 37.docx'
