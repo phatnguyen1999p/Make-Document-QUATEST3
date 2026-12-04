@@ -27,13 +27,16 @@ Nguồn (Input/141070 — chép từ thư mục hồ sơ trên Z 23/11/2026, ch�
       Blank) dự kiến trả 27/11/2026; VSTN26029763 (VSKN 1, 2, Blank: nấm men, nấm mốc, TSVSV hiếu khí) dự kiến 30/11/2026.
   0. KN1.jpg, 0. KN2.jpg — ảnh vị trí (người dùng đặt ở gốc).
   2 - TBKQ - …docx, 2. BCKQTĐ.docx — form hồ sơ khác (Mekophar, Trust Farma): chỉ tham khảo trình bày (bảng khí vô cơ).
-  Chưa có KQTN tổng dầu, vi sinh.
+  KQTN: vi sinh VSTN26029763 (26/11), dầu HDTN26014803 (30/11), MTTN26021831 (01/12).
 
 Quyết định của người dùng (23/11/2026):
   - Khí vô cơ: "có ghi, NOx" -> giữ mục khí vô cơ + ống Kitagawa (bỏ tô vàng); KN1 "NH4" là NOx.
   - Tên tiếng Anh khách hàng AI dịch: "oke, tô vàng lên" -> tô vàng tên EN trong TBKQ EN.
   - (27/11/2026) "có KQTN rồi" -> điền vi sinh VSTN26029763 (26/11/2026, tất cả < 1 CFU/đĩa); KQTN dầu HDTN26014803,
     MTTN26021831 chưa có trên Z -> tổng dầu vẫn trống, ngày ban hành = ngày dựng.
+  - (01/12/2026) "có KQTN rồi" -> điền tổng dầu HDTN26014803 (30/11) + MTTN26021831 (01/12): KN1, KN2 < 0,01 mg/m³
+    Class 1; phiếu tổng dầu /3 (tongdau_phieu.py); ngày ban hành = ngày dựng (AGENTS mục 2, 01/12/2026).
+  - (01/12/2026) trạng thái "Ghi như 136257" -> hệ thống khí nén "Đang hoạt động", nhà xưởng "Đang vận hành".
 
 Suy luận của AI (cần người dùng xác nhận — tô vàng / ……… trong file):
   - 1 chứng thư cho cả 2 vị trí; TBKQ VN + EN (không có PYC giám định mục 15).
@@ -42,7 +45,8 @@ Suy luận của AI (cần người dùng xác nhận — tô vàng / ……… 
   - Khí vô cơ (CO, NOx, SO2, CO2) đưa vào TBKQ như form Trust Farma; KN1 chữ viết tay "NH4" đọc là NOx; thiết bị ống
     Kitagawa (BBLM không ghi) — cả mục tô vàng.
   - Trạng thái hệ thống khí nén / nhà xưởng: ghi chép, BBLM không đánh dấu -> ………
-  - Tên tiếng Anh khách hàng: "Rohto-Mentholatum (Vietnam) Company Limited" (chưa đối chiếu MST — không có MST trong hồ sơ).
+  - (đã xong) Tên tiếng Anh: người dùng 02/12/2026 cho MST 3700239769 -> tra MST: tên VN + địa chỉ khớp 100 % (EXACT_MATCH),
+    NNT đang hoạt động; tên quốc tế "ROHTO-MENTHOLATUM (VIETNAM) CO., LTD" -> "Rohto-Mentholatum (Vietnam) Co., Ltd".
 
 Chạy:  python build_141070.py [--pdf]
 Không đồng bộ ổ mạng Z: trong code (network_dir để trống) — chép lên Z theo AGENTS mục 0.
@@ -96,7 +100,7 @@ KQTN = {"dau_hat": ("HDTN26014803", "27/11/2026"), "dau_hoi": ("MTTN26021831", "
 
 CLIENT = ClientInfo(
     name_vn="Công ty TNHH Rohto-Mentholatum (Việt Nam)",                                   # BBLM
-    name_en="Rohto-Mentholatum (Vietnam) Company Limited",                                # AI (chưa đối chiếu MST)
+    name_en="Rohto-Mentholatum (Vietnam) Co., Ltd",          # tên quốc tế theo MST 3700239769 (người dùng 02/12/2026)
     address_vn="Số 16 VSIP đường số 5, Khu công nghiệp Việt Nam - Singapore, phường Thuận Giao, Thành phố Hồ Chí Minh",
     address_en="No. 16 VSIP, Street No. 5, Vietnam - Singapore Industrial Park, Thuan Giao ward, Ho Chi Minh City",
 )
@@ -123,6 +127,13 @@ POINTS = [
 # Vi sinh khí nén — KQTN VSTN26029763 (26/11/2026, nhận mẫu 18/11): .01 VSKN 1 = KN1, .02 VSKN 2 = KN2, .03 Blank — tất cả
 # < 1 CFU/đĩa (100 L/phút x 5 phút = 500 L, ghi chép) -> "Không có chỉ thị".
 MICRO_KQTN = ("VSTN26029763", "26/11/2026")
+# Tổng dầu — dầu hạt HDTN26014803 (30/11/2026) M1, M2 KPH (LOD 0,01 mg); dầu hơi MTTN26021831 (01/12/2026) .01 "DẦU HƠI 1",
+# .02 "DẦU HƠI 2" KPH (LOD 5 µg/ống), .03 Blank KPH. M1/M2, dầu hơi 1/2 = KN1/KN2 theo thứ tự (như VSKN 1/2) — suy luận.
+# Phiếu KQTN ghi ngày nhận mẫu 11/11/2026 (trước ngày lấy mẫu 18/11) -> ngày gửi mẫu theo BBLM 18/11 (như 136257).
+OIL_HAT, OIL_HOI = ("HDTN26014803", "30/11/2026"), ("MTTN26021831", "01/12/2026")
+OIL_RES = {"KN1": ("< 10", "< 5"), "KN2": ("< 10", "< 5")}     # µg/mẫu
+# phiếu tổng dầu /3 (form 110632, tongdau_phieu.py — như 136257, người dùng 01/12/2026)
+PHIEU_OIL = f"Kết quả tính toán hàm lượng tổng dầu số {CODE}/3 ngày {OIL_HOI[1]}"
 MICRO = [("Tổng số vi sinh vật hiếu khí", "Total aerobic microorganisms"),
          ("Tổng số nấm men", "Total yeasts"),
          ("Tổng số nấm mốc", "Total molds")]
@@ -143,7 +154,9 @@ def build_workbooks() -> list:
             "location_name": p["name_vn"], "location_symbol": p["sym"],
             "dewpoint": dict(p["dew"]),
             "dust": {"device": "AeroTrak 9350", "raw_channels": p["dust"], "mode": "diff", "dilution_factor": 1.0},
-            "oil": {"flow_aerosol": 35, "flow_vapor": 0.1, "time_aerosol": 240, "time_vapor": 240},
+            "oil": {"flow_aerosol": 35, "flow_vapor": 1, "time_aerosol": 240, "time_vapor": 240,   # 1 L/phút: ghi chép "01 l/phút" (người dùng 02/12/2026; trước ghi nhầm 0,1)
+                    "kqtn_aerosol": OIL_RES[p["sym"]][0], "kqtn_vapor": OIL_RES[p["sym"]][1],
+                    "kqtn_no_aerosol": OIL_HAT[0], "kqtn_no_vapor": f"{OIL_HOI[0]}.0{POINTS.index(p) + 1}"},
         }, path)
         out.append(path)
         _check_workbook(path, p)
@@ -200,15 +213,16 @@ def make_dossier(xlsx: list):
         loc.name_vn, loc.name_en = p["name_vn"], p["name_en"]
     d.photos = [{"path": _jpg(p["photo"], PHOTO_OPT), "caption_vn": "", "caption_en": ""} for p in POINTS]
     rd = d.results_data
-    rd["system_status_vn"] = rd["factory_status_vn"] = PLACEHOLDER      # ghi chép / BBLM không đánh dấu
-    rd["system_status_en"] = rd["factory_status_en"] = PLACEHOLDER
-    for r in rd["oil"]["rows"]:
-        r["val"], r["class"] = PLACEHOLDER, PLACEHOLDER
-    hat, hoi, vs = KQTN["dau_hat"], KQTN["dau_hoi"], KQTN["vi_sinh"]
-    rd["kqtn_by_location"] = {p["sym"]: f"- Dầu hơi: xem tại phiếu {hoi[0]}{PLACEHOLDER}\n"
-                                        f"- Dầu hạt: xem tại phiếu {hat[0]}{PLACEHOLDER}" for p in POINTS}
-    rd["kqtn"] = [{"so": f"{k[0]}{PLACEHOLDER}", "ngay": PLACEHOLDER, "ngay_gui": SAMPLE_DATE, "ngay_nhan": PLACEHOLDER,
-                   "ngay_yc": k[1], "tre_han": PLACEHOLDER} for k in (hoi, hat)]
+    # người dùng 01/12/2026 "Ghi như 136257": hệ thống khí nén "Đang hoạt động", nhà xưởng "Đang vận hành"
+    rd["system_status_vn"], rd["factory_status_vn"] = "Đang hoạt động", "Đang vận hành"
+    rd["system_status_en"] = rd["factory_status_en"] = "In operation"
+    print(f"[build_141070] tổng dầu {rd['oil']['rows']}")
+    vs = KQTN["vi_sinh"]
+    rd["kqtn_by_location"] = {p["sym"]: f"- Dầu hơi: xem tại phiếu {OIL_HOI[0]}.0{i + 1}\n"
+                                        f"- Dầu hạt: xem tại phiếu {OIL_HAT[0]} (mẫu M{i + 1})" for i, p in enumerate(POINTS)}
+    # ngày gửi mẫu = BBLM, ngày yêu cầu cấp = ngày KQTN của phiếu (người dùng 27/11, 01/12/2026)
+    rd["kqtn"] = [{"so": so, "ngay": ng, "ngay_gui": SAMPLE_DATE, "ngay_nhan": ng, "ngay_yc": ng,
+                   "tre_han": tre_han_text(ng, SAMPLE_DATE, ng, PLACEHOLDER)} for so, ng in (OIL_HOI, OIL_HAT)]
     rd["kqtn"].append({"so": MICRO_KQTN[0], "ngay": MICRO_KQTN[1], "ngay_gui": SAMPLE_DATE, "ngay_nhan": MICRO_KQTN[1],
                        "ngay_yc": vs[1], "tre_han": tre_han_text(MICRO_KQTN[1], SAMPLE_DATE, vs[1], PLACEHOLDER)})
     rd["bckq_label"] = "khi nen"
@@ -413,7 +427,7 @@ def build_tbkq(d, is_en: bool) -> str:
     _superscript_note_marks(doc)
     _highlight_placeholders(doc)
     if is_en:
-        _highlight_text(doc, [CLIENT.name_en])      # người dùng 23/11/2026: tên EN AI dịch -> tô vàng
+        pass                                         # tên EN đã đối chiếu MST 3700239769 (02/12/2026) -> bỏ tô vàng
     style_note_tables(doc)
     dst = os.path.join(os.path.dirname(src), f"TBKQ - {'en' if is_en else 'viet'} - khi nen - {CODE}.docx")
     doc.save(dst)
@@ -436,9 +450,9 @@ def build_bckq(d) -> str:
         f"phiếu Tính toán kết quả nhiệt độ điểm sương số {CODE} ngày {CERT_DATE}":
             f"phiếu Tính toán kết quả nhiệt độ điểm sương số {PHIEU_DEW}",
         "(0,1-5,0) µm": "(0,3-5,0) µm",
-        "nhà máy đang hoạt động sản xuất": f"nhà máy {PLACEHOLDER}",          # BBLM / ghi chép không ghi
-        f"Xem tại phiếu Kết quả tính toán số {CODE} - KN1 ngày {CERT_DATE}": f"Xem tại phiếu Kết quả tính toán số {CODE}/{PLACEHOLDER}",
-        f"Xem tại phiếu Kết quả tính toán số {CODE} - KN2 ngày {CERT_DATE}": f"Xem tại phiếu Kết quả tính toán số {CODE}/{PLACEHOLDER}",
+        "nhà máy đang hoạt động sản xuất": "nhà máy đang vận hành",          # người dùng 01/12/2026
+        **{f"Xem tại phiếu Kết quả tính toán số {CODE} - {p['sym']} ngày {CERT_DATE}": f"Xem tại phiếu {PHIEU_OIL}"
+           for p in POINTS},
         "Nồng độ hạt bụi có kích thước (0,3-5,0) µm.":
             "Nồng độ hạt bụi có kích thước (0,3-5,0) µm; Độ nhiễm bẩn vi sinh vật; Hàm lượng các khí vô cơ.",
     })
@@ -454,6 +468,13 @@ def build_bckq(d) -> str:
             "~ Không có chỉ thị.",
             f"- KQTN của mẫu Blank (phiếu {vs}.03): < 1 CFU/đĩa (tổng số vi sinh vật hiếu khí, tổng số nấm men, tổng số "
             "nấm mốc) → môi trường lấy mẫu đảm bảo kết quả."]),
+        ("Hàm lượng tổng dầu (KQTN)", [
+            f"Dầu hơi: phiếu KQTN số {OIL_HOI[0]}.01, .02 ngày {OIL_HOI[1]} (dầu hơi 1, 2 = KN1, KN2): KPH (giới hạn phát "
+            "hiện 5 µg/ống than).",
+            f"Dầu hạt: phiếu KQTN số {OIL_HAT[0]} ngày {OIL_HAT[1]} (M1, M2 = KN1, KN2): KPH (giới hạn phát hiện 0,01 mg) "
+            "→ tổng dầu < 0,01 mg/m³ (Class 1) ở cả 2 vị trí.",
+            f"- KQTN của mẫu Blank dầu hơi (phiếu {OIL_HOI[0]}.03): KPH (giới hạn phát hiện 5 µg/ống than) → môi trường "
+            "lấy mẫu đảm bảo kết quả."]),
         ("Hàm lượng các khí vô cơ", [
             f"Đo tại hiện trường bằng ống thử nhanh Kitagawa (xem tại phiếu Ghi chép giám định tại hiện trường số {CODE} "
             f"ngày {SAMPLE_DATE}): " + "; ".join(
@@ -513,10 +534,19 @@ def main():
     assign_cert_numbers([d])
     d.ensure_output_directories()
     split_edoc()
+    from tongdau_phieu import build_tongdau_phieu
+    oil_xlsx, oil_res = build_tongdau_phieu(CODE, 3, OIL_HOI[1], [
+        {"sym": p["sym"], "temp": round((p["dew"]["temp_start"] + p["dew"]["temp_end"]) / 2, 2),
+         "flow_hat": 35, "flow_hoi": 1, "time_hat": 240, "time_hoi": 240,
+         "kq_hat": OIL_RES[p["sym"]][0], "kq_hoi": OIL_RES[p["sym"]][1]} for p in POINTS], d.thuchien_dir)
+    for r in d.results_data["oil"]["rows"]:
+        if str(oil_res.get(r["loc"])) != str(r["val"]):
+            print(f"[WARNING] [Data Mismatch] tổng dầu {r['loc']}: phiếu /3 {oil_res.get(r['loc'])} / TBKQ {r['val']}")
     docs = [build_bckq(d), build_tbkq(d, False), build_tbkq(d, True)]
     if args.pdf:
         from Core.Exporters.pdf_exporter import PDFExporter
         PDFExporter(d).export_files(docs)
+        PDFExporter(d).export_excel_files([oil_xlsx])
     print("\n===== QA =====")
     for p in docs:
         print(f"  {check_single_docx(p, code=CODE).get('status')}\t{os.path.basename(p)}")

@@ -151,7 +151,8 @@ class PersonnelInfo:
 
         # Auto-infer BCKQ Reporter per AGENTS.md Section 7
         if not self.reporter:
-            name_cap = self.executor.strip().capitalize() if self.executor else "Phát"
+            # viết hoa từng tên ("Huy + Việt"), không capitalize cả chuỗi
+            name_cap = " + ".join(n.strip()[:1].upper() + n.strip()[1:] for n in self.executor.split("+")) if self.executor.strip() else "Phát"
             if "toàn" in exec_lower or "toan" in exec_lower:
                 self.reporter = f"{name_cap} + Minh"
             elif "nghĩa" in exec_lower or "nghia" in exec_lower:

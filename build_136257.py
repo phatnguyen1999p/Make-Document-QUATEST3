@@ -180,7 +180,7 @@ def build_workbooks() -> list:
             "location_name": p["name_vn"], "location_symbol": p["sym"],
             "dewpoint": dict(p["dew"]),
             "dust": {"device": "Lasair III 110", "raw_channels": p["dust"], "mode": "diff", "dilution_factor": 1.0},
-            "oil": {"flow_aerosol": 35, "flow_vapor": 0.1, "time_aerosol": 240, "time_vapor": 240,
+            "oil": {"flow_aerosol": 35, "flow_vapor": 1, "time_aerosol": 240, "time_vapor": 240,   # 1 L/phút: ghi chép "01 l/phút" (người dùng 02/12/2026; trước ghi nhầm 0,1)
                     "kqtn_aerosol": OIL_RES[p["sym"]][0], "kqtn_vapor": OIL_RES[p["sym"]][1],
                     "kqtn_no_aerosol": OIL_HAT, "kqtn_no_vapor": f"{OIL_HOI}.0{POINTS.index(p) + 1}"},
         }, path)
@@ -557,7 +557,7 @@ def main():
     from tongdau_phieu import build_tongdau_phieu
     oil_xlsx, oil_res = build_tongdau_phieu(CODE, 3, OIL_KQTN_DATE, [
         {"sym": p["sym"], "temp": round((p["dew"]["temp_start"] + p["dew"]["temp_end"]) / 2, 2),
-         "flow_hat": 35, "flow_hoi": 0.1, "time_hat": 240, "time_hoi": 240,
+         "flow_hat": 35, "flow_hoi": 1, "time_hat": 240, "time_hoi": 240,
          "kq_hat": OIL_RES[p["sym"]][0], "kq_hoi": OIL_RES[p["sym"]][1]} for p in POINTS], d.thuchien_dir)
     for r in d.results_data["oil"]["rows"]:
         if str(oil_res.get(r["loc"])) != str(r["val"]):

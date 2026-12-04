@@ -31,7 +31,11 @@ Quyết định của người dùng (16/11/2026):
     đặt tên đủ -> chèn ảnh cả 32 giếng, bỏ ghi chú).
 Quyết định 25/11/2026: "chạy hồ sơ Q326D138952, có KQTN rồi".
 
+Quyết định 02/12/2026: "hồ sơ 139923, 138952 sửa lại BCKQ" -> chỉ dựng lại BCKQ (`--bckq --pdf`); TBKQ theo form
+(`fill_138952_form.py`) giữ nguyên.
+
 Suy luận của AI (cần người dùng xác nhận):
+  0. BCKQ: người báo cáo "Huy + Việt + Nam" (bỏ Minh như 139925, 140067, 139920); ngày gửi mẫu = ngày nhận mẫu KQTN.
   1. 41 thông số, mức QCVN 09:2023/BTNMT theo khung Q326D100302 của người dùng (bản hoàn tất bỏ tô vàng cột mức, 25/11);
      tên / phương pháp theo KQTN; TDS theo PYC (phòng thí
      nghiệm, SMEWW 2540C:2023) thay vì đo hiện trường.
@@ -87,7 +91,7 @@ def g(key, well, time, ph, t, date, group, site):
                 limit_head="Giá trị giới hạn ^(1)", limit_note="Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.",
                 intro="So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng "
                       "nêu tại QCVN 09:2023/BTNMT:",
-                chi_tieu="41 thông số tại bảng 1, QCVN 09:2023/BTNMT",
+                chi_tieu="41 thông số tại QCVN 09:2023/BTNMT", ct_form=True,   # chữ TBKQ đã giao
                 field={"pH": ph, "Nhiệt độ": t}, photo=photo(key, group, well))
 
 
@@ -117,7 +121,10 @@ CONFIG = dict(
     procedure="QUATEST 3 3030:2025, N2.TC.N.05",
     equip=["mettler_s2"], executor="Huy + Việt",
     witness_vn="chị Bùi Thị Thủy – nhân viên",
-    req_date="16/11/2026",
+    reporter="Huy + Việt + Nam", bckq_group_eval=True, bckq_site_cols=[19, 18, 11, 52], bckq_rotate=True,
+    bckq_site_merge=[14],                            # trang 1 hết ở hàng thứ 14 (N14)
+    req_date=None,                                   # = ngày KQTN 23/11/2026 (người dùng 26–27/11/2026)
+    send_text="02/11/2026 và 03/11/2026",   # ngày nhận mẫu KQTN, không có biên bản gửi mẫu
     field_devices={"pH": "Mettler Toledo Seven2Go S2", "Nhiệt độ": "Mettler Toledo Seven2Go S2"},
     bckq_notes=["- Hiện trạng ngày 03/11/2026: trời nắng, nước của các giếng trong, không màu, miệng giếng có nắp đậy "
                 "(theo BBLM)."],
@@ -129,5 +136,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", action="store_true")
     ap.add_argument("--only", default="")
+    ap.add_argument("--bckq", action="store_true", help="chỉ BCKQ, không đụng TBKQ")
     a = ap.parse_args()
-    run(CONFIG, pdf=a.pdf, only={int(x) for x in a.only.split(",") if x.strip()} or None)
+    run(CONFIG, pdf=a.pdf, only={999} if a.bckq else {int(x) for x in a.only.split(",") if x.strip()} or None)

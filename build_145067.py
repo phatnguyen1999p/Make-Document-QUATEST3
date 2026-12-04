@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 r"""
 Q326D145067 — Công ty TNHH HS Hyosung Việt Nam — 3 mẫu nước sinh hoạt N1 – N3 (QCVN 01-1:2024/BYT) + 6 mẫu nước uống sau lọc
-N4 – N9 (QCVN 06-1:2010/BYT); 9 chứng thư /1 – /9 (/n = Nn) + 1 BCKQ. BẢN KHUNG — CHƯA CÓ KQTN (MTTN26021977).
+N4 – N9 (QCVN 06-1:2010/BYT); 9 chứng thư /1 – /9 (/n = Nn) + 1 BCKQ. KQTN MTTN26021977 .01 – .10 ngày 27/11/2026
+(Input\145067\KQTN, chép từ Z TBKQ\Edoc 04/12/2026; .10 = mẫu QC; phiếu không ghi số niêm -> ghép theo tên mẫu N1 – N9).
 
 Nguồn (chép từ Z `Q326D145067 - Hyosung Việt Nam - NSH + NU` về Input\145067, chỉ đọc):
   - `0. BBLM - 145067.pdf` (4 trang): BBLM 13/11/2026, PYC Q326D145067 ngày 12/11/2026; "CÔNG TY TNHH HS HYOSUNG VIỆT NAM",

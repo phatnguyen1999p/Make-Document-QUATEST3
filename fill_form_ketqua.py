@@ -28,7 +28,7 @@ from fill_form_nuoc import set_text, N                         # noqa: E402
 from form_144954 import para_set, hl                           # noqa: E402
 
 # (chữ trong tên form, chữ trong tên bản dựng) — xét theo thứ tự; "=" ở cột 1: tên form khớp đúng; "^": tên form bắt đầu
-KEYMAP = [("=ph", "=ph"), ("nhiệt độ", "nhiệt độ"), ("clo dư tự do", "clo dư tự do"), ("clo dư", "clo dư"),
+KEYMAP = [("=ph", "=ph"), ("clor (cl", "tổng clo"), ("nhiệt độ", "nhiệt độ"), ("clo dư tự do", "clo dư tự do"), ("clo dư", "clo dư"),
           ("oxy hòa tan", "oxy hòa tan"), ("màu", "màu"), ("độ đục", "đục"), ("mùi", "mùi"),
           ("photpho hữu cơ", "phospho hữu cơ"), ("phốt pho hữu cơ", "phospho hữu cơ"), ("lân hữu cơ", "phospho hữu cơ"),
           ("clo hữu cơ", "chlor hữu cơ"), ("poly chlorinated", "biphenyl"), ("pcb", "biphenyl"),
@@ -93,8 +93,29 @@ def norm(s):
             "methoxychlor": "metoxyclo", "parathionethyl": "parathionethylparathion"}.get(s, s)
 
 
+SUBS = str.maketrans("₀₁₂₃₄₅₆₇₈₉⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻", "01234567890123456789+-")
+
+
+def core(s):
+    """Tên lõi để ghép: bỏ phần trong ngoặc, 'hàm lượng', 'tổng', dấu, đổi chỉ số dưới/trên về số (141523, 02/12/2026)."""
+    s = _nfc(s).translate(SUBS).lower()
+    s = s.replace("alpha", "α").replace("beta", "β").replace("ꞵ", "β")
+    s = re.sub(r"\(.*?\)", "", s).replace("hàm lượng", "").replace("tổng", "")
+    s = re.sub(r"ethane\b", "etan", s).replace("ethene", "ethen").replace("benzene", "benzen").replace("toluene", "toluen")
+    return norm(s)
+
+
 def find_built(fname, built, used):
     f = _nfc(fname).lower().strip()
+    cf = core(fname)
+    nf_ = norm(fname)
+    for i, b in enumerate(built):                           # 0) cả tên trùng (bỏ "hàm lượng") — kể cả tên ngắn (2,4-D, Bo)
+        if i not in used and norm(b["name"]) == nf_:
+            return i
+    if len(cf) >= 4:                                        # 1) tên lõi trùng khớp (thông số hữu cơ nhóm B — 141523)
+        for i, b in enumerate(built):
+            if i not in used and core(b["name"]) == cf:
+                return i
     for fk, bk in KEYMAP:
         hit = (f == fk[1:]) if fk.startswith("=") else f.startswith(fk[1:]) if fk.startswith("^") else fk in f
         if not hit:
@@ -106,6 +127,20 @@ def find_built(fname, built, used):
             if ok and not (bk == "clo dư" and "tự do" in b["low"] and "tự do" not in f):
                 return i
         return None
+    if len(cf) >= 5:                                        # 3) gần đúng theo tên lõi (≥ 0,85) hoặc chứa nhau (141523)
+        import difflib
+        best, bi = 0.0, None
+        for i, b in enumerate(built):
+            if i in used:
+                continue
+            cb = core(b["name"])
+            r = difflib.SequenceMatcher(None, cf, cb).ratio()
+            if len(cb) >= 5 and (cf in cb or cb in cf):
+                r = max(r, 0.9)
+            if r > best:
+                best, bi = r, i
+        if best >= 0.85:
+            return bi
     return None
 
 
@@ -121,6 +156,10 @@ def _set_val(p, v, sup, mark):
     for r in [r for r in p.findall(qn("w:r")) if _is_sup(r)]:
         p.remove(r)
     para_set(p, v)
+    for r in p.findall(qn("w:r")):          # gỡ đậm sót của form (mục 3: chỉ ô không đạt in đậm — đánh giá in đậm lại sau)
+        rp = r.find(qn("w:rPr"))
+        for b in ([] if rp is None else rp.findall(qn("w:b")) + rp.findall(qn("w:bCs"))):
+            rp.remove(b)
     if sup:
         r = copy.deepcopy(p.findall(qn("w:r"))[-1])
         for ch in list(r):
@@ -223,7 +262,7 @@ def fails_limit(val, lim):
     return not lt and x > nums[0]
 
 
-def apply_form(path, form_path):
+def apply_form(path, form_path, alias=None):
     """Thay bảng kết quả + bảng Ghi chú của TBKQ `path` bằng bản của form, điền theo bản dựng. Trả (report)."""
     d = docx.Document(path)
     rt = result_table(d)._tbl
@@ -250,8 +289,11 @@ def apply_form(path, form_path):
     report, used = [], set()
     mark = "(2)"
     if nn is not None:
-        mrow = next((tr for tr in nn.findall(qn("w:tr")) if re.match(r"^\((\*|2)\)", txt(tr).strip())), None)
-        mark = re.match(r"^\((\*|2)\)", txt(mrow).strip()).group(0) if mrow is not None else "(2)"
+        mrow = next((tr for tr in nn.findall(qn("w:tr")) if "định lượng" in _nfc(txt(tr)).lower()
+                     and re.match(r"^\((\*|\d)\)", txt(tr).strip())), None)   # 141523: (3) LOQ, (2) là QCVN 12
+        if mrow is None:
+            mrow = next((tr for tr in nn.findall(qn("w:tr")) if re.match(r"^\((\*|2)\)", txt(tr).strip())), None)
+        mark = re.match(r"^\((\*|\d)\)", txt(mrow).strip()).group(0) if mrow is not None else "(2)"
     any_loq, meth_cells, want, order = False, [], [], []
     trs = ntbl.findall(qn("w:tr"))
     ncols = max(len(tr.findall(qn("w:tc"))) for tr in trs)
@@ -262,6 +304,8 @@ def apply_form(path, form_path):
         fps = [p for p in tcs[1].findall(qn("w:p")) if txt(p).strip()]
         fname = _nfc(txt(fps[0])).strip() if fps else ""
         i = find_built(fname, built, used)
+        if i is None and fname.lower() in (alias or {}):       # tên form khác tên bản dựng (139911: "Clo dư tự do" <- "Clo dư")
+            i = find_built(alias[fname.lower()], built, used)
         if i is None:
             report.append(f"BỎ dòng form (KQTN không có): {fname}")
             tr.getparent().remove(tr)
@@ -273,7 +317,13 @@ def apply_form(path, form_path):
         want.append(None if b["method"].startswith(("Đo tại", "Cảm quan")) and txt(tcs[3]).strip().startswith(("Đo tại", "Cảm quan")) else b["method"])
         ugr = "µg" in b["unit"] and "mg" in txt(tcs[2]).lower()
         cell_ps = [p for p in tcs[4].findall(qn("w:p")) if txt(p).strip() or len(tcs[4].findall(qn("w:p"))) == 1]
-        fcomps = [_nfc(txt(p)).strip().lstrip("+ ").strip() for p in fps[1:] if txt(p).strip().startswith("+")]
+        fcomps = []
+        for p in fps[1:]:                                      # tên cấu tử xuống dòng ("Atrazine-desethyl-" / "desisopropyl") -> nối
+            t_ = _nfc(txt(p)).strip()                          # lại, nếu không lấy nhầm số của "Atrazine-desethyl" (139911, 03/12/2026)
+            if t_.startswith("+"):
+                fcomps.append(t_.lstrip("+ ").strip())
+            elif fcomps:
+                fcomps[-1] += " " + t_
         if fcomps and b["comps"]:
             vps = [p for p in tcs[4].findall(qn("w:p"))]
             vps = [p for p in vps if txt(p).strip()] or vps
@@ -320,6 +370,7 @@ def apply_form(path, form_path):
             set_text(tcs[5], "-")
         for r in new.iter(qn("w:r")):
             hl(r)
+        new.set("_added", "1")
         data[-1].addnext(new)
         data.append(new)
         order.append({"name": b["name"]})
@@ -328,30 +379,40 @@ def apply_form(path, form_path):
     # Đánh giá theo mức của form (cột cuối) — chỉ khi bảng có cột mức
     fails = []
     hdr = [txt(tc).strip().lower() for tc in ntbl.findall(qn("w:tr"))[0].findall(qn("w:tc"))]
-    if len(hdr) >= 6:
-        for tr in ntbl.findall(qn("w:tr"))[1:]:
-            tcs = tr.findall(qn("w:tc"))
-            if len(tcs) < 6:
-                continue
-            vals = _vals(tcs[4])
-            if len(vals) == 1 and fails_limit(vals[0][0], txt(tcs[5])):
-                nm = _nfc(txt(tcs[1].find(qn("w:p")))).strip()
-                fails.append(nm)
-                for r in tcs[4].iter(qn("w:r")):
-                    rp = r.find(qn("w:rPr"))
-                    if rp is None:
-                        rp = OxmlElement("w:rPr"); r.insert(0, rp)
-                    if rp.find(qn("w:b")) is None:
-                        rp.insert(0, OxmlElement("w:b"))
+    pending = any("………" in txt(tc) for tr in ntbl.findall(qn("w:tr"))[1:] for tc in tr.findall(qn("w:tc"))[4:5])
+    nlim = max(len(tr.findall(qn("w:tc"))) for tr in ntbl.findall(qn("w:tr"))) - 5   # số cột mức (QCVN 40 + 12 -> 2)
+    if len(hdr) >= 6 and not pending:                          # còn chờ KQTN -> giữ Đánh giá "………" của bản dựng
+        per_col = []
+        for ci in range(5, 5 + max(nlim, 1)):
+            fl = []
+            for tr in ntbl.findall(qn("w:tr"))[1:]:
+                tcs = tr.findall(qn("w:tc"))
+                if len(tcs) <= ci:
+                    continue
+                vals = _vals(tcs[4])
+                if len(vals) == 1 and fails_limit(vals[0][0], txt(tcs[ci])):
+                    nm = _nfc(txt(tcs[1].find(qn("w:p")))).strip()
+                    fl.append(nm)
+                    for r in tcs[4].iter(qn("w:r")):
+                        rp = r.find(qn("w:rPr"))
+                        if rp is None:
+                            rp = OxmlElement("w:rPr"); r.insert(0, rp)
+                        if rp.find(qn("w:b")) is None:
+                            rp.insert(0, OxmlElement("w:b"))
+            per_col.append(fl)
+        fails = sorted({x for fl in per_col for x in fl}, key=lambda x: [f for fl in per_col for f in fl].index(x))
+        k_bad = k_ok = 0
         for p in d.element.body.iter(qn("w:p")):
             t = _nfc(txt(p)).strip()
             m = re.match(r"^\+\s*(Thông số|Chỉ tiêu)\s+không đạt", t)
             if m:
-                para_set(p, f"+ {m.group(1)} không đạt: " + (", ".join(fails) or "-"))
+                fl = per_col[min(k_bad, len(per_col) - 1)]; k_bad += 1
+                para_set(p, f"+ {m.group(1)} không đạt: " + (", ".join(fl) or "-"))
             m2 = re.match(r"^\+\s*(Thông số|Chỉ tiêu)\s+đạt", t)
             if m2:
+                fl = per_col[min(k_ok, len(per_col) - 1)]; k_ok += 1
                 w = m2.group(1)
-                para_set(p, f"+ {w} đạt: " + (f"các {w.lower()} còn lại" if fails else f"tất cả các {w.lower()}"))
+                para_set(p, f"+ {w} đạt: " + (f"các {w.lower()} còn lại" if fl else f"tất cả các {w.lower()}"))
         noev = []
         for tr in ntbl.findall(qn("w:tr"))[1:]:
             tcs = tr.findall(qn("w:tc"))
@@ -375,7 +436,10 @@ def apply_form(path, form_path):
         tcs = tr.findall(qn("w:tc"))
         if len(tcs) < 5:
             nxt = allr[j + 1] if j + 1 < len(allr) else None
-            if nxt is None or len(nxt.findall(qn("w:tc"))) < 5:
+            sub = lambda t_: bool(re.match(r"^[a-zđ]\.\s", _nfc(txt(t_)).strip()))   # "a. Thông số vi sinh vật"
+            # tiêu đề cha ("Các thông số nhóm A") đứng ngay trên tiêu đề con "a. …" thì giữ (141523, 02/12/2026)
+            parent_ok = nxt is not None and len(nxt.findall(qn("w:tc"))) < 5 and sub(nxt) and not sub(tr)
+            if (nxt is None or len(nxt.findall(qn("w:tc"))) < 5) and not parent_ok:
                 ntbl.remove(tr)
             continue
         k += 1
@@ -407,13 +471,52 @@ def apply_form(path, form_path):
     mine, theirs = _ct_cell(d), _ct_cell(form)
     if mine is not None:
         ft = re.sub(r"\s+", " ", _nfc(txt(theirs))).strip() if theirs is not None else ""
-        ft = re.sub(r"tại(QCVN)", lambda m_: "tại " + m_.group(1), ft).replace(" ;", ";")
+        ft = re.sub(r"tại(QCVN)", lambda m_: "tại " + m_.group(1), ft).replace(" ;", ";").replace(" )", ")")
         dropped = any(x.startswith(("BỎ dòng", "THÊM dòng")) for x in report)   # bộ chỉ tiêu khác form (vd 140604) -> ghi đủ
         set_text(mine, ft if ft and ft != "………" and not dropped else chi_tieu_text(order))
+    for t_el in list(ntbl.iter(qn("w:t"))) + (list(nn.iter(qn("w:t"))) if nn is not None else []):
+        if t_el.text:                                          # lỗi gõ của form (AGENTS 8C — không chép lỗi mẫu cũ)
+            for a_, b_ in FORM_TYPOS:
+                t_el.text = t_el.text.replace(a_, b_)
+    if nn is not None:                                         # câu VIMCERTS 078 luôn dòng đầu bảng Ghi chú (AGENTS mục 3)
+        nrows = nn.findall(qn("w:tr"))
+        vim = next((tr for tr in nrows[1:] if "VIMCERTS" in txt(tr)), None)
+        if vim is not None and len(nrows) > 1 and nrows[1] is not vim:
+            nrows[1].addprevious(vim)
+    if nn is not None:                                         # "(1) ..." của form -> "(1)" (final-check coi "..." là ô trống)
+        for t_el in nn.iter(qn("w:t")):
+            if t_el.text and re.search(r"\.{3}|…", t_el.text) and "………" not in t_el.text:
+                t_el.text = re.sub(r"\s*(\.{3,}|…)\s*", " ", t_el.text).rstrip() or ""
+    for tr in ntbl.findall(qn("w:tr"))[1:]:                    # tô vàng sẵn của form trên dòng đã điền -> bỏ
+        if tr.get("_added") == "1":
+            del tr.attrib["_added"]                            # dòng THÊM giữ tô vàng; không để thuộc tính lạ vào DOCX
+            continue
+        if any(_nfc(txt(tc)).strip() == "………" for tc in tr.findall(qn("w:tc"))):
+            continue
+        for h in list(tr.iter(qn("w:highlight"))):
+            h.getparent().remove(h)
+    for t_el in ntbl.iter(qn("w:t")):                          # ô còn chờ KQTN "………" -> tô vàng (AGENTS mục 13)
+        if t_el.text and "………" in t_el.text:
+            hl(t_el.getparent())
+    for r in ntbl.iter(qn("w:r")):                             # bảng kết quả 13pt (AGENTS mục 3, 15)
+        if r.find(qn("w:t")) is None:
+            continue
+        rp = r.find(qn("w:rPr"))
+        if rp is None:
+            rp = OxmlElement("w:rPr"); r.insert(0, rp)
+        for tag in ("w:sz", "w:szCs"):
+            e = rp.find(qn(tag))
+            if e is None:
+                e = OxmlElement(tag); rp.append(e)
+            e.set(qn("w:val"), "26")
     from Core.Builders.tag_context import style_note_tables
     style_note_tables(d)
     d.save(path)
     return report
+
+
+FORM_TYPOS = [("feacal", "faecal"), ("auresus", "aureus"), ("SWEWW", "SMEWW"), ("QCVN 6-1:2010", "QCVN 06-1:2010"),
+              ("8231 B", "8321 B")]
 
 
 def run_with_form(cfg, forms, pdf=False, only=None):
@@ -433,7 +536,7 @@ def run_with_form(cfg, forms, pdf=False, only=None):
         fp = forms(n) if callable(forms) else forms.get(n, forms.get("*"))
         if not fp:
             continue
-        rep = apply_form(f, fp)
+        rep = apply_form(f, fp, cfg.get("form_alias"))
         print(f"[form] {os.path.basename(f)} <- {os.path.basename(fp)}")
         for x in rep:
             print("    -", x)

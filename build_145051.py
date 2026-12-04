@@ -23,6 +23,9 @@ Nguồn (chép từ Z `Q326D145051 - Hyosung Vina - NSH + NU` về Input\145051,
     khung hồ sơ khác, chỉ tham khảo. Ảnh `Q326D145051 - photo\0. Nn\0. Nn - Vị trí lấy mẫu.jpg`.
 
 Quyết định của người dùng (26/11/2026): "hồ sơ nào có KQTN rồi thì làm".
+  30/11/2026: người dùng sửa tay trên Z ngày ban hành /1 – /6 thành 30/11/2026 (chỉ chỗ đó) -> keep_cert_date.
+  01/12/2026: "sửa giúp tôi tên TNHH Hyosung Đồng Nai -> công ty thành TNHH HS Hyosung Việt Nam, địa chỉ là đường N3 -> N2"
+  (tên, địa chỉ Table 0 và địa điểm giám định; khác MST 3603277021 / PYC / BBLM ghi Hyosung Đồng Nai — theo lời người dùng).
 
 Suy luận của AI (cần người dùng xác nhận):
   1. Mỗi mẫu một chứng thư /n = Nn (như 145046, 139920); N1 nước sinh hoạt theo QCVN 01-1:2024/BYT (quy trình N2.TC.N.01,
@@ -42,8 +45,8 @@ import build_145103 as D
 
 IN = os.path.join(WORKSPACE, "Input", "145051")
 PH = lambda k: os.path.join(IN, "Q326D145051 - photo", f"0. {k}", f"0. {k} - Vị trí lấy mẫu.jpg")   # noqa: E731
-CLIENT = "Công ty TNHH Hyosung Đồng Nai"
-ADDR = "Đường N3, Khu công nghiệp Nhơn Trạch V, phường Nhơn Trạch, Thành phố Đồng Nai"
+CLIENT = "Công ty TNHH HS Hyosung Việt Nam"            # người dùng 01/12/2026 (trước: Hyosung Đồng Nai)
+ADDR = "Đường N2, Khu công nghiệp Nhơn Trạch V, phường Nhơn Trạch, Thành phố Đồng Nai"
 NU_PARAMS = [p for p in H.PARAMS if "phóng xạ" not in p[0]]
 
 n1 = dict(nsh_base(), cert_no=1, ky_hieu="145051 - N1", kqtn_key="N1", vi_tri="Nước ăn uống nhà ăn Tire Cord",
@@ -65,10 +68,10 @@ def nu(n, vi_tri, time):
 
 CONFIG = dict(
     code6="145051", loai="nuoc", kind="nu", word="chỉ tiêu",
-    cert_date=None,                                         # có KQTN -> ngày KQTN 26/11/2026 (AGENTS mục 2)
+    cert_date="30/11/2026", keep_cert_date=True,           # người dùng sửa tay trên Z 30/11/2026 (ngày ban hành)
     client_vn=CLIENT, address_vn=ADDR,
     reg_date="12/11/2026", dates=["13/11/2026"], time_bckq="Ngày 13/11/2026 từ 09:15 đến 11:00",
-    site_vn=f"{CLIENT} - Đường N3, Khu công nghiệp Nhơn Trạch 5, xã Nhơn Trạch, tỉnh Đồng Nai",
+    site_vn=f"{CLIENT} - Đường N2, Khu công nghiệp Nhơn Trạch 5, xã Nhơn Trạch, tỉnh Đồng Nai",
     scope_vn="Lấy mẫu và giám định chất lượng nước sinh hoạt, nước uống",
     procedure="QUATEST 3 3030:2025, N2.TC.N.07",
     procedure_bckq="QUATEST 3 3030:2025, N2.TC.N.01, N2.TC.N.07",

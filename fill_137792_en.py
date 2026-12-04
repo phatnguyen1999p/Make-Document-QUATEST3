@@ -11,6 +11,9 @@ Quyết định của người dùng
 - 02/12/2026: "hồ sơ 137792 làm thêm một bản tiếng anh giúp tôi".
 - 02/12/2026: tên EN "Crown Beverage Cans (Dong Nai) Limited" — "Đúng, bỏ tô vàng" (thay "cứ tô vàng đi" 23/11).
 
+- 02/12/2026: "chạy lại theo form cũ … bản tiếng việt lẫn bản tiếng anh, ngày thì giữ nguyên" -> xuất lại PDF cả VN (DOCX
+  người dùng sửa, giữ nguyên chữ) và EN trên nền BM201.05, ngày 27/11/2026.
+
 Suy luận của AI (cần người dùng xác nhận)
 - Số /E, ngày 27/11/2026 và nền BM201.05 theo đúng bản VN đã làm (cùng một chứng thư), không theo form BM201.06 02/12.
 
@@ -172,7 +175,7 @@ def export_pdf():
     d = Dossier(code=CODE, cert_date=CERT_DATE, keep_cert_date=True, sample_date="12/11/2026", reg_date="29/10/2026",
                 dossier_type="compressed_air", client=ClientInfo(name_vn="Crown Đồng Nai", address_vn="Đồng Nai"),
                 personnel=PersonnelInfo(executor="Nghĩa"), input_dir=INPUT_DIR, output_dir="", network_dir="")
-    PDFExporter(d).export_files([DST])
+    PDFExporter(d).export_files([os.path.join(INPUT_DIR, "TBKQ", os.path.basename(SRC)), DST])   # VN = bản người dùng sửa
 
 
 if __name__ == "__main__":

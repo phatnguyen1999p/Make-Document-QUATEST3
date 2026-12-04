@@ -23,9 +23,11 @@ Quyết định của người dùng
   /1.1, /1.2); TBKQ không ghi chữ đạt / không đạt, không in đậm (form giữ nguyên). "< 10^3" không phải số phát hiện.
 
 - 02/12/2026 (chiều): "làm thêm bản tiếng anh … cũng chia ra 2 bản đạt và không đạt" (thay "bản tiếng việt thôi" 01/12).
+- 03/12/2026: "cập nhật và làm lại hồ sơ 148883 lại form cũ đi" -> nền BM201.05, header "Số: … - Ngày …" (thay "theo
+  form mới" 02/12). Bản người dùng lưu trên Z 03/12 16:30 (Input/148883/_Z_03-12) đổi ngày PYC và ngày giám định
+  thành 03/12/2026 — lệch BBLM / BCKQ / KQTN -> hỏi, người dùng chốt: "Ghi đè, 19/11 và 23/11".
 
 Chạy: python fill_148883.py [--en | --chi-en] [--pdf]
-  Cần code main từ 02/12/2026 (apply_new_form_header).
 """
 import copy
 import os
@@ -229,13 +231,14 @@ def fill_tbkq(en, sub, label, group):
     src = os.path.join(FORM_DIR, f"139367 - TBKQ - 1 - 2 - {lang}.docx")
     dst = os.path.join(INPUT_DIR, "TBKQ", f"TBKQ - {'en' if en else 'viet'} - {sub} - {label} - {CODE}.docx")
     os.makedirs(os.path.dirname(dst), exist_ok=True)
+    from Core.Models import issue_date
     doc = docx.Document(src)
     log = []
     replace_all(doc, {
         "Q326D139367/1.2/E": f"{CODE}/{sub}/E",
         "Q326D139367/1.2": f"{CODE}/{sub}",
         "Q326D139367": CODE,
-        "13/11/2026": "",                       # header để trống ngày (AGENTS mục 2, 02/12/2026)
+        "13/11/2026": issue_date(),             # form cũ BM201.05: header ghi ngày (người dùng 03/12/2026)
         "02/11/2026": REG_DATE,
         ("From 04/11/2026" if en else "Từ 04/11/2026"): ("From " if en else "Từ ngày ") + SAMPLE_DATE,
         "QUATEST3 3030:2025, N2.TC.09": "QUATEST 3 3030:2025, N2.TC.09",
@@ -243,10 +246,6 @@ def fill_tbkq(en, sub, label, group):
     }, log)
     for sec in doc.sections[1:]:
         log.append(f"footer phụ lục: {page_fields(sec.footer._element, True)} trường số trang")
-    from Core.Styling.elements import apply_new_form_header
-    n_hdr = apply_new_form_header(doc)
-    log.append(f"header form mới: {n_hdr} dòng")
-    assert n_hdr >= 2, "header chưa về dạng 'Số: …'"
     fill_locations(doc.tables[1]._tbl, en, group)
     fill_results(doc.tables[2]._tbl, en, group)
     drop_unused_notes(doc.tables[3]._tbl, group)

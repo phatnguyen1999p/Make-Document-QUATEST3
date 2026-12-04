@@ -325,7 +325,7 @@ def make_dossier(cfg, sample=None, sub_no=None, multi=True):
         standards_vn=(sample or {}).get("standard_vn") or "-", standards_en=(sample or {}).get("standard_en") or (sample or {}).get("standard_vn") or "-",
         client=ClientInfo(name_vn=cfg["client_vn"], name_en=cfg.get("client_en", cfg["client_vn"]),
                           address_vn=cfg["address_vn"], address_en=cfg.get("address_en", cfg["address_vn"])),
-        personnel=PersonnelInfo(executor=cfg["executor"]),
+        personnel=PersonnelInfo(executor=cfg["executor"], reporter=cfg.get("reporter", "")),
         equipments=[eq(k) for k in equip], locations=[], photos=[], results_data={},
         input_dir=os.path.join(WORKSPACE, "Input", cfg["code6"]), output_dir="", network_dir="",
     )
@@ -555,7 +555,7 @@ def build_tbkq(cfg, n, sample, rows, is_en=False):
         _keep_rows(t._tbl, t._tbl.findall(qn("w:tr"))[:-1])
         members = []                                # đã ghi xong bảng vị trí
     else:
-        t = b.table(1 + len(members), 3, [32, 18, 50])
+        t = b.table(1 + len(members), 3, sample.get("site_cols") or [32, 18, 50])
     if members:
         for j, h in enumerate(L(["Vị trí lấy mẫu", "Ký hiệu mẫu", "Chỉ tiêu thử nghiệm"],
                                 ["Sampling location", "Sampling code", "Parameter"])):
@@ -825,6 +825,22 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
     return dst
 
 
+def _landscape(path):
+    """Ảnh dọc (sau xoay EXIF) -> bản xoay 90° trong `_optimized`; ảnh ngang trả nguyên đường dẫn."""
+    from PIL import Image, ImageOps
+    raw = Image.open(path)
+    im = ImageOps.exif_transpose(raw)
+    if im.height <= im.width and im.size == raw.size:   # khác cỡ: Word bỏ qua EXIF nên phải lưu lại bản đã xoay
+        return path
+    out = os.path.join(os.path.dirname(path), "_optimized", "xoay_" + os.path.splitext(os.path.basename(path))[0] + ".jpg")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    if im.height > im.width:
+        im = im.rotate(90, expand=True)
+    im.thumbnail((1600, 1600))
+    im.convert("RGB").save(out, quality=90)
+    return out
+
+
 def photo_grid(b, doc, photos, width_cm=7.5, cols=None):
     """Lưới ảnh 2 cột (AGENTS mục 3: 7 – 8 cm, không crop); 1 ảnh -> bảng 1 cột, ảnh giữa trang (138139, 20/11/2026).
     cols=3: hồ sơ nhiều vị trí (vi sinh, phòng sạch) thu gọn lưới 3 cột 4 – 5 cm (AGENTS mục 3, 121198/2 30/11/2026)."""
@@ -960,6 +976,8 @@ def ct_full(sample, rows, is_en=False):
     """Ô "Chỉ tiêu thử nghiệm": ghi đủ tên từng thông số (người dùng chốt 21/11/2026, 135225 — nước thải, nước cấp,
     bùn thải): chi_tieu gõ gộp ("13 thông số", "10 thông số nhóm A …") hoặc trống -> danh sách theo bảng kết quả."""
     ct = (sample.get("chi_tieu_en") if is_en else None) or sample.get("chi_tieu")
+    if ct and sample.get("ct_form"):                # form có đúng bộ chỉ tiêu -> giữ chữ form (AGENTS mục 13, 27/11/2026)
+        return ct
     if not ct or GOP_RE.search(ct):
         return chi_tieu_text(rows)
     return ct
@@ -1048,7 +1066,7 @@ def _bckq_site_block(cfg, samples, all_rows, b, doc):
     if True:
         b.para(f"- Vị trí lấy mẫu và chỉ tiêu thử nghiệm được chỉ định bởi {cfg['witness_vn']}, cụ thể như sau:",
                    keep_next=True)
-        t = b.table(1 + len(samples), 4, [33, 15, 12, 40])
+        t = b.table(1 + len(samples), 4, cfg.get("bckq_site_cols") or [33, 15, 12, 40])
         for j, h in enumerate(["Vị trí thực hiện", "Kí hiệu mẫu", "Thời điểm lấy mẫu", "Chỉ tiêu thử nghiệm"]):
             cell_text(t.rows[0].cells[j], h)
         site = []                                   # chứng thư gộp nhiều mẫu: mỗi mẫu một hàng (cfg bckq_expand_members, 121198)
@@ -1067,12 +1085,22 @@ def _bckq_site_block(cfg, samples, all_rows, b, doc):
             cell_text(t.rows[i].cells[3], ct_, align="left")
         if len(site) != len(samples):
             merge_same_vertical(t, 3, 1)
+        if cfg.get("bckq_site_merge"):              # gộp ô chỉ tiêu giống nhau, tách ở hàng ngắt trang để trang nào cũng có chữ
+            cuts = [1] + [c + 1 for c in cfg["bckq_site_merge"]] + [len(t.rows)]      # (người dùng 02/12/2026, 138952)
+            for a_, z_ in zip(cuts, cuts[1:]):
+                txt_ = t.cell(a_, 3).text
+                if z_ - a_ > 1 and all(t.cell(r, 3).text == txt_ for r in range(a_, z_)):
+                    for r in range(a_ + 1, z_):
+                        cell_text(t.cell(r, 3), "")
+                    cell_text(t.cell(a_, 3).merge(t.cell(z_ - 1, 3)), txt_)
         for extra in cfg.get("bckq_notes", []):
             b.para(extra, space_before=6)
         b.para("- Thông tin về quá trình lấy mẫu niêm phong: -", space_before=6)
         photos = [s["photo"] for s in samples if s.get("photo")]
         if cfg.get("bckq_expand_members"):
             photos = [m["photo"] for s in samples for m in (s.get("members") or [s]) if m.get("photo")]
+        if photos and cfg.get("bckq_rotate"):       # ảnh dọc xoay 90° (AGENTS mục 3)
+            photos = [_landscape(p) for p in photos]
         if photos:
             b.para("- Hình ảnh vị trí lấy mẫu:", keep_next=True, space_before=6)
             ncol = 1 if len(photos) == 1 else 2         # 1 ảnh: bảng 1 cột -> ảnh giữa trang (người dùng 19/11/2026)
@@ -1143,14 +1171,23 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
         for j, k in enumerate(fcols, start=1):
             dev = cfg.get("field_devices", {}).get(k, "-")
             cell_text(t.rows[-1].cells[j], dev, italic=dev != "-")
-        _keep_rows(t._tbl, t._tbl.findall(qn("w:tr"))[:-1])
+        trs_ = t._tbl.findall(qn("w:tr"))
+        # bảng dài (> 10 mẫu) được ngắt trang: chỉ giữ liền tiêu đề + 2 dòng đầu, 2 dòng cuối (AGENTS mục 3; 139920)
+        _keep_rows(t._tbl, trs_[:-1] if len(trs_) <= 12 else trs_[:2] + trs_[-3:-1])
     ev = [(sm, rw) for sm, rw, kq in zip(samples, all_rows, kqs) if kq and sm.get("limits")]
     if ev and len(ev) == len(samples):              # đủ KQTN + có mức -> Đánh giá theo từng mẫu, khớp TBKQ (AGENTS mục 7)
         b.para("Đánh giá:", keep_next=True, space_before=6)
+        groups = []                                 # cfg bckq_group_eval: gom mẫu cùng kết luận (138952 32 giếng, 02/12/2026)
         for sm, rw in ev:
-            b.para(f"- Mẫu {sm['ky_hieu']} so với {sm.get('standard_vn', '').split(' - ')[0] or 'mức quy định'}:",
-                   keep_next=True)
-            for w, kind_, txt in eval_lines(rw, sm):
+            key_ = (sm.get('standard_vn', '').split(' - ')[0] or 'mức quy định', eval_lines(rw, sm))
+            hit = next((g for g in groups if g[0] == key_), None) if cfg.get("bckq_group_eval") else None
+            if hit:
+                hit[1].append(sm['ky_hieu'])
+            else:
+                groups.append((key_, [sm['ky_hieu']]))
+        for (std_, lines_), kys in groups:
+            b.para(f"- Mẫu {', '.join(kys)} so với {std_}:", keep_next=True)
+            for w, kind_, txt in lines_:
                 # thụt 1 cm + tab 6,5 cm (tab đầu dòng cũ nhảy tới 5,5 cm -> dòng lùi sâu, ":" lệch — 139329, 01/12/2026)
                 b.para(f"+ {w} {kind_}\t: {txt}", indent_cm=1.0, tab_cm=6.5)
     else:
@@ -1165,8 +1202,10 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
                    key=lambda x: datetime.datetime.strptime(x, "%d/%m/%Y"))
         parts = []                                  # mỗi số phiếu gốc một nhóm đuôi (139329: MTTN … + VSTN …)
         for rt in roots:
-            subs = ", ".join("." + k["so_phieu"].split(".")[1] for k in sorted(got, key=lambda x: x["so_phieu"])
-                             if "." in k["so_phieu"] and k["so_phieu"].split(".")[0] == rt)   # 1 mẫu: không đuôi (137037)
+            sl = ["." + k["so_phieu"].split(".")[1] for k in sorted(got, key=lambda x: x["so_phieu"])
+                  if "." in k["so_phieu"] and k["so_phieu"].split(".")[0] == rt]   # 1 mẫu: không đuôi (137037)
+            lien = len(sl) > 10 and int(sl[-1][1:]) - int(sl[0][1:]) == len(sl) - 1   # > 10 phiếu liền số: ".01 – .20"
+            subs = f"{sl[0]} – {sl[-1]}" if lien else ", ".join(sl)
             parts.append(f"{rt} ({subs})" if subs else rt)
         so = ", ".join(parts)
     else:
@@ -1175,7 +1214,7 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
         send = cfg["send_date"]
     # ngày yêu cầu cấp KQTN = ngày KQTN (người dùng 26–27/11/2026, kể cả khi PYC thử nghiệm có ngày dự kiến)
     req = (kq_date if got and cfg.get("req_date") in (None, "kqtn") else cfg.get("req_date")) or PLACEHOLDER
-    for line in (f"Phiếu KQTN số {so} ngày {kq_date}", f"Ngày gửi mẫu\t: {send}",
+    for line in (f"Phiếu KQTN số {so} ngày {kq_date}", f"Ngày gửi mẫu\t: {cfg.get('send_text') or send}",
                  f"Ngày yêu cầu cấp KQTN\t: {req}", f"Ngày nhận KQTN\t: {kq_date}"):
         b.para(line, keep_next=True, tab_cm=5.5)
     if "tre_han" in cfg:                            # người dùng chốt riêng (vd để trống, tô vàng)

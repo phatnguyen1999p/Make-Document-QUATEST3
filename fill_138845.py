@@ -51,6 +51,7 @@ if WORKSPACE not in sys.path:
 os.environ.setdefault("QUATEST3_NETWORK_ROOT", os.path.join(WORKSPACE, "_khong_dong_bo_Z"))
 
 import docx
+from docx.shared import Pt
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
@@ -79,8 +80,21 @@ RESULTS.update({1: (_L, _L, "7,9 x 10²"), 2: ("4,5 x 10¹", _L, _L), 3: ("1,5 x
                 7: ("1,0 x 10¹", _L, _L), 35: ("2,3 x 10¹", _L, _L)})
 COLS = (("hiếu khí", "plate count"), ("men", "yeast"), ("mốc", "mold"))      # thứ tự của RESULTS
 NGAY_YC_KQTN = KQTN_NGAY      # ngày yêu cầu cấp = ngày KQTN (người dùng chốt 26–27/11/2026)
-# Ngày ban hành: người dùng sửa tay trên Z 30/11/2026 thành 05/12/2026 -> giữ (keep_cert_date).
-CERT_DATE = "05/12/2026"
+# Ngày ban hành: người dùng sửa tay trên Z 02/12/2026 thành 03/12/2026 (trước: 05/12/2026) -> giữ (keep_cert_date).
+CERT_DATE = "03/12/2026"
+
+# Tên vị trí theo GHI CHÉP VIẾT TAY `138845 - ghi chep.pdf` (người dùng đặt trên Z 03/12/2026, "Sửa 138845"): thứ tự
+# khác phiếu đánh máy BM3030.01 DOCX ở 23 ký hiệu. 5: số 4 viết đè; 39: số 3 viết đè số 2 (trùng danh sách đánh máy). Người dùng xác nhận 28, 37, 39, 42 (03/12/2026).
+VIET_TAY = {5: "BD09 CON 4-1A", 6: "BD09 CON 4-1B", 13: "BD07 CON 5-1", 15: "BD07 CON 3-2", 16: "BD08 CON 5-1",
+            17: "BD08 CON 6-2", 18: "BD08 CON 6-1", 22: "BD22 Băng tải C3", 23: "BD22 CON 2-2",
+            24: "BD22 Insert Tranfer Drum FUN 4-1", 25: "BD24 C3", 26: "BD24 CON C2-2", 27: "BD24 DRL 3-4",
+            28: "BD25 BCT WB", 31: "BD11 BV11", 32: "BD11 BV12", 33: "BD11 BV13", 37: "BD06 CON 4-1",
+            38: "BD06 CON 3-4", 39: "BD06 CON 3-3", 40: "BD23 DRL 3-4", 41: "BD23 CON C3",
+            42: "BD23 CON Insert Tranfer Drum FUN 4-1"}
+
+
+def viet_tay(is_en):
+    return {n: "“" + (v.replace("Băng tải", "Conveyor") if is_en else v) + "”" for n, v in VIET_TAY.items()}
 
 INPUT_DIR = os.path.join(WORKSPACE, "Input", CODE6)
 FRAME_DIR = os.path.join(INPUT_DIR, "Form cu 116614")
@@ -414,7 +428,7 @@ def fill_tbkq(src, dst, is_en):
     }, log)
     for sec in doc.sections[1:]:
         log.append(f"footer phụ lục: {page_fields(sec.footer._element, True)} trường số trang")
-    names = old_en_names() if is_en else ghi_chep_names()
+    names = {**(old_en_names() if is_en else ghi_chep_names()), **viet_tay(is_en)}
     fill_location_table(doc.tables[1]._tbl, names, log)
     fill_result_table(doc.tables[2]._tbl, log, is_en)
     fill_lod(doc)
@@ -438,7 +452,7 @@ def fill_bckq(dst):
     }, log)
     for sec in doc.sections:
         log.append(f"header: {page_fields(sec.header._element, False)} trường số trang")
-    fill_location_table(doc.tables[1]._tbl, ghi_chep_names(), log)
+    fill_location_table(doc.tables[1]._tbl, {**ghi_chep_names(), **viet_tay(False)}, log)
     so, ngay = KQTN_SO or PH, KQTN_NGAY or PH
     t2 = doc.tables[2]._tbl.findall(qn("w:tr"))
     c1 = t2[1].findall(qn("w:tc"))
@@ -561,10 +575,43 @@ def make_dossier():
         input_dir=INPUT_DIR, output_dir="", network_dir="")
 
 
+def sua_vi_tri(src_dir):
+    """Chỉ thay tên vị trí (VIET_TAY) trên bản người dùng sửa tay ở Z (chép về src_dir) -> ghi vào Input."""
+    out = []
+    for sub, name in (("ThucHien", f"BCKQ - 1 - vsbm - {CODE}.docx"), ("TBKQ", f"TBKQ - viet - vsbm - {CODE}.docx"),
+                      ("TBKQ", f"TBKQ - en - vsbm - {CODE}.docx")):
+        doc = docx.Document(os.path.join(src_dir, name))
+        new, n = viet_tay(" - en - " in name), 0
+        for tr in doc.tables[1]._tbl.findall(qn("w:tr"))[1:]:
+            tcs = tr.findall(qn("w:tc"))
+            for g in range(0, len(tcs), 2):
+                k = txt(tcs[g + 1]).strip()
+                if k.isdigit() and int(k) in new:
+                    set_cell(tcs[g], new[int(k)], False)
+                    n += 1
+        assert n == len(VIET_TAY), (name, n)
+        if " - en - " in name:                 # hàng cao bất thường đẩy hàng 14 | 28 | 42 sang trang 2 (VN nằm trọn trang)
+            for h in doc.tables[1]._tbl.iter(qn("w:trHeight")):
+                h.set(qn("w:val"), "620")
+                h.set(qn("w:hRule"), "atLeast")
+            doc.tables[2].rows[1].height = Pt(38)      # tiêu đề cột VN 2 dòng -> EN ngắt trang cùng hàng 24
+            for t in doc.tables[1]._tbl.iter(qn("w:t")):
+                if "CON Insert" in (t.text or ""):
+                    t.text = t.text.replace("4-1", "4‑1")   # không tách "4- / 1"
+        out.append(os.path.join(INPUT_DIR, sub, name))
+        doc.save(out[-1])
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", action="store_true")
+    ap.add_argument("--sua-vi-tri", metavar="THU_MUC", help="chỉ thay tên vị trí trên DOCX trong thư mục này, rồi xuất PDF")
     args = ap.parse_args()
+    if args.sua_vi_tri:
+        from Core.Exporters.pdf_exporter import PDFExporter
+        PDFExporter(make_dossier()).export_files(sua_vi_tri(args.sua_vi_tri))
+        return
     for sub in ("ThucHien", "TBKQ", "pdf"):
         os.makedirs(os.path.join(INPUT_DIR, sub), exist_ok=True)
     split_edoc()

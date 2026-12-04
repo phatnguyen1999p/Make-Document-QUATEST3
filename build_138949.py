@@ -137,7 +137,7 @@ def build_workbooks() -> list:
             "location_name": p["name_vn"], "location_symbol": p["sym"],
             "dewpoint": dict(p["dew"]),
             "dust": {"device": "Lasair III 110", "raw_channels": p["dust"], "mode": "diff", "dilution_factor": 1.0},
-            "oil": {"flow_aerosol": 35, "flow_vapor": 0.1, "time_aerosol": 240, "time_vapor": 240,
+            "oil": {"flow_aerosol": 35, "flow_vapor": 1, "time_aerosol": 240, "time_vapor": 240,   # 1 L/phút: ghi chép "01 l/phút" (người dùng 02/12/2026; trước ghi nhầm 0,1)
                     "kqtn_aerosol": "< 10", "kqtn_vapor": "< 5",
                     "kqtn_no_aerosol": HAT["so"], "kqtn_no_vapor": HOI["phieu"]},
         }, path)
@@ -525,7 +525,7 @@ def main():
         d.thuchien_dir, holes=218, volume_l=500, kqtn_no=VS["so"])
     oil_xlsx, oil_res = build_tongdau_phieu(CODE, 3, HAT["ngay"], [
         {"sym": p["sym"], "temp": 22.3,                 # ghi chép tr. 2: nhiệt độ khí lấy mẫu tổng dầu 22,3 °C
-         "flow_hat": 35, "flow_hoi": 0.1, "time_hat": 240, "time_hoi": 240, "kq_hat": "< 10", "kq_hoi": "< 5"}],
+         "flow_hat": 35, "flow_hoi": 1, "time_hat": 240, "time_hoi": 240, "kq_hat": "< 10", "kq_hoi": "< 5"}],
         d.thuchien_dir)
     for r in d.results_data["oil"]["rows"]:
         if str(oil_res.get(r["loc"])) != str(r["val"]):

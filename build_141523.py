@@ -42,7 +42,24 @@ Suy luận của AI (cần người dùng xác nhận):
   6. (25/11/2026) KQTN MTTN26021836.15 – .34 tên "Nước uống 15 … 34" -> NU15 – NU34 (cùng số). (26/11/2026) .01 – .14 về
      (NU1 – NU14, ghép cùng cách); bộ .15 – .34 trên Z được thay bản mới 16:27 -> dựng lại theo bản mới; NSH, NT chưa về.
 
-Chạy:  python build_141523.py [--pdf] [--only 1,35,39]
+Quyết định của người dùng (02/12/2026): "chạy hồ sơ 141523 lại giúp tôi, có KQTN đầy đủ rồi, thứ hai là có 3 form bên ngoài
+gồm Nước uống, Nước sinh hoạt và nước thải, dựa vào form đó bạn hãy làm TBKQ cho tôi nhé" -> form ở gốc thư mục Z:
+`3. TBKQ - 1.docx` (nước uống, 26 chỉ tiêu QCVN 06-1), `3. TBKQ - 35.docx` (nước sinh hoạt, 99 thông số nhóm A + B
+QCVN 01-1:2024/BYT, 1 chứng thư / mẫu), `3. TBKQ - 37.docx` (nước thải, 28 thông số, 2 cột mức QCVN 40 + QCVN 12 cột A,
+Kq 1,2, Kf 0,9). Bảng kết quả theo form (fill_form_ketqua.apply_form), kết quả + phương pháp theo KQTN.
+  - KQTN nước sinh hoạt MTTN26021837 (30/11/2026): .01 NSH1 nhóm A, .02 NSH2 nhóm A, .03 NSH1 nhóm B, .04 NSH2 nhóm B,
+    .05 QC -> mỗi mẫu 1 chứng thư gộp A + B: NSH1 /35, NSH2 /36 (theo số form 35 / 37 — suy luận 7).
+  - Nước thải NT1 – NT3 /37 – /39 (suy luận 7); KQTN MTTN26021838 (PYC N2.4, dự kiến 30/11/2026) CHƯA có trên Z -> khung.
+
+  02/12/2026: /1 – /34 trên Z người dùng đã sửa ngày ban hành 26/11/2026 -> "Giữ 26/11, ghi đè"; số chứng thư NSH1 /35,
+    NSH2 /36, NT1 – NT3 /37 – /39: "Đồng ý /35–/39" (file cũ /40, /41, NSH nhóm B cũ trên Z người dùng tự xóa).
+
+Suy luận thêm (02/12/2026):
+  7. (Đã chốt 02/12/2026) Số chứng thư theo số trong tên form: /35 – /36, /37 – /39.
+  8. Độ đục nước sinh hoạt đo tại hiện trường (Hanna HI 93703; KQTN không có) -> phương pháp "Đo tại hiện trường";
+     TDS theo KQTN (104 / 102 mg/L), không dùng số đo nhanh 84 / 80.
+
+Chạy:  python build_141523.py [--pdf] [--only 1,35,37]
 """
 import argparse
 import os
@@ -53,7 +70,7 @@ PH = lambda k: os.path.join(IN, "0. vi tri", f"{k}.jpg")   # noqa: E731
 P = PLACEHOLDER
 BLANK = [(P, P, P)]                                          # chỉ tiêu thử nghiệm để trống (người dùng chốt)
 SITE = "Cụm Công nghiệp tập trung Phú Hữu A - giai đoạn 1, xã Châu Thành, Thành phố Cần Thơ"
-BYT = dict(procedure="QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07", chi_tieu=P)
+BYT = dict(procedure="QUATEST 3 3030:2025, N2.TC.N.07", chi_tieu=P)   # nước uống theo form /1
 from build_131229 import LIMITS as NU_LIMITS                 # QCVN 06-1:2010/BYT phụ lục II, III
 QC06, QC01 = "QCVN 06-1:2010/BYT", "QCVN 01-1:2024/BYT"
 NU_STD = dict(standard_vn=f"{QC06} - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai",
@@ -116,15 +133,24 @@ NT_STD = dict(standard_vn="- QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quố
 def nu(n):
     return dict(BYT, **NU_STD, kind="nu", ky_hieu=f"NU{n}", kqtn_key=f"NU{n}", cert_no=n, time=P,
                 vi_tri=f"Máy lọc nước - mã số: VNLM202510-{n:02d}", scope_vn="Lấy mẫu và giám định chất lượng nước uống",
-                params=BLANK, field={}, equip=[], photo=PH(f"NU{n}"))
+                params=BLANK, field={}, equip=[], photo=PH(f"NU{n}"),
+                cert_date="26/11/2026", keep_cert_date=True)   # người dùng sửa tay trên Z; 02/12/2026 "Giữ 26/11"
 
 
-def nsh(key, n, vi_tri, field, tb, equip, photo):
-    params = [(k, {"pH": "-", "Mùi": "-", "Độ đục": "NTU", "Clo dư": "mg/L", "TDS": "mg/L"}[k],
-               "Cảm quan" if k == "Mùi" else FIELD) for k in tb] + BLANK
-    return dict(BYT, **NSH_STD, kind="nsh", ky_hieu=key, kqtn_key=key, cert_no=n, time=P, vi_tri=vi_tri,
-                scope_vn="Lấy mẫu và giám định chất lượng nước sinh hoạt", params=params, field=field,
-                field_tbkq=tb, equip=equip, photo=PH(photo), hl_cert=True)
+FORM_NU, FORM_NSH, FORM_NT = (os.path.join(IN, f"3. TBKQ - {n}.docx") for n in (1, 35, 37))
+
+
+def nsh(key, n, vi_tri, field, photo):
+    """Nước sinh hoạt 1 chứng thư / mẫu, nhóm A + B (form /35, người dùng 02/12/2026)."""
+    from nuoc_common import params_from_draft, limits_from_draft
+    tb = ["pH", "Mùi", "Độ đục", "Clo dư tự do"]
+    std = dict(NSH_STD, limits=limits_from_draft(FORM_NSH))
+    return dict(BYT, **std, kind="nsh", ky_hieu=key, kqtn_key=key, cert_no=n, time=P, vi_tri=vi_tri,
+                scope_vn="Lấy mẫu và giám định chất lượng nước sinh hoạt", params=params_from_draft(FORM_NSH),
+                field=field, field_tbkq=tb,
+                equip=["mettler_s2", "hanna_hi93703", "hach_dr300"], photo=PH(photo),
+                procedure="QUATEST 3 3030:2025, N2.TC.N.01",   # AGENTS 8C: nước sinh hoạt luôn N2.TC.N.01
+                rename=[("bor tính chung", "Bo (B) (tính chung cho cả Borat và axit Boric)")])
 
 
 A = ["mettler_s2", "hanna_hi93703", "hach_dr300"]
@@ -142,9 +168,9 @@ def nt(m, n):
     return dict(kind="nt", ky_hieu=m["ky_hieu"], kqtn_key=m["ky_hieu"], cert_no=n, time=m["time"], vi_tri=m["vi_tri"],
                 photo=m["photo"], field=m["field"], chi_tieu=P, **NT_STD,
                 scope_vn="Lấy mẫu và giám định chất lượng nước thải",
-                procedure="QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.06",
-                params=[("Nhiệt độ", "°C", FIELD), ("pH", "-", FIELD), ("Clo dư", "mg/L", FIELD)] + BLANK,
-                equip=["mettler_s2", "hach_dr300"], hl_cert=True)
+                procedure="QUATEST 3 3030:2025, N2.TC.N.06",   # theo form /37
+                params=__import__("nuoc_common").params_from_draft(FORM_NT),
+                equip=["mettler_s2", "hach_dr300"])
 
 
 CONFIG = dict(
@@ -152,45 +178,67 @@ CONFIG = dict(
     cert_date=__import__("datetime").date.today().strftime("%d/%m/%Y"),   # chứng thư chờ KQTN -> ngày dựng (AGENTS mục 2)
     # 25/11/2026: KQTN MTTN26021836.15 – .34 (25/11/2026) về, tên mẫu "Nước uống 15" … "Nước uống 34" (không ký hiệu NU)
     # -> ghép .n = NUn (suy luận 6); chứng thư có KQTN lấy ngày KQTN (nuoc_common), /1 – /14, /35 – /41 vẫn chờ
-    kqtn_map={f"MTTN26021836.{n:02d}": f"NU{n}" for n in range(1, 35)},   # 26/11/2026: .01 – .14 (NU1 – NU14) về
+    kqtn_map=dict({f"MTTN26021836.{n:02d}": f"NU{n}" for n in range(1, 35)},   # 26/11/2026: .01 – .14 (NU1 – NU14) về
+                  **{"MTTN26021837.01": "NSH1A", "MTTN26021837.02": "NSH2A", "MTTN26021837.03": "NSH1B",
+                     "MTTN26021837.04": "NSH2B", "MTTN26021837.05": "QC"}),
     client_vn="Công ty TNHH Giấy Lee & Man Việt Nam", address_vn=SITE,
     reg_date="05/11/2026", dates=["12/11/2026"], time_bckq="Ngày 12/11/2026 từ 09:30 đến 16:30",
     site_vn=SITE,
     scope_vn="Lấy mẫu và giám định chất lượng nước uống",
     scope_bckq="Lấy mẫu và giám định chất lượng nước uống, nước sinh hoạt, nước thải",
-    procedure="QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.07",
-    procedure_bckq="QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.06, N2.TC.N.07",
-    equip=["mettler_s2", "hanna_hi93703", "hanna_hi98192", "hach_dr300"], executor="Quý",
+    procedure="QUATEST 3 3030:2025, N2.TC.N.07",
+    procedure_bckq="QUATEST 3 3030:2025, N2.TC.N.01, N2.TC.N.06, N2.TC.N.07",
+    equip=["mettler_s2", "hanna_hi93703", "hach_dr300"], executor="Quý",
     witness_vn="chị Huỳnh Thị Thoa – Tổ trưởng hóa nghiệm",
     req_date="20/11/2026",
-    highlight_bckq=["< 0,1", "Không xác định"],           # 25/11: tô vàng clo dư chỉ ở mẫu NSH / NT (dưới), không trúng nitrat NU
+    highlight_bckq=["Không xác định"],                    # NT3 clo dư (chờ người dùng)           # 25/11: tô vàng clo dư chỉ ở mẫu NSH / NT (dưới), không trúng nitrat NU
     field_devices={"pH": "Mettler Toledo Seven2Go S2", "Nhiệt độ": "Mettler Toledo Seven2Go S2",
-                   "Clo dư": "Hach DR300", "TDS": "Hanna HI 98192", "Mùi": "-"},
-    bckq_notes=["- Độ đục (đo hiện trường, Hanna HI 93703): NSH1A 0,35 NTU; NSH2A 0,12 NTU (theo BBLM).",
-                "- Số đo hiện trường ghi là trung bình 3 lần đo trên BBLM.",
-                "- Chỉ tiêu thử nghiệm của các mẫu: để trống, chờ xác nhận."],
+                   "Clo dư": "Hach DR300", "Clo dư tự do": "Hach DR300", "Độ đục": "Hanna HI 93703",
+                   "Mùi": "-"},
+    bckq_notes=["- Số đo hiện trường ghi là trung bình 3 lần đo trên BBLM."],
     samples=[nu(n) for n in range(1, 35)] + [
-        nsh("NSH1A", 35, "Nước sinh hoạt 1 – Nhóm A",
-            {"pH": "7,47", "Mùi": "Không có mùi lạ", "Độ đục": "0,35", "Clo dư": "< 0,1"},
-            ["pH", "Mùi", "Độ đục", "Clo dư"], A, "NSH1"),
-        nsh("NSH2A", 36, "Nước sinh hoạt 2 – Nhóm A",
-            {"pH": "7,44", "Mùi": "Không có mùi lạ", "Độ đục": "0,12", "Clo dư": "< 0,1"},
-            ["pH", "Mùi", "Độ đục", "Clo dư"], A, "NSH2"),
-        nsh("NSH1B", 37, "Nước sinh hoạt 1 – Nhóm B", {"TDS": "84"}, ["TDS"], ["hanna_hi98192"], "NSH1"),
-        nsh("NSH2B", 38, "Nước sinh hoạt 2 – Nhóm B", {"TDS": "80"}, ["TDS"], ["hanna_hi98192"], "NSH2"),
-    ] + [nt(m, 39 + i) for i, m in enumerate(NT_MEMBERS)],
+        nsh("NSH1", 35, "Nước sinh hoạt 1",
+            {"pH": "7,47", "Mùi": "Không có mùi lạ", "Độ đục": "0,35", "Clo dư tự do": "< 0,1"}, "NSH1"),
+        nsh("NSH2", 36, "Nước sinh hoạt 2",
+            {"pH": "7,44", "Mùi": "Không có mùi lạ", "Độ đục": "0,12", "Clo dư tự do": "< 0,1"}, "NSH2"),
+    ] + [nt(m, 37 + i) for i, m in enumerate(NT_MEMBERS)],
 )
 
 for _s in CONFIG["samples"]:
     if _s["kind"] != "nu":
-        _s["highlight"] = ["< 0,1", "Không xác định"]
+        _s["highlight"] = ["Không xác định"]
 for _s in CONFIG["samples"]:                                 # có KQTN -> ô Chỉ tiêu thử nghiệm ghi đủ theo bảng kết quả
     if _s["kqtn_key"] in CONFIG["kqtn_map"].values():        # (AGENTS 8C, 21/11/2026); mẫu chờ KQTN giữ "………"
         _s["chi_tieu"] = None
 
+import nuoc_common as _nc                                     # gộp phiếu nhóm A + B của từng mẫu NSH (02/12/2026)
+_find = _nc.find_kqtn
+
+
+def _find_merged(cfg):
+    by, qc = _find(cfg)
+    for k in ("NSH1", "NSH2"):
+        a, b = by.pop(k + "A", None), by.pop(k + "B", None)
+        if a and b:
+            m = dict(a)
+            m["rows"] = list(a["rows"]) + list(b["rows"])
+            m["ngay"] = max(a["ngay"], b["ngay"], key=lambda x: x[6:] + x[3:5] + x[:2])
+            m["so_phieu"] = f"{a['so_phieu']} và {b['so_phieu']}"
+            by[k] = m
+    return by, qc
+
+
+_nc.find_kqtn = _find_merged
+
+
+def form_of(n):
+    return FORM_NU if n is not None and n <= 34 else FORM_NSH if n in (35, 36) else FORM_NT
+
+
 if __name__ == "__main__":
+    from fill_form_ketqua import run_with_form
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", action="store_true")
     ap.add_argument("--only", default="")
     a = ap.parse_args()
-    run(CONFIG, pdf=a.pdf, only={int(x) for x in a.only.split(",") if x.strip()} or None)
+    run_with_form(CONFIG, form_of, pdf=a.pdf, only={int(x) for x in a.only.split(",") if x.strip()} or None)

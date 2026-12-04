@@ -31,6 +31,14 @@ MTTN26021475 (N14, 19/11/2026) cũng về nhưng người dùng đã chốt khô
 
 27/11/2026: người dùng sửa tên N8 "Công ty Cổ phần MTK Hữu Thành" (BBLM / bản cũ ghi "Hữu Thạnh").
 
+02/12/2026: người dùng "sửa BCKQ 139920" -> sửa theo 139925 / 140067: yêu cầu cấp = ngày KQTN (không trễ hạn), bỏ tô vàng
+  clo dư "< 0,1" (TBKQ trên Z không còn tô vàng). SUY LUẬN của AI: ngày gửi mẫu 10/11/2026 (= ngày lấy mẫu; KQTN ghi nhận mẫu
+  04/11, trước ngày lấy mẫu), Người báo cáo "Huy + Việt + Nam" (bỏ Minh như hai hồ sơ kia).
+
+02/12/2026: người dùng "Giữ theo form" -> /4, /5 không thêm heptachlor, heptaclo epoxit (KQTN có, form không có).
+
+02/12/2026: người dùng "Giữ nguyên" -> chốt ngày gửi mẫu 10/11, Người báo cáo bỏ Minh, BCKQ Đánh giá "-".
+
 Chạy:  python build_139920.py [--pdf] [--only 1,3]
 """
 import argparse
@@ -70,7 +78,9 @@ CONFIG = dict(
     procedure_bckq="QUATEST 3 3030:2025, N2.TC.N.01, N2.TC.N.06",
     equip=["mettler_s2", "hach_dr900"], executor="Huy + Việt",
     witness_vn="anh Võ Văn Chí Công – quản đốc nhà máy",
-    req_date="20/11/2026",
+    send_date="10/11/2026", reporter="Huy + Việt + Nam",
+    req_date="26/11/2026",   # = ngày KQTN, không trễ hạn (người dùng 27/11/2026, 136244); PYC dự kiến 20/11
+    cert_date="27/11/2026", keep_cert_date=True,   # người dùng sửa tay ngày ban hành trên Z 27/11/2026 16:22
     field_devices={"pH": "Mettler Toledo Seven2Go S2", "Nhiệt độ": "Mettler Toledo Seven2Go S2", "Clo dư": "Hach DR900",
                    "Clo dư tự do": "Hach DR900", "Mùi": "-"},
     bckq_notes=["- Clo dư tự do của mẫu N5 đo theo yêu cầu của khách hàng; mẫu N6 không thực hiện chỉ tiêu Coliform "
@@ -81,11 +91,11 @@ CONFIG = dict(
         nsh(3, "10:20", f"Mẫu nước sinh hoạt: Đường D6, {KCN} (vị trí cấp nước Công ty TNHH Nước giải khát Suntory "
                         "PepsiCo Việt Nam - CN LA)", "6,93", "31,9", "0,79"),
         nt(4, "11:20", f"Mẫu nước thải đầu vào Nhà máy XLNT TT {KCN}", "7,48", "32,8", ("Nhiệt độ", "pH", "Clo dư"), DR,
-           **{"Clo dư": clo("0,08")}) | {"highlight": ["< 0,1"]},   # clo dư đọc dưới 0,1 (người dùng 16/11: tô vàng)
+           **{"Clo dư": clo("0,08")}),
         nt(5, "11:05", f"Mẫu nước thải đầu ra Nhà máy XLNT TT {KCN}", "7,98", "31,7", ("Nhiệt độ", "pH", "Clo dư"), DR,
            **{"Clo dư": clo("0,46"), "Clo dư tự do": clo("0,38")}),
         nt(6, "13:50", "Mẫu nước thải Công ty TNHH Nước giải khát Suntory PepsiCo Việt Nam - CN LA", "7,49", "32,2",
-           ("Nhiệt độ", "pH", "Clo dư"), DR, **{"Clo dư": clo("0,09")}) | {"highlight": ["< 0,1"]},
+           ("Nhiệt độ", "pH", "Clo dư"), DR, **{"Clo dư": clo("0,09")}),
         nt(7, "09:55", "Mẫu nước thải Công ty TNHH Greencans Industries (Việt Nam)", "8,86", "32,6"),
         nt(8, "10:10", "Mẫu nước thải Công ty Cổ phần MTK Hữu Thành", "9,19", "31,1"),
         nt(9, "10:35", "Mẫu nước thải Công ty TNHH HD Long An", "8,42", "30,7"),

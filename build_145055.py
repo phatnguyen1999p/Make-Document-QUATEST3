@@ -20,6 +20,9 @@ Nguồn (chép từ Z `Q326D145055 - Hyosung Vina - Nước uống 1 mẫu` về
   - Ảnh `Q326D145055 - photo\Vị trí lấy mẫu.jpg`.
 
 Quyết định của người dùng (25/11/2026): "chạy hồ sơ … 145055. có KQTN rồi"; 145046 cùng đợt: "Giữ phường (PYC/BBLM)".
+  30/11/2026: người dùng sửa tay trên Z ngày ban hành thành 30/11/2026 (chỉ chỗ đó) -> keep_cert_date.
+  01/12/2026: "Ký túc xá Hyosung -> ký túc xá HS Hyosung Việt Nam, vị trí lấy mẫu: nước uống sau lọc Ký túc xá HS Hyosung
+  Việt Nam" (địa điểm giám định + vị trí lấy mẫu).
 
 Suy luận của AI (cần người dùng xác nhận):
   1. Tên khách theo PYC + MST "Công ty TNHH HS Hyosung Việt Nam" (BBLM thiếu "HS").
@@ -39,16 +42,16 @@ ADDR = "Đường N2, Khu công nghiệp Nhơn Trạch V, phường Nhơn Trạc
 PARAMS = [p for p in H.PARAMS if "phóng xạ" not in p[0]]
 CHI_TIEU = None                                             # ô Chỉ tiêu thử nghiệm: ghi đủ theo bảng kết quả (AGENTS 8C)
 
-sample = H.mau(1, "Ký túc xá Hyosung")
+sample = H.mau(1, "Nước uống sau lọc Ký túc xá HS Hyosung Việt Nam")   # người dùng 01/12/2026
 sample.update(cert_no=None, ky_hieu="145055 - NU", kqtn_key="NU", params=PARAMS, chi_tieu=CHI_TIEU,
               time="13:15", photo=os.path.join(IN, "Q326D145055 - photo", "Vị trí lấy mẫu.jpg"))
 
 CONFIG = dict(
     code6="145055", loai="nuoc uong", kind="nu", word="chỉ tiêu",
-    cert_date=None,                                         # có KQTN -> ngày KQTN 24/11/2026 (AGENTS mục 2)
+    cert_date="30/11/2026", keep_cert_date=True,           # người dùng sửa tay trên Z 30/11/2026 (ngày ban hành)
     client_vn=CLIENT, address_vn=ADDR,
     reg_date="12/11/2026", dates=["13/11/2026"], time_bckq="Ngày 13/11/2026 từ 13:00 đến 13:30",
-    site_vn="Ký túc xá Hyosung – đường Nguyễn Văn Ký, ấp 1, xã Phước An, Thành phố Đồng Nai",
+    site_vn="Ký túc xá HS Hyosung Việt Nam – đường Nguyễn Văn Ký, ấp 1, xã Phước An, Thành phố Đồng Nai",
     scope_vn="Lấy mẫu và giám định chất lượng nước uống",
     procedure="QUATEST 3 3030:2025, N2.TC.N.07",
     equip=[], executor="Huy",
