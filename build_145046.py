@@ -38,15 +38,16 @@ Chạy:  python build_145046.py [--pdf]
 import argparse
 import os
 from nuoc_common import run, WORKSPACE
-import build_139854 as H
+from Core.Engines.hoso_yaml import sample as _mau   # build_139854 / build_145103 đã chuyển sang HoSo/*.yaml (02/12/2026)
+_H = _mau("139854")                                 # mẫu nước uống /1 của 139854 (trước: build_139854)
 
 IN = os.path.join(WORKSPACE, "Input", "145046")
 CLIENT = "Công ty TNHH Hyosung Vina Industrial Machinery"
 ADDR = "Đường N3, Khu công nghiệp Nhơn Trạch V, phường Nhơn Trạch, Thành phố Đồng Nai"
-PARAMS = [p for p in H.PARAMS if "phóng xạ" not in p[0]]
+PARAMS = [p for p in _H["params"] if "phóng xạ" not in p[0]]
 CHI_TIEU = None                                             # ô Chỉ tiêu thử nghiệm: ghi đủ theo bảng kết quả (AGENTS 8C)
 
-sample = H.mau(1, "Nước uống sau lọc xưởng Motor")
+sample = dict(_mau("139854"), cert_no=1, ky_hieu=f"NU{1}", kqtn_key=f"NU{1}", vi_tri="Nước uống sau lọc xưởng Motor")
 sample.update(cert_no=None, ky_hieu="145046 - NU", kqtn_key="NU", params=PARAMS, chi_tieu=CHI_TIEU,
               time="11:00", photo=os.path.join(IN, "0. Q326D145046 - photo", "0. NU - Vị trí lấy mẫu.jpg"))
 

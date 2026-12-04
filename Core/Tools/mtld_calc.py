@@ -1810,6 +1810,9 @@ def export_mtld_pdfs(
                     del excel
                     gc.collect()
                 if out_pdf.exists():
+                    # In 2 mặt lật cạnh dài: quay sẵn 180° trang ngang mặt sau (AGENTS mục 11)
+                    from Core.Tools.pdf_duplex import auto_flip
+                    auto_flip(str(out_pdf))
                     exported.append(out_pdf)
         except Exception as exc:
             print(f"[WARN] Không xuất được PDF cho {f.name}: {exc}")

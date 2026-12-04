@@ -40,26 +40,27 @@ Chạy:  python build_145051.py [--pdf] [--only 1,3]
 import argparse
 import os
 from nuoc_common import run, WORKSPACE, nsh_base, clo
-import build_139854 as H
-import build_145103 as D
+from Core.Engines.hoso_yaml import sample as _mau   # build_139854 / build_145103 đã chuyển sang HoSo/*.yaml (02/12/2026)
+_H = _mau("139854")                                 # mẫu nước uống /1 của 139854 (trước: build_139854)
+_D = _mau("145103")                                 # mẫu 145103 (trước: build_145103)
 
 IN = os.path.join(WORKSPACE, "Input", "145051")
 PH = lambda k: os.path.join(IN, "Q326D145051 - photo", f"0. {k}", f"0. {k} - Vị trí lấy mẫu.jpg")   # noqa: E731
 CLIENT = "Công ty TNHH HS Hyosung Việt Nam"            # người dùng 01/12/2026 (trước: Hyosung Đồng Nai)
 ADDR = "Đường N2, Khu công nghiệp Nhơn Trạch V, phường Nhơn Trạch, Thành phố Đồng Nai"
-NU_PARAMS = [p for p in H.PARAMS if "phóng xạ" not in p[0]]
+NU_PARAMS = [p for p in _H["params"] if "phóng xạ" not in p[0]]
 
 n1 = dict(nsh_base(), cert_no=1, ky_hieu="145051 - N1", kqtn_key="N1", vi_tri="Nước ăn uống nhà ăn Tire Cord",
           time="10:22", procedure="QUATEST 3 3030:2025, N2.TC.N.01", equip=["mettler_s2", "hach_dr900"],
           field={"pH": "7,05", "Nhiệt độ": "30,8", "Clo dư tự do": clo("0,41"), "Clo dư": clo("0,41"),
                  "Mùi": "Không có mùi lạ"},
-          limits=dict(nsh_base()["limits"], **{k: v for k, v in D.LIMITS.items()
+          limits=dict(nsh_base()["limits"], **{k: v for k, v in _D["limits"].items()
                                                if k in ("Staphylococcus aureus", "Pseudomonas aeruginosa")}),
           chi_tieu=None, photo=PH("N1"))
 
 
 def nu(n, vi_tri, time):
-    s = H.mau(n, vi_tri)
+    s = dict(_mau("139854"), cert_no=n, ky_hieu=f"NU{n}", kqtn_key=f"NU{n}", vi_tri=vi_tri)
     s.update(ky_hieu=f"145051 - N{n}", kqtn_key=f"N{n}", time=time, params=NU_PARAMS, chi_tieu=None,
              procedure="QUATEST 3 3030:2025, N2.TC.N.07", scope_vn="Lấy mẫu và giám định chất lượng nước uống",
              photo=PH(f"N{n}"))

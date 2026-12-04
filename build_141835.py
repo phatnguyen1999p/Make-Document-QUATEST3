@@ -11,7 +11,7 @@ Nguồn (Z: Q326D141835 - QUOC TE SAMPURE, chép về Input/141835 ngày 16/11/2
   Whirl Pak; quy trình QUATEST3 3030:2025, N2.TC.N.03; chỉ tiêu theo báo giá QONV26012970 (không có trong hồ sơ);
   bảng: vị trí "ống dẫn nước đầu ra EDI (9h25)", loại mẫu "Nước siêu tinh khiết", lấy mẫu, 01 vị trí, ký hiệu mẫu
   "Nước siêu sạch"; ghi tay "Theo quy định Công ty, hình ảnh do người nhà máy chụp và gửi lại."; người thực hiện
-  Phạm Quốc Nghĩa -> GĐV ký Phạm Quốc Nghĩa, người báo cáo Nghĩa + Minh.
+  Phạm Quốc Nghĩa -> GĐV ký Phạm Quốc Nghĩa, người báo cáo Nghĩa.
 - `THUC HIEN/BM3030.01- ghi chep -  .docx`, `BM3030.02- BBLM -  .docx`: bản in trắng (chưa ghi số liệu) — không có scan
   phiếu ghi chép.
 - `0.  NUOC SIEU SACH .jpg` (ảnh vị trí, có chữ "Nước siêu sạch"), `THUC HIEN/D141835 - PHOTO/*.jpg` (5 ảnh Timemark

@@ -33,7 +33,7 @@ Mọi máy dùng bản UpChungThu và AutoAddImage chép kèm trong `CongCu\`, k
   python -c "from Core.Services import upchungthu_bridge as u; print(u.get_upchungthu_dir()); u._init_upchungthu()"
   python -c "from Core.Tools import drawio_layout as d; print(d.TOOL_DIR); d._tool()"
   ```
-- `CongCu\UpChungThu` phải có `GIAY TIEU DE.pdf`, `GIAY TIEU DE - E.pdf`, `core\`, `app_settings.json`.
+- `CongCu\UpChungThu` phải có `GIAY TIEU DE.pdf`, `GIAY TIEU DE - E.pdf`, `GIAY TIEU DE - VI-EN.pdf` (nền BM201.06), `GIAY TIEU DE - BM201.05.pdf`, `GIAY TIEU DE - E - BM201.05.pdf` (nền cũ cho MTLĐ), `core\`, `app_settings.json`.
 
 ## 4. Phần mềm ngoài — báo có / thiếu từng thứ
 

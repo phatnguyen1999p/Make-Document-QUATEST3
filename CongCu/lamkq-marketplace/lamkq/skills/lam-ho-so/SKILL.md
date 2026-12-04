@@ -17,7 +17,9 @@ Nguồn quy tắc duy nhất là `AGENTS.md` ở gốc dự án (ưu tiên cao n
 3. **Lấy đầu vào** — hồ sơ trên Z: tìm thư mục bằng wildcard 6 số (AGENTS mục 0), chép scan / ảnh / `Data Do` / KQTN về `Input\<6 số>\` (chỉ đọc). Không thấy hoặc trùng nhiều thư mục → hỏi.
 4. **Đọc hồ sơ** (mục 13): BBLM trước, rồi PYC, phiếu ghi chép, nhãn tủ trong ảnh, KQTN. Lệch thông tin khách hàng giữa các nguồn → **không tự sửa**, ghi vào `Cần người dùng quyết`, không áp tiền lệ hồ sơ khác.
    - **Đối chiếu khách hàng với mã số thuế** (mục 15, bắt buộc trước khi dựng): lấy MST trên PYC / GCN / PO / báo giá, chạy `python Core/Tools/tax_helper.py --mst <MST> --name "<tên trên PYC/BBLM>" --addr "<địa chỉ trên PYC/BBLM>"`. Chỉ khác cách viết → chuẩn hóa; lệch số nhà / tên đường / tên công ty / MST ngừng hoạt động → đưa vào câu hỏi gộp. Địa chỉ MST là trụ sở (mục 1 Table 0), Địa điểm giám định vẫn theo BBLM. Không có MST → hỏi người dùng. Ghi MST + kết quả vào khối Nguồn của script hồ sơ.
-5. **Dựng** — hồ sơ thường: `Dossier` + `DossierRunner` (mục 10); hồ sơ đặc thù: `build_<6 số>.py` theo mẫu gần nhất (docstring 4 khối: Nguồn → Quyết định → Suy luận → Chạy). Luôn `network_dir=""`.
+5. **Dựng** (mục 10):
+   - **Loại đã có bộ dựng chung** (02/12/2026: nước — `bo_dung: nuoc`; khí nén chỉ lấy tổng dầu — `bo_dung: khinen_tong_dau`; tủ BSC / LAF / tủ cấy / tủ hút — `bo_dung: tu`; khí nén đầy đủ (hạt, điểm sương, tổng dầu, vi sinh) — `bo_dung: khinen`; khuôn `cau_hinh` ở docstring `Core/Engines/<bộ dựng>.py`): **không** viết `build_<6 số>.py`. Tạo `HoSo/<6 số>.yaml` (chép từ hồ sơ gần nhất cùng loại trong `HoSo/`: `mo_ta` 4 khối Nguồn → Quyết định → Suy luận → Chạy, `cau_hinh` dữ liệu), chạy `python lam.py <6 số> [--pdf]`. Điểm riêng của hồ sơ → tùy chọn của bộ dựng, không code riêng.
+   - Loại khác: `Dossier` + `DossierRunner`, hoặc `build_<6 số>.py` theo mẫu gần nhất (docstring 4 khối). Luôn `network_dir=""`.
 6. **Gom câu hỏi một lần** (mục 15): sau lần dựng đầu, liệt kê mọi điểm cần người dùng quyết, bỏ điểm đã có quy tắc mặc định (ngày ban hành mục 2, tên máy mục 14), hỏi gộp.
 7. **QA** (mục 4): đóng mọi file của hồ sơ trước khi chạy; `python Core\Tools\qa_check.py final-check <path> --code <mã>` phải `[CLEAN]`; xuất PDF lại sau mỗi lần dựng; soát PDF bằng mắt (bìa 1 trang, VN = EN số trang và chỗ ngắt).
 8. **Chép lên Z** → dùng skill `chep-z`.
@@ -29,7 +31,9 @@ Nguồn quy tắc duy nhất là `AGENTS.md` ở gốc dự án (ưu tiên cao n
 Các ý dưới đây trước chỉ nằm trong bộ nhớ Claude của máy N2-PHAT; đưa vào đây để máy khác cũng biết. Đã có trong AGENTS.md thì theo AGENTS.md.
 
 - Ngày ban hành = ngày hiện tại cho mọi hồ sơ, kể cả có KQTN (`Dossier` tự đặt `issue_date()`), tự cập nhật cả khi dựng lại, không hỏi lại (mục 2, 01/12/2026).
+- **Form BM201.06 (02/12/2026, mục 2):** header TBKQ (bìa + phụ lục) chỉ `Số: <số chứng thư>`, **không ghi ngày** — nhãn `Ngày:` / `Date:` / `Ngày/ Date:` nằm sẵn trong nền `CongCu/UpChungThu/GIAY TIEU DE*.pdf`, cùng hàng dòng Số (Odoo dán QR + ngày theo tọa độ). Báo cáo QTMTLĐ form riêng (Cát Lái) giữ ngày + nền cũ BM201.05; chứng thư MTLĐ dựng theo form chứng thư (Tâm Anh 146748, 149821) theo form mới như mọi TBKQ. Dự phòng form cũ: `$env:LAMKQ_HEADER_NGAY = "1"` hoặc `header_ngay=True`. UpChungThu bỏ QA ngày, bỏ chọn "Cập nhật Ngày".
+- **Tên PDF TBKQ theo Odoo (02/12/2026, mục 1):** `<mã>[.xx][-EN|-VE].pdf` — `/1` → `Q326D108001.01.pdf`, `/1/E` → `Q326D108001.01-EN.pdf`, mã trần → `Q326D108001.pdf`; `PDFExporter` tự đổi tên theo số chứng thư ở header. DOCX giữ tên cũ; MTLĐ, bản `/R` giữ tên cũ. Hai chứng thư cùng số → `[Tên Odoo trùng]`, báo người dùng (hồ sơ nhiều nhóm cùng mã đánh số nối tiếp, vd 139329 tủ /1–/2, nước /3–/9).
 - Hỏi gộp một lần mọi điểm cần người dùng quyết (mục 15).
 - KQTN vi sinh ghi `< 1` → mọi nơi ghi `< 1`, không ghi `0`, cả cột CFU/đĩa của phiếu tính toán (mục 13).
 - Khách hàng quen: xem `references/khach-quen.md`.
-- Hồ sơ nước / nước thải / nước dưới đất / bùn thải / chất thải (chưa có handler Core, mẫu `build_nuoc_mau.py`): đọc `references/ho-so-nuoc.md` trước khi dựng.
+- Hồ sơ nước / nước thải / nước dưới đất / bùn thải / chất thải (bộ dựng chung `nuoc` — `HoSo/<6 số>.yaml` + `python lam.py <6 số>`): đọc `references/ho-so-nuoc.md` trước khi dựng.

@@ -40,14 +40,15 @@ import os
 from datetime import date
 from nuoc_common import WORKSPACE, nsh_base, clo
 from fill_form_ketqua import run_with_form
-import build_139854 as H
-import build_145103 as D
+from Core.Engines.hoso_yaml import sample as _mau   # build_139854 / build_145103 đã chuyển sang HoSo/*.yaml (02/12/2026)
+_H = _mau("139854")                                 # mẫu nước uống /1 của 139854 (trước: build_139854)
+_D = _mau("145103")                                 # mẫu 145103 (trước: build_145103)
 
 IN = os.path.join(WORKSPACE, "Input", "145067")
 PH = lambda k: os.path.join(IN, "Q326D145067 - photo", "0. Photo", f"{k} - Vị trí lấy mẫu.jpg")   # noqa: E731
 CLIENT = "Công ty TNHH HS Hyosung Việt Nam"
 ADDR = "Đường N2, Khu công nghiệp Nhơn Trạch 5, phường Nhơn Trạch, Thành phố Đồng Nai"
-NU_PARAMS = [p for p in H.PARAMS if "phóng xạ" not in p[0]]
+NU_PARAMS = [p for p in _H["params"] if "phóng xạ" not in p[0]]
 FORM_NU = os.path.join(IN, "3. TBKQ - 1.docx")
 FORM_NSH = os.path.join(IN, "3. TBKQ - 2.docx")
 
@@ -56,15 +57,15 @@ def nsh(n, vi_tri, time, ph, t, cl):
     return dict(nsh_base(), cert_no=n, ky_hieu=f"145067 - N{n}", kqtn_key=f"N{n}", vi_tri=vi_tri, time=time,
                 procedure="QUATEST 3 3030:2025, N2.TC.N.01", equip=["mettler_s2", "hach_dr900"],
                 field={"pH": ph, "Nhiệt độ": t, "Clo dư tự do": clo(cl), "Clo dư": clo(cl), "Mùi": "Không có mùi lạ"},
-                limits=dict(nsh_base()["limits"], **{k: v for k, v in D.LIMITS.items()
+                limits=dict(nsh_base()["limits"], **{k: v for k, v in _D["limits"].items()
                                                      if k in ("Staphylococcus aureus", "Pseudomonas aeruginosa")}),
-                params=nsh_base()["params"] + [x for x in D.PARAMS if x[0] in ("Staphylococcus aureus",
+                params=nsh_base()["params"] + [x for x in _D["params"] if x[0] in ("Staphylococcus aureus",
                                                                                    "Pseudomonas aeruginosa")],
                 chi_tieu=None, photo=PH(f"N{n}"))      # YCTN N1–N3: 10 thông số nhóm A + S. aureus, P. aeruginosa
 
 
 def nu(n, vi_tri, time):
-    s = H.mau(n, vi_tri)
+    s = dict(_mau("139854"), cert_no=n, ky_hieu=f"NU{n}", kqtn_key=f"NU{n}", vi_tri=vi_tri)
     s.update(cert_no=n, ky_hieu=f"145067 - N{n}", kqtn_key=f"N{n}", time=time, params=NU_PARAMS, chi_tieu=None,
              procedure="QUATEST 3 3030:2025, N2.TC.N.07", scope_vn="Lấy mẫu và giám định chất lượng nước uống",
              equip=[], photo=PH(f"N{n}"),

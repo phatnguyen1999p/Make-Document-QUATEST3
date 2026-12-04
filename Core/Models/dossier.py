@@ -17,6 +17,36 @@ def issue_date() -> str:
     return datetime.date.today().strftime("%d/%m/%Y")
 
 
+# Header TBKQ "Số: … - Ngày …" để TRỐNG ngày (người dùng chốt 02/12/2026, form mới BM201.06 CTGD VI-EN "Auto Date &
+# QR": "sửa phần header Ngày để trống theo mẫu, các nội dung còn lại giữ nguyên, áp dụng cho tất cả các kết quả mới,
+# ngoại trừ báo cáo quan trắc môi trường lao động" — ngày do hệ thống ký số điền). Ngày ban hành (issue_date) vẫn dùng
+# cho BCKQ, phiếu tính toán, tem tủ.
+# LUỒNG DỰ PHÒNG FORM CŨ (người dùng yêu cầu 02/12/2026 "tạo luồng backup form cũ, phòng trường hợp lỗi"):
+#   - cả máy / một lần chạy: biến môi trường LAMKQ_HEADER_NGAY=1 (PowerShell: $env:LAMKQ_HEADER_NGAY = "1")
+#   - một hồ sơ: Dossier(header_ngay=True) / CONFIG["header_ngay"] = True (script nước, điền form)
+#   - hoặc sửa HEADER_DATE_BLANK = False dưới đây (đổi mặc định cho mọi máy qua git)
+#   -> header ghi lại "Ngày dd/mm/yyyy" (= ngày dựng) như trước 02/12/2026.
+HEADER_DATE_BLANK = True
+
+
+def header_date_blank() -> bool:
+    """True: header TBKQ để trống ngày (form mới). Biến môi trường LAMKQ_HEADER_NGAY=1 -> form cũ (có ngày)."""
+    import os as _os
+    if _os.environ.get("LAMKQ_HEADER_NGAY", "").strip().lower() in ("1", "true", "yes", "co", "có"):
+        return False
+    return HEADER_DATE_BLANK
+
+
+def header_date(cert_date: str = "", dossier_type: str = "", keep: bool = False, old_form: bool = False) -> str:
+    """Ngày ghi ở header TBKQ (sau 'Ngày' / 'Date:'): '' theo form mới, trừ MTLĐ và luồng form cũ (``old_form`` /
+    LAMKQ_HEADER_NGAY=1) — khi đó trả ``cert_date``. ``keep`` (keep_cert_date — hồ sơ giữ ngày ban hành cũ) KHÔNG còn
+    giữ ngày ở header: dựng lại hồ sơ cũ cũng theo form mới (người dùng 02/12/2026: "áp dụng form mới, khi chạy lại,
+    kể cả với hồ sơ đã được dựng trước đó"); ngày cũ vẫn dùng cho BCKQ / phiếu tính toán / tem."""
+    if old_form or not header_date_blank() or "mtld" in (dossier_type or "").lower():
+        return cert_date or ""
+    return ""
+
+
 # Tiền tố cũ của mục 3 "Nội dung yêu cầu giám định" (form tủ) -> thay bằng "Giám định ..." / "Inspection of ..."
 _OLD_SCOPE_VN = re.compile(r"^\s*(?:Đo\s*/\s*kiểm\s+tra|Đo\s*/\s*Kiểm\s+tra|Đo\s+kiểm\s+tra|Kiểm\s+tra)\s+", re.IGNORECASE)
 _OLD_SCOPE_EN = re.compile(r"^\s*(?:Measuring\s*/\s*validating|Measurement\s*/\s*validation|Inspection\s+of)\s+", re.IGNORECASE)
@@ -125,6 +155,77 @@ class Equipment:
         self.name_vn, self.name_en = normalize_equipment(self.name_vn, self.name_en)
 
 
+# Giám định viên ký TBKQ (AGENTS mục 13). Người dùng chốt 03/12/2026: "thể hiện tên Nguyễn Tiến Phát ở phần
+# ký của Giám định viên" — có Phát trong nhóm người thực hiện -> Nguyễn Tiến Phát; "hồ sơ nào Phát kẹp Toàn hoặc
+# Nghĩa, thì để Toàn hoặc Nghĩa" -> Toàn / Nghĩa xét trước Phát.
+# TẠM TẮT (người dùng chốt 03/12/2026: "Tạm thời chưa áp dụng nội dung Phát ký ở Giám Định Viên … tuy nhiên vẫn
+# để sẵn nội dung này"): GDV_PHAT_KY = False -> Phát xét như người khác (ký Nguyễn Xuân Nam), quy tắc cũ.
+# Bật lại: đổi thành True, hoặc biến môi trường LAMKQ_GDV_PHAT=1 (một máy / một lần chạy).
+GDV_PHAT_KY = os.environ.get("LAMKQ_GDV_PHAT", "0").strip() in ("1", "true", "True")
+GDV_PHAT = ("Nguyễn Tiến Phát", "Nguyen Tien Phat")
+GDV_TOAN = ("Nguyễn Khánh Toàn", "Nguyen Khanh Toan")
+GDV_NGHIA = ("Phạm Quốc Nghĩa", "Pham Quoc Nghia")
+GDV_NAM = ("Nguyễn Xuân Nam", "Nguyen Xuan Nam")
+
+
+def _bo_dau(s: str) -> str:
+    import unicodedata
+    s = unicodedata.normalize("NFD", s or "").replace("đ", "d").replace("Đ", "D")
+    return "".join(c for c in s if unicodedata.category(c) != "Mn").lower()
+
+
+# Tên gọi người thực hiện thường gặp: gõ không dấu / hoa toàn bộ (phat, PHÁT) -> viết đúng dấu
+TEN_GOI = {_k: _v for _v in ("Phát", "Toàn", "Nghĩa", "Huy", "Việt", "Quân", "Quý", "Minh", "Nam", "Tuấn")
+           for _k in (_bo_dau(_v),)}
+
+
+def _executor_parts(executor: str) -> list:
+    """Tên gọi (từ cuối) của từng người thực hiện, giữ dấu, viết hoa chữ đầu, không lặp:
+    "Nguyễn Tiến Phát, Trần Minh" -> ["Phát", "Minh"]; "huy và viet" -> ["Huy", "Việt"]."""
+    import unicodedata
+    out = []
+    for p in re.split(r"[,;/+]|\s+và\s+|\s+va\s+", unicodedata.normalize("NFC", executor or "")):
+        if not p.strip():
+            continue
+        w = p.split()[-1]
+        w = TEN_GOI.get(_bo_dau(w), w[:1].upper() + w[1:].lower() if w.isalpha() else w)
+        if _bo_dau(w) not in (_bo_dau(x) for x in out):
+            out.append(w)
+    return out
+
+
+def executor_names(executor: str) -> list:
+    """Tên gọi (từ cuối) của từng người thực hiện, không dấu, chữ thường: "Huy + Việt" -> ["huy", "viet"]."""
+    return [_bo_dau(w) for w in _executor_parts(executor)]
+
+
+def bckq_reporter(executor: str) -> str:
+    """Người báo cáo BCKQ (AGENTS mục 7): tên gọi người thực hiện; thêm + Nam trừ khi người thực hiện chỉ có
+    Toàn / Nghĩa. **Không thêm Minh** — Minh chỉ có mặt khi Minh là người thực hiện (người dùng chốt 03/12/2026).
+    "Phát" -> "Phát + Nam"; "Huy + Việt" -> "Huy + Việt + Nam"; "Toàn" -> "Toàn"; "Minh" -> "Minh + Nam";
+    để trống -> "Phát + Nam"."""
+    names = _executor_parts(executor) or ["Phát"]
+    keys = {_bo_dau(w) for w in names}
+    if not keys <= {"toan", "nghia"} and "nam" not in keys:
+        names.append("Nam")
+    return " + ".join(names)
+
+
+def gdv_signer(executor: str) -> tuple:
+    """(họ tên VN, họ tên EN) giám định viên ký TBKQ theo người thực hiện trên BBLM (AGENTS mục 13), xét theo thứ tự:
+    có Toàn -> Nguyễn Khánh Toàn; có Nghĩa -> Phạm Quốc Nghĩa; có Phát -> Nguyễn Tiến Phát; còn lại -> Nguyễn Xuân Nam.
+    (Phát đi cùng Toàn / Nghĩa -> Toàn / Nghĩa ký — người dùng chốt 03/12/2026.)
+    Bước "có Phát" chỉ chạy khi bật GDV_PHAT_KY (đang TẠM TẮT -> Phát ký Nguyễn Xuân Nam)."""
+    names = executor_names(executor)
+    if "toan" in names:
+        return GDV_TOAN
+    if "nghia" in names:
+        return GDV_NGHIA
+    if GDV_PHAT_KY and "phat" in names:
+        return GDV_PHAT
+    return GDV_NAM
+
+
 @dataclass
 class PersonnelInfo:
     """Inspection personnel, GDV signer, leader signer, and internal reporter."""
@@ -136,31 +237,15 @@ class PersonnelInfo:
     reporter: str = ""
 
     def __post_init__(self):
-        # Auto-infer GDV Signer per AGENTS.md Section 2
-        exec_lower = self.executor.lower().strip()
+        # Giám định viên ký TBKQ theo người thực hiện trên BBLM (AGENTS mục 13)
         if not self.sign_gdv_vn:
-            if "toàn" in exec_lower or "toan" in exec_lower:
-                self.sign_gdv_vn = "GIÁM ĐỊNH VIÊN\n\n\n\nNguyễn Khánh Toàn"
-                self.sign_gdv_en = "INSPECTOR\n\n\n\nNguyen Khanh Toan"
-            elif "nghĩa" in exec_lower or "nghia" in exec_lower:
-                self.sign_gdv_vn = "GIÁM ĐỊNH VIÊN\n\n\n\nPhạm Quốc Nghĩa"
-                self.sign_gdv_en = "INSPECTOR\n\n\n\nPham Quoc Nghia"
-            else:
-                self.sign_gdv_vn = "GIÁM ĐỊNH VIÊN\n\n\n\nNguyễn Xuân Nam"
-                self.sign_gdv_en = "INSPECTOR\n\n\n\nNguyen Xuan Nam"
+            vn, en = gdv_signer(self.executor)
+            self.sign_gdv_vn = f"GIÁM ĐỊNH VIÊN\n\n\n\n{vn}"
+            self.sign_gdv_en = f"INSPECTOR\n\n\n\n{en}"
 
-        # Auto-infer BCKQ Reporter per AGENTS.md Section 7
+        # Người báo cáo BCKQ (AGENTS mục 7) — 03/12/2026: bỏ "+ Minh" mặc định; giữ chữ hoa từng tên
         if not self.reporter:
-            # viết hoa từng tên ("Huy + Việt"), không capitalize cả chuỗi
-            name_cap = " + ".join(n.strip()[:1].upper() + n.strip()[1:] for n in self.executor.split("+")) if self.executor.strip() else "Phát"
-            if "toàn" in exec_lower or "toan" in exec_lower:
-                self.reporter = f"{name_cap} + Minh"
-            elif "nghĩa" in exec_lower or "nghia" in exec_lower:
-                self.reporter = f"{name_cap} + Minh"
-            elif name_cap.lower() == "minh":            # không lặp Minh (AGENTS mục 7)
-                self.reporter = "Minh + Nam"
-            else:
-                self.reporter = f"{name_cap} + Minh + Nam"
+            self.reporter = bckq_reporter(self.executor)
 
 
 @dataclass
@@ -237,6 +322,14 @@ class Dossier:
     # Ngày ban hành = ngày dựng (người dùng chốt 01/12/2026: "tự động đổi ngày ban hành kết quả thành ngày hiện tại áp
     # dụng chung cho các hồ sơ" — kể cả có KQTN, kể cả dựng lại). True chỉ khi người dùng chốt giữ ngày cũ.
     keep_cert_date: bool = False
+    # Luồng dự phòng form cũ: True -> header TBKQ ghi "Ngày dd/mm/yyyy" như trước 02/12/2026 (xem header_date).
+    header_ngay: bool = False
+
+    @property
+    def header_date(self) -> str:
+        """Ngày ở header TBKQ: '' theo form mới (02/12/2026, kể cả keep_cert_date), ngày ban hành khi MTLĐ / header_ngay."""
+        cd = self.cert_date.strftime("%d/%m/%Y") if hasattr(self.cert_date, "strftime") else str(self.cert_date or "").strip()
+        return header_date(cd, self.dossier_type, self.keep_cert_date, self.header_ngay)
 
     def __post_init__(self):
         if not self.keep_cert_date:

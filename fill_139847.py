@@ -146,10 +146,10 @@ def main(pdf):
         print("   -", x)
     docs = [TBKQ, os.path.join(IN, "ThucHien", f"BCKQ - nuoc uong - {CODE}.docx")]
     if pdf:
-        import build_139847 as B
+        from Core.Engines.hoso_yaml import config as _hoso_config
         from nuoc_common import make_dossier
         from Core.Exporters.pdf_exporter import PDFExporter
-        PDFExporter(make_dossier(dict(B.CONFIG, cert_date=kqs[0]["ngay"]), None, None, False)).export_files(docs)
+        PDFExporter(make_dossier(dict(_hoso_config("139847"), cert_date=kqs[0]["ngay"]), None, None, False)).export_files(docs)
     return docs
 
 

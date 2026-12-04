@@ -8,13 +8,13 @@ phương pháp theo form thôi, áp dụng với các hồ sơ sau này luôn l�
 
 Form: `3. TBKQ - 1.docx` ở gốc thư mục hồ sơ (chứng thư hoàn chỉnh của Q326D100302 — 41 thông số QCVN 09:2023/BTNMT, chia
 nhóm "Thông số cơ bản" / "Thông số ảnh hưởng sức khỏe con người"; tên, đơn vị, mức, thứ tự của form).
-Cách làm: lấy TBKQ 138952 do `build_138952.py` dựng (Table 0, bảng vị trí, ảnh, ngày KQTN đúng của 138952), THAY bảng kết
+Cách làm: lấy TBKQ 138952 do `python lam.py 138952` dựng (Table 0, bảng vị trí, ảnh, ngày KQTN đúng của 138952), THAY bảng kết
 quả + bảng Ghi chú + đoạn Đánh giá bằng bản sao của form; ô Kết quả điền theo KQTN của mẫu (lấy từ bảng kết quả bản dựng,
 đã xử lý KPH -> "< LOD", LOQ ⁽²⁾); thuốc BVTV KQTN ghi µg/L, form ghi mg/L -> đổi ÷ 1000 (như form 100302); cột Phương
 pháp: giữ khung form, sửa chữ khi KQTN khác (TDS: phòng thí nghiệm SMEWW 2540C:2023 thay "Đo tại hiện trường"); Đánh giá
 theo mức của form; ô "Chỉ tiêu thử nghiệm" ghi đủ theo tên thông số form (AGENTS 8C).
 
-Chạy:  python build_138952.py && python fill_138952_form.py [--pdf]
+Chạy:  python lam.py 138952 && python fill_138952_form.py [--pdf]
 """
 import argparse
 import copy
@@ -183,8 +183,8 @@ def _keep_layout(new):
 
 def apply(path, form):
     d = docx.Document(path)
-    if "Thông số cơ bản" in txt(result_table(d)._tbl):        # đã áp form rồi -> phải dựng lại trước (build_138952.py)
-        raise SystemExit(f"{os.path.basename(path)} đã theo form — chạy build_138952.py trước")
+    if "Thông số cơ bản" in txt(result_table(d)._tbl):        # đã áp form rồi -> phải dựng lại trước (lam.py 138952)
+        raise SystemExit(f"{os.path.basename(path)} đã theo form — chạy python lam.py 138952 trước")
     built = parse_built(d)
     report = []
     # phần cần thay trong bản dựng: bảng kết quả -> ... -> hết đoạn "+ Thông số đạt"
@@ -289,7 +289,7 @@ if __name__ == "__main__":
         for x in rep:
             print("    -", x)
     if a.pdf:
-        import build_138952 as B
+        from Core.Engines.hoso_yaml import config as _hoso_config
         from nuoc_common import make_dossier
         from Core.Exporters.pdf_exporter import PDFExporter
-        PDFExporter(make_dossier(dict(B.CONFIG, cert_date="23/11/2026"), None, None, False)).export_files(files)
+        PDFExporter(make_dossier(dict(_hoso_config("138952"), cert_date="23/11/2026"), None, None, False)).export_files(files)

@@ -175,13 +175,15 @@ def main(h6, pdf):
     IN = os.path.join(WS, "Input", h6)
     code = f"Q326D{h6}"
     k = read_kqtn(glob.glob(os.path.join(IN, c["kq"]))[0])
-    from Core.Models import issue_date
+    from Core.Models import issue_date, header_date
     date = c.get("cert_date") if c.get("keep_cert_date") else issue_date()   # ngày dựng (AGENTS mục 2, 01/12/2026)
     d = docx.Document(os.path.join(IN, f"3. TBKQ - {code}.docx"))
     for s in d.sections:
         for hp in (s.header, s.first_page_header):
             for p in hp.paragraphs:
-                fill_runs(p._p, date)
+                fill_runs(p._p, header_date(date, "", c.get("keep_cert_date"), c.get("header_ngay")))   # header Ngày để trống (02/12/2026)
+    from Core.Styling.elements import apply_new_form_header   # form mới: Ngày dưới QR, phụ lục chỉ Số (02/12/2026)
+    apply_new_form_header(d)
     t0 = d.tables[0]
     for row in t0.rows:
         lab, val = row.cells[0].text.strip(), row.cells[-1]._tc

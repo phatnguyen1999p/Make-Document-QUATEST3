@@ -62,9 +62,15 @@ os.environ["QUATEST3_NETWORK_ROOT"] = r"C:\__NON_EXISTENT_Z_SYNC__"
 
 from tamanh_mtld_2026_data import AREAS_146748, AREAS_149821, ROOMS_EN  # noqa: E402
 from Core.Tools.equipment_names import name as eqn  # noqa: E402
+from Core.Models.dossier import gdv_signer   # GĐV ký theo AGENTS mục 13 (công tắc GDV_PHAT_KY)
 
 TODAY = date.today()
 CERT_DATE = TODAY.strftime("%d/%m/%Y")
+# Header chứng thư theo form BM201.06 (người dùng 02/12/2026 "t không thấy đổi form ní"): Tâm Anh là chứng thư
+# giám định (bìa form chứng thư 2026), không phải báo cáo QTMTLĐ form riêng -> header chỉ "Số", ngày để trống.
+# Luồng form cũ (LAMKQ_HEADER_NGAY=1) -> header lại ghi ngày.
+from Core.Models.dossier import header_date as _header_date  # noqa: E402
+HDR_DATE = _header_date(CERT_DATE)
 SAMPLE_DATE = "21/11/2026"
 
 LIM_T, LIM_RH, LIM_V = (20, 34), (40, 80), (0.1, 1.5)
@@ -377,7 +383,7 @@ def cover_2026(doc, full, en, ctx):
     from Core.Builders.tag_context import render
     tpl = docx.Document(str(ROOT / "Core" / "Templates" /
                             f"TBKQ - {'en' if en else 'viet'} - phong sach.docx"))
-    ctx = dict(ctx, so_ct=f"{full}/E" if en else full, ngay_ct=CERT_DATE, ma_hs=full)
+    ctx = dict(ctx, so_ct=f"{full}/E" if en else full, ngay_ct=HDR_DATE, ma_hs=full)
     render(tpl, ctx)
 
     def sect0_break(body):
@@ -467,7 +473,7 @@ def header_footer_2026(doc, full, en):
             el.append(copy.deepcopy(k))
         for t in el.iter(W + "t"):
             if t.text and "{{" in t.text:
-                t.text = t.text.replace("{{ so_ct }}", so).replace("{{ ngay_ct }}", CERT_DATE)
+                t.text = t.text.replace("{{ so_ct }}", so).replace("{{ ngay_ct }}", HDR_DATE)
 
     ts0, ts1 = tpl.sections[0], tpl.sections[1]
     s0 = doc.sections[0]
@@ -482,6 +488,9 @@ def header_footer_2026(doc, full, en):
         pm, tpm = s._sectPr.find(qn("w:pgMar")), ts1._sectPr.find(qn("w:pgMar"))
         if pm is not None and tpm is not None:
             pm.getparent().replace(pm, copy.deepcopy(tpm))
+    if not HDR_DATE:  # form BM201.06: header phụ lục chỉ "Số: …" / "No: …"
+        from Core.Styling.elements import apply_new_form_header
+        apply_new_form_header(doc)
 
 
 def footer_numpages(doc):
@@ -765,7 +774,7 @@ def build_tbkq(code, lang, pages=None):
                  "QCVN 02:2019/BYT - Quy chuẩn kỹ thuật quốc gia về bụi amiăng, bụi chứa silic, bụi không chứa "
                  "silic, bụi bông và bụi than - Giá trị giới hạn tiếp xúc cho phép bụi tại nơi làm việc."]
     set_cell_lines(ucells(rows[k + 1])[0], basis)
-    # giám định viên: Phát -> Nguyễn Xuân Nam (giữ form)
+    # giám định viên: theo gdv_signer (AGENTS mục 13; Phát ký đang tạm tắt -> Nguyễn Xuân Nam)
 
     # --- 10.1 Nội dung thực hiện
     for p in doc.paragraphs:
@@ -1006,7 +1015,7 @@ def build_tbkq(code, lang, pages=None):
         "thiet_bi": "\n".join(eq_lines), "can_cu": "\n".join("- " + b for b in basis),
         "ket_qua_gd": "See the attached Appendix" if en else "Xem Phụ lục đính kèm", "is_en": en,
         "gdv_chuc_danh": "INSPECTOR" if en else "GIÁM ĐỊNH VIÊN",
-        "gdv_ten": "Nguyen Xuan Nam" if en else "Nguyễn Xuân Nam",
+        "gdv_ten": gdv_signer("Phát")[1 if en else 0],
         "ld_chuc_danh_1": "FOR DIRECTOR" if en else "KT. GIÁM ĐỐC",
         "ld_chuc_danh_2": "VICE DIRECTOR" if en else "PHÓ GIÁM ĐỐC",
         "ld_ten": "Le Dang Huyen" if en else "Lê Đăng Huyền"})
@@ -1146,7 +1155,7 @@ def fit_letterhead(doc, t0, full, en, shift_pt):
         prev = pp
     # hàng tiêu đề của form 2025 -> bỏ; dòng số / ngày đặt ở header trang đầu (như chứng thư 2026)
     t0._tbl.remove(t0._tbl.findall(qn("w:tr"))[0])
-    txt = (f"No: {full}/E – Date: {CERT_DATE}" if en else f"Số: {full} - Ngày {CERT_DATE}")
+    txt = (f"No: {full}/E – Date: {HDR_DATE}" if en else f"Số: {full} - Ngày {HDR_DATE}")
     ps = fh.paragraphs
     p = ps[0]
     for extra in ps[1:]:
@@ -1604,7 +1613,7 @@ def build_bckq(code, tbkq_vn_path):
             set_par(p, p.text[:len(p.text) - len(p.text.lstrip())] + f"Ngày báo cáo: {CERT_DATE}")
             continue
         if p_txt.startswith("Người báo cáo"):
-            set_par(p, p.text[:len(p.text) - len(p.text.lstrip())] + "Người báo cáo: Phát + Minh + Nam", bold=False)
+            set_par(p, p.text[:len(p.text) - len(p.text.lstrip())] + "Người báo cáo: Phát + Nam", bold=False)
             continue
         if p.text.startswith("Thực hiện quan trắc"):
             set_par(p, f"Thực hiện quan trắc môi trường lao động theo yêu cầu của đại diện {c['client_vn']}, "
@@ -1617,7 +1626,7 @@ def build_bckq(code, tbkq_vn_path):
         elif p.text.startswith("Ngày báo cáo"):
             set_par(p, f"Ngày báo cáo: {CERT_DATE}")
         elif p.text.startswith("Người báo cáo"):
-            set_par(p, "Người báo cáo: Phát + Minh + Nam", bold=False)
+            set_par(p, "Người báo cáo: Phát + Nam", bold=False)
     # bảng chỉ tiêu
     t1 = doc.tables[1]
     n = len(areas)
@@ -1653,15 +1662,25 @@ def build_bckq(code, tbkq_vn_path):
 # ----------------------------------------------------------------------------------------------
 # main
 # ----------------------------------------------------------------------------------------------
-def export_pdf(paths):
+def export_pdf(paths, final=False):
+    """final=True (lần xuất TBKQ cuối): chèn nền giấy tiêu đề + đổi tên PDF theo Odoo (người dùng 02/12/2026:
+    "ủa k đặt theo tên file mới ní" — chứng thư MTLĐ form mới cũng đặt tên Q326D146748.pdf / Q326D146748-EN.pdf)."""
     from Core.Exporters.pdf_exporter import avoid_label_printer, convert_docx_to_pdf, _restore_default_printer
+    from Core.Services.upchungthu_bridge import odoo_pdf_name
     out = []
     avoid_label_printer()
     try:
         for p in paths:
             pdf_dir = p.parents[1] / "pdf"
             pdf_dir.mkdir(parents=True, exist_ok=True)
-            out.append(convert_docx_to_pdf(str(p), str(pdf_dir / (p.stem + ".pdf")), add_bg=False))
+            pdf = convert_docx_to_pdf(str(p), str(pdf_dir / (p.stem + ".pdf")), add_bg=final)
+            new = odoo_pdf_name(pdf) if final and pdf else None
+            if new:
+                dst = os.path.join(os.path.dirname(pdf), new)
+                os.replace(pdf, dst)
+                print(f"[Tên Odoo] {os.path.basename(pdf)} -> {new}")
+                pdf = dst
+            out.append(pdf)
     finally:
         _restore_default_printer()
     return out
@@ -1693,7 +1712,7 @@ if __name__ == "__main__":
                 n = page_count(pdf)
                 o, st = build_tbkq(code, lang, pages=n)
                 print(f"[OK] {o} ({n} trang)")
-            export_pdf(outs)
+            export_pdf(outs, final=True)
     tv = ROOT / "Input" / code / "TBKQ" / f"TBKQ - viet - MTLD - Q326D{code}.docx"
     x = build_xlsx(code)
     print("[OK]", x)

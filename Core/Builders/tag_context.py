@@ -196,7 +196,8 @@ def cover_context(d: Dossier, is_en: bool) -> Dict[str, Any]:
         or ("See the attached Appendix" if is_en else "Xem Phụ lục đính kèm")
     ctx = {
         "so_ct": d.cert_no_en if is_en else d.cert_no_vn,
-        "ngay_ct": _date_str(d.cert_date),
+        # Header 'Ngày' / 'Date:' để trống theo form mới (người dùng chốt 02/12/2026, AGENTS mục 2; trừ MTLĐ)
+        "ngay_ct": d.header_date,
         "ma_hs": d.code.strip(),
         "ngay_dk": reg_date,
         "kh_ten": client_name,
@@ -402,6 +403,9 @@ def format_assessments(doc):
             if pPr.find(f"{{{W_NS}}}keepNext") is None:
                 pPr.append(parse_xml(f'<w:keepNext xmlns:w="{W_NS}"/>'))
         elif any(w in txt for w in ASSESS_WORDS) and len(txt) > 20:
+            # nguồn mức của khách hàng: "do đại diện <tên KH> cung cấp" (người dùng chốt 04/12/2026, AGENTS mục 3)
+            from Core.Tools.wording import normalize_customer_source
+            txt = normalize_customer_source(txt)
             # câu kết luận: chỉ keepLines, KHÔNG keepNext (AGENTS mục 3) — keepNext kéo cả mục sau theo,
             # câu 'Đánh giá:' rớt sang trang mới (khí nén 133266, 07/11/2026)
             set_assessment_paragraph(p, txt, font_size=13, keep_next=False)
@@ -610,6 +614,9 @@ def render(doc, ctx: Dict[str, Any], label: str = "") -> set:
     """Điền TAG; in cảnh báo nếu thiếu dữ liệu."""
     missing = render_docx(doc, ctx, warn=False)
     fix_docpr_ids(doc)
+    if ctx.get("so_ct") and not ctx.get("ngay_ct"):      # form mới: Ngày dưới QR (bìa), phụ lục chỉ Số (02/12/2026)
+        from ..Styling.elements import apply_new_form_header
+        apply_new_form_header(doc)
     if "can_cu" in ctx and doc.tables:
         drop_auto_dash(doc.tables[0])
         align_table0_values(doc.tables[0])
@@ -1004,7 +1011,9 @@ def build_tem_tu_doc(d: Dossier, template_path: str, out_name: str, so_tem: str 
         "model": cab.get("model", ""),
         "nhan_hieu": cab.get("brand", ""),
         "ngay_kiem_tra": ngay,
-        "ngay_kiem_tra_tiep": next_year(ngay),
+        # cabinet["seal_next_date"] = "-" khi PYC ghi "Không ghi ngày hiệu chuẩn kế tiếp" (143231, người dùng chốt
+        # 04/12/2026: "bỏ ngày HC kế tiếp, đổi thành '-'"); mặc định +1 năm
+        "ngay_kiem_tra_tiep": cab.get("seal_next_date") or next_year(ngay),
     }
     render(doc, ctx, label=label)
     from ..Styling import strip_all_highlights

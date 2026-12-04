@@ -21,6 +21,7 @@ from ...Models.dossier import Dossier
 from ...Styling import W_NS, strip_all_highlights, add_document_ending_line, drop_section_gaps, strip_image_crops, fix_unit_symbols
 from ...Tools.tag_engine import TagBlock
 from ...Tools.iso8573_cal import classify_iso8573_oil
+from ...Tools.wording import customer_source
 from ..tag_context import (
     PLACEHOLDER,
     cover_context,
@@ -229,9 +230,9 @@ def build_context(d: Dossier, is_en: bool) -> dict:
         ctx["dau"] = {
             "dong": dong, "yc": yc, "yc_phan_loai": yc_cls,
             "danh_gia": (f"The test result of total oil content in compressed air {at_loc} {kl} with the corresponding "
-                         f"requirement provided by {client}." if is_en else
-                         f"Kết quả đo hàm lượng tổng dầu trong khí nén {at_loc} {kl} với mức yêu cầu tương ứng được "
-                         f"cung cấp bởi {client}."),
+                         f"requirement {customer_source(client, True)}." if is_en else
+                         f"Kết quả đo hàm lượng tổng dầu trong khí nén {at_loc} {kl} với mức yêu cầu tương ứng "
+                         f"{customer_source(client, False)}."),
         }
     else:
         ctx["dau"] = None
@@ -252,9 +253,9 @@ def build_context(d: Dossier, is_en: bool) -> dict:
         ctx["dp"] = {
             "dong": dong, "yc": yc, "yc_co": bool(yc_water),
             "danh_gia": (f"The test result of water content in compressed air {at_loc} {kl} with the corresponding "
-                         f"requirement provided by {client}." if is_en else
-                         f"Kết quả đo hàm lượng nước trong khí nén {at_loc} {kl} với mức yêu cầu tương ứng được "
-                         f"cung cấp bởi {client}."),
+                         f"requirement {customer_source(client, True)}." if is_en else
+                         f"Kết quả đo hàm lượng nước trong khí nén {at_loc} {kl} với mức yêu cầu tương ứng "
+                         f"{customer_source(client, False)}."),
         }
     else:
         ctx["dp"] = None
@@ -298,9 +299,9 @@ def build_context(d: Dossier, is_en: bool) -> dict:
         ctx["hat"] = {
             "dong": dong, "co_khong_phan_loai": any_gt5, "yc": yc, "yc_dong": yc_dong,
             "danh_gia": (f"The measurement result of concentration of particle size d > 0.5 µm in compressed air {at_loc} "
-                         f"{kl} with the corresponding requirement provided by {client}." if is_en else
+                         f"{kl} with the corresponding requirement {customer_source(client, True)}." if is_en else
                          f"Kết quả đo nồng độ hạt bụi có kích thước d > 0,5 µm trong khí nén {at_loc} {kl} với mức "
-                         f"yêu cầu tương ứng được cung cấp bởi {client}."),
+                         f"yêu cầu tương ứng {customer_source(client, False)}."),
         }
     else:
         ctx["hat"] = None

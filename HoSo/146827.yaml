@@ -1,0 +1,212 @@
+bo_dung: tu
+mo_ta: |
+  Hồ sơ Q326D146827 - Công ty TNHH Nippon Chemiphar Việt Nam (04/12/2026).
+
+  1 chứng thư (mã trần): Tủ an toàn sinh học cấp 2 pH Scientific, model BLB12, mã QC-EQ-053 (cùng tủ chứng thư
+  01047/N2.25/DG năm 2025) + thử khả năng lọc vô trùng (vi sinh đặt đĩa 15 phút, 6 vị trí + 1 blank, chờ KQTN).
+
+  Nguồn:
+    - Input/146827/20261204144535460.pdf (scan hiện trường, 10 trang): tr. 1–2 BBLM (09:30 – 11:50 ngày 03/12/2026,
+      người thực hiện Phát; tủ "pH Scientific", serial "BSB170408-01" (người dùng xác nhận), model "BLB12",
+      mã QC-EQ-053; quy trình QUATEST 3 3030:2025; EN 12469:2000; N2.TC.BSC.02; N2.TC.09; vi sinh 06 vị trí + 01 blank);
+      tr. 3–6 phiếu ghi chép (phiếu thông số tủ ghi 10:00 – 11:30; sơ đồ vị trí đặt đĩa 1–6 + 7 blank);
+      tr. 7 phiếu in ATI 2i; tr. 8 trắng; tr. 9 phiếu in AeroTrak 9350 (sample 651 zero, 652 đo); tr. 10 trắng.
+    - Input/146827/Q326D146827 - Nippon Chemiphar - Scan PYC.pdf (12 trang): PKSCV, PYC 16/11/2026 (mục 15 ngôn ngữ
+      không đánh dấu, MST trống), điều kiện chung, báo giá QONV26017508 06/11/2026 (Phuong Hai, model BLB12,
+      mã QC-EQ-053; hạt 0,5 µm và 5,0 µm; thử lọc vô trùng 06 vị trí 15 phút), PO NCVN26-0542 (MST 3702350272).
+    - MST 3702350272 tra 04/12/2026: "CÔNG TY TNHH NIPPON CHEMIPHAR VIỆT NAM", tên quốc tế
+      "NIPPON CHEMIPHAR VIETNAM CO., LTD", địa chỉ trùng BBLM (EXACT_MATCH), đang hoạt động.
+    - Số đọc:
+      inflow DIM 5 lần 339 / 350 (viết đè) / 341 / 346 / 346 m³/h, TB 344,4; cửa 200 × 1150 mm (0,23 m²) -> 0,42 m/s;
+      downflow 3 × 7 (1150 × 580 mm), phiếu TB 0,35; lux (Testo 440 máy 2) 3 × 4, ô hàng 2 cột 1 "1166,1" và
+      hàng 3 cột 1 "990,2" viết đè (chưa chắc); ồn vận hành 62,6 dBA (file 0266), ồn nền để trống;
+      HEPA cấp gasket 0,0002 / media 0,0000 %; HEPA xả gasket in mờ "0,0304" (Alarm Exceeded: No, ngưỡng 0,0100 %)
+      / media 0,0004 %; nồng độ phun 29 µg/L; hình thái dòng khí OK cả 2 vị trí; UVC không đo (gạch chéo);
+      AeroTrak 652 (1000 L, 20 phút) mọi cỡ hạt 0 hạt/m³.
+    -> Edoc: BBLM = tr. 1–2; Ghi Chep = tr. 3–7, 9; Khac = scan PYC.
+
+  Quyết định của người dùng (04/12/2026):
+    - "hồ sơ Nippon Chemiphar không đánh giá" -> dossier.has_assessment=false (bảng 3 cột STT | Chỉ tiêu | Kết quả đo,
+      Ghi chú chỉ câu công nhận); phiếu Excel ô đánh giá "-".
+    - "chỉ trả kq tiếng Việt" -> ngon_ngu: [vn] (chỉ TBKQ VN).
+    - "Ồn nền t đã chép file đo ồn rồi" -> Z "KQ Do On" (chép về Input/146827/KQ Do On): Auto_0267 (11:37) LAeq 53,4 dBA
+      = ồn nền; Auto_0266 (10:16) LAeq 62,6 dBA = vận hành (phiếu ghi file 0266) -> ồn nền ≤ 55 dBA, không hiệu chỉnh.
+    - "1166,1 990,2" -> giữ hai số đọc lux.
+    - "lọc thải là 0,0004 hết" -> HEPA lọc thải gasket 0,0004 / media 0,0004 %.
+    - "Serial BSB170408-01".
+    - "Hạt bụi trả đủ 4" -> 4 cỡ 0,3 / 0,5 / 1,0 / 5,0 µm.
+
+  Suy luận của AI (cần người dùng xác nhận):
+    - Giờ thực hiện theo BBLM 09:30 – 11:50; inflow ghi TSI 8380 (mặc định, phiếu in sẵn "TSI 8375").
+    - Vi sinh VT1 – VT6 chờ KQTN ("………" tô vàng).
+
+  Chạy:  python lam.py 146827            (DOCX + XLSX, không PDF)
+         python lam.py 146827 --pdf      (thêm PDF qua Word/Excel COM + UpChungThu, chỉ Windows)
+  Không đồng bộ ổ mạng Z: (chép lên Z bằng ai_files.py theo AGENTS mục 0).
+cau_hinh:
+  code: Q326D146827
+  reg_date: 16/11/2026
+  sample_date: 03/12/2026
+  start: 09:30
+  end: '11:50'
+  client:
+    name_vn: Công ty TNHH Nippon Chemiphar Việt Nam
+    name_en: Nippon Chemiphar Vietnam Co., Ltd.
+    address_vn: Số 76 Đại lộ Độc Lập, Khu công nghiệp Việt Nam - Singapore, phường An Phú, Thành phố Hồ Chí Minh
+    address_en: No. 76 Doc Lap Avenue, Vietnam - Singapore Industrial Park, An Phu ward, Ho Chi Minh City
+  location_vn: Nhà máy của Công ty TNHH Nippon Chemiphar Việt Nam - Số 76 Đại lộ Độc Lập, Khu công nghiệp Việt Nam - Singapore,
+    phường An Phú, Thành phố Hồ Chí Minh
+  location_en: Factory of Nippon Chemiphar Vietnam Co., Ltd. - No. 76 Doc Lap Avenue, Vietnam - Singapore Industrial Park,
+    An Phu ward, Ho Chi Minh City
+  executor: Phát
+  edoc:
+    BBLM:
+    - - 20261204144535460.pdf
+      - [1, 2]
+    Ghi Chep:
+    - - 20261204144535460.pdf
+      - [3, 4, 5, 6, 7, 9]
+    Khac:
+    - [Q326D146827 - Nippon Chemiphar - Scan PYC.pdf, null]
+  to_vang: true
+  tu:
+  - loai: bsc
+    anh: Photo/USE
+    ngon_ngu: [vn]
+    dossier:
+      standards_vn: EN 12469:2000; ISO 14644-1:2015
+      standards_en: EN 12469:2000; ISO 14644-1:2015
+      basis_vn: EN 12469:2000; ISO 14644-1:2015
+      basis_en: EN 12469:2000; ISO 14644-1:2015
+      has_assessment: false
+      equipments: [tsi_8380, kanomax_6501, ati_6d_2i, smoke, testo_440, rion_nl53, aerotrak_9350, dia_moi_truong]
+      assessment:
+        basis_vn: EN 12469:2000; ISO 14644-1:2015
+        phu_hop_vn: []
+        khong_phu_hop_vn: []
+        khong_danh_gia_vn: [Theo yêu cầu của khách hàng không thể hiện đánh giá tủ, 'Tốc độ trung bình dòng khí qua cửa làm
+            việc 0,42 m/s', 'Tốc độ trung bình dòng khí cấp qua lọc HEPA 0,35 m/s', Cường độ sáng trung bình bên trong tủ
+            1179 lux, 'Độ ồn khi vận hành 62,6 dBA (độ ồn nền 53,4 dBA)', 'Mức rò rỉ của lọc khí cấp 0,0002 %, lọc khí thải
+            0,0004 %', 'Hình thái dòng khí: dòng khói hướng xuống, không có điểm tù, khói không thoát ra ngoài tủ; dòng khói
+            hướng vào các lưới đục lỗ trên tủ, không lan trên bề mặt làm việc', 'Nồng độ hạt bụi trong tủ (d ≥ 0,3 µm; 0,5 µm;
+            1,0 µm; 5,0 µm: 0 hạt/m³)', 'Thử khả năng lọc vô trùng của tủ (tổng số vi sinh vật hiếu khí VT1 - VT6: chờ KQTN)']
+      procedure_vn: QUATEST 3 3030:2025, N2.TC.BSC.02, N2.TC.09
+      procedure_en: QUATEST 3 3030:2025, N2.TC.BSC.02, N2.TC.09
+      scope_vn: Giám định tủ an toàn sinh học cấp 2
+      scope_en: Inspection of Biosafety cabinet class II
+      locations:
+      - name_vn: Tủ an toàn sinh học cấp 2 pH Scientific BLB12 (QC-EQ-053)
+        name_en: Biosafety cabinet class II pH Scientific BLB12 (QC-EQ-053)
+    results_data:
+      file_label: BSC - KhongDanhGia
+      bckq_label: bsc
+      cabinet:
+        cabinet_name: Tủ an toàn sinh học cấp 2
+        cabinet_name_en: Biosafety cabinet class II
+        cap_tu: II
+        bsc_class: 2
+        brand: pH Scientific
+        model: BLB12
+        serial: BSB170408-01
+        device_id: QC-EQ-053
+        seal_item_name: “Tủ an toàn sinh học cấp 2”
+      inflow:
+        method: 1
+        method_name: DIM TSI 8380
+        q_readings: [339, 350, 341, 346, 346]
+        width_mm: 1150
+        height_mm: 200
+        scan_velocity: 0.42
+      downflow:
+        readings:
+        - [0.38, 0.36, 0.37, 0.38, 0.32, 0.33, 0.33]
+        - [0.34, 0.36, 0.35, 0.35, 0.34, 0.33, 0.31]
+        - [0.35, 0.35, 0.34, 0.36, 0.35, 0.33, 0.34]
+        tolerance_pct: 20
+        width_mm: 1150
+        depth_mm: 580
+      lux:
+        readings:
+        - [1080.5, 1293.4, 1303.1, 1112.9]
+        - [1166.1, 1307.3, 1368.1, 1155.4]
+        - [990.2, 1161.9, 1199.3, 1008.3]
+      noise:
+        ambient: 53.4
+        operating: 62.6
+        file_ambient: '0267'
+        file_operating: '0266'
+      hepa:
+        downflow_pct: 0.0002
+        exhaust_pct: 0.0004
+        aerosol_conc: 29
+        downflow_gasket_pct: 0.0002
+        downflow_media_pct: 0.0
+        exhaust_gasket_pct: 0.0004
+        exhaust_media_pct: 0.0004
+      airflow_pattern: {}
+      particle:
+        clean_class: ISO Class 5
+        sample_volume_l: 1000.0
+        sample_time_min: 20
+        readings: [0, 0, 0, 0]
+        file_zero: '651'
+        file_ghi: '652'
+      microbial:
+        title_vn: Thử khả năng lọc vô trùng của tủ
+        title_en: Sterile filtration test of the cabinet
+        subtitle_vn: Tổng số vi sinh vật hiếu khí (CFU/đĩa)
+        subtitle_en: Total aerobic microbial count (CFU/plate)
+        task_vn: Thử khả năng lọc vô trùng của tủ.
+        task_en: Sterile filtration test of the cabinet.
+        points:
+        - {name_vn: VT1, name_en: VT1, result_vn: ………, result_en: ………}
+        - {name_vn: VT2, name_en: VT2, result_vn: ………, result_en: ………}
+        - {name_vn: VT3, name_en: VT3, result_vn: ………, result_en: ………}
+        - {name_vn: VT4, name_en: VT4, result_vn: ………, result_en: ………}
+        - {name_vn: VT5, name_en: VT5, result_vn: ………, result_en: ………}
+        - {name_vn: VT6, name_en: VT6, result_vn: ………, result_en: ………}
+        caption_vn: 'Sơ đồ 1: Vị trí lấy mẫu thử khả năng lọc vô trùng trong tủ'
+        caption_en: 'Diagram 1: Sampling locations for cabinet sterile filtration test'
+        heading_vn: 'Sơ đồ vị trí lấy mẫu thử khả năng lọc vô trùng:'
+        heading_en: 'Sterile filtration test sampling locations diagram:'
+      tasks_vn: [Đo tốc độ dòng khí qua cửa làm việc;, Đo tốc độ dòng khí cấp qua lọc HEPA;, Đo cường độ sáng bên trong tủ;,
+        Đo độ ồn của tủ khi vận hành;, Kiểm tra độ rò rỉ của các lọc HEPA;, Kiểm tra hình thái dòng khí của tủ;,
+        Đo nồng độ hạt bụi trong tủ;, Thử khả năng lọc vô trùng của tủ.]
+      tasks_en: [Inflow air velocity test;, Downflow air velocity test;, Illuminance test in the cabinet workspace;,
+        Noise test of the cabinet in operation;, HEPA filter leakage test;, Airflow pattern test;,
+        Particle concentration measurement in the workspace;, Sterile filtration test of the cabinet.]
+    vi_sinh_so_do:
+      VT1: [0.18, 0.78]
+      VT2: [0.18, 0.28]
+      VT3: [0.4, 0.5]
+      VT4: [0.6, 0.48]
+      VT5: [0.82, 0.8]
+      VT6: [0.82, 0.22]
+    cals:
+      downflow: [MT01-1, Tốc độ gió, Kanomax Climomaster 6501 (MT01-1), m/s]
+      lux: [MT38-2, Độ rọi, Testo 440 (MT38-2), lux]
+      inflow_dim: null
+    excel:
+      ten: BSC
+      o:
+        Bảng tính:
+          B4: II
+          H5: QC-EQ-053
+          A79: null
+          # Không đánh giá (người dùng chốt 04/12/2026): ô đánh giá "-"
+          J31: '-'
+          J46: '-'
+          J48: '-'
+          J62: '-'
+          J76: '-'
+          H83: '-'
+          H87: '-'
+          L101: '-'
+          L106: '-'
+          D136: '-'
+      thay:
+      - khop: strip_trong
+        cu: [Đạt, Pass, Không đạt, Fail]
+        moi: '-'
+    tbkq_sau:
+      bia_gon: tight

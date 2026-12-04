@@ -32,6 +32,7 @@ from docx.oxml.ns import qn
 WS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, WS)
 from Core.Tools.kqtn_reader import read_kqtn_all       # noqa: E402
+from Core.Models import header_date                     # noqa: E402  header Ngày để trống (02/12/2026)
 from fill_131229 import fill_runs, dash_numbering, txt  # noqa: E402
 from fill_135226 import highlight                       # noqa: E402
 from fill_form_nuoc import set_text, fix_methods, clean, lim_ok   # noqa: E402
@@ -368,11 +369,15 @@ def fill(h6, c, n, kqs, date):
     for s in d.sections:
         for hp in (s.header, s.first_page_header):
             for p in hp.paragraphs:
-                fill_runs(p._p, date)
-                if c.get("header_date") and "Số" in p.text:      # form ghi sẵn ngày (138702 "27/11/2026") -> ngày KQTN
+                hd = header_date(date, "", c.get("keep_cert_date"), c.get("header_ngay"))   # header Ngày để trống (02/12/2026)
+                fill_runs(p._p, hd)
+                if hd and c.get("header_date") and "Số" in p.text:   # form ghi sẵn ngày (138702 "27/11/2026"), form cũ
                     for t_ in p._p.iter(qn("w:t")):
                         if t_.text and re.search(r"\d{1,2}/\d{1,2}/\d{4}", t_.text):
-                            t_.text = re.sub(r"\d{1,2}/\d{1,2}/\d{4}", date, t_.text)
+                            t_.text = re.sub(r"\d{1,2}/\d{1,2}/\d{4}", hd, t_.text)
+    from Core.Styling.elements import apply_new_form_header   # form mới: Ngày dưới QR, phụ lục chỉ Số (02/12/2026)
+    hd = header_date(date, "", c.get("keep_cert_date"), c.get("header_ngay"))
+    apply_new_form_header(d, strip_dates=bool(c.get("header_date")) and not hd)   # form ghi sẵn ngày -> bỏ ngày
     for row in d.tables[0].rows:
         lab, val = row.cells[0].text.strip(), row.cells[-1]._tc
         if lab.startswith("Địa điểm") and c.get("site_prefix") and not txt(val).startswith(c["site_prefix"]):
@@ -671,7 +676,7 @@ def main(h6, pdf, only):
     for f in glob.glob(os.path.join(IN, c["kq_dir"], "**", f"KQ-*{h6}*.pdf"), recursive=True):
         for k in read_kqtn_all(f):
             kqs[k["ten_mau"].split("-")[-1].strip()] = k
-    from Core.Models import issue_date              # ngày ban hành = ngày dựng (AGENTS mục 2, 01/12/2026)
+    from Core.Models import issue_date, header_date              # ngày ban hành = ngày dựng (AGENTS mục 2, 01/12/2026)
     date = c["cert_date"] if c.get("keep_cert_date") else issue_date()
     docs = [x for x in (fill(h6, c, n, kqs, date) for n in c["n"] if not only or n in only) if x]
     if pdf:

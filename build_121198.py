@@ -66,7 +66,8 @@ import sys
 WS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, WS)
 from nuoc_common import run, WORKSPACE, PLACEHOLDER as P, FIELD as F, clo   # noqa: E402
-from build_144954 import NU_PARAMS, NU_LIMITS                                # noqa: E402
+from Core.Engines.hoso_yaml import sample as _mau   # noqa: E402  build_144954 đã chuyển HoSo/144954.yaml
+NU_PARAMS, NU_LIMITS = (_mau("144954")[k] for k in ("params", "limits"))   # mẫu nước uống /1 của 144954
 
 IN = os.path.join(WORKSPACE, "Input", "121198")
 PH_DIR = os.path.join(IN, "THUC HIEN -", "121198 - PHOTO", "PHOTO USE")

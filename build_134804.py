@@ -37,6 +37,7 @@ import openpyxl
 from openpyxl.styles import Alignment, Border
 
 from Core.Models import Dossier, ClientInfo, Equipment, PersonnelInfo, MonitoringLocation, assign_cert_numbers
+from Core.Models.dossier import gdv_signer   # GĐV ký theo AGENTS mục 13 (công tắc GDV_PHAT_KY)
 from Core.Builders.bckq_builder import BCKQBuilder
 from Core.Builders.handlers.bsc import BSCHandler
 from Core.Tools.bsc_calc import build_bsc_calculation_workbook
@@ -253,8 +254,8 @@ def _calc_common(d: Dossier) -> dict:
         "client_address_vn": d.client.address_vn, "client_address_en": d.client.address_en,
         "scope_vn": d.scope_vn, "scope_en": d.scope_en,
         "location_vn": d.location_desc_vn, "location_en": d.location_desc_en,
-        "leader_name_vn": "Lê Đăng Huyền", "gdv_name_vn": "Nguyễn Xuân Nam",
-        "leader_name_en": "Le Dang Huyen", "gdv_name_en": "Nguyen Xuan Nam",
+        "leader_name_vn": "Lê Đăng Huyền", "gdv_name_vn": gdv_signer("Phát")[0],
+        "leader_name_en": "Le Dang Huyen", "gdv_name_en": gdv_signer("Phát")[1],
         "equipments": [e.name_vn for e in d.equipments], "equipments_en": [e.name_en for e in d.equipments],
     })
     cab = d.results_data.get("cabinet", {})

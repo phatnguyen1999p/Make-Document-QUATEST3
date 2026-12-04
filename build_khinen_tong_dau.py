@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 """
 Bộ dựng chung cho hồ sơ khí nén CHỈ LẤY MẪU TỔNG DẦU (1 vị trí, 1 chứng thư) — dùng cho 139348, 139353, 139363
-(cùng nhà máy Phenikaa Hòa Lạc, 12/11/2026). Script hồ sơ (`build_<6 số>.py`) khai `Case` rồi gọi `run(case)`.
+(cùng nhà máy Phenikaa Hòa Lạc, 12/11/2026). Hồ sơ mới (từ 02/12/2026): các trường `Case` ghi trong
+`HoSo/<6 số>.yaml` (`bo_dung: khinen_tong_dau`, `client` là mapping ClientInfo), chạy `python lam.py <6 số>` — không
+viết `build_<6 số>.py` (AGENTS mục 10). Mẫu: `HoSo/139353.yaml`.
 
 - Phiếu tính toán: template TinhToanKhiNen (khinen_calc) giữ công thức; khối bụi (Lasair, AeroTrak), vi sinh, điểm
   sương không đo -> gạch chéo (strike_box, AGENTS 8B); N* lấy nhiệt độ khí ghi trên phiếu ghi chép (đọc từ DP510).
@@ -68,8 +70,9 @@ class Case:
     kqtn: Optional[dict] = None       # {"aerosol": "< 10", "vapor": "< 5", "so_hat": "HDTN…", "so_hoi": "MTTN…",
     #                                    "ngay": "dd/mm/yyyy", "ngay_nhan_mau": "dd/mm/yyyy"}
     photo_width_cm: float = 8.0       # ảnh vị trí (1 ảnh, căn giữa)
-    cert_date: str = ""               # ngày ban hành người dùng sửa tay trên Z (trống -> ngày KQTN)
+    cert_date: str = ""               # giữ ngày ban hành cũ (người dùng chốt riêng); trống -> ngày dựng
     method_note: bool = False         # thêm ghi chú "Phương pháp thực hiện theo ISO 8573 - 2 và ISO 8573 - 5."
+    header_ngay: bool = False         # form cũ BM201.05: header TBKQ ghi ngày, nền cũ (người dùng chốt riêng, AGENTS mục 2)
     ngay_yc_kqtn: str = ""            # PYC trống "Ngày dự kiến trả kết quả" -> ngày lấy mẫu + 8 (AGENTS 13)
     system_chain_vn: list = field(default_factory=list)
     system_chain_en: list = field(default_factory=list)
@@ -296,6 +299,9 @@ def make_dossier(c: Case, xlsx: str, cert_date: str):
         basis_vn="ISO 8573-1:2010", basis_en="ISO 8573-1:2010",
     )
     d.is_multi_cert = False
+    if c.cert_date:
+        d.keep_cert_date, d.cert_date = True, c.cert_date
+    d.header_ngay = c.header_ngay
     d.reg_date = c.reg_date
     d.procedure_vn = d.procedure_en = "QUATEST 3 3030:2025, N2.TC.KN.01"      # BBLM mục 8
     d.location_desc_vn, d.location_desc_en = c.location_vn, c.location_en
@@ -485,7 +491,9 @@ def split_edoc(c: Case) -> list:
 
 def run(c: Case, pdf: bool = False):
     k = c.kqtn
-    cert_date = c.cert_date or (k["ngay"] if k else PLACEHOLDER)   # ngày ban hành = ngày KQTN (AGENTS mục 2)
+    # ngày ban hành = ngày dựng (AGENTS mục 2, 01/12/2026); c.cert_date chỉ khi người dùng chốt giữ ngày cũ
+    from Core.Models.dossier import issue_date
+    cert_date = c.cert_date or issue_date()
     xlsx = build_workbook(c, cert_date)
     d = make_dossier(c, xlsx, cert_date)
     assign_cert_numbers([d])

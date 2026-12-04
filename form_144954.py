@@ -9,7 +9,7 @@ Khuôn (chỉ đọc, gốc thư mục hồ sơ trên Z = Input\144954):
   - `2. BCKQTD.docx` (BCKQ 124254, người dùng đã thêm dòng N4, N5) -> BCKQ.
 Giữ nguyên bố cục, thứ tự / tên / đơn vị chỉ tiêu, mức, ghi chú của khuôn; chỉ thay thông tin hồ sơ 144954 (số chứng thư,
 ngày, khách, địa chỉ, ngày PYC, nội dung, thời gian, địa điểm, thiết bị, GĐV, vị trí, ký hiệu, người chứng kiến, ảnh, số đo
-hiện trường) theo BBLM 16/11/2026 và các quyết định người dùng 17/11/2026 (docstring `build_144954.py`).
+hiện trường) theo BBLM 16/11/2026 và các quyết định người dùng 17/11/2026 (`mo_ta` của `HoSo/144954.yaml`).
 CHƯA CÓ KQTN: kết quả + phương pháp phòng thí nghiệm, Đánh giá "………" tô vàng (AGENTS mục 13); ngày ban hành = ngày dựng.
 KQTN về: ghép theo tên mẫu + số niêm, chỉ điền KQ + phương pháp (AGENTS mục 13, mẫu `fill_131873.py`).
 25/11/2026 (người dùng: "kiểm tra hồ sơ 144954 … có KQTN chưa, nếu có thì dựng"): về MTTN26022134.01-.02 ngày
@@ -627,10 +627,10 @@ if __name__ == "__main__":
     # /4, /5: bản trên Z người dùng đã sửa (bỏ Đánh giá — "Cố ý, giữ nguyên" 26/11) -> không xuất lại PDF /4, /5
     docs = [p for p in docs if not re.search(r" - [45] - nuoc cap - ", p)]
     if a.pdf:
-        import build_144954 as B
+        from Core.Engines.hoso_yaml import config
         from nuoc_common import make_dossier
         from Core.Exporters.pdf_exporter import PDFExporter
-        PDFExporter(make_dossier(dict(B.CONFIG, cert_date="29/11/2026"), None, None, False)).export_files(docs)
+        PDFExporter(make_dossier(dict(config("144954"), cert_date="29/11/2026"), None, None, False)).export_files(docs)
     from Core.Tools.qa_check import check_single_docx
     for p in docs:
         r = check_single_docx(p, code=CODE)

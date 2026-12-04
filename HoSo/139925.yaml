@@ -1,0 +1,168 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D139925 — Công ty TNHH MTV Dịch vụ Khu công nghiệp IDICO — KCN Nhơn Trạch 5 — nước thải tháng 11 (9 mẫu, 9 chứng thư:
+  N1 – N7, N9, N10). CHƯA CÓ KQTN -> bản khung, kết quả phòng thí nghiệm "………" tô vàng.
+
+  Nguồn (chép từ Z `0.VIMCERTS078\Q326D139925 - IDICO Nhơn Trạch 5 - Nước Thải tháng 11` về Input\139925, chỉ đọc):
+    - `0.  BBLM - NHÓM HUY.pdf` (2 trang): ngày 05/11/2026, PYC Q326D139925 ngày 03/11/2026, 08:50 – 11:00; "nước thải theo
+      QCVN 40:2011/BTNMT"; địa điểm "Khu công nghiệp Nhơn Trạch 5, phường Nhơn Trạch, TP. Đồng Nai"; Hach DR900 + Mettler;
+      N2.TC.N.06; chỉ định: anh Bùi Thanh Hải – quản đốc nhà máy; N1 10:20 pH 7,11 / 32,8 °C; N2 10:40 pH 7,05 / 33,3;
+      N4 10:15 pH 6,45 / 30,9; N5 09:20, N6 09:40, N7 09:50 (chỉ lấy mẫu).
+    - `0. BBLM - NHÓM VIỆT.pdf` (2 trang): 08:50 – 11:00, Hach DR300 + Mettler; N3 09:20 pH 7,67 / 34,4; N9 pH 8,70 / 37,0 (không
+      ghi giờ); N10 10:00 (chỉ lấy mẫu); N8 (Triển Vũ), N11 (Oto Vina): không có nước thải chảy ra, không lấy mẫu.
+    - `PYC-Q326D139925.N2.1.pdf` (MTTN21044): chỉ tiêu từng mẫu (lấy từ đây), dự kiến trả 19/11/2026; mẫu QC.
+    - Ảnh `0. vi tri\Nn - Vị trí lấy mẫu.jpg`.
+
+  Quyết định của người dùng (16/11/2026): số chứng thư theo số mẫu (N9 -> /9), tô vàng chỗ nhảy cóc; bỏ máy clo (không có số đo).
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. Chỉ tiêu theo PYC thử nghiệm; tên / phương pháp sẽ thay theo KQTN khi có.
+    2. BBLM ghi máy clo dư (DR900, DR300) nhưng không có số clo dư -> chỉ ghi Mettler Seven2Go S2.
+    3. Không có cột / hệ số QCVN 40:2011 -> không đánh giá (như tháng 10, 135228).
+    4. Giờ lấy mẫu N9 không ghi -> "………" tô vàng.
+
+  Quyết định của người dùng (02/12/2026): "kiểm tra hồ sơ … 139925 xem đã làm gì hay thiếu gì" -> KQTN MTTN26021044 (20/11/2026)
+  .01 – .06 N1 – N6, .09 N7, .10 N9, .12 "N11", .08 QC đã có trên Z -> điền theo form người dùng `3. TBKQ - 1,3,4,5,8,9.docx`
+  (khung Q326D135228): N2 dùng form 1, N6, N7 dùng form 5, N10 dùng form 9 (cùng bộ chỉ tiêu — suy luận).
+    BBLM nhóm Việt ghi N8 và N11 không lấy mẫu, N10 (KCN Đồng Nai, 10:00) có lấy; KQTN không có phiếu .11 (N10), có .12
+    "139925 - N11" -> người dùng 02/12/2026: "Đúng, là N10" -> kqtn_map .12 = N10.
+    Người dùng 02/12/2026: "đổi thành 05/11, hồ sơ 139925 chữ Việt viết hoa và xóa tên Minh đi" -> BCKQ ngày gửi mẫu
+    05/11/2026; Người báo cáo "Huy + Việt + Nam" (bỏ Minh chỉ riêng hồ sơ này).
+
+  Chạy:  python lam.py 139925 [--pdf] [--only 1,3]
+cau_hinh:
+  kqtn_map:
+    MTTN26021044.12: N10
+  code6: '139925'
+  loai: nuoc thai
+  kind: nt
+  client_vn: Công ty TNHH MTV Dịch vụ Khu công nghiệp IDICO
+  address_vn: Số 48, khu phố 1, phường Long Hưng, Thành phố Đồng Nai
+  reg_date: 03/11/2026
+  dates: [05/11/2026]
+  time_bckq: Ngày 05/11/2026 từ 08:50 đến 11:00
+  site_vn: Khu công nghiệp Nhơn Trạch 5, phường Nhơn Trạch, Thành phố Đồng Nai
+  scope_vn: Lấy mẫu và giám định chất lượng nước thải
+  procedure: QUATEST 3 3030:2025, N2.TC.N.06
+  equip: [mettler_s2]
+  executor: Huy + Việt
+  witness_vn: anh Bùi Thanh Hải – quản đốc nhà máy
+  send_date: 05/11/2026
+  reporter: Huy + Việt + Nam
+  req_date: 20/11/2026
+  field_devices:
+    pH: Mettler Toledo Seven2Go S2
+    Nhiệt độ: Mettler Toledo Seven2Go S2
+  bckq_notes: ['- Mẫu N8 (Nước thải Công ty TNHH Vật liệu KHKT Triển Vũ Việt Nam) và N11 (Nước thải Công ty TNHH Oto Vina):
+      tại thời điểm lấy mẫu không có nước thải chảy ra tại hố ga, không lấy mẫu (theo BBLM).']
+  samples:
+  - $pyc_sample:
+      code6: '139925'
+      key: N1
+      pyc: !in 'PYC-Q326D139925.N2.1.pdf'
+      time: '10:20'
+      vi_tri: Nước thải đầu vào Nhà máy xử lý nước thải Khu công nghiệp Nhơn Trạch 5
+      field:
+        pH: 7,11
+        Nhiệt độ: 32,8
+      tbkq: [Nhiệt độ, pH]
+      equip: [mettler_s2]
+      photo: !in '0. vi tri/N1 - Vị trí lấy mẫu.jpg'
+  - $pyc_sample:
+      code6: '139925'
+      key: N2
+      pyc: !in 'PYC-Q326D139925.N2.1.pdf'
+      time: '10:40'
+      vi_tri: Nước thải đầu ra Nhà máy xử lý nước thải Khu công nghiệp Nhơn Trạch 5
+      field:
+        pH: 7,05
+        Nhiệt độ: 33,3
+      tbkq: [Nhiệt độ, pH]
+      equip: [mettler_s2]
+      photo: !in '0. vi tri/N2 - Vị trí lấy mẫu.jpg'
+  - $pyc_sample:
+      code6: '139925'
+      key: N3
+      pyc: !in 'PYC-Q326D139925.N2.1.pdf'
+      time: 09:20
+      vi_tri: Nước thải Công ty TNHH Da thuộc TaiYu
+      field:
+        pH: 7,67
+        Nhiệt độ: 34,4
+      tbkq: [pH]
+      equip: [mettler_s2]
+      photo: !in '0. vi tri/N3 - Vị trí lấy mẫu.jpg'
+  - $pyc_sample:
+      code6: '139925'
+      key: N4
+      pyc: !in 'PYC-Q326D139925.N2.1.pdf'
+      time: '10:15'
+      vi_tri: Nước thải Công ty Cổ phần Dệt Renze
+      field:
+        pH: 6,45
+        Nhiệt độ: 30,9
+      tbkq: [pH]
+      equip: [mettler_s2]
+      photo: !in '0. vi tri/N4 - Vị trí lấy mẫu.jpg'
+  - $pyc_sample:
+      code6: '139925'
+      key: N5
+      pyc: !in 'PYC-Q326D139925.N2.1.pdf'
+      time: 09:20
+      vi_tri: Nước thải Công ty TNHH Hyosung Đồng Nai (D2)
+      field: {}
+      tbkq: [pH]
+      equip: [mettler_s2]
+      photo: !in '0. vi tri/N5 - Vị trí lấy mẫu.jpg'
+  - $pyc_sample:
+      code6: '139925'
+      key: N6
+      pyc: !in 'PYC-Q326D139925.N2.1.pdf'
+      time: 09:40
+      vi_tri: Nước thải Công ty TNHH Hyosung Đồng Nai (N4)
+      field: {}
+      tbkq: [pH]
+      equip: [mettler_s2]
+      photo: !in '0. vi tri/N6 - Vị trí lấy mẫu.jpg'
+  - $pyc_sample:
+      code6: '139925'
+      key: N7
+      pyc: !in 'PYC-Q326D139925.N2.1.pdf'
+      time: 09:50
+      vi_tri: Nước thải Công ty TNHH Hyosung Vina Industrial Machinery
+      field: {}
+      tbkq: [pH]
+      equip: [mettler_s2]
+      photo: !in '0. vi tri/N7 - Vị trí lấy mẫu.jpg'
+  - $pyc_sample:
+      code6: '139925'
+      key: N9
+      pyc: !in 'PYC-Q326D139925.N2.1.pdf'
+      time: '10:52'
+      vi_tri: Nước thải Công ty TNHH Hyundai Welding Vina
+      field:
+        pH: 8,70
+        Nhiệt độ: 37,0
+      tbkq: [pH]
+      equip: [mettler_s2]
+      photo: !in '0. vi tri/N9 - Vị trí lấy mẫu.jpg'
+  - $pyc_sample:
+      code6: '139925'
+      key: N10
+      pyc: !in 'PYC-Q326D139925.N2.1.pdf'
+      time: '10:00'
+      vi_tri: Nước thải Công ty Cổ phần KCN Đồng Nai
+      field: {}
+      tbkq: [pH]
+      equip: [mettler_s2]
+      photo: !in '0. vi tri/N10 - Vị trí lấy mẫu.jpg'
+  form_ketqua:                # điền kết quả vào form làm sẵn (fill_form_ketqua.run_with_form; AGENTS 13)
+    1: !in '3. TBKQ - 1.docx'
+    2: !in '3. TBKQ - 1.docx'
+    3: !in '3. TBKQ - 3.docx'
+    4: !in '3. TBKQ - 4.docx'
+    5: !in '3. TBKQ - 5.docx'
+    6: !in '3. TBKQ - 5.docx'
+    7: !in '3. TBKQ - 5.docx'
+    8: !in '3. TBKQ - 8.docx'
+    9: !in '3. TBKQ - 9.docx'
