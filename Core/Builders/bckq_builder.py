@@ -175,12 +175,38 @@ def _fumehood_rows(d: Dossier) -> list:
     return rows
 
 
+def _cabinet_result_rows(d: Dossier) -> list:
+    """Dòng bảng kết quả TBKQ VN của 1 tủ (BSC / LAF / tủ cấy: BSCHandler; tủ hút: _fumehood_rows)."""
+    if d.dossier_type.lower() in FUMEHOOD_TYPES:
+        return _fumehood_rows(d)
+    from .handlers.bsc import BSCHandler
+    return BSCHandler(d).result_rows(False)
+
+
+def cabinet_summary_rows(d: Dossier) -> list:
+    """Dòng bảng tổng hợp đánh giá BCKQ (Core/Builders/assessment_table.py) — cùng số liệu bảng kết quả TBKQ."""
+    out = []
+    for r in _cabinet_result_rows(d):
+        stt, param, res_v, lim_v, ass_v, is_parent, is_header = r[:7]
+        if is_header:
+            continue
+        name = (param or "").splitlines()[0].strip() if param else ""
+        if is_parent:
+            out.append({"stt": stt, "ten": name, "cha": True})
+        else:
+            out.append({"stt": stt, "ten": name, "kq": res_v, "muc": lim_v, "dg": ass_v})
+    return out
+
+
 def cabinet_assessment(d: Dossier) -> dict:
-    """{'tieu_de', 'phu_hop': [...], 'khong_phu_hop': [...], 'khong_danh_gia': [...]} cho 1 tủ.
+    """{'tieu_de', 'phu_hop': [...], 'khong_phu_hop': [...], 'khong_danh_gia': [...], 'bang', 'co_danh_gia'} cho 1 tủ.
 
     Ghi đè bằng tay: d.assessment['phu_hop_vn' / 'khong_phu_hop_vn' / 'khong_danh_gia_vn'] (chuỗi hoặc danh sách).
+    'bang' = dòng bảng tổng hợp đánh giá (luôn lấy theo bảng kết quả, kể cả khi 3 dòng chữ ghi đè bằng tay);
+    hồ sơ không đánh giá (has_assessment=False) -> cột Mức quy định, Đánh giá ghi '-'.
     """
-    out = {"tieu_de": cabinet_title(d), "so": d.cert_no_vn, "phu_hop": [], "khong_phu_hop": [], "khong_danh_gia": []}
+    out = {"tieu_de": cabinet_title(d), "so": d.cert_no_vn, "phu_hop": [], "khong_phu_hop": [], "khong_danh_gia": [],
+           "bang": cabinet_summary_rows(d), "co_danh_gia": getattr(d, "has_assessment", True)}
     manual = {k: (d.assessment or {}).get(f"{k}_vn") for k, _ in ASSESS_LABELS}
     if any(v is not None for v in manual.values()):
         for k, v in manual.items():
@@ -265,6 +291,81 @@ def cabinet_assessment(d: Dossier) -> dict:
     return out
 
 
+def compressed_air_summary_rows(d: Dossier) -> list:
+    """Dòng bảng tổng hợp đánh giá BCKQ khí nén — cùng số liệu / mức / kết luận với TBKQ (handlers/compressed_air)."""
+    from .handlers.compressed_air import build_context as kn_context
+    from .tag_context import complies
+    c = kn_context(d, False)
+    unit = lambda v, u: v if not v or v in ("-", PLACEHOLDER) or not re.search(r"\d", v) else f"{v} {u}"
+    rows, n = [], 0
+    if c.get("dau"):
+        n += 1
+        dau = c["dau"]
+        many = len(dau["dong"]) > 1
+        if many:
+            rows.append({"stt": str(n), "ten": "Hàm lượng tổng dầu", "cha": True})
+        for k, r in enumerate(dau["dong"]):
+            cls = r.get("phan_loai") if r.get("phan_loai") and PLACEHOLDER not in str(r.get("phan_loai")) else ""
+            kq = unit(r["gia_tri"], "mg/m³") + (f" ({cls})" if cls else "")
+            rows.append({"stt": "" if many else str(n), "ten": r["vi_tri"] if many else "Hàm lượng tổng dầu",
+                         "kq": kq, "muc": unit(dau["yc"], "mg/m³") if dau["yc"] else "-",
+                         "dg": complies([r["gia_tri"]], dau["yc"]) if dau["yc"] else "-"})
+    if c.get("dp"):
+        n += 1
+        dp = c["dp"]
+        rows.append({"stt": str(n), "ten": "Nhiệt độ điểm sương", "cha": True})
+        many = len(dp["dong"]) > 1
+        for r in dp["dong"]:
+            pre = f"{r['vi_tri'].splitlines()[0]} - " if many else ""
+            v = r["v"]
+            rows.append({"stt": "", "ten": f"{pre}T1 tại điều kiện đo", "kq": unit(v[2], "°C"), "muc": "-", "dg": "-"})
+            rows.append({"stt": "", "ten": f"{pre}T2 quy về áp suất 7 bar", "kq": unit(v[3], "°C") +
+                         (f" ({v[5]})" if v[5] else ""), "muc": "-", "dg": "-"})
+            if dp.get("yc_co"):
+                yc = dp["yc"][4]
+                rows.append({"stt": "", "ten": f"{pre}Hàm lượng nước", "kq": unit(v[4], "mg/m³"),
+                             "muc": unit(yc, "mg/m³"), "dg": complies([v[4]], yc)})
+    if c.get("hat"):
+        n += 1
+        hat = c["hat"]
+        rows.append({"stt": str(n), "ten": "Nồng độ hạt bụi", "cha": True})
+        many = len(hat["dong"]) > 1
+        sizes = ("0,1 < d ≤ 0,5 µm", "0,5 < d ≤ 1,0 µm", "1,0 < d ≤ 5,0 µm")
+        for r in hat["dong"]:
+            pre = f"{r['vi_tri'].splitlines()[0]} - " if many else ""
+            for sz, v in zip(sizes, r["v"]):
+                last = sz == sizes[-1]
+                rows.append({"stt": "", "ten": f"{pre}Hạt có kích thước {sz}",
+                             "kq": unit(v, "hạt/m³") + (f" ({r['phan_loai']})".replace("\n", " ") if last and
+                                                        r.get("phan_loai") else ""), "muc": "-", "dg": "-"})
+        for r in hat.get("yc_dong") or []:
+            rows.append({"stt": "", "ten": (f"{r['vi_tri']} - " if many else "") + "Tổng hạt d > 0,5 µm",
+                         "kq": unit(r["d05"], "hạt/m³"), "muc": unit(hat["yc"], "hạt/m³"),
+                         "dg": complies([r["d05"]], hat["yc"])})
+    return rows
+
+
+def compressed_air_assessment(doc, d: Dossier):
+    """BCKQ khí nén: mục 'Đánh giá:' + bảng tổng hợp đánh giá ngay trước 'Báo cáo của GĐV' (người dùng 04/12/2026).
+    Không có mức yêu cầu -> cột Mức quy định / Đánh giá ghi '-'."""
+    from .assessment_table import summary_table
+    rows = compressed_air_summary_rows(d)
+    gdv = next((p for p in doc.paragraphs if p.text.strip().startswith("Báo cáo của GĐV")), None)
+    if not rows or gdv is None:
+        return
+    head = copy.deepcopy(gdv._p)
+    for ch in [x for x in head if x.tag != qn("w:pPr")]:
+        head.remove(ch)
+    hp = Paragraph(head, gdv._parent)
+    r = hp.add_run("Đánh giá:")
+    src = gdv.runs[0] if gdv.runs else None
+    r.bold = bool(src and src.bold)
+    hp.paragraph_format.keep_with_next = True
+    gdv._p.addprevious(head)
+    gdv._p.addprevious(summary_table(doc, rows, has_assessment=getattr(d, "has_assessment", True)))
+    gdv.paragraph_format.space_before = Pt(6)
+
+
 def _clone_p(anchor_p, text_parts, left_cm: float = 0.0, hanging_cm: float = 0.0, keep_next: bool = True):
     """Đoạn mới cùng định dạng anchor_p; text_parts = [(chữ, in đậm)]."""
     p = copy.deepcopy(anchor_p)
@@ -291,6 +392,23 @@ def assessment_block(doc, anchor_p, ctx, items):
     """TagBlock {{ danh_gia }}: '- Đánh giá:' rồi 3 phần cho mỗi tủ (nhiều tủ thì có dòng tên tủ + số)."""
     els = [_clone_p(anchor_p, [("- Đánh giá:", False)])]
     multi = len(items) > 1
+    # Bảng tổng hợp đánh giá (người dùng yêu cầu 04/12/2026) ngay dưới '- Đánh giá:', 3 dòng chữ giữ sau bảng
+    rows = []
+    for i, a in enumerate(items):
+        if not a.get("bang"):
+            continue
+        if multi:
+            rows.append({"nhom": f"{i + 1}) {a['tieu_de']}" + (f" - số {a['so']}" if a.get("so") else "")})
+        if all(x.get("co_danh_gia", True) for x in items):
+            rows += a["bang"]
+        else:   # trộn tủ có / không đánh giá: tắt cột theo từng tủ
+            rows += [dict(r, muc="-", dg="-") if not a.get("co_danh_gia", True) and not r.get("cha") else r
+                     for r in a["bang"]]
+    if rows:
+        from .assessment_table import summary_table
+        els.append(summary_table(doc, rows, has_assessment=all(a.get("co_danh_gia", True) for a in items)
+                                 or len(items) > 1))
+    first_after = len(els)
     for i, a in enumerate(items):
         base = 0.0
         if multi:
@@ -304,6 +422,8 @@ def assessment_block(doc, anchor_p, ctx, items):
             last = (i == len(items) - 1) and j == len(ASSESS_LABELS) - 1
             els.append(_clone_p(anchor_p, [(f"+ {label}: ", True), (body, False)],
                                 left_cm=base, hanging_cm=0.4, keep_next=not last))
+    if rows and first_after < len(els):           # cách bảng 6 pt
+        Paragraph(els[first_after], None).paragraph_format.space_before = Pt(6)
     return els
 
 
@@ -513,6 +633,8 @@ class BCKQBuilder:
         format_bckq_table0(doc.tables[0])
         if is_cabinet(d) and len(doc.tables) > 1:
             tidy_cabinet_table(doc.tables[1])
+        if d.dossier_type.lower() in ("compressed_air", "khi nen"):
+            compressed_air_assessment(doc, d)   # bảng tổng hợp đánh giá (AGENTS mục 7, 04/12/2026)
 
         # Bỏ đoạn trống thừa (giữ đoạn có ảnh)
         for p in list(doc.paragraphs):
