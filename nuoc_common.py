@@ -923,6 +923,45 @@ def _bckq_site_block(cfg, samples, all_rows, b, doc):
                    space_before=6)
 
 
+def _bckq_summary_table(b, doc, samples, all_rows, has_ass):
+    """Bảng tổng hợp đánh giá BCKQ (Core/Builders/assessment_table.py, người dùng yêu cầu 04/12/2026):
+    mỗi mẫu một dòng nhóm, mỗi thông số một dòng; nhóm chất (group) không đánh giá như eval_lines."""
+    from Core.Builders.assessment_table import summary_table
+
+    def with_unit(v, u, limit=False):
+        v = (v or "").strip()
+        u = (u or "").strip()
+        if limit and re.fullmatch(r"[\d.,]+", v):     # mức tối đa ghi trần "2" -> "≤ 2"
+            v = f"≤ {v}"
+        if not v or v == "-" or u in ("", "-") or not re.search(r"\d", v) or v.endswith(u):
+            return v                                  # "Không phát hiện", "Không có mùi lạ" -> không thêm đơn vị
+        return f"{v} {u}"
+
+    rows = []
+    for sm, rw in zip(samples, all_rows):
+        if len(samples) > 1:
+            rows.append({"nhom": f"Mẫu {sm['ky_hieu']}" + (f" - {sm['vi_tri']}" if sm.get("vi_tri") else "")})
+        n = 0
+        for r in rw:
+            n += 1
+            if r["group"]:
+                names = r["name"].split("\n")
+                vals = r["result"].split("\n")
+                rows.append({"stt": str(n), "ten": names[0], "cha": True})
+                for nm, v in zip(names[1:], vals[1:]):
+                    rows.append({"stt": "", "ten": nm, "kq": with_unit(v, r["unit"]), "muc": "-", "dg": "-"})
+                continue
+            lim = lim_of(sm, r["name"]) if sm.get("limits") else None
+            ok = evaluate(r["result"], lim) if lim and PLACEHOLDER not in r["result"] else None
+            rows.append({"stt": str(n), "ten": r["name"], "kq": with_unit(r["result"], r["unit"]),
+                         "muc": with_unit(lim, r["unit"], True) if lim and lim != "-" else "-",
+                         "dg": {True: "Đạt", False: "Không đạt"}.get(ok, "-")})
+    if rows:
+        words = {sm.get("eval_words", ("Thông số",))[0] for sm in samples}   # cùng mặc định với eval_lines
+        word = "Thông số" if words == {"Thông số"} else "Chỉ tiêu"
+        b.emit(summary_table(doc, rows, has_assessment=has_ass, ten_cot=word))
+
+
 def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
     b.anchor = gdv
     _keep(h2)
@@ -959,6 +998,7 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
     ev = [(sm, rw) for sm, rw, kq in zip(samples, all_rows, kqs) if kq and sm.get("limits")]
     if ev and len(ev) == len(samples):              # đủ KQTN + có mức -> Đánh giá theo từng mẫu, khớp TBKQ (AGENTS mục 7)
         b.para("Đánh giá:", keep_next=True, space_before=6)
+        _bckq_summary_table(b, doc, samples, all_rows, True)
         for sm, rw in ev:
             b.para(f"- Mẫu {sm['ky_hieu']} so với {sm.get('standard_vn', '').split(' - ')[0] or 'mức quy định'}:",
                    keep_next=True)
@@ -967,6 +1007,8 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
                 b.para(f"+ {w} {kind_}\t: {txt}", indent_cm=1.0, tab_cm=6.5)
     else:
         b.para("Đánh giá: -", keep_next=True, space_before=6)
+        if kqs and all(kqs):                        # có KQTN nhưng không có mức -> bảng, Mức / Đánh giá '-'
+            _bckq_summary_table(b, doc, samples, all_rows, False)
     from Core.Tools.kqtn_late import tre_han_text
     b.para("Gửi mẫu thử nghiệm:", bold=True, keep_next=True, space_before=6)
     got = [k for k in kqs if k] + list(qc)
