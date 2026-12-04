@@ -52,6 +52,56 @@ if HAS_MATPLOTLIB:
         print(f"[Warning] Không có font Times New Roman, hình vẽ dùng font thay thế: {DIAGRAM_FONT}")
 
 
+def generate_duct_points_image(output_path: str, readings, is_en: bool = False, dpi: int = 300,
+                               title: str = "") -> str:
+    """
+    Mặt cắt ống / họng xả tròn và các vị trí đo inflow (Kanomax tại ống xả — 143231 Vedan; người dùng yêu cầu
+    04/12/2026: "vẽ hình tròn và 5 điểm đo, bên cạnh ghi giá trị đo từng điểm"). Vị trí 1–4 theo chiều kim đồng hồ
+    từ trên (cách tâm 0,6 R), vị trí 5 ở tâm; số vị trí khác 5 thì rải đều trên vòng 0,6 R (+ tâm khi số lẻ).
+    Giá trị ghi bên phải mỗi vị trí, 2 số lẻ, dấu thập phân theo ngôn ngữ (AGENTS mục 6). Chữ Times New Roman.
+    """
+    import math
+    if not HAS_MATPLOTLIB:
+        raise RuntimeError("matplotlib is required to generate the duct diagram.")
+    vals = [float(v) for v in readings]
+    n = len(vals)
+    dec = "." if is_en else ","
+    ring = n - 1 if n % 2 == 1 and n > 1 else n          # số vị trí trên vòng; còn 1 thì ở tâm
+    pts = []
+    for i in range(ring):
+        a = math.pi / 2 - 2 * math.pi * i / ring          # bắt đầu từ trên, theo chiều kim đồng hồ
+        pts.append((0.6 * math.cos(a), 0.6 * math.sin(a)))
+    if ring < n:
+        pts.append((0.0, 0.0))
+
+    fig, ax = plt.subplots(figsize=(2.4, 2.25), dpi=dpi)
+    ax.set_xlim(-1.12, 1.55)
+    ax.set_ylim(-1.18, 1.32)
+    ax.set_aspect("equal")
+    ax.axis("off")
+    ax.add_patch(patches.Circle((0, 0), 1.0, linewidth=1.4, edgecolor="black", facecolor="#FBFBFB"))
+    ax.plot([-1.0, 1.0], [0, 0], color="#999999", linestyle="--", lw=0.6)
+    ax.plot([0, 0], [-1.0, 1.0], color="#999999", linestyle="--", lw=0.6)
+    for k, ((x, y), v) in enumerate(zip(pts, vals), start=1):
+        ax.plot(x, y, marker="o", markersize=5, color="#1A5276")
+        ax.text(x - 0.06, y + 0.06, str(k), ha="right", va="bottom", fontfamily=DIAGRAM_FONT, fontsize=8,
+                color="#1A5276")
+        txt = f"{v:.2f}".replace(".", dec)
+        if abs(x) > abs(y) + 1e-6:      # vị trí trái / phải: giá trị ngay dưới chấm (không đè mép ống, vị trí tâm)
+            ax.text(x, y - 0.09, txt, ha="center", va="top", fontfamily=DIAGRAM_FONT, fontsize=9,
+                    fontweight="bold", color="black")
+        else:                            # trên / dưới / tâm: bên phải chấm
+            ax.text(x + 0.09, y, txt, ha="left", va="center", fontfamily=DIAGRAM_FONT, fontsize=9,
+                    fontweight="bold", color="black")
+    if not title:
+        title = "Duct cross-section (m/s)" if is_en else "Mặt cắt ống xả (m/s)"
+    ax.text(0, 1.08, title, ha="center", va="bottom", fontfamily=DIAGRAM_FONT, fontsize=9, color="black")
+    os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
+    plt.savefig(output_path, bbox_inches="tight", dpi=dpi, facecolor="white")
+    plt.close(fig)
+    return output_path
+
+
 def generate_bsc_downflow_grid_image(
     output_path: str,
     width_mm: int = 930,
@@ -631,6 +681,54 @@ def _gather_and_optimize_bsc_photos(dossier_data: Dict[str, Any], output_excel_p
     return optimized_photos
 
 
+def _duct_block(ws, inflow_data: Dict[str, Any], duct: Dict[str, Any], output_excel_path: str, font, align):
+    """
+    Phương pháp 2 đo tại ống / họng xả tròn (`inflow.duct`, 143231 Vedan — người dùng yêu cầu 04/12/2026):
+      - số đọc giữ ở C23:… (nguồn của công thức, parse_bsc_excel / khối hiệu chuẩn đọc như cũ), thêm nhãn "Điểm n"
+        ở hàng 22;
+      - hình mặt cắt ống tròn + vị trí đo + giá trị từng vị trí đặt tại H20 (ảnh PNG trong ThucHien\\_checkpoint);
+      - tính toán bằng công thức: L25 = S ống xả, L26 = S cửa làm việc (m²), k (L23) = L25/L26, Vtb (L24) = TB × k;
+        dòng diễn giải C26.
+    Khóa: duct = {dien_tich_ong_m2, dien_tich_cua_m2, [ten_hinh]}.
+    """
+    vals = inflow_data.get("readings") or []
+    for i in range(len(vals)):
+        c = ws.cell(22, 3 + i)
+        c.value = f"Điểm {i + 1}"
+        c.font = Font(name="Times New Roman", size=11, italic=True)
+        c.alignment = align
+    a_ong, a_cua = duct.get("dien_tich_ong_m2"), duct.get("dien_tich_cua_m2")
+    if a_ong and a_cua:
+        lbl = Font(name="Times New Roman", size=11)
+        ws["K25"], ws["L25"] = "S ống", float(a_ong)
+        ws["K26"], ws["L26"] = "S cửa", float(a_cua)
+        for a in ("K25", "K26"):
+            ws[a].font = lbl
+        for a in ("L25", "L26"):
+            ws[a].font = font
+            ws[a].alignment = align
+            ws[a].number_format = "0.000"
+        ws["K23"] = "k"
+        ws["L23"] = "=L25/L26"
+        ws["L23"].number_format = "0.000"
+        ws["K24"] = "Vtb"
+        ws["L24"] = "=L22*L23"
+        ws["D31"] = "=L24"
+        ws["C26"] = "Vtb (m/s) = TB × k = TB × S ống / S cửa"
+        ws["C27"] = "S ống, S cửa (m²): diện tích ống xả, diện tích cửa làm việc"
+        for a in ("C26", "C27"):
+            ws[a].font = Font(name="Times New Roman", size=11, italic=True)
+            ws[a].alignment = Alignment(horizontal="left", vertical="center")
+    if not (HAS_MATPLOTLIB and HAS_PIL_IMAGE and vals):
+        return
+    png = os.path.join(os.path.dirname(os.path.abspath(output_excel_path)), "_checkpoint", "inflow_duct.png")
+    generate_duct_points_image(png, vals, is_en=False, title=duct.get("ten_hinh", ""))
+    img = OpenpyxlImage(png)
+    h_px = 132                                   # ~3,5 cm: nằm trong H20:J26, không đè cột K, bảng Đánh giá
+    img.width, img.height = int(img.width * h_px / img.height), h_px
+    ws.add_image(img, "H20")
+
+
 def build_bsc_calculation_workbook(dossier_data: Dict[str, Any], output_excel_path: str,
                                    cals: Optional[Dict[str, Any]] = None, finalize: Optional[bool] = None):
     """
@@ -807,6 +905,10 @@ def build_bsc_calculation_workbook(dossier_data: Dict[str, Any], output_excel_pa
             ws["K24"] = None
             ws["L24"] = None
             ws["D31"] = "=L22"
+
+        duct = inflow_data.get("duct") or {}
+        if duct and m2_readings and not isinstance(m2_readings[0], list):
+            _duct_block(ws, inflow_data, duct, output_excel_path, font_12, align_center)
 
         ws["F31"] = 0.4
         ws["H31"] = "KQD"

@@ -473,8 +473,9 @@ def _shrink_photos(doc, width_cm: float):
 
 
 def _tight_photo_heading(doc):
-    """Tiêu đề mục ảnh ("9.4. Hình ảnh…" / "Photos of…"): giãn dòng 1,0, trước 0 pt — đủ chỗ cho tiêu đề + hàng ảnh đầu
-    ở cuối trang bảng kết quả, VN = EN cùng số trang (143231: ghi chú ⁽³⁾ NSX đẩy mục ảnh VN sang trang mới)."""
+    """Tiêu đề mục ảnh ("9.4. Hình ảnh…" / "Photos of…"): giãn dòng 1,0, trước / sau 0 pt — đủ chỗ cho tiêu đề + hàng ảnh
+    đầu ở cuối trang bảng kết quả, VN = EN cùng số trang (143231: ghi chú ⁽³⁾ NSX đẩy mục ảnh VN sang trang mới; dựng lại
+    04/12/2026 còn thiếu ~1 pt -> VN 5 trang, bỏ luôn khoảng sau)."""
     from docx.oxml.ns import qn
     for p in doc.paragraphs:
         t = p.text.strip()
@@ -484,9 +485,11 @@ def _tight_photo_heading(doc):
                 sp.set(qn("w:line"), "240")
                 sp.set(qn("w:lineRule"), "auto")
                 sp.set(qn("w:before"), "0")
+                sp.set(qn("w:after"), "0")
             else:
                 p.paragraph_format.line_spacing = 1.0
                 p.paragraph_format.space_before = 0
+                p.paragraph_format.space_after = 0
 
 
 def _cover(doc, compact):
