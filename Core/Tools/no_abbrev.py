@@ -41,10 +41,11 @@ ABBREV_VN = [
 ]
 
 _ORG_VN = re.compile(r"(Công ty|Chi nhánh|Tổng công ty|Tập đoàn|Bệnh viện|Phòng khám|Trung tâm|Viện|Trường|"
-                     r"Nhà máy|Xí nghiệp|Hợp tác xã|Doanh nghiệp|Cơ sở|Văn phòng|Cục|Sở|Ngân hàng|QUATEST)",
+                     r"Nhà máy|Xí nghiệp|Hợp tác xã|Doanh nghiệp|Cơ sở|Văn phòng|Cục|Sở|Ngân hàng|QUATEST|"
+                     r"Tòa nhà|Toà nhà)",  # tòa nhà có tên riêng (156148 The Nexus — BBLM mục 5)
                      re.IGNORECASE)
 _ORG_EN = re.compile(r"(Company|Branch|Limited|Corporation|Corp\.|Co\.|Group|Hospital|Clinic|Center|Centre|"
-                     r"Institute|University|School|Factory|Plant|Enterprise|Bank|QUATEST|\bof\b|\bat\b)",
+                     r"Institute|University|School|Factory|Plant|Enterprise|Bank|QUATEST|\bof\b|\bat\b|Building)",
                      re.IGNORECASE)
 
 

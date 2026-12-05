@@ -33,6 +33,13 @@ EQUIPMENT: dict[str, tuple[str, str, str]] = {
         "Dust monitor Temptop PMD 371, USA",
         r"temptop|pmd\s*371",
     ),
+    # --- Vi khí hậu, PMV — thêm 05/12/2026 (hồ sơ 156148 The Nexus: BBLM ghi "skSATO SK-170GT"; 039562 ghi
+    #     "Thiết bị đo bức xạ nhiệt SATO SK-170GT" / "Heat stress monitor SATO SK170GT") — người dùng đồng ý tên 05/12/2026
+    "sato_sk170gt": (
+        "Thiết bị đo nhiệt độ, độ ẩm, nhiệt độ cầu đen SATO SK-170GT, Japan",
+        "Heat stress monitor SATO SK-170GT, Japan",
+        r"sk-?\s*170\s*gt|\bsato\b",
+    ),
     "tsi_8380": (
         "Thiết bị đo lưu lượng TSI 8380, USA",
         "Air volume meter TSI 8380, USA",
