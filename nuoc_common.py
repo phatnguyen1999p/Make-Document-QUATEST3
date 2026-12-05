@@ -804,8 +804,8 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
             _keep_rows(t._tbl, [trs[i]])
     _keep_rows(t._tbl, trs[:3] if follow else trs[:5])
     _keep_rows(t._tbl, trs[-2:])
-    if follow and sample.get("split_merge_tail"):   # ô gộp dọc tách ở 2 hàng cuối -> bảng ngắt được (139329, 05/12/2026)
-        split_merge_at(t._tbl, len(trs) - 2)
+    if follow and sample.get("split_merge_tail", True):  # ô gộp dọc tách ở 2 hàng cuối -> bảng ngắt được; mặc định mọi
+        split_merge_at(t._tbl, len(trs) - 2)             # hồ sơ nước (AGENTS mục 3, người dùng 05/12/2026), tắt: False
     byt = kind in ("nu", "nsh")
     notes = [] if byt else [("●", L("Các thông số được chứng nhận VIMCERTS 078.",
                                      "Parameters are accredited to VIMCERTS 078."))]
