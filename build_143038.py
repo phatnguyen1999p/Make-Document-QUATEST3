@@ -852,7 +852,7 @@ def build_tbkq(d: Dossier, is_en: bool, layout: dict) -> str:
          ("Colony-forming units in air, " if is_en else "Số khuẩn lạc có trong không khí, "), "CFU/m³",
          (f"The result is expressed as “< {AIR_LOD} CFU/m³” when no target organism is detected in the sampled "
           "air volume." if is_en else
-          f"Kết quả được biểu thị “< {AIR_LOD} CFU/m³” khi không phát hiện vi sinh vật mục tiêu trên thể tích không "
+          f"Kết quả được biểu thị “< {AIR_LOD} CFU/m³” khi không phát hiện vi sinh vật mục tiêu trong thể tích không "
           "khí được lấy mẫu.")),
         ("bm", SWAB, "Microbiological contamination on surface" if is_en else
          "9.2.2 Độ nhiễm bẩn vi sinh trên bề mặt",
