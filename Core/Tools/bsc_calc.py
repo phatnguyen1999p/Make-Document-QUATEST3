@@ -16,6 +16,7 @@ Features:
 
 import os
 import math
+from copy import copy
 from typing import List, Dict, Any, Optional
 import openpyxl
 from .tag_excel import fill_workbook_tags
@@ -959,6 +960,9 @@ def build_bsc_calculation_workbook(dossier_data: Dict[str, Any], output_excel_pa
 
     # 3. Downflow Section (Rows 33 - 49)
     downflow_data = dossier_data.get("downflow", {})
+    # Cột cuối khung đen mô phỏng không gian làm việc của gió xuống / ánh sáng (khung bắt đầu ở cột C)
+    # -> khung UVC dùng cùng bề rộng (người dùng yêu cầu 05/12/2026, 153857)
+    frame_ends = []
 
     # Clear existing template values and borders in Downflow range up to col 13 (M)
     for r in range(37, 42):
@@ -999,6 +1003,7 @@ def build_bsc_calculation_workbook(dossier_data: Dict[str, Any], output_excel_pa
 
         end_col_idx = 2 + max_cols  # e.g. 7 (G) for 5 cols, 11 (K) for 9 cols
         end_col_letter = openpyxl.utils.get_column_letter(end_col_idx)
+        frame_ends.append(end_col_idx)
 
         # Apply outer boundary box only (no internal borders)
         for r in range(37, 42):
@@ -1053,6 +1058,7 @@ def build_bsc_calculation_workbook(dossier_data: Dict[str, Any], output_excel_pa
 
     end_lux_col = lux_cols[len(lux_readings[0]) - 1] if lux_readings else "K"
     end_lux_idx = openpyxl.utils.column_index_from_string(end_lux_col)
+    frame_ends.append(end_lux_idx)
 
     # Update note formula to count active columns
     ws['A51'] = None    # phiếu chỉ in bảng số liệu — bỏ ghi chú bố trí điểm đo (AGENTS mục 11)
@@ -1117,29 +1123,46 @@ def build_bsc_calculation_workbook(dossier_data: Dict[str, Any], output_excel_pa
 
     if uvc_data and uvc_data.get("readings"):
         u_readings = uvc_data["readings"]
+        # Khung UVC cùng bề rộng khung gió xuống / ánh sáng (C..cột cuối), số đọc dàn đều trên dòng giữa
+        n_u = len(u_readings)
+        end_uvc_idx = max(max(frame_ends) if frame_ends else 9, 2 + n_u)
+        width_u = end_uvc_idx - 2
         for i, v in enumerate(u_readings):
-            c_idx = 4 + i  # D116, E116, F116, G116...
+            c_idx = 3 + int((i + 0.5) * width_u / n_u)
             cell = ws.cell(116, c_idx)
             cell.value = float(v)
             cell.font = font_12
             cell.alignment = align_center
             cell.number_format = "0"
-
-        # Actual result columns: readings start at col D (4), end at actual result column (e.g. col G for 4 readings)
-        end_uvc_idx = 3 + len(u_readings)
         end_uvc_col = openpyxl.utils.get_column_letter(end_uvc_idx)
 
-        # Apply outer boundary box only according to actual measurement points (D114 to end_uvc_col118)
         for r in range(114, 119):
-            for c in range(4, end_uvc_idx + 1):
+            for c in range(3, end_uvc_idx + 1):
                 top = thin_black if r == 114 else None
                 bottom = thin_black if r == 118 else None
-                left = thin_black if c == 4 else None
+                left = thin_black if c == 3 else None
                 right = thin_black if c == end_uvc_idx else None
                 if top or bottom or left or right:
                     ws.cell(r, c).border = Border(top=top, bottom=bottom, left=left, right=right)
 
-        ws["D122"] = f"=AVERAGE(D114:{end_uvc_col}118)"
+        # Nhãn "Vách trong" / "Cửa" căn giữa khung
+        for r_lab in (113, 119):
+            for rng in [m for m in list(ws.merged_cells.ranges) if m.min_row == r_lab and m.max_row == r_lab]:
+                ws.unmerge_cells(str(rng))
+            txt, lab_font = None, None
+            for c in range(3, 12):
+                if ws.cell(r_lab, c).value not in (None, ""):
+                    if txt is None:
+                        txt, lab_font = ws.cell(r_lab, c).value, copy(ws.cell(r_lab, c).font)
+                    ws.cell(r_lab, c).value = None
+            if txt is not None:
+                lab = ws.cell(r_lab, 3)
+                lab.value = txt
+                lab.font = lab_font
+                lab.alignment = align_center
+                ws.merge_cells(start_row=r_lab, start_column=3, end_row=r_lab, end_column=end_uvc_idx)
+
+        ws["D122"] = f"=AVERAGE(C114:{end_uvc_col}118)"
         ws["J122"] = "-"   # UVC không có mức quy định -> không đánh giá (người dùng chốt 30/10/2026)
     else:
         # Không đo UVC: giữ khung lưới đo C114:I118 theo form gốc, gạch chéo (người dùng chốt 30/10/2026)
