@@ -134,7 +134,8 @@ class CleanroomHandler:
         ctx["co_so_do"], ctx["bang_so_do"] = bool(layouts), photo_grid(
             # sơ đồ mặt bằng rộng -> results_data["layout_cols"] = 1 (mỗi sơ đồ một dòng, rộng layout_width_cm)
             layouts, is_en, cols=(d.results_data or {}).get("layout_cols") or (2 if len(layouts) >= 2 else 1),
-            single_width_cm=float((d.results_data or {}).get("layout_width_cm") or 13.0))   # cỡ sơ đồ (AGENTS mục 3)
+            single_width_cm=float((d.results_data or {}).get("layout_width_cm") or 13.0),   # cỡ sơ đồ (AGENTS mục 3)
+            layout=True)
 
         # --- Nồng độ hạt bụi 3/6 kênh ---
         for key_rd, key_ctx, n in (("bui_3kenh", "bui3", 3), ("bui_6kenh", "bui6", 6)):
