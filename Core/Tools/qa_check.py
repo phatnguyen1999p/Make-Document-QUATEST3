@@ -438,6 +438,9 @@ def _pdf_of_docx(docx_path: str):
     return None
 
 
+PENDING_TAGS = ("[Placeholder Found]", "[Yellow Highlight]")
+
+
 def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = None) -> dict:
     issues = []
     warnings = []
@@ -950,11 +953,24 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
             except Exception as e:
                 warnings.append(f"[Page Fill Skipped] {e}")
 
-    status ="CLEAN" if not issues else "ISSUES_FOUND"
+    # Ô chờ KQTN / số liệu (……… tô vàng) không chặn chép Z (người dùng chốt 05/12/2026: "hồ sơ nếu chưa đầy đủ
+    # KQTN hoặc số liệu thì vẫn chép lên Z, nhưng highlight vàng các vị trí thiếu số liệu") -> trạng thái CHO_SO_LIEU;
+    # bản hoàn tất (đủ KQTN) vẫn phải CLEAN.
+    pending = [i for i in issues if i.startswith(PENDING_TAGS)]
+    issues = [i for i in issues if not i.startswith(PENDING_TAGS)]
+    _loc = lambda i: re.search(r" in (\S+ P#\d+)", i).group(1) if re.search(r" in (\S+ P#\d+)", i) else None
+    lit = {_loc(i) for i in pending if i.startswith("[Yellow Highlight]")}
+    for i in pending:
+        if i.startswith("[Placeholder Found]") and _loc(i) not in lit:
+            issues.append("[Pending Not Highlighted] " + i[len("[Placeholder Found] "):]
+                          + " — ô thiếu số liệu phải tô vàng (AGENTS mục 13).")
+    status = "ISSUES_FOUND" if issues else ("CHO_SO_LIEU" if pending else "CLEAN")
     print(f"\n=== QA Check: {os.path.basename(docx_path)} [{status}] ===")
     if issues:
         for iss in issues:
             print(f"  [ERROR] {iss}")
+    for iss in pending:
+        print(f"  [PENDING] {iss}")
     if warnings:
         for w in warnings:
             print(f"  [WARN]  {w}")
@@ -969,6 +985,7 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
         "file": docx_path,
         "status": status,
         "issues": issues,
+        "pending": pending,
         "warnings": warnings,
         "dots": dots,
         "highlights": highlights,
@@ -1110,12 +1127,15 @@ def main():
         targets.append(args.target)
 
     has_issues = False
+    pending_files = []
     if args.cmd == "final-check":
         old_list = [x.strip() for x in args.old.split(",") if x.strip()] if args.old else []
         for t in targets:
             res = check_single_docx(t, args.code, old_list)
-            if res.get("status") != "CLEAN" or res.get("issues"):
+            if res.get("status") not in ("CLEAN", "CHO_SO_LIEU") or res.get("issues"):
                 has_issues = True
+            elif res.get("status") == "CHO_SO_LIEU":
+                pending_files.append(os.path.basename(t))
         # Also auto-check TBKQ PDFs if target is a dossier directory
         if os.path.isdir(args.target):
             pdf_dir = os.path.join(args.target, "pdf")
@@ -1123,6 +1143,9 @@ def main():
                 pdf_ok = check_pdf_with_upchungthu([pdf_dir])
                 if not pdf_ok:
                     has_issues = True
+        if pending_files:
+            print(f"\n[CHỜ SỐ LIỆU] {len(pending_files)} file còn ô ……… tô vàng (chờ KQTN / số liệu) — vẫn chép Z được, "
+                  "liệt kê ô thiếu trong báo cáo cuối; đủ số liệu thì dựng lại tới CLEAN: " + "; ".join(pending_files))
         if has_issues:
             sys.exit(1)
     elif args.cmd == "test-open":

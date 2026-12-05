@@ -10,7 +10,7 @@ Quy tắc gốc: `AGENTS.md` mục 0. Trên Z **không xóa gì**, không tạo 
 ## Điều kiện trước khi chép
 
 - Đang giữ khóa hồ sơ (`context.py khoa <6 số> --ai <nhãn>`); khóa bận → không chép.
-- Đã QA xong: `final-check` ra `[CLEAN]`, PDF trong `pdf\` mới hơn DOCX/XLSX nguồn.
+- Đã QA xong: `final-check` ra `[CLEAN]` — hoặc `[CHO_SO_LIEU]` khi còn chờ KQTN / số liệu (mọi ô `………` tô vàng; vẫn chép, ghi ô còn vàng vào báo cáo cuối — AGENTS mục 0, 05/12/2026), PDF trong `pdf\` mới hơn DOCX/XLSX nguồn.
 - Không phải chạy mẫu/thử (`--sample-*`, mã `Q326D9999xx`).
 
 ## Cách chép (mặc định)
