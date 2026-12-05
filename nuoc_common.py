@@ -474,6 +474,45 @@ def keep_merged_groups(doc, max_rows=10):
             i = j + 1
 
 
+def split_merge_at(tbl, k):
+    """Tách mọi ô gộp dọc đi qua ranh giới trước hàng ``k`` (chỉ số trong ``w:tr``, tính cả hàng tiêu đề): hàng ``k``
+    thành ô đầu nhóm mới, chép lại chữ của ô đầu nhóm cũ. Dùng khi bảng nằm tiếp nối ảnh (``table_follow``) mà ô mức
+    "Không phát hiện" gộp hết bảng: ``keep_merged_groups`` giữ trọn nhóm -> cả bảng nhảy trang, để trống trang trước
+    (139329 NU, 05/12/2026, [Page Blank]). Tách ở 2 hàng cuối thì bảng ngắt được trước đuôi, trang nào cũng có chữ mức."""
+    trs = tbl.findall(qn("w:tr"))
+    if not 1 < k < len(trs):
+        return
+
+    def grid(tr):
+        out, g = {}, 0
+        for tc in tr.findall(qn("w:tc")):
+            out[g] = tc
+            sp = tc.find(qn("w:tcPr") + "/" + qn("w:gridSpan"))
+            g += int(sp.get(qn("w:val"))) if sp is not None else 1
+        return out
+
+    for g, tc in grid(trs[k]).items():
+        vm = tc.find(qn("w:tcPr") + "/" + qn("w:vMerge"))
+        if vm is None or vm.get(qn("w:val")) not in (None, "continue"):
+            continue
+        src = None
+        for tr in reversed(trs[:k]):
+            c = grid(tr).get(g)
+            v = c.find(qn("w:tcPr") + "/" + qn("w:vMerge")) if c is not None else None
+            if v is None:
+                break
+            if v.get(qn("w:val")) == "restart":
+                src = c
+                break
+        if src is None:
+            continue
+        vm.set(qn("w:val"), "restart")
+        for p in tc.findall(qn("w:p")):
+            tc.remove(p)
+        for p in src.findall(qn("w:p")):
+            tc.append(copy.deepcopy(p))
+
+
 # ---------------------------------------------------------------------------
 # TBKQ một mẫu
 # ---------------------------------------------------------------------------
@@ -765,6 +804,8 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
             _keep_rows(t._tbl, [trs[i]])
     _keep_rows(t._tbl, trs[:3] if follow else trs[:5])
     _keep_rows(t._tbl, trs[-2:])
+    if follow and sample.get("split_merge_tail"):   # ô gộp dọc tách ở 2 hàng cuối -> bảng ngắt được (139329, 05/12/2026)
+        split_merge_at(t._tbl, len(trs) - 2)
     byt = kind in ("nu", "nsh")
     notes = [] if byt else [("●", L("Các thông số được chứng nhận VIMCERTS 078.",
                                      "Parameters are accredited to VIMCERTS 078."))]
