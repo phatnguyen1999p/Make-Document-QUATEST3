@@ -22,7 +22,7 @@ Nguồn quy tắc duy nhất là `AGENTS.md` ở gốc dự án (ưu tiên cao n
    - Loại khác: `Dossier` + `DossierRunner`, hoặc `build_<6 số>.py` theo mẫu gần nhất (docstring 4 khối). Luôn `network_dir=""`.
 6. **Gom câu hỏi một lần** (mục 15): sau lần dựng đầu, liệt kê mọi điểm cần người dùng quyết, bỏ điểm đã có quy tắc mặc định (ngày ban hành mục 2, tên máy mục 14), hỏi gộp.
 7. **QA** (mục 4): đóng mọi file của hồ sơ trước khi chạy; `python Core\Tools\qa_check.py final-check <path> --code <mã>` phải `[CLEAN]`; xuất PDF lại sau mỗi lần dựng; soát PDF bằng mắt (bìa 1 trang, VN = EN số trang và chỗ ngắt).
-8. **Chép lên Z** → dùng skill `chep-z`.
+8. **Chép lên Z** → dùng skill `chep-z`. Mọi lần chép (kể cả hồ sơ cũ chạy lại khi KQTN về) áp tên thư mục `<mã> - TBKQ`, `<mã> - Thuc Hien` (tự đổi tên) rồi `python Core\Tools\qa_check.py z-folder <6 số>` phải `[CLEAN]`; `[Z Folder Duplicate]` → hỏi người dùng gộp (AGENTS mục 0, 05/12/2026).
 9. **Ghi lại và trả khóa** (mục 16): sửa 3 dòng đầu `Trạng thái` / `Bước tiếp` / `Cần người dùng quyết` + dòng trên cùng bảng Nhật ký của file context hồ sơ trên Z; rồi `context.py tra <6 số> --ai <nhãn>`.
 10. **Báo cáo cuối**: file đã tạo/sửa (đã lên Z chưa), ô còn trống, điểm cần người dùng xác nhận.
 
