@@ -35,6 +35,9 @@ mo_ta: |
     - 01/12/2026: "tự động đổi ngày ban hành kết quả thành ngày hiện tại áp dụng chung cho các hồ sơ" -> /1 – /7 ngày dựng.
     - 02/12/2026: "Nước nối tiếp /3–/9" (tủ /1, /2 trùng số với nước /1, /2 -> trùng tên PDF Odoo) -> NU1 – NU4 = /3 – /6,
       NC1 – NC3 = /7 – /9 (thay quyết định 01/12 "Đánh lại /1–/7").
+    - 05/12/2026: "Chạy lại 139329 - nước theo form biểu mẫu mới" -> dựng lại theo code hiện hành (header BM201.06 chỉ `Số`).
+      NU /3 – /6: ô mức "Không phát hiện" gộp cả bảng làm bảng 9.2 nhảy sang trang 3 ([Page Blank] trang 2) -> AI đặt
+      `split_merge_tail` (tách ô gộp ở 2 hàng cuối, hàng 4 – 5 ghi lại mức) để bảng ngắt sau hàng 3 như bản 01/12 trên Z.
     - 27/11/2026: ảnh TBKQ nước uống rộng 16 cm — thay bằng 01/12/2026: "để ảnh ngang 8cm thôi ní" (áp cả nước cấp).
 
   Suy luận của AI (cần người dùng xác nhận):
@@ -118,6 +121,7 @@ cau_hinh:
     photo_cm: 8
     hl_cert: false
     table_follow: true
+    split_merge_tail: true
     ky_hieu: NU1
     kqtn_key: Nước uống 1
     cert_no: 3
@@ -168,6 +172,7 @@ cau_hinh:
     photo_cm: 8
     hl_cert: false
     table_follow: true
+    split_merge_tail: true
     ky_hieu: NU2
     kqtn_key: Nước uống 2
     cert_no: 4
@@ -218,6 +223,7 @@ cau_hinh:
     photo_cm: 8
     hl_cert: false
     table_follow: true
+    split_merge_tail: true
     ky_hieu: NU3
     kqtn_key: Nước uống 3
     cert_no: 5
@@ -268,6 +274,7 @@ cau_hinh:
     photo_cm: 8
     hl_cert: false
     table_follow: true
+    split_merge_tail: true
     ky_hieu: NU4
     kqtn_key: Nước uống 4
     cert_no: 6

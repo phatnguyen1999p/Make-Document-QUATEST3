@@ -442,6 +442,9 @@ def note_table(body, proto, lines):
             for extra in ps[1:]:
                 tc.remove(extra)
             p_el = ps[0]
+            ind = p_el.find(qn("w:pPr") + "/" + qn("w:ind"))
+            if ind is not None and ind.get(qn("w:right")):  # khung mẫu thụt phải 590 twips -> ghi chú ngắt sớm, gãy
+                del ind.attrib[qn("w:right")]               # "QCVN 06-/1:2010/BYT" dù ô còn chỗ (139329, 05/12/2026)
             runs = p_el.findall(qn("w:r"))
             proto_r = copy.deepcopy(runs[0]) if runs else OxmlElement("w:r")
             for ch in [c for c in p_el if c.tag != qn("w:pPr")]:
