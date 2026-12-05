@@ -38,6 +38,50 @@ ACCREDIT_VN = "Lĩnh vực thực hiện được công nhận ISO 17020 - VIAS 
 ACCREDIT_EN = "The performance field is accredited to ISO 17020 - VIAS 004"
 
 
+# Ảnh hiện trường rộng tối đa 8 cm, kể cả khi chỉ có 1 ảnh (AGENTS mục 3, người dùng chốt 01/12/2026);
+# QA báo lỗi để dựng lại (người dùng 05/12/2026: "hình ảnh size ngang >8cm thì làm lại").
+PHOTO_MAX_CM = 8.0
+_PHOTO_EXT = (".jpg", ".jpeg", ".jfif", ".heic", ".webp")
+# sơ đồ / layout / mặt bằng (không áp giới hạn 8 cm — khung 6,5 – 16 cm)
+_LAYOUT_RE = re.compile(r"layout|s[oơ]\s*[_ -]?\s*[đd][oồ]|diagram|_diagrams|sash|m[aặ]t\s*[_ -]?\s*b[aằ]ng|plan|"
+                        r"inflow_duct|logo", re.IGNORECASE)
+_R_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+_PIC_NS = "http://schemas.openxmlformats.org/drawingml/2006/picture"
+
+
+def photos_too_wide(zf, root, max_cm: float = PHOTO_MAX_CM):
+    """Ảnh chụp (JPEG — ảnh hiện trường) trong document.xml rộng > max_cm.
+
+    Nhận ảnh chụp theo đuôi file ảnh trong gói (`word/media/*.jpg|jpeg…`, python-docx giữ đuôi gốc) hoặc tên
+    ảnh gốc ghi ở `pic:cNvPr`; bỏ qua sơ đồ / layout / mặt bằng (PNG, hoặc tên có `layout`, `so_do`, `sơ đồ`,
+    `mặt bằng`, `diagram`…). Trả về [(tên, cm)]."""
+    try:
+        rels_root = etree.fromstring(zf.read("word/_rels/document.xml.rels"))
+        rels = {r.get("Id"): r.get("Target", "") for r in rels_root}
+    except KeyError:
+        rels = {}
+    out = []
+    for drw in root.iter(f"{{{W_NS}}}drawing"):
+        ext = drw.find(f".//{{{WP_NS}}}extent")
+        blip = drw.find(f".//{{{A_NS}}}blip")
+        if ext is None or blip is None:
+            continue
+        target = rels.get(blip.get(f"{{{_R_NS}}}embed"), "")
+        cnv = drw.find(f".//{{{_PIC_NS}}}cNvPr")
+        doc_pr = drw.find(f".//{{{WP_NS}}}docPr")
+        names = " ".join(x for x in ((cnv.get("name", "") + " " + cnv.get("descr", "")) if cnv is not None else "",
+                                     (doc_pr.get("descr", "") if doc_pr is not None else ""), target) if x)
+        low = names.lower()
+        is_photo = target.lower().endswith(_PHOTO_EXT) or any(e in low for e in _PHOTO_EXT)
+        if not is_photo or _LAYOUT_RE.search(low):
+            continue
+        cm = int(ext.get("cx", 0)) / 360000.0
+        if cm > max_cm + 0.01:
+            nm = (cnv.get("name") if cnv is not None and cnv.get("name") else os.path.basename(target)) or target
+            out.append((nm, cm))
+    return out
+
+
 def _note_norm(note_text: str) -> str:
     return re.sub(r"\s+", " ", note_text.lower()).replace("–", "-")   # VIAS viết gạch '–' cũng nhận
 
@@ -761,6 +805,13 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
                             crop_vals = {k: v for k, v in sr.attrib.items() if int(v) > 0}
                             if crop_vals:
                                 issues.append(f"[Image Crop Detected] in {ent}: Image has active crop {crop_vals} (Quy tắc: tuyệt đối không crop ảnh).")
+
+                # Ảnh hiện trường rộng > 8 cm -> dựng lại (AGENTS mục 3, 4; người dùng 05/12/2026)
+                if ent == "word/document.xml" and not is_tem:
+                    for pname, pcm in photos_too_wide(zf, root):
+                        issues.append(f"[Photo Too Wide] ảnh '{pname}' rộng {pcm:.2f} cm > {PHOTO_MAX_CM:g} cm — ảnh hiện "
+                                      f"trường tối đa 8 cm kể cả khi chỉ có 1 ảnh (sơ đồ / layout không tính); dựng lại "
+                                      f"với ảnh 7 – 8 cm (lưới 2 cột) / 4 – 5 cm (lưới 3 cột), xuất lại PDF.")
 
                 # Check for unnumbered KN when numbered KN (e.g. KN2) is present in the document
                 if "KN2" in full_text:

@@ -528,7 +528,7 @@ class BCKQBuilder:
         ctx["co_anh"], ctx["bang_anh"] = bool(photos), photo_grid(photos, False, captions=(dtype in ("compressed_air", "khi nen")),
                                                                   cols=None if single_pt else rd.get("photo_cols"),
                                                                   single_point=single_pt)
-        ctx["co_so_do"], ctx["bang_so_do"] = bool(layouts), photo_grid(layouts, False, cols=2 if len(layouts) >= 2 else 1)
+        ctx["co_so_do"], ctx["bang_so_do"] = bool(layouts), photo_grid(layouts, False, cols=2 if len(layouts) >= 2 else 1, layout=True)
 
         if dtype in ("compressed_air", "khi nen"):
             from .handlers.compressed_air import _chain_block

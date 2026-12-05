@@ -301,9 +301,12 @@ def grid_cols(n: int, cols: Optional[int] = None, single_point: bool = False) ->
     return 3 if n == 3 else 2
 
 
+PHOTO_MAX_CM = 8.0   # ảnh hiện trường rộng tối đa (AGENTS mục 3, 01/12/2026; QA [Photo Too Wide] 05/12/2026)
+
+
 def _build_grid(doc, anchor_p, ctx, items, is_en: bool, cols: Optional[int], optimize: bool,
                 single_width_cm: float, captions: bool = True, width_cm: Optional[float] = None,
-                single_point: bool = False):
+                single_point: bool = False, layout: bool = False):
     entries = _grid_items(items, is_en)
     if not captions:
         entries = [(path, "") for path, _ in entries]
@@ -316,7 +319,8 @@ def _build_grid(doc, anchor_p, ctx, items, is_en: bool, cols: Optional[int], opt
     elif cols == 2:
         width = PHOTO_WIDTH_2COL
     else:
-        width = Cm(single_width_cm)
+        # ảnh hiện trường tối đa 8 cm kể cả khi chỉ có 1 ảnh; sơ đồ / layout giữ khung 6,5 – 16 cm (AGENTS mục 3)
+        width = Cm(single_width_cm if layout else min(float(single_width_cm), PHOTO_MAX_CM))
     if width_cm and cols in (2, 3):
         # chỉnh cỡ ảnh trong khung cho phép để bỏ trang thừa / VN = EN (AGENTS mục 3: 2 cột 7–8 cm, 3 cột 4–5 cm)
         lo, hi = (7.0, 8.0) if cols == 2 else (4.0, 5.0)
@@ -349,15 +353,17 @@ def _build_grid(doc, anchor_p, ctx, items, is_en: bool, cols: Optional[int], opt
 
 def photo_grid(items, is_en: bool, cols: Optional[int] = None, optimize: bool = False,
                single_width_cm: float = 13.0, captions: bool = True, width_cm: Optional[float] = None,
-               single_point: bool = False) -> TagBlock:
+               single_point: bool = False, layout: bool = False) -> TagBlock:
     """
-    TAG khối lưới ảnh: 1 ảnh -> 1 cột 13 cm, căn giữa; còn lại lưới 2 cột 7,5 cm; lưới 3 cột 4–5 cm chỉ cho hồ sơ
+    TAG khối lưới ảnh: 1 ảnh -> 1 cột, căn giữa (ảnh hiện trường tối đa 8 cm — PHOTO_MAX_CM; sơ đồ `layout=True`
+    rộng `single_width_cm`, mặc định 13 cm); còn lại lưới 2 cột 7,5 cm; lưới 3 cột 4–5 cm chỉ cho hồ sơ
     nhiều điểm đo (đúng 3 ảnh, hoặc `cols=3`) — `single_point=True` (nước, khí nén) tối đa 2 cột (`grid_cols`).
     Đặt {{ bang_anh }} riêng một đoạn trong template; không có ảnh -> đoạn bị xóa.
     `captions=False`: ảnh hiện trường không chú thích (người dùng chốt 06/11/2026, AGENTS mục 3);
     sơ đồ giữ chú thích.
     """
-    return TagBlock(_build_grid, items, is_en, cols, optimize, single_width_cm, captions, width_cm, single_point)
+    return TagBlock(_build_grid, items, is_en, cols, optimize, single_width_cm, captions, width_cm, single_point,
+                    layout)
 
 
 INTRO_PREFIXES = ("Hình ảnh", "Sơ đồ", "Photos", "Photo of", "Layout", "Diagram")
