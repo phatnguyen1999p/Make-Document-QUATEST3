@@ -33,7 +33,7 @@ SHEET = "Bảng tính"
 #   label  = ô ghi nhãn "a) Kết quả đọc …" (dòng trống trên lưới; "^" = chèn 1 dòng trên khối; "A10+" = nối vào ô)
 #   results = ô kết quả cần trỏ sang phần b) {ô: mẫu công thức}
 BLOCKS = {
-    "uvc": {"copy": (113, 119), "grid": "D114:K118", "label": "^", "unit": "µW/cm²",
+    "uvc": {"copy": (113, 119), "grid": "C114:K118", "label": "^", "unit": "µW/cm²",
             "results": {"D122": "=AVERAGE({g})"}},
     "lux": {"copy": (52, 58), "grid": "C53:M57", "label": "A51", "unit": "lux",
             "results": {"D62": "=AVERAGE({g})"}},
