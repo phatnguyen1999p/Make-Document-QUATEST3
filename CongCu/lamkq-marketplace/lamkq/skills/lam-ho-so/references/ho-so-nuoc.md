@@ -35,7 +35,9 @@ Câu công nhận xét theo **quy chuẩn**, không theo thư mục Z: nước `
 - KQTN `KPH` → `< <giới hạn phát hiện>`; giới hạn định lượng → thêm ⁽²⁾ "Giới hạn định lượng của phương pháp thử.". Không đạt → in đậm. Nhóm chất (PCBs, thuốc BVTV): 1 STT, cấu tử `+ …` trong cùng ô.
 - Đánh giá: `+ Chỉ tiêu (Thông số) không đánh giá / không đạt / đạt : …` (cụm từ đậm nghiêng); bùn thải: `Độ pH không vượt ngưỡng …` rồi `+ Chỉ tiêu cao hơn / thấp hơn mức quy định` cho ngâm chiết và hàm lượng tuyệt đối.
 - Bùn thải 9.2.1 tính chất nguy hại (pH, `pH ≥ 12,5 hoặc pH ≤ 2,0`), 9.2.2 ngâm chiết (mg/L, bảng 2), 9.2.3 hàm lượng tuyệt đối (ppm, bảng 3) — quy đổi về mẫu rắn khô ở phiếu Excel (`% rắn khô = 100 − độ ẩm`, công thức động).
-- Đoạn ngăn 1 pt giữa bảng kết quả và bảng Ghi chú (không có thì Word gộp 2 bảng); giữ tiêu đề 9.2 + 4 dòng đầu, và 2 dòng cuối + Ghi chú + Đánh giá đi liền (không giữ trọn cả bảng ngắn — để trống nửa trang).
+- Đoạn ngăn 1 pt giữa bảng kết quả và bảng Ghi chú (không có thì Word gộp 2 bảng); bảng 9.2 nằm tiếp nối ảnh (`table_follow`): giữ tiêu đề 9.2 + dòng tiêu đề + 2 dòng đầu, và 2 dòng cuối + Ghi chú + Đánh giá đi liền (không giữ trọn cả bảng ngắn — để trống nửa trang).
+- Ô gộp dọc (mức `Không phát hiện`, phương pháp chung) gộp hết thân bảng → tách ở ranh giới 2 hàng cuối, nhóm sau ghi lại cùng chữ (`split_merge_tail`, mặc định) — không thì cả bảng nhảy trang, `[Page Blank]` (139329, 05/12/2026; AGENTS mục 3).
+- Ghi chú dùng hết bề rộng ô, không thụt phải (dòng ⁽¹⁾ không gãy `QCVN 06-` / `1:2010/BYT`) — `note_table` tự gỡ (05/12/2026).
 
 ## BCKQ
 
