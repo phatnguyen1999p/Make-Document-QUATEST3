@@ -852,7 +852,7 @@ def build_tbkq(d: Dossier, is_en: bool, layout: dict) -> str:
          ("Colony-forming units in air, " if is_en else "Số khuẩn lạc có trong không khí, "), "CFU/m³",
          (f"The result is expressed as “< {AIR_LOD} CFU/m³” when no target organism is detected in the sampled "
           "air volume." if is_en else
-          f"Kết quả được biểu thị “< {AIR_LOD} CFU/m³” khi không phát hiện vi sinh vật mục tiêu trên thể tích không "
+          f"Kết quả được biểu thị “< {AIR_LOD} CFU/m³” khi không phát hiện vi sinh vật mục tiêu trong thể tích không "
           "khí được lấy mẫu.")),
         ("bm", SWAB, "Microbiological contamination on surface" if is_en else
          "9.2.2 Độ nhiễm bẩn vi sinh trên bề mặt",
@@ -943,14 +943,15 @@ def build_bckq(d: Dossier, layout: dict) -> str:
            f"Vi sinh bề mặt: đĩa tiếp xúc Rodac, mỗi vị trí 01 đĩa; 01 mẫu blank (đĩa {SWAB_BLANK}).", space_before=6)
     b.para("- Tại thời điểm thực hiện, các khu vực lấy mẫu ở trạng thái nghỉ (không sản xuất); hệ thống HVAC cấp gió "
            "trên xuống, hồi tường.")
+    # Sơ đồ trước ảnh (05/12/2026): ảnh trước sơ đồ để trống 20 % cuối trang 2 ([Page Blank]); hàng ảnh ngắt được
+    diagram_block(b, layout["vn"], False, width=Cm(12.5))
     b.para("- Hình ảnh các vị trí lấy mẫu:", keep_next=True)
     photo_grid2(b, PHOTOS, width=BCKQ_PHOTO_W2)
-    diagram_block(b, layout["vn"], False, width=Cm(12.5))    # 12,5 cm: BCKQ vừa 4 trang
 
     b.sect = gdv
     b.para("4.6.1 Kết quả lấy mẫu vi sinh không khí", bold=True, keep_next=True)
     t = b.table(2 + n_air, 4, [34, 16, 22, 28], header_rows=1, size=13)
-    for j, h in enumerate(["Vị trí lấy mẫu", "Ký hiệu mẫu", "KQTN (CFU/ đĩa)", "KQTT (CFU/ m3)"]):
+    for j, h in enumerate(["Vị trí lấy mẫu", "Ký hiệu mẫu", "KQTN (CFU/ đĩa)", "KQTT (CFU/ m³)"]):
         cell_text(t, t.rows[0].cells[j], h)
     for k, (sym, no, room, pos, _pe, _v) in enumerate(AIR, start=1):
         cell_text(t, t.rows[k].cells[0], f"{room} - {pos}", align="left")
@@ -985,14 +986,20 @@ def build_bckq(d: Dossier, layout: dict) -> str:
     from Core.Styling.paragraphs import set_assessment_paragraph
     b.para(f"- Đánh giá: theo mức quy định do đại diện {CLIENT.name_vn} cung cấp (Bảng 2 Tiêu chuẩn — tổng số vi sinh vật hiếu "
            "khí, trạng thái hoạt động và nghỉ):", keep_next=True, space_before=6)
-    for kind, name in (("air", "Vi sinh không khí"), ("bm", "Vi sinh bề mặt")):
-        vals = [num(v) for v in results(kind)]
-        lo = next((v for v in results(kind) if v.strip().startswith("<")), None) if min(vals) == 0 else None
-        rng = f"{lo or fmt_num(min(vals))} – {fmt_num(max(vals))} {'CFU/m³' if kind == 'air' else UNIT_BM_TB}"
-        p = b.para("", indent_cm=1.0)
-        set_assessment_paragraph(p, f"+ {name} (kết quả {rng}): " + assessment_text(kind, False)[0].lower()
-                                 + assessment_text(kind, False)[1:], font_size=13, keep_next=False)
-        p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Cm(1.0), Cm(0)
+    # Bảng tổng hợp đánh giá (AGENTS mục 7, 04/12/2026) — thay các dòng "+ Vi sinh …"; số cùng nguồn bảng TBKQ
+    from Core.Builders.assessment_table import summary_table, unassessed, legend, legend_paragraph
+    rows = []
+    for stt, kind, name, data in (("1", "air", "Tổng số vi sinh vật hiếu khí trong không khí", AIR),
+                                  ("2", "bm", "Tổng số vi sinh vật hiếu khí trên bề mặt", SWAB)):
+        unit = LIM[kind]["unit"]
+        rows.append({"stt": stt, "ten": f"{name}, {unit}", "cha": True})   # đơn vị ở dòng chỉ tiêu: ô kết quả 1 dòng
+        for r, v in zip(data, results(kind)):
+            rows.append({"stt": "", "ten": f"Vị trí {r[0]}", "kq": v,
+                         "muc": limit_text(kind, False), "dg": num(v) <= LIM[kind]["accept"]})
+    tbl = summary_table(doc, rows, has_assessment=True)
+    b.emit(tbl)
+    if unassessed(rows):
+        b.emit(legend_paragraph(text_proto, legend(no_limit=True)))
     b.para("Gửi mẫu thử nghiệm:", bold=True, keep_next=True, space_before=6)
     for stt, k in zip("ab", (KQTN_VSKK, KQTN_VSBM)):
         b.para(f"{stt}. Phiếu KQTN số {k['so']} ngày {k['ngay']}", keep_next=True)
