@@ -55,6 +55,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 os.environ["QUATEST3_NETWORK_ROOT"] = r"C:\__NON_EXISTENT_Z_SYNC__"
 
+from Core.Tools.mtld_form import date_line, equipment_row, fit_one_line  # noqa: E402
 from mtld_catlai_2026_data import (ECG, ECG_DATE, ECG_NOTES, ECG_OWAS, ECG_POS, ECG_SIT_FAIL,  # noqa: E402
                                    ECG_STAND_FAIL, HKD, OCTAVE, P, VISINH)
 
@@ -432,7 +433,8 @@ def build_tbkq():
     # --- T1 số / ngày
     cs = unique_cells(T[1].rows[1])
     set_text(cs[0], f"Số: {CODE}/MTLĐ")
-    set_text(cs[1], f"TP.HCM, ngày {TODAY.day:02d} tháng {TODAY.month:02d} năm {TODAY.year}")
+    set_text(cs[1], date_line(TODAY))   # ghi đủ, 1 dòng (Core/Tools/mtld_form.py, 05/12/2026)
+    fit_one_line(cs[1])
 
     # --- T2 thông tin chung
     t2 = T[2]
@@ -470,6 +472,7 @@ def build_tbkq():
         anchor.addprevious(tr)
         cs = unique_cells(docx.table._Row(tr, t2))
         set_text(cs[1], grp)
+        equipment_row(cs, grp)   # dòng cùng nhóm: không chấm đầu dòng
         set_text(cs[3], name, hl=("skSATO" in name))
     # danh mục yếu tố (hàng sau "Thực hiện quan trắc …")
     for r in t2.rows:
