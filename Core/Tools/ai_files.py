@@ -22,6 +22,10 @@ Quy tắc khi chép lên Z (lệnh `chep`):
   Thư mục đích trên Z: thư mục con có sẵn có chữ "TBKQ" / "ThucHien", "Thuc hien", "Thực hiện"
   (không phân biệt hoa thường, dấu, khoảng trắng — vd "Q326D145046 - TBKQ", "THUC HIEN -") được
   dùng thay cho TBKQ / ThucHien; không có thì tạo tên chuẩn (`z_sub`, người dùng chốt 25/11/2026).
+  Có cả thư mục tên chuẩn (AI tạo trước đó) lẫn đúng một thư mục người dùng đặt → dùng thư mục người
+  dùng và lệnh `chep --ghi` tự GỘP: chuyển file AI (băm có trong sổ) từ thư mục tên chuẩn sang, xóa
+  thư mục tên chuẩn khi đã trống (`merge_dup_subs`, người dùng chốt 05/12/2026, hồ sơ 138949: "Bổ sung
+  nguyên tắc chung, tự gộp thư mục"). File không phải bản AI thì để nguyên, không xóa thư mục.
 
 Lệnh:
   python Core/Tools/ai_files.py liet-ke <6 số>…          # file AI trong Input + tình trạng trên Z
@@ -168,9 +172,10 @@ _z_sub_cache: dict[tuple[str, str], str | None] = {}
 def z_sub(z: str, sub: str) -> str | None:
     """Tên thư mục con trên Z dùng cho `sub` (ThucHien / TBKQ / pdf).
 
-    Đúng tên chuẩn (không phân biệt hoa thường) → dùng; không có thì một thư mục có chữ khóa
-    (vd "Thuc hien", "Q326D145046 - TBKQ", "THUC HIEN -") → dùng thư mục đó; không có → tên chuẩn
-    (tạo mới). Nhiều thư mục cùng khớp → None (không chép, hỏi người dùng)."""
+    Một thư mục người dùng đặt có chữ khóa (vd "Thuc hien", "Q326D145046 - TBKQ", "THUC HIEN -") →
+    dùng thư mục đó, kể cả khi đã có thư mục tên chuẩn (AI tạo trước — `merge_dup_subs` gộp sang,
+    05/12/2026); không có thì tên chuẩn (có sẵn hoặc tạo mới). Nhiều thư mục người dùng cùng khớp
+    → None (không chép, hỏi người dùng)."""
     k = (z, sub)
     if k in _z_sub_cache:
         return _z_sub_cache[k]
@@ -190,12 +195,15 @@ def z_sub(z: str, sub: str) -> str | None:
     skipped = [n for n in names if key and key in _fold(n) and n in other]
     if skipped and not exact:
         print(f"  [Z Folder] {sub}: bỏ qua thư mục mang mã hồ sơ khác (form): {'; '.join(skipped)}")
-    if exact:
+    user = [n for n in loose if n not in exact]
+    if len(user) == 1:
+        res = user[0]
+        print(f"  [Z Folder] {sub} → dùng thư mục có sẵn trên Z: {res}"
+              + (f" (gộp thư mục '{exact[0]}' vào khi chép)" if exact else ""))
+    elif exact:          # không có / nhiều thư mục người dùng → giữ tên chuẩn như trước
         res = exact[0]
-    elif len(loose) == 1:
-        res = loose[0]
-        print(f"  [Z Folder] {sub} → dùng thư mục có sẵn trên Z: {res}")
-    elif loose:
+    elif user:
+        loose = user
         res = None
         print(f"[CRITICAL WARNING] [Z Folder] {sub}: nhiều thư mục khớp trên Z ({'; '.join(loose)}) "
               "— không chép phần này, hỏi người dùng.")
@@ -203,6 +211,63 @@ def z_sub(z: str, sub: str) -> str | None:
         res = sub
     _z_sub_cache[k] = res
     return res
+
+
+def merge_dup_subs(z: str, led: dict, write: bool) -> int:
+    """Thư mục tên chuẩn TBKQ / ThucHien (AI tạo) trùng vai trò với thư mục người dùng đặt → chuyển file
+    AI (băm có trong sổ) sang thư mục người dùng, xóa Thumbs.db và thư mục rỗng. File không có trong sổ
+    → để nguyên, in [Z Folder]. Trả số file còn kẹt."""
+    stuck = 0
+    for sub in ("TBKQ", "ThucHien"):
+        target = z_sub(z, sub)
+        try:
+            exact = [n for n in os.listdir(z) if n.lower() == sub.lower() and os.path.isdir(os.path.join(z, n))]
+        except OSError:
+            exact = []
+        if not target or not exact or exact[0] == target:
+            continue
+        src_root, dst_root = os.path.join(z, exact[0]), os.path.join(z, target)
+        for dp, dns, fns in os.walk(src_root):
+            for fn in fns:
+                src = os.path.join(dp, fn)
+                inner = os.path.relpath(src, src_root).replace("\\", "/")
+                rel = f"{sub}/{inner}"
+                if fn.lower() == "thumbs.db":
+                    if write:
+                        try:
+                            os.remove(src)
+                        except OSError:
+                            pass
+                    continue
+                ds = sha256(src)
+                if not known(led, rel, ds):
+                    stuck += 1
+                    print(f"  [Z Folder] {exact[0]}/{inner}: không phải bản AI trong sổ — để nguyên")
+                    continue
+                dst = os.path.join(dst_root, *inner.split("/"))
+                if os.path.exists(dst) and sha256(dst) != ds and not known(led, rel, sha256(dst)):
+                    stuck += 1
+                    print(f"  [Z Folder] {target}/{inner}: đã có bản người dùng sửa — để nguyên {exact[0]}/{inner}")
+                    continue
+                print(f"  {'gộp' if write else 'sẽ gộp'}: {exact[0]}/{inner} → {target}/{inner}")
+                if write:
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    try:
+                        if os.path.exists(dst):
+                            os.remove(dst)
+                        shutil.move(src, dst)
+                    except OSError as e:
+                        stuck += 1
+                        print(f"  [ERROR] gộp {rel}: {e}")
+        if write:
+            for dp, dns, fns in sorted(os.walk(src_root, topdown=False), key=lambda t: -len(t[0])):
+                try:
+                    os.rmdir(dp)
+                except OSError:
+                    pass
+            if not os.path.exists(src_root):
+                print(f"  [Z Folder] đã gộp và xóa thư mục trống '{exact[0]}' → dùng '{target}'")
+    return stuck
 
 
 def z_path(z: str, rel: str) -> str | None:
@@ -259,6 +324,9 @@ def cmd_copy(code: str, z_override: str | None, write: bool) -> int:
     if not z:
         return 2
     blocked = copied = 0
+    for rel in ai_files(code):
+        record(led, rel, os.path.join(input_dir(code), rel))
+    merge_dup_subs(z, led, write)
     for rel in ai_files(code):
         src = os.path.join(input_dir(code), rel)
         dst = z_path(z, rel)
