@@ -30,7 +30,7 @@ Lệnh:
   python Core/Tools/ai_files.py liet-ke <6 số>…          # file AI trong Input + tình trạng trên Z
   python Core/Tools/ai_files.py ghi <6 số>… [--kem-z]    # ghi bản Input (và bản Z nếu --kem-z) vào sổ
   python Core/Tools/ai_files.py chep <6 số>… [--ghi] [--z <thư mục hồ sơ trên Z>]
-  python Core/Tools/ai_files.py kiem-z <6 số>… [--z …]   # QA tên thư mục TBKQ / Thuc Hien trên Z
+  python Core/Tools/ai_files.py kiem-z <6 số>|all [--z …]  # QA thư mục TBKQ / Thuc Hien trên Z: trùng, sai tên
 Không `--ghi` = chạy thử. `--kem-z` chỉ dùng khi người dùng xác nhận bản đang trên Z là bản AI.
 """
 from __future__ import annotations
@@ -242,10 +242,26 @@ def z_name_issues(z: str) -> list[tuple[str, str | None, str]]:
 def fix_z_names(z: str, write: bool) -> int:
     """Đổi tên thư mục TBKQ / ThucHien trên Z về tên chuẩn. Trả số chỗ còn chặn (nhiều khớp, lỗi đổi tên)."""
     blocked = 0
+    dups = set()
+    for sub, (own, _other) in z_dup_issues(z).items():
+        if len(own) > 1:
+            dups.add(sub)
+            std = z_std_name(z, sub)
+            if std in own:            # đã có thư mục tên chuẩn → chép vào đó, không đổi tên gì
+                print(f"[CRITICAL WARNING] [Z Folder Duplicate] {len(own)} thư mục {Z_SUB_SUFFIX[sub]} trên Z: "
+                      + "; ".join(f"'{n}'" for n in own) + f" — chỉ chép vào '{std}', báo người dùng gộp.")
+                _z_sub_cache[(z, sub)] = std
+            else:                     # không rõ thư mục nào là chính → không chép phần này
+                blocked += 1
+                print(f"[CRITICAL WARNING] [Z Folder Duplicate] {len(own)} thư mục {Z_SUB_SUFFIX[sub]} trên Z: "
+                      + "; ".join(f"'{n}'" for n in own) + " — không đổi tên, không chép phần này; hỏi người dùng.")
+                _z_sub_cache[(z, sub)] = None
     if not z_code(z):
         print(f"[WARNING] [Z Folder Name] không đọc được mã hồ sơ từ tên thư mục Z: {z}")
         return 0
     for sub, cur, std in z_name_issues(z):
+        if sub in dups:
+            continue
         if cur is None:
             blocked += 1
             continue
@@ -266,23 +282,82 @@ def fix_z_names(z: str, write: bool) -> int:
     return blocked
 
 
+def z_dup_issues(z: str) -> dict[str, tuple[list[str], list[str]]]:
+    """Thư mục con trực tiếp của thư mục hồ sơ `z` có chữ khóa TBKQ / Thuc hien (không phân biệt hoa thường,
+    dấu, khoảng trắng; kể cả bản trùng "… (1)"), chia (của hồ sơ này, mang mã hồ sơ khác — form).
+    Cấu trúc đúng (người dùng chốt 05/12/2026): <thư mục hồ sơ>/<mã> - TBKQ, <mã> - Thuc Hien — mỗi loại 1 thư mục."""
+    try:
+        names = sorted(n for n in os.listdir(z) if os.path.isdir(os.path.join(z, n)))
+    except OSError:
+        names = []
+    m = re.search(r"(?<!\d)(\d{6})(?!\d)", os.path.basename(os.path.normpath(z)))
+    own_code = m.group(1) if m else None
+    out = {}
+    for sub, key in Z_SUB_KEYS.items():
+        if not key:
+            continue
+        hit = [n for n in names if key in _fold(n)]
+        other = [n for n in hit if own_code and any(c != own_code for c in re.findall(r"(?<!\d)(\d{6})(?!\d)", n))]
+        out[sub] = ([n for n in hit if n not in other], other)
+    return out
+
+
+def check_z_dir(z: str, label: str = "") -> int:
+    """QA thư mục hồ sơ trên Z: (1) không có 2 thư mục TBKQ / 2 thư mục Thuc hien trở lên; (2) đúng tên chuẩn
+    <mã> - TBKQ, <mã> - Thuc Hien. Trả số lỗi."""
+    label = label or os.path.basename(os.path.normpath(z))
+    errors = 0
+    for sub, (own, other) in z_dup_issues(z).items():
+        if len(own) > 1:
+            errors += 1
+            print(f"  [ERROR] [Z Folder Duplicate] {label}: {len(own)} thư mục {Z_SUB_SUFFIX[sub]} — "
+                  + "; ".join(f"'{n}'" for n in own) + f" → chỉ giữ '{z_std_name(z, sub)}' (gộp tay, hỏi người dùng).")
+        if other:
+            print(f"  [WARN]  [Z Folder Form] {label}: thư mục {Z_SUB_SUFFIX[sub]} mang mã hồ sơ khác (form, không phải "
+                  "đích chép — AGENTS mục 13): " + "; ".join(f"'{n}'" for n in other))
+    if not z_code(z):
+        print(f"  [WARN]  [Z Folder Name] {label}: không đọc được mã hồ sơ từ tên thư mục.")
+        return errors
+    for sub, cur, std in z_name_issues(z):
+        if cur is None:
+            continue                       # đã báo [Z Folder Duplicate]
+        errors += 1
+        print(f"  [ERROR] [Z Folder Name] {label} {sub}: '{cur}' phải là '{std}' — chạy "
+              f"`python Core/Tools/ai_files.py chep {(z_code(z) or '<6 số>')[-6:]} --ghi` để tự đổi tên.")
+    if not errors:
+        have = [n for n in (z_sub(z, s) for s in Z_SUB_SUFFIX) if n and os.path.isdir(os.path.join(z, n))]
+        print(f"  [CLEAN] [Z Folder] {label}: " + ("; ".join(have) or "chưa có thư mục TBKQ / Thuc Hien")
+              + " (thư mục chưa có sẽ tạo đúng tên khi chép)")
+    return errors
+
+
+def z_all_folders() -> list[str]:
+    """Mọi thư mục hồ sơ trên Z (tên có mã Q3yyX + 6 số) dưới Z_ROOT, 0.VIMCERTS078, 0.1.Tân Hiệp."""
+    out = []
+    for sub in Z_SUBDIRS:
+        b = os.path.join(Z_ROOT, sub) if sub else Z_ROOT
+        try:
+            out += [os.path.join(b, n) for n in sorted(os.listdir(b))
+                    if _CODE_RE.search(n) and os.path.isdir(os.path.join(b, n))]
+        except OSError:
+            continue
+    return out
+
+
 def cmd_check_z(code: str, z_override: str | None) -> int:
-    """QA: thư mục TBKQ / ThucHien trên Z đúng tên chuẩn chưa."""
+    """QA thư mục TBKQ / Thuc Hien trên Z của một hồ sơ (`all` = mọi hồ sơ trên Z)."""
+    if code.lower() in ("all", "tat-ca"):
+        bad = 0
+        folders = z_all_folders()
+        for z in folders:
+            _z_sub_cache.clear()
+            bad += bool(check_z_dir(z))
+        print(f"== {len(folders)} thư mục hồ sơ trên Z, {bad} thư mục có lỗi")
+        return 1 if bad else 0
     z = z_folder(code, z_override)
     if not z:
         return 2
-    issues = z_name_issues(z)
-    for sub, cur, std in issues:
-        if cur is None:
-            print(f"  [ERROR] [Z Folder Name] {code} {sub}: nhiều thư mục cùng khớp — hỏi người dùng.")
-        else:
-            print(f"  [ERROR] [Z Folder Name] {code} {sub}: '{cur}' phải là '{std}' — chạy "
-                  f"`python Core/Tools/ai_files.py chep {code} --ghi` để tự đổi tên.")
-    if not issues:
-        print(f"  [CLEAN] [Z Folder Name] {code}: " + "; ".join(
-            n for n in (z_sub(z, s) for s in Z_SUB_SUFFIX) if n and os.path.isdir(os.path.join(z, n)))
-              + " (thư mục chưa có sẽ tạo đúng tên khi chép)")
-    return 1 if issues else 0
+    return 1 if check_z_dir(z, code) else 0
 
 
 def z_path(z: str, rel: str) -> str | None:
