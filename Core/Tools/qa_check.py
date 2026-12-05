@@ -322,14 +322,19 @@ def check_page_fill(pdf_path: str, max_blank: float = PAGE_BLANK_MAX) -> tuple[l
         body = [s for (_no, _H, spans, cover) in pages if not cover for s in spans]
         if not body:
             return issues, warnings
-        H = pages[0][1]
-        top = min(s[0] for s in body)
-        bottom = max(max(s[1] for s in body), H - 85)  # đáy vùng in: trang đầy nhất, tối thiểu lề dưới 3 cm
-        area = bottom - top
         name = os.path.basename(pdf_path)
+
+        def _frame(h):
+            # đáy vùng in theo từng khổ trang (dọc / ngang — 156148: phụ lục khổ ngang sau bìa khổ dọc)
+            bd = [s for (_no, _h, spans, cover) in pages if not cover and abs(_h - h) < 1 for s in spans] or body
+            t = min(s[0] for s in bd)
+            b = max(max(s[1] for s in bd), h - 85)  # đáy vùng in: trang đầy nhất, tối thiểu lề dưới 3 cm
+            return t, b, b - t
+
         for no, _H, spans, cover in pages:
             if cover or no == n or not spans:
                 continue
+            top, bottom, area = _frame(_H)
             last = max(s[1] for s in spans)
             blank = (bottom - last) / area
             if blank >= max_blank:
