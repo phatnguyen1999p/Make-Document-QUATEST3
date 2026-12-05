@@ -460,7 +460,8 @@ def build_bckq(c: Case, d) -> str:
     for p in doc.paragraphs:
         if p.text.strip().startswith(("Báo cáo của GĐV", "Gửi mẫu thử nghiệm", "- Hình ảnh", "- Sơ đồ",
                                       "Kết quả đo đạc", "Hàm lượng tổng dầu")):
-            p.paragraph_format.keep_with_next = True
+            # "- Sơ đồ hệ thống …: Không có thông tin." đã trọn câu -> không kéo ảnh sau sang trang (139353 [Page Blank])
+            p.paragraph_format.keep_with_next = not p.text.strip().endswith("Không có thông tin.")
     _highlight_placeholders(doc)
     doc.save(out)
     print(f"[{c.code6}] BCKQ -> {out}")
