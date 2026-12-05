@@ -527,7 +527,8 @@ class BCKQBuilder:
         single_pt = dtype in ("compressed_air", "khi nen", "nuoc", "water")
         ctx["co_anh"], ctx["bang_anh"] = bool(photos), photo_grid(photos, False, captions=(dtype in ("compressed_air", "khi nen")),
                                                                   cols=None if single_pt else rd.get("photo_cols"),
-                                                                  single_point=single_pt)
+                                                                  single_point=single_pt,
+                                                                  single_width_cm=rd.get("photo_single_width_cm", 13.0))
         ctx["co_so_do"], ctx["bang_so_do"] = bool(layouts), photo_grid(layouts, False, cols=2 if len(layouts) >= 2 else 1, layout=True)
 
         if dtype in ("compressed_air", "khi nen"):

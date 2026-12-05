@@ -1075,7 +1075,18 @@ def main():
     p_pf.add_argument("target", help="PDF hoặc thư mục (hồ sơ / pdf\\)")
     p_pf.add_argument("--max", type=float, default=PAGE_BLANK_MAX, help="Tỉ lệ trống tối đa (mặc định 0.20)")
 
+    p_zf = sub.add_parser("z-folder", help="Kiểm tên thư mục '<mã> - TBKQ', '<mã> - Thuc Hien' trên Z (AGENTS mục 0)")
+    p_zf.add_argument("codes", nargs="+", help="6 số hồ sơ")
+    p_zf.add_argument("--z", help="thư mục hồ sơ trên Z (khi tìm thấy nhiều)")
+
     args = parser.parse_args()
+    if args.cmd == "z-folder":
+        try:
+            from . import ai_files
+        except ImportError:
+            from Core.Tools import ai_files
+        rc = max(ai_files.cmd_check_z(c, args.z) for c in args.codes)
+        sys.exit(1 if rc else 0)
     if args.cmd == "page-fill":
         if not check_page_fill_targets([args.target], args.max):
             sys.exit(1)
