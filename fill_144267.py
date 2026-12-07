@@ -27,7 +27,15 @@ Suy luận của AI (cần người dùng xác nhận):
   - Ký hiệu TBKQ BM1 - BM3 (BBLM 1 - 3), blank 4.
   - Không có ảnh (khách không cho chụp) -> TBKQ không có mục ảnh; BCKQ giữ dòng "theo quy định của công ty …".
 
-Chạy:  python fill_144267.py [--pdf]
+Quyết định / việc 07/12/2026: KQTN VSTN26030984.01 ~ .04 ngày 04/12/2026 (blank .04 đều < 10 / KPH). Người dùng đã tự điền
+  KQTN trên Z 05/12/2026 ("3.  TBKQ - viet - vsbm", "2.  BCKQ - vsbm" = "D144267 -  THUC HIEN\BCKQ - 1 - vsbm"): nấm men,
+  nấm mốc tách cột đều "< 10" (phiếu gộp "Tổng số nấm men, nấm mốc < 10"), KPH ghi "Không phát hiện", vị trí "Mặt trong
+  gầu …", thêm cột Enterobacteriaceae, Listeria spp., Vibrio cholerae; ngày gửi mẫu 27/11, ngày báo cáo 05/12/2026.
+  -> `--tu-ban-z`: lấy nguyên bản người dùng, chỉ đổi header TBKQ sang form BM201.06 (bỏ ngày — AGENTS mục 2), xuất PDF.
+  Dò KQTN (doi_chieu_kqtn.py): 27 ô khớp.
+
+Chạy:  python fill_144267.py [--pdf]          (dựng khung từ form 115104)
+       python fill_144267.py --tu-ban-z --pdf (bản cuối = bản người dùng sửa trên Z, chép về Inputd267\_Z_07-12)
 KQTN về: điền KQTN_SO, KQTN_NGAY, NGAY_GUI_MAU, NGAY_NHAN_KQTN, BLANK, RESULTS rồi chạy lại.
 """
 import argparse
@@ -293,10 +301,47 @@ def make_dossier():
                    personnel=PersonnelInfo(executor="Nghĩa"), input_dir=INPUT_DIR, output_dir="", network_dir="")
 
 
+def from_user(z_dir):
+    """Bản người dùng sửa trên Z -> tên file AI; TBKQ chỉ đổi header sang form mới."""
+    import shutil
+    from Core.Styling.elements import new_form_headers
+    tbkq = os.path.join(INPUT_DIR, "TBKQ", f"TBKQ - viet - vsbm - {CODE}.docx")
+    bckq = os.path.join(INPUT_DIR, "ThucHien", f"BCKQ - 1 - vsbm - {CODE}.docx")
+    doc = docx.Document(os.path.join(z_dir, f"3.  TBKQ - viet - vsbm - {CODE}.docx"))
+    print("  header bỏ ngày:", new_form_headers(doc))
+    for sz in doc.tables[2]._tbl.iter(qn("w:sz")):          # ô người dùng gõ 12.5pt -> 13pt (AGENTS mục 3)
+        if sz.getparent().tag == qn("w:rPr") and sz.get(qn("w:val")) == "25":
+            sz.set(qn("w:val"), "26")
+    for sz in doc.tables[2]._tbl.iter(qn("w:szCs")):
+        if sz.get(qn("w:val")) == "25":
+            sz.set(qn("w:val"), "26")
+    from Core.Styling.elements import add_document_ending_line
+    add_document_ending_line(doc)                           # đường kết thúc của bản sửa tay không còn thinThick
+    doc.save(tbkq)
+    doc = docx.Document(os.path.join(z_dir, f"2.  BCKQ - vsbm - {CODE}.docx"))
+    for p in doc.paragraphs:                                # "Người báo cáo" 8 tab -> 7 (AGENTS mục 7, một dòng)
+        if "Người báo cáo" in p.text:
+            tabs = [t for t in p._p.iter(qn("w:tab")) if t.getparent().tag == qn("w:r")]
+            for t in tabs[7:]:
+                t.getparent().remove(t)
+    doc.save(bckq)
+    return bckq, tbkq
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", action="store_true")
+    ap.add_argument("--tu-ban-z", action="store_true")
     args = ap.parse_args()
+    if args.tu_ban_z:
+        docs = list(from_user(os.path.join(INPUT_DIR, "_Z_07-12")))
+        if args.pdf:
+            from Core.Exporters.pdf_exporter import PDFExporter
+            PDFExporter(make_dossier()).export_files(docs)
+        from Core.Tools.qa_check import check_single_docx
+        for p in docs:
+            print(f"  {check_single_docx(p, code=CODE).get('status')}	{os.path.basename(p)}")
+        return
     for sub in ("ThucHien", "TBKQ", "pdf"):
         os.makedirs(os.path.join(INPUT_DIR, sub), exist_ok=True)
     split_edoc()
