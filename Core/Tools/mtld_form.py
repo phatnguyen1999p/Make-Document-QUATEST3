@@ -12,6 +12,12 @@ vd `MTLD/334N2.25DG - KTN Biên Hoà/334 - TBKQ/334-TBKQ (ban in).docx`; script 
 - `remove_between(body, first, last)`: xóa khối thân văn bản, giữ đoạn mang ngắt section.
 - `drop_empty_sections(body)`: bỏ section chỉ còn đoạn trống (sau khi xóa bảng) — tránh trang trắng.
 - `keep_heading(doc, text)`: tiêu đề mục đi liền vài hàng đầu của bảng ngay sau (không mồ côi cuối trang).
+- `tight_gap(p_el)`: đoạn trống ngăn 2 bảng thu về 1pt (giữ để Word không gộp bảng) — bảng sau lên được trang trước.
+- `continue_section(doc, text)`: section bắt đầu bằng đoạn `text` nối tiếp trang trước (không sang trang mới) khi cùng
+  khổ giấy — chống trang trống cuối section ([Page Blank], AGENTS mục 3; 138842 05/12/2026).
+- `drop_page_break_before(doc, text)`: bỏ ngắt trang cứng của form ngay trước đoạn / bảng bắt đầu bằng `text`.
+- `set_col_widths(table, widths)`: đặt lại độ rộng cột (twips) cho lưới + từng ô (tính cả ô gộp ngang).
+- `clear_row_keep(table, start, stop)`: bỏ keepNext của các hàng `start:stop` (form giữ cả bảng liền một khối).
 """
 from __future__ import annotations
 
@@ -117,3 +123,87 @@ def keep_heading(doc, text: str, rows: int = 3):
             for tr in el.findall(qn("w:tr"))[:rows]:
                 for pp in tr.iter(qn("w:p")):
                     Paragraph(pp, p._parent).paragraph_format.keep_with_next = True
+
+
+def tight_gap(p_el):
+    """Đoạn trống giữa 2 bảng: cao đúng 1pt, không khoảng cách trước/sau."""
+    pPr = p_el.find(qn("w:pPr"))
+    if pPr is None:
+        pPr = OxmlElement("w:pPr")
+        p_el.insert(0, pPr)
+    for e in pPr.findall(qn("w:spacing")):
+        pPr.remove(e)
+    sp = OxmlElement("w:spacing")
+    for k, v in (("w:before", "0"), ("w:after", "0"), ("w:line", "20"), ("w:lineRule", "exact")):
+        sp.set(qn(k), v)
+    pPr.append(sp)
+
+
+def _starts(el, text: str) -> bool:
+    return "".join(el.itertext()).strip().startswith(text)
+
+
+def continue_section(doc, text: str) -> bool:
+    """Section chứa đoạn / bảng đầu tiên bắt đầu bằng `text`: start type = continuous (cùng khổ với section trước)."""
+    from docx.enum.section import WD_SECTION
+    idx = 0
+    for el in doc.element.body.iterchildren():
+        if _starts(el, text):
+            if idx == 0:
+                return False
+            cur, prev = doc.sections[idx], doc.sections[idx - 1]
+            if (cur.orientation, cur.page_width, cur.page_height) != (prev.orientation, prev.page_width, prev.page_height):
+                return False
+            cur.start_type = WD_SECTION.CONTINUOUS
+            return True
+        if el.tag == qn("w:p") and el.xpath("./w:pPr/w:sectPr"):
+            idx += 1
+    return False
+
+
+def drop_page_break_before(doc, text: str) -> int:
+    """Xóa run ngắt trang cứng (`w:br type=page`) trong các đoạn ngay trước phần tử bắt đầu bằng `text`."""
+    body = doc.element.body
+    target = next((el for el in body.iterchildren() if _starts(el, text)), None)
+    n, el = 0, (target.getprevious() if target is not None else None)
+    while el is not None and el.tag == qn("w:p") and not "".join(el.itertext()).strip():
+        for br in el.xpath('.//w:br[@w:type="page"]'):
+            br.getparent().remove(br)
+            n += 1
+        if target is not None:
+            for pb in target.xpath("./w:pPr/w:pageBreakBefore"):
+                pb.getparent().remove(pb)
+        el = el.getprevious()
+    return n
+
+
+def set_col_widths(table, widths) -> None:
+    """Độ rộng cột (twips): tblGrid, tblW và tcW từng ô theo gridSpan."""
+    tbl = table._tbl
+    grid = tbl.find(qn("w:tblGrid"))
+    cols = grid.findall(qn("w:gridCol"))
+    assert len(cols) == len(widths), (len(cols), len(widths))
+    for c, w in zip(cols, widths):
+        c.set(qn("w:w"), str(int(w)))
+    tblW = tbl.tblPr.find(qn("w:tblW"))
+    if tblW is not None and tblW.get(qn("w:type")) == "dxa":
+        tblW.set(qn("w:w"), str(int(sum(widths))))
+    for tr in tbl.findall(qn("w:tr")):
+        gi = 0
+        for gb in tr.findall(qn("w:gridBefore")) + tr.xpath("./w:trPr/w:gridBefore"):
+            gi += int(gb.get(qn("w:val")))
+        for tc in tr.findall(qn("w:tc")):
+            span = tc.xpath("./w:tcPr/w:gridSpan/@w:val")
+            n = int(span[0]) if span else 1
+            tcW = tc.xpath("./w:tcPr/w:tcW")
+            if tcW:
+                tcW[0].set(qn("w:w"), str(int(sum(widths[gi:gi + n]))))
+                tcW[0].set(qn("w:type"), "dxa")
+            gi += n
+
+
+def clear_row_keep(table, start: int = 0, stop=None) -> None:
+    """Bỏ keepNext trong các hàng `start:stop` của bảng — cho bảng ngắt trang giữa thân."""
+    for tr in table._tbl.findall(qn("w:tr"))[start:stop]:
+        for kn in tr.xpath(".//w:pPr/w:keepNext"):
+            kn.getparent().remove(kn)

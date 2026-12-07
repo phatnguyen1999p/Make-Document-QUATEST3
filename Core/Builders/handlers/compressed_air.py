@@ -207,9 +207,9 @@ def build_context(d: Dossier, is_en: bool) -> dict:
     photos = [p for p in (d.photos or []) if os.path.isfile(p.get("path", "") if isinstance(p, dict) else str(p))]
     ctx["co_anh"] = bool(photos)
     # 1 kết quả 1 điểm đo: tối đa 2 cột (AGENTS mục 3); results_data["photo_single_width_cm"] thu ảnh đơn để bỏ
-    # trang thừa (mặc định 13 cm)
+    # trang thừa (mặc định 8 cm — ảnh hiện trường tối đa 8 cm, AGENTS mục 3)
     ctx["bang_anh"] = photo_grid(photos, is_en, single_point=True,
-                                 single_width_cm=float((d.results_data or {}).get("photo_single_width_cm") or 13.0))
+                                 single_width_cm=float((d.results_data or {}).get("photo_single_width_cm") or 8.0))
     many = n > 1
     at_loc = ("at the locations mentioned above" if many else "at the location mentioned above") if is_en else \
              ("tại các vị trí nêu trên" if many else "tại vị trí nêu trên")

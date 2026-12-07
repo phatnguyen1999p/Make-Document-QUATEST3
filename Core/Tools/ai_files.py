@@ -19,18 +19,18 @@ Quy tắc khi chép lên Z (lệnh `chep`):
   - Băm bản Z không có trong sổ        → có người sửa sau AI → KHÔNG ghi đè, in [Z EDITED]
                                          (chép bản Z về Input / hỏi người dùng — mục 0).
   Sau khi chép, băm bản mới được ghi vào sổ.
-  Thư mục đích trên Z: thư mục con có sẵn có chữ "TBKQ" / "ThucHien", "Thuc hien", "Thực hiện"
-  (không phân biệt hoa thường, dấu, khoảng trắng — vd "Q326D145046 - TBKQ", "THUC HIEN -") được
-  dùng thay cho TBKQ / ThucHien; không có thì tạo tên chuẩn (`z_sub`, người dùng chốt 25/11/2026).
-  Có cả thư mục tên chuẩn (AI tạo trước đó) lẫn đúng một thư mục người dùng đặt → dùng thư mục người
-  dùng và lệnh `chep --ghi` tự GỘP: chuyển file AI (băm có trong sổ) từ thư mục tên chuẩn sang, xóa
-  thư mục tên chuẩn khi đã trống (`merge_dup_subs`, người dùng chốt 05/12/2026, hồ sơ 138949: "Bổ sung
-  nguyên tắc chung, tự gộp thư mục"). File không phải bản AI thì để nguyên, không xóa thư mục.
+  Thư mục đích trên Z — tên chuẩn `<mã hồ sơ> - TBKQ`, `<mã hồ sơ> - Thuc Hien` (vd "Q326D139353 - TBKQ",
+  người dùng chốt 05/12/2026); `pdf` giữ tên `pdf`. Thư mục con có sẵn có chữ "TBKQ" / "ThucHien",
+  "Thuc hien", "Thực hiện" (không phân biệt hoa thường, dấu, khoảng trắng) mà sai tên chuẩn → `chep --ghi`
+  tự đổi tên về tên chuẩn rồi chép vào (`fix_z_names`); không có thì tạo tên chuẩn. Thư mục mang mã hồ
+  sơ khác (form) không bao giờ là đích; nhiều thư mục cùng khớp → không chép phần đó, hỏi người dùng.
+  Kiểm tên: `python Core/Tools/ai_files.py kiem-z <6 số>…` (cũng là `qa_check.py z-folder`).
 
 Lệnh:
   python Core/Tools/ai_files.py liet-ke <6 số>…          # file AI trong Input + tình trạng trên Z
   python Core/Tools/ai_files.py ghi <6 số>… [--kem-z]    # ghi bản Input (và bản Z nếu --kem-z) vào sổ
   python Core/Tools/ai_files.py chep <6 số>… [--ghi] [--z <thư mục hồ sơ trên Z>]
+  python Core/Tools/ai_files.py kiem-z <6 số>|all [--z …]  # QA thư mục TBKQ / Thuc Hien trên Z: trùng, sai tên
 Không `--ghi` = chạy thử. `--kem-z` chỉ dùng khi người dùng xác nhận bản đang trên Z là bản AI.
 """
 from __future__ import annotations
@@ -166,16 +166,32 @@ def _fold(s: str) -> str:
 # Thư mục con trên Z do người dùng đặt sẵn với tên khác (người dùng chốt 25/11/2026):
 # tên có chữ "TBKQ" → nơi chép TBKQ; tên có "ThucHien" / "Thuc hien" / "Thực hiện" → nơi chép ThucHien.
 Z_SUB_KEYS = {"ThucHien": "thuchien", "TBKQ": "tbkq", "pdf": None}
+# Tên chuẩn trên Z (người dùng chốt 05/12/2026: "tên đường dẫn TBKQ sẽ nằm trong <Số hồ sơ> - TBKQ",
+# "BCKQ, Tinh Toán sẽ nằm trong <So ho so> - Thuc Hien").
+Z_SUB_SUFFIX = {"ThucHien": "Thuc Hien", "TBKQ": "TBKQ"}
 _z_sub_cache: dict[tuple[str, str], str | None] = {}
+_CODE_RE = re.compile(r"Q3\d{2}[A-D]\d{6}(?!\d)", re.I)
+
+
+def z_code(z: str) -> str | None:
+    """Mã hồ sơ đầy đủ (Q326D139353) lấy từ tên thư mục hồ sơ trên Z."""
+    m = _CODE_RE.search(os.path.basename(os.path.normpath(z)))
+    return m.group(0).upper() if m else None
+
+
+def z_std_name(z: str, sub: str) -> str:
+    """Tên chuẩn thư mục con trên Z: "<mã> - TBKQ", "<mã> - Thuc Hien"; pdf (hoặc không rõ mã) → `sub`."""
+    code = z_code(z)
+    suf = Z_SUB_SUFFIX.get(sub)
+    return f"{code} - {suf}" if code and suf else sub
 
 
 def z_sub(z: str, sub: str) -> str | None:
-    """Tên thư mục con trên Z dùng cho `sub` (ThucHien / TBKQ / pdf).
+    """Tên thư mục con **đang có** trên Z dùng cho `sub` (ThucHien / TBKQ / pdf) — chỉ đọc, không đổi tên.
 
-    Một thư mục người dùng đặt có chữ khóa (vd "Thuc hien", "Q326D145046 - TBKQ", "THUC HIEN -") →
-    dùng thư mục đó, kể cả khi đã có thư mục tên chuẩn (AI tạo trước — `merge_dup_subs` gộp sang,
-    05/12/2026); không có thì tên chuẩn (có sẵn hoặc tạo mới). Nhiều thư mục người dùng cùng khớp
-    → None (không chép, hỏi người dùng)."""
+    Có thư mục đúng tên chuẩn ("<mã> - TBKQ", "<mã> - Thuc Hien", `pdf`) → dùng; không có thì một thư
+    mục có chữ khóa (vd "Thuc hien", "TBKQ", "THUC HIEN -") → dùng thư mục đó (`fix_z_names` đổi về tên
+    chuẩn khi chép); không có → tên chuẩn (tạo mới). Nhiều thư mục cùng khớp → None (hỏi người dùng)."""
     k = (z, sub)
     if k in _z_sub_cache:
         return _z_sub_cache[k]
@@ -183,7 +199,8 @@ def z_sub(z: str, sub: str) -> str | None:
         names = [n for n in os.listdir(z) if os.path.isdir(os.path.join(z, n))]
     except OSError:
         names = []
-    exact = [n for n in names if n.lower() == sub.lower()]
+    std = z_std_name(z, sub)
+    exact = [n for n in names if n == std] or [n for n in names if n.lower() == std.lower()]
     key = Z_SUB_KEYS.get(sub)
     # Thư mục mang mã hồ sơ khác (vd "Q326D139367  - TBKQ" trong hồ sơ 148883) là form người dùng
     # để làm mẫu (AGENTS mục 13) — không bao giờ là đích chép (người dùng chốt 01/12/2026).
@@ -195,79 +212,152 @@ def z_sub(z: str, sub: str) -> str | None:
     skipped = [n for n in names if key and key in _fold(n) and n in other]
     if skipped and not exact:
         print(f"  [Z Folder] {sub}: bỏ qua thư mục mang mã hồ sơ khác (form): {'; '.join(skipped)}")
-    user = [n for n in loose if n not in exact]
-    if len(user) == 1:
-        res = user[0]
-        print(f"  [Z Folder] {sub} → dùng thư mục có sẵn trên Z: {res}"
-              + (f" (gộp thư mục '{exact[0]}' vào khi chép)" if exact else ""))
-    elif exact:          # không có / nhiều thư mục người dùng → giữ tên chuẩn như trước
+    if exact:
         res = exact[0]
-    elif user:
-        loose = user
+    elif len(loose) == 1:
+        res = loose[0]
+        print(f"  [Z Folder] {sub} → dùng thư mục có sẵn trên Z: {res}")
+    elif loose:
         res = None
         print(f"[CRITICAL WARNING] [Z Folder] {sub}: nhiều thư mục khớp trên Z ({'; '.join(loose)}) "
               "— không chép phần này, hỏi người dùng.")
     else:
-        res = sub
+        res = std
     _z_sub_cache[k] = res
     return res
 
 
-def merge_dup_subs(z: str, led: dict, write: bool) -> int:
-    """Thư mục tên chuẩn TBKQ / ThucHien (AI tạo) trùng vai trò với thư mục người dùng đặt → chuyển file
-    AI (băm có trong sổ) sang thư mục người dùng, xóa Thumbs.db và thư mục rỗng. File không có trong sổ
-    → để nguyên, in [Z Folder]. Trả số file còn kẹt."""
-    stuck = 0
-    for sub in ("TBKQ", "ThucHien"):
-        target = z_sub(z, sub)
-        try:
-            exact = [n for n in os.listdir(z) if n.lower() == sub.lower() and os.path.isdir(os.path.join(z, n))]
-        except OSError:
-            exact = []
-        if not target or not exact or exact[0] == target:
+def z_name_issues(z: str) -> list[tuple[str, str | None, str]]:
+    """(sub, tên đang có, tên chuẩn) của thư mục TBKQ / ThucHien trên Z sai tên chuẩn.
+    Tên đang có = None khi nhiều thư mục cùng khớp (phải hỏi người dùng)."""
+    out = []
+    for sub in Z_SUB_SUFFIX:
+        std = z_std_name(z, sub)
+        cur = z_sub(z, sub)
+        if cur is None or (cur != std and os.path.isdir(os.path.join(z, cur))):
+            out.append((sub, cur, std))
+    return out
+
+
+def fix_z_names(z: str, write: bool) -> int:
+    """Đổi tên thư mục TBKQ / ThucHien trên Z về tên chuẩn. Trả số chỗ còn chặn (nhiều khớp, lỗi đổi tên)."""
+    blocked = 0
+    dups = set()
+    for sub, (own, _other) in z_dup_issues(z).items():
+        if len(own) > 1:
+            dups.add(sub)
+            std = z_std_name(z, sub)
+            if std in own:            # đã có thư mục tên chuẩn → chép vào đó, không đổi tên gì
+                print(f"[CRITICAL WARNING] [Z Folder Duplicate] {len(own)} thư mục {Z_SUB_SUFFIX[sub]} trên Z: "
+                      + "; ".join(f"'{n}'" for n in own) + f" — chỉ chép vào '{std}', báo người dùng gộp.")
+                _z_sub_cache[(z, sub)] = std
+            else:                     # không rõ thư mục nào là chính → không chép phần này
+                blocked += 1
+                print(f"[CRITICAL WARNING] [Z Folder Duplicate] {len(own)} thư mục {Z_SUB_SUFFIX[sub]} trên Z: "
+                      + "; ".join(f"'{n}'" for n in own) + " — không đổi tên, không chép phần này; hỏi người dùng.")
+                _z_sub_cache[(z, sub)] = None
+    if not z_code(z):
+        print(f"[WARNING] [Z Folder Name] không đọc được mã hồ sơ từ tên thư mục Z: {z}")
+        return 0
+    for sub, cur, std in z_name_issues(z):
+        if sub in dups:
             continue
-        src_root, dst_root = os.path.join(z, exact[0]), os.path.join(z, target)
-        for dp, dns, fns in os.walk(src_root):
-            for fn in fns:
-                src = os.path.join(dp, fn)
-                inner = os.path.relpath(src, src_root).replace("\\", "/")
-                rel = f"{sub}/{inner}"
-                if fn.lower() == "thumbs.db":
-                    if write:
-                        try:
-                            os.remove(src)
-                        except OSError:
-                            pass
-                    continue
-                ds = sha256(src)
-                if not known(led, rel, ds):
-                    stuck += 1
-                    print(f"  [Z Folder] {exact[0]}/{inner}: không phải bản AI trong sổ — để nguyên")
-                    continue
-                dst = os.path.join(dst_root, *inner.split("/"))
-                if os.path.exists(dst) and sha256(dst) != ds and not known(led, rel, sha256(dst)):
-                    stuck += 1
-                    print(f"  [Z Folder] {target}/{inner}: đã có bản người dùng sửa — để nguyên {exact[0]}/{inner}")
-                    continue
-                print(f"  {'gộp' if write else 'sẽ gộp'}: {exact[0]}/{inner} → {target}/{inner}")
-                if write:
-                    os.makedirs(os.path.dirname(dst), exist_ok=True)
-                    try:
-                        if os.path.exists(dst):
-                            os.remove(dst)
-                        shutil.move(src, dst)
-                    except OSError as e:
-                        stuck += 1
-                        print(f"  [ERROR] gộp {rel}: {e}")
+        if cur is None:
+            blocked += 1
+            continue
+        if os.path.exists(os.path.join(z, std)):      # chỉ khác hoa thường (Windows coi là cùng tên)
+            if cur.lower() != std.lower():
+                blocked += 1
+                print(f"[CRITICAL WARNING] [Z Folder Name] {sub}: đã có cả '{cur}' và '{std}' — hỏi người dùng.")
+                continue
+        print(f"  {'đổi tên' if write else 'sẽ đổi tên'} thư mục Z: '{cur}' → '{std}'")
         if write:
-            for dp, dns, fns in sorted(os.walk(src_root, topdown=False), key=lambda t: -len(t[0])):
-                try:
-                    os.rmdir(dp)
-                except OSError:
-                    pass
-            if not os.path.exists(src_root):
-                print(f"  [Z Folder] đã gộp và xóa thư mục trống '{exact[0]}' → dùng '{target}'")
-    return stuck
+            try:
+                os.rename(os.path.join(z, cur), os.path.join(z, std))
+            except OSError as e:          # file trong thư mục đang mở…
+                blocked += 1
+                print(f"  [ERROR] [Z Folder Name] không đổi tên được '{cur}': {e} — đóng file trên Z rồi chạy lại.")
+                continue
+            _z_sub_cache.pop((z, sub), None)
+    return blocked
+
+
+def z_dup_issues(z: str) -> dict[str, tuple[list[str], list[str]]]:
+    """Thư mục con trực tiếp của thư mục hồ sơ `z` có chữ khóa TBKQ / Thuc hien (không phân biệt hoa thường,
+    dấu, khoảng trắng; kể cả bản trùng "… (1)"), chia (của hồ sơ này, mang mã hồ sơ khác — form).
+    Cấu trúc đúng (người dùng chốt 05/12/2026): <thư mục hồ sơ>/<mã> - TBKQ, <mã> - Thuc Hien — mỗi loại 1 thư mục."""
+    try:
+        names = sorted(n for n in os.listdir(z) if os.path.isdir(os.path.join(z, n)))
+    except OSError:
+        names = []
+    m = re.search(r"(?<!\d)(\d{6})(?!\d)", os.path.basename(os.path.normpath(z)))
+    own_code = m.group(1) if m else None
+    out = {}
+    for sub, key in Z_SUB_KEYS.items():
+        if not key:
+            continue
+        hit = [n for n in names if key in _fold(n)]
+        other = [n for n in hit if own_code and any(c != own_code for c in re.findall(r"(?<!\d)(\d{6})(?!\d)", n))]
+        out[sub] = ([n for n in hit if n not in other], other)
+    return out
+
+
+def check_z_dir(z: str, label: str = "") -> int:
+    """QA thư mục hồ sơ trên Z: (1) không có 2 thư mục TBKQ / 2 thư mục Thuc hien trở lên; (2) đúng tên chuẩn
+    <mã> - TBKQ, <mã> - Thuc Hien. Trả số lỗi."""
+    label = label or os.path.basename(os.path.normpath(z))
+    errors = 0
+    for sub, (own, other) in z_dup_issues(z).items():
+        if len(own) > 1:
+            errors += 1
+            print(f"  [ERROR] [Z Folder Duplicate] {label}: {len(own)} thư mục {Z_SUB_SUFFIX[sub]} — "
+                  + "; ".join(f"'{n}'" for n in own) + f" → chỉ giữ '{z_std_name(z, sub)}' (gộp tay, hỏi người dùng).")
+        if other:
+            print(f"  [WARN]  [Z Folder Form] {label}: thư mục {Z_SUB_SUFFIX[sub]} mang mã hồ sơ khác (form, không phải "
+                  "đích chép — AGENTS mục 13): " + "; ".join(f"'{n}'" for n in other))
+    if not z_code(z):
+        print(f"  [WARN]  [Z Folder Name] {label}: không đọc được mã hồ sơ từ tên thư mục.")
+        return errors
+    for sub, cur, std in z_name_issues(z):
+        if cur is None:
+            continue                       # đã báo [Z Folder Duplicate]
+        errors += 1
+        print(f"  [ERROR] [Z Folder Name] {label} {sub}: '{cur}' phải là '{std}' — chạy "
+              f"`python Core/Tools/ai_files.py chep {(z_code(z) or '<6 số>')[-6:]} --ghi` để tự đổi tên.")
+    if not errors:
+        have = [n for n in (z_sub(z, s) for s in Z_SUB_SUFFIX) if n and os.path.isdir(os.path.join(z, n))]
+        print(f"  [CLEAN] [Z Folder] {label}: " + ("; ".join(have) or "chưa có thư mục TBKQ / Thuc Hien")
+              + " (thư mục chưa có sẽ tạo đúng tên khi chép)")
+    return errors
+
+
+def z_all_folders() -> list[str]:
+    """Mọi thư mục hồ sơ trên Z (tên có mã Q3yyX + 6 số) dưới Z_ROOT, 0.VIMCERTS078, 0.1.Tân Hiệp."""
+    out = []
+    for sub in Z_SUBDIRS:
+        b = os.path.join(Z_ROOT, sub) if sub else Z_ROOT
+        try:
+            out += [os.path.join(b, n) for n in sorted(os.listdir(b))
+                    if _CODE_RE.search(n) and os.path.isdir(os.path.join(b, n))]
+        except OSError:
+            continue
+    return out
+
+
+def cmd_check_z(code: str, z_override: str | None) -> int:
+    """QA thư mục TBKQ / Thuc Hien trên Z của một hồ sơ (`all` = mọi hồ sơ trên Z)."""
+    if code.lower() in ("all", "tat-ca"):
+        bad = 0
+        folders = z_all_folders()
+        for z in folders:
+            _z_sub_cache.clear()
+            bad += bool(check_z_dir(z))
+        print(f"== {len(folders)} thư mục hồ sơ trên Z, {bad} thư mục có lỗi")
+        return 1 if bad else 0
+    z = z_folder(code, z_override)
+    if not z:
+        return 2
+    return 1 if check_z_dir(z, code) else 0
 
 
 def z_path(z: str, rel: str) -> str | None:
@@ -323,10 +413,8 @@ def cmd_copy(code: str, z_override: str | None, write: bool) -> int:
     z = z_folder(code, z_override)
     if not z:
         return 2
-    blocked = copied = 0
-    for rel in ai_files(code):
-        record(led, rel, os.path.join(input_dir(code), rel))
-    merge_dup_subs(z, led, write)
+    blocked = fix_z_names(z, write)
+    copied = 0
     for rel in ai_files(code):
         src = os.path.join(input_dir(code), rel)
         dst = z_path(z, rel)
@@ -361,7 +449,7 @@ def cmd_copy(code: str, z_override: str | None, write: bool) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("lenh", choices=["liet-ke", "ghi", "chep"])
+    ap.add_argument("lenh", choices=["liet-ke", "ghi", "chep", "kiem-z"])
     ap.add_argument("codes", nargs="+", help="6 số hồ sơ")
     ap.add_argument("--ghi", action="store_true", help="ghi thật (mặc định chạy thử) — cho lệnh chep")
     ap.add_argument("--kem-z", action="store_true", help="lệnh ghi: ghi cả bản đang trên Z vào sổ")
@@ -373,6 +461,8 @@ def main(argv=None) -> int:
             cmd_list(code, a.z)
         elif a.lenh == "ghi":
             cmd_record(code, a.kem_z, a.z, True)
+        elif a.lenh == "kiem-z":
+            rc = max(rc, cmd_check_z(code, a.z))
         else:
             rc = max(rc, cmd_copy(code, a.z, a.ghi))
     return rc

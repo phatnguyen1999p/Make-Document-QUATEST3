@@ -756,7 +756,8 @@ def compressed_air_dossier(xlsx: str) -> Dossier:
     print(f"[build_134179] bụi khí nén (N* theo {KN_GAS_TEMP} °C): {row['values'][:3]} + > 5 µm {vals[3]} (Core, nhiệt độ trung bình: {core})")
     rd["system_status_vn"], rd["factory_status_vn"] = "Đang hoạt động", "Đang hoạt động sản xuất"   # ghi chép tr. 1
     rd["system_chain_vn"], rd["system_chain_en"] = SYSTEM_CHAIN_VN, SYSTEM_CHAIN_EN
-    hoi = KQTN_DAU_HOI["phieu"] or f"MTTN{PLACEHOLDER}"
+    rd["photo_single_width_cm"] = 7.0   # BCKQ: 8 cm làm trang 1 trống 26% ([Page Blank], 05/12/2026); TBKQ theo KN_PHOTO_WIDTH_CM
+    hoi =KQTN_DAU_HOI["phieu"] or f"MTTN{PLACEHOLDER}"
     rd["kqtn_by_location"] = {KN_SYM: f"- Dầu hơi: xem tại phiếu {hoi}\n- Dầu hạt: xem tại phiếu {KQTN_DAU_HAT['phieu']}"}
 
     def kq(k):

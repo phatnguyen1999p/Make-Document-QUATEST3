@@ -68,6 +68,7 @@ cau_hinh:
   oil_to: '14:30'
   gas_temp: 24.71
   photo: !in 'KN2.png'
+  photo_width_cm: 7.0   # 05/12/2026: 8 cm làm BCKQ trang 1 trống 23% ([Page Blank])
   scan_new: !in '20261116172250646.pdf'
   scan_khac: !in 'Scan/Q326D139353 - Phenikaa - scan.pdf'
   kqtn:

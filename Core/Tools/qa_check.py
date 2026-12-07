@@ -38,6 +38,50 @@ ACCREDIT_VN = "Lĩnh vực thực hiện được công nhận ISO 17020 - VIAS 
 ACCREDIT_EN = "The performance field is accredited to ISO 17020 - VIAS 004"
 
 
+# Ảnh hiện trường rộng tối đa 8 cm, kể cả khi chỉ có 1 ảnh (AGENTS mục 3, người dùng chốt 01/12/2026);
+# QA báo lỗi để dựng lại (người dùng 05/12/2026: "hình ảnh size ngang >8cm thì làm lại").
+PHOTO_MAX_CM = 8.0
+_PHOTO_EXT = (".jpg", ".jpeg", ".jfif", ".heic", ".webp")
+# sơ đồ / layout / mặt bằng (không áp giới hạn 8 cm — khung 6,5 – 16 cm)
+_LAYOUT_RE = re.compile(r"layout|s[oơ]\s*[_ -]?\s*[đd][oồ]|diagram|_diagrams|sash|m[aặ]t\s*[_ -]?\s*b[aằ]ng|plan|"
+                        r"inflow_duct|logo", re.IGNORECASE)
+_R_NS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+_PIC_NS = "http://schemas.openxmlformats.org/drawingml/2006/picture"
+
+
+def photos_too_wide(zf, root, max_cm: float = PHOTO_MAX_CM):
+    """Ảnh chụp (JPEG — ảnh hiện trường) trong document.xml rộng > max_cm.
+
+    Nhận ảnh chụp theo đuôi file ảnh trong gói (`word/media/*.jpg|jpeg…`, python-docx giữ đuôi gốc) hoặc tên
+    ảnh gốc ghi ở `pic:cNvPr`; bỏ qua sơ đồ / layout / mặt bằng (PNG, hoặc tên có `layout`, `so_do`, `sơ đồ`,
+    `mặt bằng`, `diagram`…). Trả về [(tên, cm)]."""
+    try:
+        rels_root = etree.fromstring(zf.read("word/_rels/document.xml.rels"))
+        rels = {r.get("Id"): r.get("Target", "") for r in rels_root}
+    except KeyError:
+        rels = {}
+    out = []
+    for drw in root.iter(f"{{{W_NS}}}drawing"):
+        ext = drw.find(f".//{{{WP_NS}}}extent")
+        blip = drw.find(f".//{{{A_NS}}}blip")
+        if ext is None or blip is None:
+            continue
+        target = rels.get(blip.get(f"{{{_R_NS}}}embed"), "")
+        cnv = drw.find(f".//{{{_PIC_NS}}}cNvPr")
+        doc_pr = drw.find(f".//{{{WP_NS}}}docPr")
+        names = " ".join(x for x in ((cnv.get("name", "") + " " + cnv.get("descr", "")) if cnv is not None else "",
+                                     (doc_pr.get("descr", "") if doc_pr is not None else ""), target) if x)
+        low = names.lower()
+        is_photo = target.lower().endswith(_PHOTO_EXT) or any(e in low for e in _PHOTO_EXT)
+        if not is_photo or _LAYOUT_RE.search(low):
+            continue
+        cm = int(ext.get("cx", 0)) / 360000.0
+        if cm > max_cm + 0.01:
+            nm = (cnv.get("name") if cnv is not None and cnv.get("name") else os.path.basename(target)) or target
+            out.append((nm, cm))
+    return out
+
+
 def _note_norm(note_text: str) -> str:
     return re.sub(r"\s+", " ", note_text.lower()).replace("–", "-")   # VIAS viết gạch '–' cũng nhận
 
@@ -392,6 +436,9 @@ def _pdf_of_docx(docx_path: str):
         if os.path.isfile(cand):
             return cand
     return None
+
+
+PENDING_TAGS = ("[Placeholder Found]", "[Yellow Highlight]")
 
 
 def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = None) -> dict:
@@ -762,6 +809,13 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
                             if crop_vals:
                                 issues.append(f"[Image Crop Detected] in {ent}: Image has active crop {crop_vals} (Quy tắc: tuyệt đối không crop ảnh).")
 
+                # Ảnh hiện trường rộng > 8 cm -> dựng lại (AGENTS mục 3, 4; người dùng 05/12/2026)
+                if ent == "word/document.xml" and not is_tem:
+                    for pname, pcm in photos_too_wide(zf, root):
+                        issues.append(f"[Photo Too Wide] ảnh '{pname}' rộng {pcm:.2f} cm > {PHOTO_MAX_CM:g} cm — ảnh hiện "
+                                      f"trường tối đa 8 cm kể cả khi chỉ có 1 ảnh (sơ đồ / layout không tính); dựng lại "
+                                      f"với ảnh 7 – 8 cm (lưới 2 cột) / 4 – 5 cm (lưới 3 cột), xuất lại PDF.")
+
                 # Check for unnumbered KN when numbered KN (e.g. KN2) is present in the document
                 if "KN2" in full_text:
                     bad_kn_captions = re.findall(r"(?:lấy\s+mẫu|vị\s+trí)\s+KN(?![0-9])", full_text, re.IGNORECASE)
@@ -899,11 +953,24 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
             except Exception as e:
                 warnings.append(f"[Page Fill Skipped] {e}")
 
-    status ="CLEAN" if not issues else "ISSUES_FOUND"
+    # Ô chờ KQTN / số liệu (……… tô vàng) không chặn chép Z (người dùng chốt 05/12/2026: "hồ sơ nếu chưa đầy đủ
+    # KQTN hoặc số liệu thì vẫn chép lên Z, nhưng highlight vàng các vị trí thiếu số liệu") -> trạng thái CHO_SO_LIEU;
+    # bản hoàn tất (đủ KQTN) vẫn phải CLEAN.
+    pending = [i for i in issues if i.startswith(PENDING_TAGS)]
+    issues = [i for i in issues if not i.startswith(PENDING_TAGS)]
+    _loc = lambda i: re.search(r" in (\S+ P#\d+)", i).group(1) if re.search(r" in (\S+ P#\d+)", i) else None
+    lit = {_loc(i) for i in pending if i.startswith("[Yellow Highlight]")}
+    for i in pending:
+        if i.startswith("[Placeholder Found]") and _loc(i) not in lit:
+            issues.append("[Pending Not Highlighted] " + i[len("[Placeholder Found] "):]
+                          + " — ô thiếu số liệu phải tô vàng (AGENTS mục 13).")
+    status = "ISSUES_FOUND" if issues else ("CHO_SO_LIEU" if pending else "CLEAN")
     print(f"\n=== QA Check: {os.path.basename(docx_path)} [{status}] ===")
     if issues:
         for iss in issues:
             print(f"  [ERROR] {iss}")
+    for iss in pending:
+        print(f"  [PENDING] {iss}")
     if warnings:
         for w in warnings:
             print(f"  [WARN]  {w}")
@@ -918,6 +985,7 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
         "file": docx_path,
         "status": status,
         "issues": issues,
+        "pending": pending,
         "warnings": warnings,
         "dots": dots,
         "highlights": highlights,
@@ -1024,7 +1092,18 @@ def main():
     p_pf.add_argument("target", help="PDF hoặc thư mục (hồ sơ / pdf\\)")
     p_pf.add_argument("--max", type=float, default=PAGE_BLANK_MAX, help="Tỉ lệ trống tối đa (mặc định 0.20)")
 
+    p_zf = sub.add_parser("z-folder", help="Kiểm tên thư mục '<mã> - TBKQ', '<mã> - Thuc Hien' trên Z (AGENTS mục 0)")
+    p_zf.add_argument("codes", nargs="+", help="6 số hồ sơ")
+    p_zf.add_argument("--z", help="thư mục hồ sơ trên Z (khi tìm thấy nhiều)")
+
     args = parser.parse_args()
+    if args.cmd == "z-folder":
+        try:
+            from . import ai_files
+        except ImportError:
+            from Core.Tools import ai_files
+        rc = max(ai_files.cmd_check_z(c, args.z) for c in args.codes)
+        sys.exit(1 if rc else 0)
     if args.cmd == "page-fill":
         if not check_page_fill_targets([args.target], args.max):
             sys.exit(1)
@@ -1048,12 +1127,15 @@ def main():
         targets.append(args.target)
 
     has_issues = False
+    pending_files = []
     if args.cmd == "final-check":
         old_list = [x.strip() for x in args.old.split(",") if x.strip()] if args.old else []
         for t in targets:
             res = check_single_docx(t, args.code, old_list)
-            if res.get("status") != "CLEAN" or res.get("issues"):
+            if res.get("status") not in ("CLEAN", "CHO_SO_LIEU") or res.get("issues"):
                 has_issues = True
+            elif res.get("status") == "CHO_SO_LIEU":
+                pending_files.append(os.path.basename(t))
         # Also auto-check TBKQ PDFs if target is a dossier directory
         if os.path.isdir(args.target):
             pdf_dir = os.path.join(args.target, "pdf")
@@ -1061,6 +1143,9 @@ def main():
                 pdf_ok = check_pdf_with_upchungthu([pdf_dir])
                 if not pdf_ok:
                     has_issues = True
+        if pending_files:
+            print(f"\n[CHỜ SỐ LIỆU] {len(pending_files)} file còn ô ……… tô vàng (chờ KQTN / số liệu) — vẫn chép Z được, "
+                  "liệt kê ô thiếu trong báo cáo cuối; đủ số liệu thì dựng lại tới CLEAN: " + "; ".join(pending_files))
         if has_issues:
             sys.exit(1)
     elif args.cmd == "test-open":

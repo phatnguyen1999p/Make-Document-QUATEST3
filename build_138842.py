@@ -68,7 +68,8 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 os.environ["QUATEST3_NETWORK_ROOT"] = r"C:\__NON_EXISTENT_Z_SYNC__"
 
-from Core.Tools.mtld_form import (date_line, drop_empty_sections, equipment_row, fit_one_line,  # noqa: E402
+from Core.Tools.mtld_form import (continue_section, date_line, drop_empty_sections, drop_page_break_before,
+                                  clear_row_keep, equipment_row, fit_one_line, set_col_widths, tight_gap,  # noqa: E402
                                   keep_heading, remove_between)
 from build_mtld_catlai_2026 import (DOTS, co2_mg, fill_rows, find_total, n2, set_summary_lines,  # noqa: E402
                                     set_text, set_total, two_col, unique_cells, vn, vn_int)
@@ -410,8 +411,9 @@ def build_tbkq():
     t9._tbl.addprevious(t9h._tbl)
     gap = d.add_paragraph()._p          # đoạn trống ngăn 2 bảng (không mang đánh số tiêu đề)
     t9._tbl.addprevious(gap)
+    tight_gap(gap)                      # 1pt: bảng toàn phần lên được cuối trang bảng hô hấp ([Page Blank] 05/12/2026)
     docx.text.paragraph.Paragraph(gap, d._body).paragraph_format.keep_with_next = True
-    for tr in t9._tbl.findall(qn("w:tr"))[:5]:
+    for tr in t9._tbl.findall(qn("w:tr"))[:3]:
         for pp in tr.iter(qn("w:p")):
             docx.text.paragraph.Paragraph(pp, d._body).paragraph_format.keep_with_next = True
     set_text(unique_cells(t9h.rows[0])[-1], "Bụi hô hấp (mg/m3)")
@@ -677,6 +679,36 @@ def build_tbkq():
     for h in ("Tiếng ồn chung", "BỤI CÁC LOẠI", "Bụi không chứa Silic", "HƠI KHÍ ĐỘC", "Ánh sáng",
               "CÁC YẾU TỐ VẬT LÝ", "Đánh giá vị trí lao động", "Đánh giá nhanh tư thế", "KẾT QUẢ ĐÁNH GIÁ YẾU TỐ"):
         keep_heading(d, h)
+
+    # chống trang trống ([Page Blank], AGENTS mục 3, người dùng "Sửa rồi chép" 05/12/2026):
+    # - phần Ecgonomy (cùng khổ dọc) nối tiếp trang tổng hợp kết quả, không sang trang mới;
+    # - giữa Bảng 1 và Bảng 2 (QĐ 3733) chỉ giữ 1 đoạn trống nhỏ để Bảng 2 lên trang Bảng 1;
+    # - Tài liệu tham khảo chạy tiếp sau Khuyến nghị (bỏ ngắt trang cứng của form).
+    # Giữ ngắt section của form: sau trang "Thực hiện Nghị định…" và trước phần khổ ngang.
+    continue_section(d, "KẾT QUẢ ĐÁNH GIÁ YẾU TỐ TÂM SINH LÝ")
+    b1 = next(t for t in d.tables if t.rows[0].cells[0].text.startswith("Bảng 1"))
+    el = b1._tbl.getnext()
+    gaps = []
+    while el is not None and el.tag == qn("w:p") and not "".join(el.itertext()).strip():
+        gaps.append(el)
+        el = el.getnext()
+    for g in gaps[1:]:
+        g.getparent().remove(g)
+    if gaps:
+        tight_gap(gaps[0])
+    # Bảng 1: nới cột "Vị trí lao động" (rộng bằng Bảng 2) cho tên vị trí còn 2 dòng -> Bảng 2 lên trang Bảng 1
+    w1 = [int(c.get(qn("w:w"))) for c in b1._tbl.find(qn("w:tblGrid"))]
+    if len(w1) == 9 and w1[1] < 3000:
+        set_col_widths(b1, [w1[0], 3137, w1[2]] + [w - 60 for w in w1[3:8]] + [w1[8] - 117])
+    # bụi toàn phần: form giữ keepNext gần hết các hàng -> cả bảng nhảy trang; chỉ giữ 3 hàng tiêu đề + 2 hàng cuối
+    tp = next(t for t in d.tables if "Bụi toàn phần" in t.rows[0].cells[-1].text)
+    clear_row_keep(tp, 3, -2)
+    # ánh sáng: hàng số liệu cao 1,2 cm cho bảng lấp trang (mục tiếng ồn sau đó không vừa phần trống)
+    lx = next(t for t in d.tables if "Ánh sáng" in t.rows[0].cells[-1].text)
+    for r in lx.rows[3:]:
+        if r.height is not None and r.height < docx.shared.Cm(1.2):
+            r.height = docx.shared.Cm(1.2)
+    drop_page_break_before(d, "TÀI LIỆU THAM KHẢO")
 
     TBKQ_DIR.mkdir(parents=True, exist_ok=True)
     out = TBKQ_DIR / f"TBKQ - viet - mtld - {CODE}.docx"
