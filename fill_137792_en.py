@@ -14,6 +14,9 @@ Quyết định của người dùng
 - 02/12/2026: "chạy lại theo form cũ … bản tiếng việt lẫn bản tiếng anh, ngày thì giữ nguyên" -> xuất lại PDF cả VN (DOCX
   người dùng sửa, giữ nguyên chữ) và EN trên nền BM201.05, ngày 27/11/2026.
 
+- 07/12/2026: "Dựng lại form mới" (thay "form cũ, ngày giữ nguyên" 02/12) -> VN (chữ người dùng) + EN header chỉ
+  "Số / No: <số>", nền BM201.06, tên PDF Odoo; ngày 27/11/2026 không còn in trên chứng thư.
+
 Suy luận của AI (cần người dùng xác nhận)
 - Số /E, ngày 27/11/2026 và nền BM201.05 theo đúng bản VN đã làm (cùng một chứng thư), không theo form BM201.06 02/12.
 
@@ -99,7 +102,7 @@ PARA = {
         "Notes : This certificate is valid for the above declared commodities",
     "Phụ lục": "Appendix",
     "CHỨNG THƯ GIÁM ĐỊNH": "INSPECTION CERTIFICATE",
-    f"Số: {CODE} - Ngày {CERT_DATE}": f"No: {CODE}/E – Date: {CERT_DATE}",
+    f"Số: {CODE}": f"No: {CODE}/E",                        # header form mới (new_form_headers trước khi dịch)
 }
 # từng mẩu chữ (giữ nguyên cấu trúc run: gạch chân "Ghi chú", tab dấu ':', ngắt dòng, trường số trang)
 PIECE = {
@@ -131,7 +134,10 @@ def own_texts(p):
 
 
 def build():
+    from Core.Styling.elements import new_form_headers
     doc = docx.Document(SRC)
+    print("  header form mới BM201.06:", new_form_headers(doc))
+    doc.save(os.path.join(INPUT_DIR, "TBKQ", os.path.basename(SRC)))   # VN = chữ người dùng, chỉ đổi header
     roots = [doc.element.body]
     for s in doc.sections:
         for part in (s.header, s.footer, s.first_page_header, s.first_page_footer):
