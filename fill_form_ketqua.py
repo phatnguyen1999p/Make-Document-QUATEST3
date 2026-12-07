@@ -262,7 +262,7 @@ def fails_limit(val, lim):
     return not lt and x > nums[0]
 
 
-def apply_form(path, form_path, alias=None):
+def apply_form(path, form_path, alias=None, kph=None):
     """Thay bảng kết quả + bảng Ghi chú của TBKQ `path` bằng bản của form, điền theo bản dựng. Trả (report)."""
     d = docx.Document(path)
     rt = result_table(d)._tbl
@@ -343,6 +343,8 @@ def apply_form(path, form_path, alias=None):
             if len(cell_ps) != len(vals):
                 report.append(f"{fname}: form {len(cell_ps)} ô / bản dựng {len(vals)} giá trị")
             for p, (v, sup) in zip(cell_ps, vals):
+                if kph and v.strip() == "KPH":               # vi sinh định tính: form ghi "Không phát hiện" (146198, 07/12/2026)
+                    v = kph
                 _set_val(p, to_mg(v) if ugr else v, sup, mark)
                 any_loq |= sup
             if len(vals) == 1 and len(cell_ps) > 1:          # ô form nhiều dòng (vd "Không có / mùi lạ") -> 1 giá trị
@@ -470,7 +472,8 @@ def apply_form(path, form_path, alias=None):
         return None
     mine, theirs = _ct_cell(d), _ct_cell(form)
     if mine is not None:
-        ft = re.sub(r"\s+", " ", _nfc(txt(theirs))).strip() if theirs is not None else ""
+        ft = (re.sub(r"\s+", " ", _nfc(" ".join(txt(p_) for p_ in theirs.findall(qn("w:p"))))).strip()   # nối đoạn bằng dấu cách
+              if theirs is not None else "")                     # (139911/8: "clo dư" / "(14 thông số )" từng ra "clo dư(14")
         ft = re.sub(r"tại(QCVN)", lambda m_: "tại " + m_.group(1), ft).replace(" ;", ";").replace(" )", ")")
         dropped = any(x.startswith(("BỎ dòng", "THÊM dòng")) for x in report)   # bộ chỉ tiêu khác form (vd 140604) -> ghi đủ
         set_text(mine, ft if ft and ft != "………" and not dropped else chi_tieu_text(order))
@@ -536,7 +539,7 @@ def run_with_form(cfg, forms, pdf=False, only=None):
         fp = forms(n) if callable(forms) else forms.get(n, forms.get("*"))
         if not fp:
             continue
-        rep = apply_form(f, fp, cfg.get("form_alias"))
+        rep = apply_form(f, fp, cfg.get("form_alias"), cfg.get("form_kph"))
         print(f"[form] {os.path.basename(f)} <- {os.path.basename(fp)}")
         for x in rep:
             print("    -", x)

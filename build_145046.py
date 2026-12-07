@@ -49,7 +49,8 @@ CHI_TIEU = None                                             # ô Chỉ tiêu th�
 
 sample = dict(_mau("139854"), cert_no=1, ky_hieu=f"NU{1}", kqtn_key=f"NU{1}", vi_tri="Nước uống sau lọc xưởng Motor")
 sample.update(cert_no=None, ky_hieu="145046 - NU", kqtn_key="NU", params=PARAMS, chi_tieu=CHI_TIEU,
-              time="11:00", photo=os.path.join(IN, "0. Q326D145046 - photo", "0. NU - Vị trí lấy mẫu.jpg"))
+              time="11:00", photo=os.path.join(IN, "0. Q326D145046 - photo", "0. NU - Vị trí lấy mẫu.jpg"),
+              photo_cm=7.5)   # ảnh 7,5 cm: hết Page Blank trang 3 (7,0 cm để trống 26 %, 07/12/2026)
 
 CONFIG = dict(
     code6="145046", loai="nuoc uong", kind="nu", word="chỉ tiêu",

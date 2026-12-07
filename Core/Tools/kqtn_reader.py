@@ -138,6 +138,10 @@ def _parse(doc, path):
     m = re.search(r"5\. Thời gian thử nghiệm\s*\n\s*:\s*([\d/]+)\s*-\s*([\d/]+)", first) or \
         re.search(r"Thời gian thử nghiệm\s*\n\s*:\s*\n\s*([\d/]+)\s*-\s*([\d/]+)", first)
     info["thu_nghiem"] = (m.group(1), m.group(2)) if m else ("", "")
+    if not info["ngay"] and info["thu_nghiem"][1]:   # phiếu chưa đóng ngày (150737, 07/12/2026) -> tạm ngày kết thúc thử nghiệm
+        info["ngay"] = info["thu_nghiem"][1]
+        info["ngay_suy"] = True
+        print(f"[WARNING] [KQTN Date] {info.get('so_phieu')}: phiếu không ghi ngày, tạm lấy ngày kết thúc thử nghiệm {info['ngay']}")
     rows = []
     for page in doc:
         for tab in page.find_tables().tables:

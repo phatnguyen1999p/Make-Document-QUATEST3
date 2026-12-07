@@ -305,6 +305,16 @@ def limits_from_draft(path):
 # ---------------------------------------------------------------------------
 # Dossier
 # ---------------------------------------------------------------------------
+def _gdv_override(name):
+    """cfg["gdv"] = "Toàn" -> chữ ký GĐV theo bảng gdv_signer của người đó (không đổi Người thực hiện)."""
+    if not name:
+        return {}
+    from Core.Models.dossier import gdv_signer
+    vn, en = gdv_signer(name)
+    nl = chr(10) * 4
+    return {"sign_gdv_vn": f"GIÁM ĐỊNH VIÊN{nl}{vn}", "sign_gdv_en": f"INSPECTOR{nl}{en}"}
+
+
 def make_dossier(cfg, sample=None, sub_no=None, multi=True):
     sd = (sample or {}).get("date")                 # mẫu lấy ở một ngày riêng (hồ sơ nhiều đợt, vd 138952)
     d0 = sd or cfg["dates"][0]
@@ -327,7 +337,8 @@ def make_dossier(cfg, sample=None, sub_no=None, multi=True):
         standards_vn=(sample or {}).get("standard_vn") or "-", standards_en=(sample or {}).get("standard_en") or (sample or {}).get("standard_vn") or "-",
         client=ClientInfo(name_vn=cfg["client_vn"], name_en=cfg.get("client_en", cfg["client_vn"]),
                           address_vn=cfg["address_vn"], address_en=cfg.get("address_en", cfg["address_vn"])),
-        personnel=PersonnelInfo(executor=cfg["executor"], reporter=cfg.get("reporter", "")),
+        personnel=PersonnelInfo(executor=cfg["executor"], reporter=cfg.get("reporter", ""),
+                                **_gdv_override(cfg.get("gdv"))),   # GĐV người dùng chốt riêng (146198, 07/12/2026)
         equipments=[eq(k) for k in equip], locations=[], photos=[], results_data={},
         input_dir=os.path.join(WORKSPACE, "Input", cfg["code6"]), output_dir="", network_dir="",
     )
@@ -1135,7 +1146,7 @@ def build_bckq(cfg, all_rows, kqs, qc):
 
 def _bckq_site_block(cfg, samples, all_rows, b, doc):
     if True:
-        b.para(f"- Vị trí lấy mẫu và chỉ tiêu thử nghiệm được chỉ định bởi {cfg['witness_vn']}, cụ thể như sau:",
+        b.para(f"- Vị trí lấy mẫu và chỉ tiêu thử nghiệm được chỉ định bởi {cfg.get('chi_dinh_bckq') or cfg['witness_vn']}, cụ thể như sau:",
                    keep_next=True)
         t = b.table(1 + len(samples), 4, cfg.get("bckq_site_cols") or [33, 15, 12, 40])
         for j, h in enumerate(["Vị trí thực hiện", "Kí hiệu mẫu", "Thời điểm lấy mẫu", "Chỉ tiêu thử nghiệm"]):
@@ -1175,12 +1186,15 @@ def _bckq_site_block(cfg, samples, all_rows, b, doc):
         if photos:
             b.para("- Hình ảnh vị trí lấy mẫu:", keep_next=True, space_before=6)
             ncol = 1 if len(photos) == 1 else 2         # 1 ảnh: bảng 1 cột -> ảnh giữa trang (người dùng 19/11/2026)
+            if len(photos) > 1 and cfg.get("bckq_photo_cols") == 3:   # BCKQ gộp nhiều vị trí: lưới 3 cột 4–5 cm (AGENTS mục 3; 139911)
+                ncol = 3
             nrow = (len(photos) + ncol - 1) // ncol
             pt = doc.add_table(rows=nrow, cols=ncol)
             b.emit(pt._tbl)
             set_table_autofit_window(pt)
             for k, ph in enumerate(photos):
-                insert_image_to_cell(pt.rows[k // ncol].cells[k % ncol], ph, width=M.Cm(7.5))
+                insert_image_to_cell(pt.rows[k // ncol].cells[k % ncol], ph,
+                                     width=M.Cm(min(cfg.get("bckq_photo_cm", 7.5), PHOTO_MAX_CM)))   # [Page Blank] 139911
             for r in pt.rows:
                 add_cant_split(r)
         nophoto = [s["ky_hieu"] for s in samples if not s.get("photo") and s.get("photo_note")]
@@ -1218,6 +1232,8 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
         qn_ = re.sub(r"^(?i:mẫu)\s+", "", q['ten_mau'].split('-')[-1].strip())   # "Mẫu QC" -> "QC"
         b.para(f"- KQTN mẫu {qn_} (mẫu kiểm soát chất lượng): xem tại phiếu KQTN "
                f"số {q['so_phieu']} ngày {q['ngay']}.").alignment = WD_ALIGN_PARAGRAPH.LEFT
+    if qc and cfg.get("qc_note"):                    # câu nhận xét mẫu QC người dùng ghi (146198, 04/12/2026)
+        b.para(cfg["qc_note"]).alignment = WD_ALIGN_PARAGRAPH.LEFT
     fsamples = ([m for s in samples for m in (s.get("members") or [s])] if cfg.get("bckq_expand_members")
                 else samples)
     fcols = [k for k in ("pH", "Nhiệt độ", "Clo dư", "Clo dư tự do", "TDS", "DO", "Mùi", "Độ dẫn điện")
