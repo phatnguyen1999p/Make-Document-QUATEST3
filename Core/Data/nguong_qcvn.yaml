@@ -1,0 +1,3337 @@
+# Thư viện ngưỡng đánh giá theo quy chuẩn — Core/Tools/nguong.py (người dùng yêu cầu 08/12/2026).
+# Dựng 08/12/2026 bằng `nguong.py khai-thac` + `tao-thu-vien` từ các TBKQ đã ban hành (Z 2026, Input, Nước):
+#   muc      = mức đa số theo số hồ sơ; tien_le = <số hồ sơ ghi mức này>/<số hồ sơ có thông số này>; ho_so = vài hồ sơ mẫu
+#   muc_khac = các mức khác cũng được nhận (quy chuẩn chia cột / loại: QCVN 08 A–D, QCVN 40 cột A/B × Kq × Kf;
+#              vi sinh QCVN 06-1 ghi "< 1" thay "Không phát hiện")
+#   lech     = mức thiểu số — nghi ghi sai, cần người dùng soát (vd nitrat 2 / nitrit 0,05 là mức QCVN 01-1:2018)
+#   xac_nhan = true khi đã đối chiếu văn bản quy chuẩn hoặc người dùng chốt (chưa có mục nào — mọi mục là tiền lệ)
+# QA: lệch mục "chắc" (xac_nhan, hoặc >= 5 hồ sơ và >= 90 % cùng mức) -> [Limit Mismatch] (lỗi); còn lại -> [Limit Check].
+# Sửa / thêm mục: sửa thẳng file này (khoa = nguong.canon(tên)); khai thác lại: python Core/Tools/nguong.py khai-thac --ra x.json
+
+QCVN 01-1:2024/BYT:
+  ten: Quy chuẩn kỹ thuật quốc gia về chất lượng nước sạch sử dụng cho mục đích sinh hoạt
+  thong_so:
+  - ten: Coliform tổng số
+    khoa: coliform
+    don_vi: CFU/ 100 mL
+    muc: < 1
+    tien_le: 160/160
+    ho_so:
+    - Q326D000067
+    - Q326D002232
+    - Q326D002596
+    - Q326D002651
+    - Q326D005369
+    xac_nhan: false
+  - ten: Escherichia coli
+    khoa: escherichia coli
+    don_vi: CFU/ 100 mL
+    muc: < 1
+    tien_le: 159/159
+    ho_so:
+    - Q326D000067
+    - Q326D002232
+    - Q326D002596
+    - Q326D002651
+    - Q326D005369
+    xac_nhan: false
+  - ten: pH
+    khoa: ph
+    don_vi: '-'
+    muc: Trong khoảng (6,0 – 8,5)
+    tien_le: 149/150
+    ho_so:
+    - Q326D002232
+    - Q326D002596
+    - Q326D002651
+    - Q326D005369
+    - Q326D006792
+    xac_nhan: false
+    lech:
+    - muc: Trong khoảng (7,5 – 8,5)
+      ho_so:
+      - Q326D000067
+  - ten: Mùi
+    khoa: mui
+    don_vi: '-'
+    muc: Không có mùi lạ
+    tien_le: 149/149
+    ho_so:
+    - Q326D000067
+    - Q326D002232
+    - Q326D002596
+    - Q326D005369
+    - Q326D006792
+    xac_nhan: false
+  - ten: Độ đục
+    khoa: do duc
+    don_vi: NTU
+    muc: '2'
+    tien_le: 146/147
+    ho_so:
+    - Q326D002232
+    - Q326D002596
+    - Q326D002651
+    - Q326D005369
+    - Q326D006792
+    xac_nhan: false
+    lech:
+    - muc: '1'
+      ho_so:
+      - Q326D000067
+  - ten: Màu sắc
+    khoa: do mau
+    don_vi: Pt.Co
+    muc: '15'
+    tien_le: 147/147
+    ho_so:
+    - Q326D000067
+    - Q326D002232
+    - Q326D002596
+    - Q326D005369
+    - Q326D006792
+    xac_nhan: false
+  - ten: Asen (As)
+    khoa: as
+    don_vi: mg/L
+    muc: 0,01
+    tien_le: 142/146
+    ho_so:
+    - Q326D000067
+    - Q326D002232
+    - Q326D002596
+    - Q326D005369
+    - Q326D006792
+    xac_nhan: false
+    lech:
+    - muc: < 0,01
+      ho_so:
+      - Q326D002651
+      - Q326D037907
+      - Q326D077831
+      - Q326D124668
+  - ten: Clo dư tự do
+    khoa: clo du tu do
+    don_vi: mg/L
+    muc: Trong khoảng (0,2 – 1,0)
+    tien_le: 144/145
+    ho_so:
+    - Q326D002232
+    - Q326D002596
+    - Q326D002651
+    - Q326D005369
+    - Q326D006792
+    xac_nhan: false
+    lech:
+    - muc: Trong khoảng (0,9 – 1,1)
+      ho_so:
+      - Q326D000067
+  - ten: Amoni (NH3 và NH4+ tính theo N)
+    khoa: amoni
+    don_vi: mg/L
+    muc: '1'
+    tien_le: 142/142
+    ho_so:
+    - Q326D000067
+    - Q326D002232
+    - Q326D002596
+    - Q326D005369
+    - Q326D006792
+    xac_nhan: false
+  - ten: Chỉ số permanganat
+    khoa: chi so permanganat
+    don_vi: mg/L
+    muc: '2'
+    tien_le: 142/142
+    ho_so:
+    - Q326D000067
+    - Q326D002232
+    - Q326D002596
+    - Q326D005369
+    - Q326D006792
+    xac_nhan: false
+  - ten: Pseudomonas aeruginosa
+    khoa: pseudomonas aeruginosa
+    don_vi: CFU/ 100 mL
+    muc: < 1
+    tien_le: 84/84
+    ho_so:
+    - Q326D002232
+    - Q326D002596
+    - Q326D002651
+    - Q326D005369
+    - Q326D006792
+    xac_nhan: false
+  - ten: Staphylococcus aureus
+    khoa: staphylococcus aureus
+    don_vi: CFU/ 100 mL
+    muc: < 1
+    tien_le: 81/81
+    ho_so:
+    - Q326D002232
+    - Q326D002596
+    - Q326D005369
+    - Q326D006792
+    - Q326D011308
+    xac_nhan: false
+  - ten: Độ cứng, tính theo CaCO3
+    khoa: do cung
+    don_vi: mg/L
+    muc: '300'
+    tien_le: 30/30
+    ho_so:
+    - Q326D002651
+    - Q326D018902
+    - Q326D025564
+    - Q326D025787
+    - Q326D027941
+    xac_nhan: false
+  - ten: Nitrit (NO2- tính theo N)
+    khoa: nitrit
+    don_vi: mg/L
+    muc: 0,9
+    tien_le: 28/30
+    ho_so:
+    - Q326D002651
+    - Q326D018902
+    - Q326D023442
+    - Q326D025564
+    - Q326D025787
+    xac_nhan: false
+    lech:
+    - muc: 0,05
+      ho_so:
+      - Q326D100120
+      - Q326D125793
+  - ten: Nitrat (NO3- tính theo N)
+    khoa: nitrat
+    don_vi: mg/L
+    muc: '11'
+    tien_le: 27/29
+    ho_so:
+    - Q326D018902
+    - Q326D023442
+    - Q326D025564
+    - Q326D025787
+    - Q326D027941
+    xac_nhan: false
+    lech:
+    - muc: '2'
+      ho_so:
+      - Q326D100120
+      - Q326D125793
+  - ten: Sắt (Fe)
+    khoa: fe
+    don_vi: mg/L
+    muc: 0,3
+    tien_le: 28/28
+    ho_so:
+    - Q326D002651
+    - Q326D018902
+    - Q326D023442
+    - Q326D025564
+    - Q326D025787
+    xac_nhan: false
+  - ten: Mangan (Mn)
+    khoa: mn
+    don_vi: mg/L
+    muc: 0,1
+    tien_le: 27/27
+    ho_so:
+    - Q326D002651
+    - Q326D018902
+    - Q326D025564
+    - Q326D025787
+    - Q326D027941
+    xac_nhan: false
+  - ten: Clorua (Cl-)
+    khoa: cl-
+    don_vi: mg/L
+    muc: '250'
+    tien_le: 25/25
+    ho_so:
+    - Q326D002651
+    - Q326D018902
+    - Q326D023442
+    - Q326D025787
+    - Q326D027941
+    xac_nhan: false
+  - ten: Chì (Pb)
+    khoa: pb
+    don_vi: mg/L
+    muc: 0,01
+    tien_le: 21/22
+    ho_so:
+    - Q326D018902
+    - Q326D023442
+    - Q326D025787
+    - Q326D027941
+    - Q326D037907
+    xac_nhan: false
+    lech:
+    - muc: 0,1
+      ho_so:
+      - Q326D029462
+  - ten: Sulfat (SO42-)
+    khoa: sulfat
+    don_vi: mg/L
+    muc: '250'
+    tien_le: 20/20
+    ho_so:
+    - Q326D002651
+    - Q326D018902
+    - Q326D025787
+    - Q326D027941
+    - Q326D028284
+    xac_nhan: false
+  - ten: Tổng chất rắn hòa tan (TDS)
+    khoa: tds
+    don_vi: mg/L
+    muc: 1 000
+    tien_le: 20/20
+    ho_so:
+    - Q326D018902
+    - Q326D025564
+    - Q326D025787
+    - Q326D027941
+    - Q326D029462
+    xac_nhan: false
+  - ten: Florua (F-)
+    khoa: f-
+    don_vi: mg/L
+    muc: 1,5
+    tien_le: 19/19
+    ho_so:
+    - Q326D018902
+    - Q326D025787
+    - Q326D027941
+    - Q326D028284
+    - Q326D029462
+    xac_nhan: false
+  - ten: Thủy ngân (Hg)
+    khoa: hg
+    don_vi: mg/L
+    muc: 0,001
+    tien_le: 17/17
+    ho_so:
+    - Q326D018902
+    - Q326D025787
+    - Q326D027941
+    - Q326D029462
+    - Q326D037907
+    xac_nhan: false
+  - ten: Natri (Na)
+    khoa: natri (na)
+    don_vi: mg/L
+    muc: '200'
+    tien_le: 17/17
+    ho_so:
+    - Q326D018902
+    - Q326D025787
+    - Q326D027941
+    - Q326D028284
+    - Q326D029462
+    xac_nhan: false
+  - ten: Nhôm (Al)
+    khoa: nhom (al)
+    don_vi: mg/L
+    muc: 0,2
+    tien_le: 16/17
+    ho_so:
+    - Q326D018902
+    - Q326D025787
+    - Q326D027941
+    - Q326D037907
+    - Q326D062006
+    xac_nhan: false
+    lech:
+    - muc: 0,3
+      ho_so:
+      - Q326D029462
+  - ten: Đồng (Cu)
+    khoa: cu
+    don_vi: mg/L
+    muc: '1'
+    tien_le: 16/16
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D037907
+    - Q326D056678
+    - Q326D062006
+    xac_nhan: false
+  - ten: Cadmi (Cd)
+    khoa: cd
+    don_vi: mg/L
+    muc: 0,003
+    tien_le: 15/15
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D037907
+    - Q326D056678
+    - Q326D062006
+    xac_nhan: false
+  - ten: Sunfua (S2-)
+    khoa: s2-
+    don_vi: mg/L
+    muc: 0,05
+    tien_le: 15/15
+    ho_so:
+    - Q326D018902
+    - Q326D025787
+    - Q326D027941
+    - Q326D029462
+    - Q326D037907
+    xac_nhan: false
+  - ten: Kẽm (Zn)
+    khoa: zn
+    don_vi: mg/L
+    muc: '2'
+    tien_le: 15/15
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D037907
+    - Q326D056678
+    - Q326D062006
+    xac_nhan: false
+  - ten: Bo (B) (tính chung cho cả Borat và axit Boric)
+    khoa: bo
+    don_vi: mg/L
+    muc: 2,4
+    tien_le: 14/14
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D037907
+    - Q326D062006
+    - Q326D071961
+    xac_nhan: false
+  - ten: Bromat (BrO3-)
+    khoa: bromat (bro3-)
+    don_vi: µg/L
+    muc: '10'
+    tien_le: 14/14
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D037907
+    - Q326D062006
+    - Q326D071961
+    xac_nhan: false
+  - ten: Xyanua (CN-)
+    khoa: cn-
+    don_vi: mg/L
+    muc: 0,05
+    tien_le: 14/14
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D037907
+    - Q326D062006
+    - Q326D071961
+    xac_nhan: false
+  - ten: Seleni (Se)
+    khoa: seleni (se)
+    don_vi: mg/L
+    muc: 0,04
+    tien_le: 14/14
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D037907
+    - Q326D062006
+    - Q326D071961
+    xac_nhan: false
+  - ten: Antimon (Sb)
+    khoa: antimon (sb)
+    don_vi: mg/L
+    muc: 0,02
+    tien_le: 13/13
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D037907
+    - Q326D062006
+    - Q326D071961
+    xac_nhan: false
+  - ten: Bari (Ba)
+    khoa: bari (ba)
+    don_vi: mg/L
+    muc: 1,3
+    tien_le: 13/13
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D037907
+    - Q326D062006
+    - Q326D071961
+    xac_nhan: false
+  - ten: Crom (Cr)
+    khoa: crom
+    don_vi: mg/L
+    muc: 0,05
+    tien_le: 13/13
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D037907
+    - Q326D062006
+    - Q326D071961
+    xac_nhan: false
+  - ten: Nickel (Ni)
+    khoa: nickel (ni)
+    don_vi: mg/L
+    muc: 0,07
+    tien_le: 13/13
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D037907
+    - Q326D062006
+    - Q326D071961
+    xac_nhan: false
+  - ten: Benzene
+    khoa: benzen
+    don_vi: µg/L
+    muc: '10'
+    tien_le: 11/11
+    ho_so:
+    - Q326D018902
+    - Q326D025787
+    - Q326D027941
+    - Q326D062006
+    - Q326D073635
+    xac_nhan: false
+  - ten: 1,2 – Dichloroetan
+    khoa: 1,2 – dichloroetan
+    don_vi: µg/L
+    muc: '30'
+    tien_le: 10/10
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D073635
+    - Q326D075839
+    xac_nhan: false
+  - ten: Acid dichloroacetic
+    khoa: acid dichloroacetic
+    don_vi: µg/L
+    muc: '50'
+    tien_le: 10/10
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D073635
+    - Q326D075839
+    xac_nhan: false
+  - ten: Acid monochloroacetic
+    khoa: acid monochloroacetic
+    don_vi: µg/L
+    muc: '20'
+    tien_le: 10/10
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D073635
+    - Q326D075839
+    xac_nhan: false
+  - ten: Acid trichloroacetic
+    khoa: acid trichloroacetic
+    don_vi: µg/L
+    muc: '200'
+    tien_le: 10/10
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D073635
+    - Q326D075839
+    xac_nhan: false
+  - ten: Bromodichloromethane
+    khoa: bromodichloromethane
+    don_vi: µg/L
+    muc: '60'
+    tien_le: 10/10
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D073635
+    - Q326D075839
+    xac_nhan: false
+  - ten: Bromoform
+    khoa: bromoform
+    don_vi: µg/L
+    muc: '100'
+    tien_le: 10/10
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D073635
+    - Q326D075839
+    xac_nhan: false
+  - ten: Carbon tetrachloride
+    khoa: carbon tetrachloride
+    don_vi: µg/L
+    muc: '2'
+    tien_le: 10/10
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D073635
+    - Q326D075839
+    xac_nhan: false
+  - ten: Chloroform
+    khoa: chloroform
+    don_vi: µg/L
+    muc: '300'
+    tien_le: 10/10
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D073635
+    - Q326D075839
+    xac_nhan: false
+  - ten: Dibromochloromethane
+    khoa: dibromochloromethane
+    don_vi: µg/L
+    muc: '100'
+    tien_le: 10/10
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D073635
+    - Q326D075839
+    xac_nhan: false
+  - ten: Dichloromethane
+    khoa: dichloromethane
+    don_vi: µg/L
+    muc: '20'
+    tien_le: 10/10
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D073635
+    - Q326D075839
+    xac_nhan: false
+  - ten: Formaldehyde
+    khoa: formaldehyde
+    don_vi: µg/L
+    muc: '500'
+    tien_le: 10/10
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D073635
+    - Q326D075839
+    xac_nhan: false
+  - ten: Monochloramine
+    khoa: monocloramin
+    don_vi: µg/L
+    muc: 3 000
+    tien_le: 10/10
+    ho_so:
+    - Q326D018902
+    - Q326D025787
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    xac_nhan: false
+  - ten: Monochlorobenzene
+    khoa: monoclorobenzen
+    don_vi: µg/L
+    muc: '300'
+    tien_le: 10/10
+    ho_so:
+    - Q326D018902
+    - Q326D025787
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    xac_nhan: false
+  - ten: Tetrachloroethene
+    khoa: tetrachloroethene
+    don_vi: µg/L
+    muc: '40'
+    tien_le: 10/10
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D073635
+    - Q326D075839
+    xac_nhan: false
+  - ten: Trichloroethene
+    khoa: trichloroethene
+    don_vi: µg/L
+    muc: '8'
+    tien_le: 10/10
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D073635
+    - Q326D075839
+    xac_nhan: false
+  - ten: 1,1,1 – Trichloroetan
+    khoa: 1,1,1 – trichloroetan
+    don_vi: µg/L
+    muc: 2 000
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: 1,2 – Dibromo – 3 chloropropane
+    khoa: 1,2 – dibromo – 3 chloropropane
+    don_vi: µg/L
+    muc: '1'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: 1,2 – Dichlorobenzene
+    khoa: 1,2 – dichlorobenzene
+    don_vi: µg/L
+    muc: 1 000
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: 1,2 – Dichloroethene
+    khoa: 1,2 – dichloroethene
+    don_vi: µg/L
+    muc: '50'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: 1,2 – Dichloropropane
+    khoa: 1,2 – dichloropropane
+    don_vi: µg/L
+    muc: '40'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: 1,3 – Dichloropropene
+    khoa: 1,3 – dichloropropene
+    don_vi: µg/L
+    muc: '20'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: 2,4 – DB
+    khoa: 2,4 – db
+    don_vi: µg/L
+    muc: '90'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: 2,4,6 – Trichlorophenol
+    khoa: 2,4,6 – trichlorophenol
+    don_vi: µg/L
+    muc: '200'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: 2,4-D
+    khoa: 2,4-d
+    don_vi: µg/L
+    muc: '30'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Acrylamide
+    khoa: acrylamide
+    don_vi: µg/L
+    muc: 0,5
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Alachlor
+    khoa: alachlor
+    don_vi: µg/L
+    muc: '20'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Aldicarb
+    khoa: aldicarb
+    don_vi: µg/L
+    muc: '10'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Atrazine và các dẫn xuất chloro-s-triazine + Atrazine + Atrazine-desisopropyl + Atrazine-desethyl + Atrazine-desethyl- desisopropyl
+    khoa: atrazine va cac dan xuat chloro-s-triazine
+    don_vi: µg/L µg/L µg/L µg/L
+    muc: '100'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Carbofuran
+    khoa: carbofuran
+    don_vi: µg/L
+    muc: '5'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Chlordane
+    khoa: chlordane
+    don_vi: µg/L
+    muc: 0,2
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Chlorotoluron
+    khoa: chlorotoluron
+    don_vi: µg/L
+    muc: '30'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Chlorpyrifos
+    khoa: chlorpyrifos
+    don_vi: µg/L
+    muc: '30'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Cyanazine
+    khoa: cyanazine
+    don_vi: µg/L
+    muc: 0,6
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: DDT và các dẫn xuất + 4,4’-DDD + 4,4’-DDE + 4,4’-DDT
+    khoa: ddt va cac dan xuat
+    don_vi: µg/L µg/L µg/L
+    muc: '1'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Dibromoacetonitrile
+    khoa: dibromoacetonitrile
+    don_vi: µg/L
+    muc: '70'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Dichloroacetonitrile
+    khoa: dichloroacetonitrile
+    don_vi: µg/L
+    muc: '20'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Dichlorprop
+    khoa: dichlorprop
+    don_vi: µg/L
+    muc: '100'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Epichlorohydrin
+    khoa: epichlorohydrin
+    don_vi: µg/L
+    muc: 0,4
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Ethylbenzene
+    khoa: ethylbenzene
+    don_vi: µg/L
+    muc: '300'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Fenoprop
+    khoa: fenoprop
+    don_vi: µg/L
+    muc: '9'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Hexachlorobutadiene
+    khoa: hexachlorobutadiene
+    don_vi: µg/L
+    muc: 0,6
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Hydroxyatrazine
+    khoa: hydroxyatrazine
+    don_vi: µg/L
+    muc: '200'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Isoproturon
+    khoa: isoproturon
+    don_vi: µg/L
+    muc: '9'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: MCPA
+    khoa: mcpa
+    don_vi: µg/L
+    muc: '2'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Mecoprop
+    khoa: mecoprop
+    don_vi: µg/L
+    muc: '10'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Methoxychlor
+    khoa: methoxychlor
+    don_vi: µg/L
+    muc: '20'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Molinate
+    khoa: molinate
+    don_vi: µg/L
+    muc: '6'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Pendimethalin
+    khoa: pendimethalin
+    don_vi: µg/L
+    muc: '20'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Pentachlorophenol
+    khoa: pentachlorophenol
+    don_vi: µg/L
+    muc: '9'
+    tien_le: 8/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D095394
+    xac_nhan: false
+    muc_khac:
+    - < 9
+  - ten: Permethrin
+    khoa: permethrin
+    don_vi: µg/L
+    muc: '20'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Propanil
+    khoa: propanil
+    don_vi: µg/L
+    muc: '20'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Simazine
+    khoa: simazine
+    don_vi: µg/L
+    muc: '2'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Styrene
+    khoa: styrene
+    don_vi: µg/L
+    muc: '20'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Toluene
+    khoa: toluene
+    don_vi: µg/L
+    muc: '700'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Tổng hoạt độ phóng xạ α
+    khoa: tong hoat do phong xa α
+    don_vi: Bq/L
+    muc: 0,1
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Tổng hoạt độ phóng xạ ꞵ
+    khoa: tong hoat do phong xa β
+    don_vi: Bq/L
+    muc: 1,0
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Trichloroacetonitrile
+    khoa: trichloroacetonitrile
+    don_vi: µg/L
+    muc: '1'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Trichlorobenzene + 1,2,3-trichlorobenzene + 1,2,4-trichlorobenzene + 1,3,5-trichlorobenzene
+    khoa: trichlorobenzene
+    don_vi: µg/L µg/L µg/L
+    muc: '20'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Trifluralin
+    khoa: trifluralin
+    don_vi: µg/L
+    muc: '20'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Vinyl chloride
+    khoa: vinyl chloride
+    don_vi: µg/L
+    muc: 0,3
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Xylene + m+p-xylene + o-xylene
+    khoa: xylene
+    don_vi: µg/L µg/L
+    muc: '500'
+    tien_le: 9/9
+    ho_so:
+    - Q326D018902
+    - Q326D027941
+    - Q326D062006
+    - Q326D075839
+    - Q326D076270
+    xac_nhan: false
+  - ten: Tổng hoạt độ phóng xạ
+    khoa: tong hoat do phong xa
+    don_vi: Bq/L
+    muc: 0,1
+    tien_le: 1/1
+    ho_so:
+    - Q326D025787
+    xac_nhan: false
+    lech:
+    - muc: 1,0
+      ho_so:
+      - Q326D025787
+QCVN 06-1:2010/BYT:
+  ten: Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+  thong_so:
+  - ten: Pseudomonas aeruginosa
+    khoa: pseudomonas aeruginosa
+    don_vi: CFU/ 250 mL
+    muc: Không phát hiện
+    tien_le: 128/152
+    ho_so:
+    - Q326D006018
+    - Q326D008252
+    - Q326D010926
+    - Q326D011221
+    - Q326D011308
+    xac_nhan: false
+    muc_khac:
+    - < 1
+  - ten: Coliform tổng số
+    khoa: coliform
+    don_vi: CFU/ 250 mL
+    muc: Không phát hiện
+    tien_le: 127/151
+    ho_so:
+    - Q326D006018
+    - Q326D008252
+    - Q326D010926
+    - Q326D011308
+    - Q326D013122
+    xac_nhan: false
+    muc_khac:
+    - < 1
+  - ten: Escherichia coli
+    khoa: escherichia coli
+    don_vi: CFU/ 250 mL
+    muc: Không phát hiện
+    tien_le: 128/151
+    ho_so:
+    - Q326D006018
+    - Q326D008252
+    - Q326D010926
+    - Q326D011308
+    - Q326D013122
+    xac_nhan: false
+    muc_khac:
+    - < 1
+  - ten: Streptococci feacal
+    khoa: enterococci
+    don_vi: CFU/ 250 mL
+    muc: Không phát hiện
+    tien_le: 126/150
+    ho_so:
+    - Q326D006018
+    - Q326D008252
+    - Q326D010926
+    - Q326D011308
+    - Q326D013122
+    xac_nhan: false
+    muc_khac:
+    - < 1
+  - ten: Bào tử vi khuẩn kị khí khử sulfit
+    khoa: bao tu vi khuan ky khi khu sulfit
+    don_vi: CFU/ 50 mL
+    muc: Không phát hiện
+    tien_le: 126/149
+    ho_so:
+    - Q326D006018
+    - Q326D008252
+    - Q326D010926
+    - Q326D011308
+    - Q326D013122
+    xac_nhan: false
+    muc_khac:
+    - < 1
+  - ten: Mangan (Mn)
+    khoa: mn
+    don_vi: mg/L
+    muc: 0,4
+    tien_le: 116/116
+    ho_so:
+    - Q326D006026
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    xac_nhan: false
+  - ten: Nitrat (NO3-)
+    khoa: nitrat
+    don_vi: mg/L
+    muc: '50'
+    tien_le: 116/116
+    ho_so:
+    - Q326D006026
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    xac_nhan: false
+  - ten: Nitrit (NO2-)
+    khoa: nitrit
+    don_vi: mg/L
+    muc: '3'
+    tien_le: 116/116
+    ho_so:
+    - Q326D006026
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    xac_nhan: false
+  - ten: Đồng (Cu)
+    khoa: cu
+    don_vi: mg/L
+    muc: '2'
+    tien_le: 110/110
+    ho_so:
+    - Q326D006026
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    xac_nhan: false
+  - ten: Thủy ngân (Hg)
+    khoa: hg
+    don_vi: mg/L
+    muc: 0,006
+    tien_le: 110/110
+    ho_so:
+    - Q326D006026
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    xac_nhan: false
+  - ten: Chì (Pb)
+    khoa: pb
+    don_vi: mg/L
+    muc: 0,01
+    tien_le: 108/108
+    ho_so:
+    - Q326D006026
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    xac_nhan: false
+  - ten: Cadmi (Cd)
+    khoa: cd
+    don_vi: mg/L
+    muc: 0,003
+    tien_le: 104/104
+    ho_so:
+    - Q326D006026
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    xac_nhan: false
+  - ten: Crom (Cr)
+    khoa: crom
+    don_vi: mg/L
+    muc: 0,05
+    tien_le: 103/103
+    ho_so:
+    - Q326D006026
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    xac_nhan: false
+  - ten: Cyanid (CN-)
+    khoa: cyanid (cn-)
+    don_vi: mg/L
+    muc: 0,07
+    tien_le: 103/103
+    ho_so:
+    - Q326D006026
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    xac_nhan: false
+  - ten: Bor (B)
+    khoa: bo
+    don_vi: mg/L
+    muc: 0,5
+    tien_le: 102/102
+    ho_so:
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    - Q326D018902
+    xac_nhan: false
+  - ten: Clor (Cl2)
+    khoa: clor (cl2)
+    don_vi: mg/L
+    muc: '5'
+    tien_le: 102/102
+    ho_so:
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    - Q326D018902
+    xac_nhan: false
+  - ten: Molybden (Mo)
+    khoa: molybden (mo)
+    don_vi: mg/L
+    muc: 0,07
+    tien_le: 102/102
+    ho_so:
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    - Q326D018902
+    xac_nhan: false
+  - ten: Selen (Se)
+    khoa: selen (se)
+    don_vi: mg/L
+    muc: 0,01
+    tien_le: 102/102
+    ho_so:
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    - Q326D018902
+    xac_nhan: false
+  - ten: Stibi (Sb)
+    khoa: stibi (sb)
+    don_vi: mg/L
+    muc: 0,02
+    tien_le: 102/102
+    ho_so:
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    - Q326D018902
+    xac_nhan: false
+  - ten: Arsen (As)
+    khoa: arsen (as)
+    don_vi: mg/L
+    muc: 0,01
+    tien_le: 101/101
+    ho_so:
+    - Q326D006026
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    xac_nhan: false
+  - ten: Bari (Ba)
+    khoa: bari (ba)
+    don_vi: mg/L
+    muc: 0,7
+    tien_le: 101/101
+    ho_so:
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    - Q326D018902
+    xac_nhan: false
+  - ten: Bromat (BrO3-)
+    khoa: bromat (bro3-)
+    don_vi: mg/L
+    muc: 0,01
+    tien_le: 101/101
+    ho_so:
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    - Q326D018902
+    xac_nhan: false
+  - ten: Clorit (ClO2-)
+    khoa: clorit (clo2-)
+    don_vi: mg/L
+    muc: 0,7
+    tien_le: 100/100
+    ho_so:
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    - Q326D018902
+    xac_nhan: false
+  - ten: Fluorid (F-)
+    khoa: fluorid (f-)
+    don_vi: mg/L
+    muc: 1,5
+    tien_le: 100/100
+    ho_so:
+    - Q326D006026
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    xac_nhan: false
+  - ten: Nickel (Ni)
+    khoa: nickel (ni)
+    don_vi: mg/L
+    muc: 0,07
+    tien_le: 96/96
+    ho_so:
+    - Q326D006026
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    xac_nhan: false
+  - ten: Clorat (ClO3-)
+    khoa: clorat (clo3-)
+    don_vi: mg/L
+    muc: 0,7
+    tien_le: 93/93
+    ho_so:
+    - Q326D008252
+    - Q326D011308
+    - Q326D013122
+    - Q326D018728
+    - Q326D018902
+    xac_nhan: false
+  - ten: Hoạt độ phóng xạ alpha
+    khoa: tong hoat do phong xa α
+    don_vi: Bq/L
+    muc: 0,5
+    tien_le: 13/13
+    ho_so:
+    - Q326D042006
+    - Q326D045719
+    - Q326D046861
+    - Q326D088646
+    - Q326D090330
+    xac_nhan: false
+  - ten: Hoạt độ phóng xạ beta
+    khoa: tong hoat do phong xa β
+    don_vi: Bq/L
+    muc: '1'
+    tien_le: 13/13
+    ho_so:
+    - Q326D042006
+    - Q326D045719
+    - Q326D046861
+    - Q326D088646
+    - Q326D090330
+    xac_nhan: false
+  - ten: Hàm lượng asen (As)
+    khoa: as
+    don_vi: mg/L
+    muc: 0,01
+    tien_le: 11/11
+    ho_so:
+    - Q326D037907
+    - Q326D077831
+    - Q326D121198
+    - Q326D124668
+    - Q326D139847
+    xac_nhan: false
+  - ten: Hàm lượng niken (Ni)
+    khoa: ni
+    don_vi: mg/L
+    muc: 0,07
+    tien_le: 9/9
+    ho_so:
+    - Q326D106685
+    - Q326D121198
+    - Q326D139847
+    - Q326D139854
+    - Q326D143234
+    xac_nhan: false
+  - ten: Hàm lượng clorate (ClO₃⁻)
+    khoa: clorate (clo3-)
+    don_vi: mg/L
+    muc: 0,7
+    tien_le: 8/8
+    ho_so:
+    - Q326D121198
+    - Q326D139847
+    - Q326D139854
+    - Q326D143234
+    - Q326D145046
+    xac_nhan: false
+  - ten: Hàm lượng fluorid (F‾)
+    khoa: fluorid (f‾)
+    don_vi: mg/L
+    muc: 1,5
+    tien_le: 8/8
+    ho_so:
+    - Q326D121198
+    - Q326D139847
+    - Q326D139854
+    - Q326D143234
+    - Q326D145046
+    xac_nhan: false
+  - ten: Hàm lượng tổng clo (Cl₂)
+    khoa: tong clo (cl2)
+    don_vi: mg/L
+    muc: '5'
+    tien_le: 8/8
+    ho_so:
+    - Q326D121198
+    - Q326D139847
+    - Q326D139854
+    - Q326D143234
+    - Q326D145046
+    xac_nhan: false
+  - ten: Clorat (Chlorate – ClO3-)
+    khoa: clorat (chlorate – clo3-)
+    don_vi: mg/L
+    muc: 0,7
+    tien_le: 1/1
+    ho_so:
+    - Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026\0.VIMCERTS078\1041N2.25DG - Megastep vn - Nước cấp\01041-TBKQ\1041 - TBKQ - 2 -
+      vn.docx
+    xac_nhan: false
+  - ten: Clorit (Chlorite – ClO2-)
+    khoa: clorit (chlorite – clo2-)
+    don_vi: mg/L
+    muc: 0,7
+    tien_le: 1/1
+    ho_so:
+    - Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026\0.VIMCERTS078\1041N2.25DG - Megastep vn - Nước cấp\01041-TBKQ\1041 - TBKQ - 2 -
+      vn.docx
+    xac_nhan: false
+  - ten: Hoạt độ phóng xạ α
+    khoa: hoat do phong xa α
+    don_vi: Bq/L
+    muc: 0,5
+    tien_le: 1/1
+    ho_so:
+    - Q326D018728
+    xac_nhan: false
+  - ten: Hoạt độ phóng xạ β
+    khoa: hoat do phong xa β
+    don_vi: Bq/L
+    muc: '1'
+    tien_le: 1/1
+    ho_so:
+    - Q326D018728
+    xac_nhan: false
+QCVN 08:2023/BTNMT:
+  ten: Quy chuẩn kỹ thuật quốc gia về chất lượng nước mặt
+  thong_so:
+  - ten: 1,2 Dichloroethane
+    khoa: 1,2 dichloroethane
+    don_vi: mg/L
+    muc: 0,03
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: 1,4-Dioxane
+    khoa: 1,4-dioxane
+    don_vi: mg/L
+    muc: 0,05
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Aldrin
+    khoa: aldrin
+    don_vi: µg/l
+    muc: 0,1
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Amoni (NH4+ tính theo N)
+    khoa: amoni
+    don_vi: mg/L
+    muc: 0,3
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Antimon (Sb)
+    khoa: antimon (sb)
+    don_vi: mg/L
+    muc: 0,02
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Arsenic (As)
+    khoa: arsenic (as)
+    don_vi: mg/L
+    muc: 0,01
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Benzene
+    khoa: benzen
+    don_vi: mg/L
+    muc: 0,01
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Bis (2ethylHexyl) phthalate
+    khoa: bis (2ethylhexyl) phthalate
+    don_vi: mg/L
+    muc: 0,008
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Nhu cầu oxy sinh hoá (BOD5) quy về O2
+    khoa: bod5
+    don_vi: mg/L
+    muc: ≤ 6
+    tien_le: 5/8
+    ho_so:
+    - Q326D028570
+    - Q326D057106
+    - Q326D062003
+    - Q326D132930
+    - Q326D139599
+    xac_nhan: false
+    muc_khac:
+    - ≤ 4
+  - ten: Carbon tetrachloride
+    khoa: carbon tetrachloride
+    don_vi: mg/L
+    muc: 0,004
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Cadmi (Cd)
+    khoa: cd
+    don_vi: mg/L
+    muc: 0,005
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Chất hoạt động bề mặt anion
+    khoa: chat hoat dong be mat anion
+    don_vi: mg/L
+    muc: 0,1
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Chloride (Cl-)
+    khoa: chloride (cl-)
+    don_vi: mg/L
+    muc: '250'
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Chloroform
+    khoa: chloroform
+    don_vi: mg/L
+    muc: 0,08
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Chromi (6+) (Cr6+)
+    khoa: chromi (6+) (cr6+)
+    don_vi: mg/L
+    muc: 0,01
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Nhu cầu oxy hóa học (COD) quy về O2
+    khoa: cod
+    don_vi: mg/L
+    muc: ≤ 15
+    tien_le: 5/8
+    ho_so:
+    - Q326D028570
+    - Q326D057106
+    - Q326D062003
+    - Q326D132930
+    - Q326D139599
+    xac_nhan: false
+    muc_khac:
+    - ≤ 10
+  - ten: Đồng (Cu)
+    khoa: cu
+    don_vi: mg/L
+    muc: 0,1
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Cyanide (CN-)
+    khoa: cyanide (cn-)
+    don_vi: mg/L
+    muc: 0,01
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Dieldrin
+    khoa: dieldrin
+    don_vi: µg/L
+    muc: 0,1
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Escherichia coli
+    khoa: escherichia coli
+    don_vi: MPN/ 100ml
+    muc: '20'
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Sắt (Fe)
+    khoa: fe
+    don_vi: mg/L
+    muc: 0,5
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Fluoride (F-)
+    khoa: fluoride (f-)
+    don_vi: mg/L
+    muc: '1'
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Formaldehyde
+    khoa: formaldehyde
+    don_vi: mg/L
+    muc: 0,5
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Heptachlor & Heptachlorepoxide + Heptachlor + Heptachlor epoxide
+    khoa: heptachlor & heptachlorepoxide
+    don_vi: µg/L
+    muc: 0,2
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Hexachlorobenzene
+    khoa: hexachlorobenzene
+    don_vi: µg/L
+    muc: 0,04
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Thủy ngân (Hg)
+    khoa: hg
+    don_vi: mg/L
+    muc: 0,001
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Hóa chất bảo vệ thực vật lân hữu cơ + Diazinon + Parathion methyl + Chlorpyrifos + Chlorpyrifos-methyl + Parathion ethyl +
+      Fenitrothion + Malathion + Disulfoton + Ethion + Fenithion + Phenthoate + Phorate + Phosphamidon + Pirimiphos ethyl + Pirimiphos
+      methyl + Terbufos
+    khoa: hoa chat bao ve thuc vat lan huu co
+    don_vi: µg/L
+    muc: 0,5
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Lindane
+    khoa: lindane
+    don_vi: µg/L
+    muc: 0,02
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Methylene chloride
+    khoa: methylene chloride
+    don_vi: mg/L
+    muc: 0,02
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Mangan (Mn)
+    khoa: mn
+    don_vi: mg/L
+    muc: 0,1
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Nickel (Ni)
+    khoa: nickel (ni)
+    don_vi: mg/L
+    muc: 0,1
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Nitrit (NO2- tính theo N)
+    khoa: nitrit
+    don_vi: mg/L
+    muc: 0,05
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Chì (Pb)
+    khoa: pb
+    don_vi: mg/L
+    muc: 0,02
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Poly chlorinated biphenyls (PCBs) + PCB-18 + PCB-28 + PCB-31 + PCB-44 + PCB-52 + PCB-101 + PCB-118 + PCB-138 + PCB-149 + PCB-153
+      + PCB-170 + PCB-180 + PCB-194 + PCB-209
+    khoa: poly chlorinated biphenyls (pcbs)
+    don_vi: mg/L
+    muc: 0,0005
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Tetrachloroethylene
+    khoa: tetrachloroethylene
+    don_vi: mg/L
+    muc: 0,04
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Tổng Chromi (Cr)
+    khoa: tong chromi (cr)
+    don_vi: mg/L
+    muc: 0,05
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Tổng dầu, mỡ
+    khoa: tong dau, mo
+    don_vi: mg/L
+    muc: 5,0
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Tổng DDT + 4,4’-DDD + 4,4’-DDE + 4,4’-DDT
+    khoa: tong ddt
+    don_vi: µg/L
+    muc: 1,0
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Tổng hoạt độ phóng xạ α
+    khoa: tong hoat do phong xa α
+    don_vi: Bq/l
+    muc: 0,1
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Tổng hoạt độ phóng xạ β
+    khoa: tong hoat do phong xa β
+    don_vi: Bq/l
+    muc: 1,0
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Tổng Phenol
+    khoa: tong phenol
+    don_vi: mg/L
+    muc: 0,005
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Kẽm (Zn)
+    khoa: zn
+    don_vi: mg/L
+    muc: 0,5
+    tien_le: 8/8
+    ho_so:
+    - Q326D028570
+    - Q326D035865
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    xac_nhan: false
+  - ten: Tổng coliform
+    khoa: coliform
+    don_vi: MPN/ 100mL
+    muc: ≤ 1 000
+    tien_le: 7/7
+    ho_so:
+    - Q326D028570
+    - Q326D062003
+    - Q326D131874
+    - Q326D132930
+    - Q326D139599
+    xac_nhan: false
+    muc_khac:
+    - ≤ 5 000
+  - ten: Oxy hòa tan (DO)
+    khoa: oxy hoa tan (do)
+    don_vi: ''
+    muc: ≥ 5,0
+    tien_le: 4/7
+    ho_so:
+    - Q326D057106
+    - Q326D062003
+    - Q326D132930
+    - Q326D139599
+    xac_nhan: false
+    muc_khac:
+    - ≥ 6,0
+  - ten: pH
+    khoa: ph
+    don_vi: '-'
+    muc: 6,0 – 8,5
+    tien_le: 4/7
+    ho_so:
+    - Q326D028570
+    - Q326D062003
+    - Q326D132930
+    - Q326D139599
+    xac_nhan: false
+    muc_khac:
+    - 6,5 – 8,5
+  - ten: Tổng nitơ
+    khoa: tong nito
+    don_vi: mg/L
+    muc: ≤ 1,5
+    tien_le: 4/7
+    ho_so:
+    - Q326D028570
+    - Q326D062003
+    - Q326D132930
+    - Q326D139599
+    xac_nhan: false
+    muc_khac:
+    - ≤ 0,6
+  - ten: Tổng phosphor
+    khoa: tong phot pho
+    don_vi: mg/L
+    muc: ≤ 0,3
+    tien_le: 4/7
+    ho_so:
+    - Q326D028570
+    - Q326D062003
+    - Q326D132930
+    - Q326D139599
+    xac_nhan: false
+    muc_khac:
+    - ≤ 0,1
+  - ten: Tổng chất rắn lơ lửng (TSS)
+    khoa: tss
+    don_vi: mg/L
+    muc: ≤ 15
+    tien_le: 3/7
+    ho_so:
+    - Q326D062003
+    - Q326D132930
+    - Q326D139599
+    xac_nhan: false
+    muc_khac:
+    - ≤ 100
+    - ≤ 25
+  - ten: Tổng cacbon hữu cơ toàn phần (TOC)
+    khoa: tong cacbon huu co toan phan (toc)
+    don_vi: mg/L
+    muc: ≤ 6
+    tien_le: 3/6
+    ho_so:
+    - Q326D028570
+    - Q326D057106
+    - Q326D062003
+    xac_nhan: false
+    muc_khac:
+    - ≤ 4
+  - ten: Chlorophyll a
+    khoa: chlorophyll a
+    don_vi: mg/m3
+    muc: ≤ 35
+    tien_le: 3/3
+    ho_so:
+    - Q326D062003
+    - Q326D132930
+    - Q326D139599
+    xac_nhan: false
+QCVN 09:2023/BTNMT:
+  ten: Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
+  thong_so:
+  - ten: Amoni (NH4+ tính theo Nitơ)
+    khoa: amoni
+    don_vi: mg/L
+    muc: '1'
+    tien_le: 7/7
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D122374
+    - Q326D128082
+    xac_nhan: false
+  - ten: Arsenic (As)
+    khoa: arsenic (as)
+    don_vi: mg/L
+    muc: 0,05
+    tien_le: 7/7
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D122374
+    - Q326D128082
+    xac_nhan: false
+  - ten: Cadmi (Cd)
+    khoa: cd
+    don_vi: mg/L
+    muc: 0,005
+    tien_le: 7/7
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D122374
+    - Q326D128082
+    xac_nhan: false
+  - ten: Chỉ số permanganat
+    khoa: chi so permanganat
+    don_vi: mg/L
+    muc: '4'
+    tien_le: 7/7
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D122374
+    - Q326D128082
+    xac_nhan: false
+  - ten: Chloride (Cl-)
+    khoa: chloride (cl-)
+    don_vi: mg/L
+    muc: '250'
+    tien_le: 7/7
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D122374
+    - Q326D128082
+    xac_nhan: false
+  - ten: Tổng Coliform
+    khoa: coliform
+    don_vi: MPN/ 100ml
+    muc: '3'
+    tien_le: 7/7
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D122374
+    - Q326D128082
+    xac_nhan: false
+  - ten: Độ cứng (tính theo CaCO3)
+    khoa: do cung
+    don_vi: mg/L
+    muc: '500'
+    tien_le: 7/7
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D122374
+    - Q326D128082
+    xac_nhan: false
+  - ten: Sắt (Fe)
+    khoa: fe
+    don_vi: mg/L
+    muc: '5'
+    tien_le: 7/7
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D122374
+    - Q326D128082
+    xac_nhan: false
+  - ten: Fluoride (F-)
+    khoa: fluoride (f-)
+    don_vi: mg/L
+    muc: '1'
+    tien_le: 7/7
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D122374
+    - Q326D128082
+    xac_nhan: false
+  - ten: Mangan (Mn)
+    khoa: mn
+    don_vi: mg/L
+    muc: 0,5
+    tien_le: 7/7
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D122374
+    - Q326D128082
+    xac_nhan: false
+  - ten: Nitrate (NO3- tính theo Nitơ)
+    khoa: nitrat
+    don_vi: mg/L
+    muc: '15'
+    tien_le: 7/7
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D122374
+    - Q326D128082
+    xac_nhan: false
+  - ten: Chì (Pb)
+    khoa: pb
+    don_vi: mg/L
+    muc: 0,01
+    tien_le: 7/7
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D122374
+    - Q326D128082
+    xac_nhan: false
+  - ten: pH
+    khoa: ph
+    don_vi: '-'
+    muc: 5,8 - 8,5
+    tien_le: 7/7
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D122374
+    - Q326D128082
+    xac_nhan: false
+  - ten: Tổng chất rắn hòa tan (TDS)
+    khoa: tds
+    don_vi: mg/L
+    muc: '1500'
+    tien_le: 7/7
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D122374
+    - Q326D128082
+    xac_nhan: false
+  - ten: Nitrite (NO-2 tính theo Nitơ)
+    khoa: tong nito
+    don_vi: mg/L
+    muc: '1'
+    tien_le: 7/7
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D122374
+    - Q326D128082
+    xac_nhan: false
+  - ten: Đồng (Cu)
+    khoa: cu
+    don_vi: mg/L
+    muc: '1'
+    tien_le: 6/6
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D128082
+    - Q326D138952
+    xac_nhan: false
+  - ten: Cyanide (CN-)
+    khoa: cyanide (cn-)
+    don_vi: mg/L
+    muc: 0,01
+    tien_le: 6/6
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D128082
+    - Q326D138952
+    xac_nhan: false
+  - ten: Escherichia coli
+    khoa: escherichia coli
+    don_vi: MPN/ 100ml
+    muc: Không phát hiện
+    tien_le: 6/6
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D128082
+    - Q326D138952
+    xac_nhan: false
+  - ten: Nickel (Ni)
+    khoa: nickel (ni)
+    don_vi: mg/L
+    muc: 0,02
+    tien_le: 6/6
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D128082
+    - Q326D138952
+    xac_nhan: false
+  - ten: Seleni (Se)
+    khoa: seleni (se)
+    don_vi: mg/L
+    muc: 0,01
+    tien_le: 6/6
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D128082
+    - Q326D138952
+    xac_nhan: false
+  - ten: Sulfate (SO42-)
+    khoa: sulfat
+    don_vi: mg/L
+    muc: '400'
+    tien_le: 6/6
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D128082
+    - Q326D138952
+    xac_nhan: false
+  - ten: Thuỷ ngân (Hg)
+    khoa: thuy ngan (hg)
+    don_vi: mg/L
+    muc: 0,001
+    tien_le: 6/6
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D128082
+    - Q326D138952
+    xac_nhan: false
+  - ten: Tổng Chromi (Cr)
+    khoa: tong chromi (cr)
+    don_vi: mg/L
+    muc: 0,05
+    tien_le: 6/6
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D128082
+    - Q326D138952
+    xac_nhan: false
+  - ten: Phenol (C6H5OH)
+    khoa: tong phenol
+    don_vi: mg/L
+    muc: 0,001
+    tien_le: 6/6
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D128082
+    - Q326D138952
+    xac_nhan: false
+  - ten: Kẽm (Zn)
+    khoa: zn
+    don_vi: mg/L
+    muc: '3'
+    tien_le: 6/6
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D128082
+    - Q326D138952
+    xac_nhan: false
+  - ten: Benzene (C6H6)
+    khoa: benzene (c6h6)
+    don_vi: mg/L
+    muc: 0,015
+    tien_le: 5/5
+    ho_so:
+    - Q326D100302
+    - Q326D119852
+    - Q326D128082
+    - Q326D138952
+    - Q326D143325
+    xac_nhan: false
+  - ten: Toluene (C6H5CH3)
+    khoa: toluene (c6h5ch3)
+    don_vi: mg/L
+    muc: '1'
+    tien_le: 5/5
+    ho_so:
+    - Q326D100302
+    - Q326D119852
+    - Q326D128082
+    - Q326D138952
+    - Q326D143325
+    xac_nhan: false
+  - ten: Xylene (C6H4(CH3)2) + m-xylen + o-xylen + p-xylen
+    khoa: xylene (c6h4(ch3)2)
+    don_vi: mg/L
+    muc: 0,75
+    tien_le: 5/5
+    ho_so:
+    - Q326D100302
+    - Q326D119852
+    - Q326D128082
+    - Q326D138952
+    - Q326D143325
+    xac_nhan: false
+  - ten: Aldrin (C12H8Cl6)
+    khoa: aldrin (c12h8cl6)
+    don_vi: mg/L
+    muc: 0,0001
+    tien_le: 4/4
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D138952
+    xac_nhan: false
+  - ten: Dieldrin (C12H8Cl6O)
+    khoa: dieldrin (c12h8cl6o)
+    don_vi: mg/L
+    muc: 0,0001
+    tien_le: 4/4
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D138952
+    xac_nhan: false
+  - ten: Heptachlor & Heptachlorepoxide + Heptachlor + Heptachlorepoxide
+    khoa: heptachlor & heptachlorepoxide
+    don_vi: mg/L mg/L
+    muc: 0,001
+    tien_le: 4/4
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D138952
+    xac_nhan: false
+  - ten: Lindane (C6H6Cl6)
+    khoa: lindane (c6h6cl6)
+    don_vi: mg/L
+    muc: 0,00002
+    tien_le: 4/4
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D138952
+    xac_nhan: false
+  - ten: Tổng DDT (C14H9Cl5) + 4,4’-DDD + 4,4’-DDE + 4,4’-DDT
+    khoa: tong ddt (c14h9cl5)
+    don_vi: mg/L
+    muc: 0,001
+    tien_le: 4/4
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D138952
+    xac_nhan: false
+  - ten: Tổng hoạt độ phóng xạ α
+    khoa: tong hoat do phong xa α
+    don_vi: Bq/L
+    muc: 0,1
+    tien_le: 4/4
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D138952
+    xac_nhan: false
+  - ten: Tổng hoạt độ phóng xạ β
+    khoa: tong hoat do phong xa β
+    don_vi: Bq/L
+    muc: '1'
+    tien_le: 4/4
+    ho_so:
+    - Q326D063261
+    - Q326D100302
+    - Q326D119852
+    - Q326D138952
+    xac_nhan: false
+  - ten: 1,1,1-trichloroethylene (C2H3Cl3)
+    khoa: 1,1,1-trichloroethylene (c2h3cl3)
+    don_vi: mg/L
+    muc: 0,15
+    tien_le: 3/3
+    ho_so:
+    - Q326D100302
+    - Q326D119852
+    - Q326D138952
+    xac_nhan: false
+  - ten: Diazinon (C12H21N2O3PS)
+    khoa: diazinon (c12h21n2o3ps)
+    don_vi: mg/L
+    muc: 0,02
+    tien_le: 3/3
+    ho_so:
+    - Q326D100302
+    - Q326D119852
+    - Q326D138952
+    xac_nhan: false
+  - ten: Ethylbenzene (C8H10)
+    khoa: ethylbenzene (c8h10)
+    don_vi: mg/L
+    muc: 0,45
+    tien_le: 3/3
+    ho_so:
+    - Q326D100302
+    - Q326D119852
+    - Q326D138952
+    xac_nhan: false
+  - ten: Parathion (C10H14NO5PS)
+    khoa: parathion (c10h14no5ps)
+    don_vi: mg/L
+    muc: 0,06
+    tien_le: 3/3
+    ho_so:
+    - Q326D100302
+    - Q326D119852
+    - Q326D138952
+    xac_nhan: false
+  - ten: Tetrachloroethylene PCE (C2Cl4)
+    khoa: tetrachloroethylene pce (c2cl4)
+    don_vi: mg/L
+    muc: 0,01
+    tien_le: 3/3
+    ho_so:
+    - Q326D100302
+    - Q326D119852
+    - Q326D138952
+    xac_nhan: false
+  - ten: Trichloroethylene (CH2Cl3)
+    khoa: trichloroethylene (ch2cl3)
+    don_vi: mg/L
+    muc: 0,03
+    tien_le: 3/3
+    ho_so:
+    - Q326D100302
+    - Q326D119852
+    - Q326D138952
+    xac_nhan: false
+QCVN 10:2011/BYT:
+  ten: Quy chuẩn kỹ thuật quốc gia đối với nước đá dùng liền
+  thong_so:
+  - ten: Bào tử vi khuẩn kị khí khử sulfit
+    khoa: bao tu vi khuan ky khi khu sulfit
+    don_vi: CFU/ 50 g
+    muc: Không phát hiện
+    tien_le: 9/9
+    ho_so:
+    - Q326D008483
+    - Q326D009654
+    - Q326D025564
+    - Q326D039539
+    - Q326D040539
+    xac_nhan: false
+  - ten: Clor dư
+    khoa: clor du
+    don_vi: mg/L
+    muc: '5'
+    tien_le: 9/9
+    ho_so:
+    - Q326D008483
+    - Q326D009654
+    - Q326D025564
+    - Q326D039539
+    - Q326D040539
+    xac_nhan: false
+  - ten: Coliform tổng
+    khoa: coliform
+    don_vi: CFU/ 250 g
+    muc: Không phát hiện
+    tien_le: 9/9
+    ho_so:
+    - Q326D008483
+    - Q326D009654
+    - Q326D025564
+    - Q326D039539
+    - Q326D040539
+    xac_nhan: false
+  - ten: Streptococci feacal
+    khoa: enterococci
+    don_vi: CFU/ 250 g
+    muc: Không phát hiện
+    tien_le: 9/9
+    ho_so:
+    - Q326D008483
+    - Q326D009654
+    - Q326D025564
+    - Q326D039539
+    - Q326D040539
+    xac_nhan: false
+  - ten: Escherichia coli
+    khoa: escherichia coli
+    don_vi: CFU/ 250 g
+    muc: Không phát hiện
+    tien_le: 9/9
+    ho_so:
+    - Q326D008483
+    - Q326D009654
+    - Q326D025564
+    - Q326D039539
+    - Q326D040539
+    xac_nhan: false
+  - ten: Pseudomonas aeruginosa
+    khoa: pseudomonas aeruginosa
+    don_vi: CFU/ 250 g
+    muc: Không phát hiện
+    tien_le: 9/9
+    ho_so:
+    - Q326D008483
+    - Q326D009654
+    - Q326D025564
+    - Q326D039539
+    - Q326D040539
+    xac_nhan: false
+QCVN 14:2008/BTNMT:
+  ten: Quy chuẩn kỹ thuật quốc gia về nước thải sinh hoạt (thay bởi QCVN 14:2025/BTNMT)
+  thong_so:
+  - ten: Nhu cầu oxy sinh hoá (BOD5) quy về O2
+    khoa: bod5
+    don_vi: mg/L
+    muc: ≤ 50
+    tien_le: 5/5
+    ho_so:
+    - Q326D017653
+    - Q326D034337
+    - Q326D036488
+    - Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026\0.VIMCERTS078\104N2.25DG.V078 - Công nghệ môi trường TTT - tháng 01.2026\104DG.V078
+      - TBKQ\104 - TBKQ -  2.docx
+    - Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026\0.VIMCERTS078\Q326D02xxxx - Đầu tư Sài Gòn VRG - Nước thải 23.3.2026\17653 - TBKQ\17653
+      - TBKQ -  2.docx
+    xac_nhan: false
+  - ten: Tổng Coliforms
+    khoa: coliform
+    don_vi: MPN/ 100mL
+    muc: ≤ 5 000
+    tien_le: 5/5
+    ho_so:
+    - Q326D017653
+    - Q326D034337
+    - Q326D036488
+    - Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026\0.VIMCERTS078\104N2.25DG.V078 - Công nghệ môi trường TTT - tháng 01.2026\104DG.V078
+      - TBKQ\104 - TBKQ -  2.docx
+    - Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026\0.VIMCERTS078\Q326D02xxxx - Đầu tư Sài Gòn VRG - Nước thải 23.3.2026\17653 - TBKQ\17653
+      - TBKQ -  2.docx
+    xac_nhan: false
+  - ten: Độ pH
+    khoa: ph
+    don_vi: '-'
+    muc: Trong khoảng 5 – 9
+    tien_le: 5/5
+    ho_so:
+    - Q326D017653
+    - Q326D034337
+    - Q326D036488
+    - Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026\0.VIMCERTS078\104N2.25DG.V078 - Công nghệ môi trường TTT - tháng 01.2026\104DG.V078
+      - TBKQ\104 - TBKQ -  2.docx
+    - Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026\0.VIMCERTS078\Q326D02xxxx - Đầu tư Sài Gòn VRG - Nước thải 23.3.2026\17653 - TBKQ\17653
+      - TBKQ -  2.docx
+    xac_nhan: false
+  - ten: Chất rắn lơ lửng (SS)
+    khoa: tss
+    don_vi: mg/L
+    muc: ≤ 100
+    tien_le: 5/5
+    ho_so:
+    - Q326D017653
+    - Q326D034337
+    - Q326D036488
+    - Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026\0.VIMCERTS078\104N2.25DG.V078 - Công nghệ môi trường TTT - tháng 01.2026\104DG.V078
+      - TBKQ\104 - TBKQ -  2.docx
+    - Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026\0.VIMCERTS078\Q326D02xxxx - Đầu tư Sài Gòn VRG - Nước thải 23.3.2026\17653 - TBKQ\17653
+      - TBKQ -  2.docx
+    xac_nhan: false
+QCVN 14:2025/BTNMT:
+  ten: Quy chuẩn kỹ thuật quốc gia về nước thải sinh hoạt và nước thải đô thị, khu dân cư tập trung
+  thong_so:
+  - ten: Amoni (tính theo Nitơ)
+    khoa: amoni
+    don_vi: mg/l
+    muc: ≤ 8,0
+    tien_le: 1/1
+    ho_so:
+    - Q326D106141
+    xac_nhan: false
+  - ten: Nhu cầu oxy sinh hoá (BOD5) quy về O2
+    khoa: bod5
+    don_vi: mg/l
+    muc: ≤ 40
+    tien_le: 1/1
+    ho_so:
+    - Q326D106141
+    xac_nhan: false
+  - ten: Chất hoạt động bề mặt anion
+    khoa: chat hoat dong be mat anion
+    don_vi: mg/L
+    muc: ≤ 5,0
+    tien_le: 1/1
+    ho_so:
+    - Q326D106141
+    xac_nhan: false
+  - ten: Nhu cầu oxy hóa học (COD) quy về O2
+    khoa: cod
+    don_vi: mg/l
+    muc: ≤ 90
+    tien_le: 1/1
+    ho_so:
+    - Q326D106141
+    xac_nhan: false
+  - ten: Tổng coliforms
+    khoa: coliform
+    don_vi: MPN/ 100mL
+    muc: ≤ 5 000
+    tien_le: 1/1
+    ho_so:
+    - Q326D106141
+    xac_nhan: false
+  - ten: Dầu mỡ động thực vật
+    khoa: dau mo dong thuc vat
+    don_vi: mg/l
+    muc: ≤ 15
+    tien_le: 1/1
+    ho_so:
+    - Q326D106141
+    xac_nhan: false
+  - ten: pH
+    khoa: ph
+    don_vi: '-'
+    muc: 6 – 9
+    tien_le: 1/1
+    ho_so:
+    - Q326D106141
+    xac_nhan: false
+  - ten: Sunfua (tính theo H2S)
+    khoa: s2-
+    don_vi: mg/l
+    muc: ≤ 0,5
+    tien_le: 1/1
+    ho_so:
+    - Q326D106141
+    xac_nhan: false
+  - ten: Tổng nitơ
+    khoa: tong nito
+    don_vi: mg/l
+    muc: ≤ 30
+    tien_le: 1/1
+    ho_so:
+    - Q326D106141
+    xac_nhan: false
+  - ten: Tổng phốt pho
+    khoa: tong phot pho
+    don_vi: mg/l
+    muc: ≤ 6,0
+    tien_le: 1/1
+    ho_so:
+    - Q326D106141
+    xac_nhan: false
+  - ten: Tổng chất rắn lơ lửng (TSS)
+    khoa: tss
+    don_vi: mg/l
+    muc: ≤ 60
+    tien_le: 1/1
+    ho_so:
+    - Q326D106141
+    xac_nhan: false
+QCVN 40:2011/BTNMT:
+  ten: Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp (thay bởi QCVN 40:2025/BTNMT)
+  thong_so:
+  - ten: Amoni (tính theo Nitơ)
+    khoa: amoni
+    don_vi: mg/L
+    muc: '10'
+    tien_le: 2/3
+    ho_so:
+    - Q326D137824
+    - Q326D138702
+    xac_nhan: false
+    muc_khac:
+    - '5'
+  - ten: Nhu cầu oxy sinh hoá (BOD5) quy về O2
+    khoa: bod5
+    don_vi: mg/L
+    muc: '50'
+    tien_le: 2/3
+    ho_so:
+    - Q326D137824
+    - Q326D138702
+    xac_nhan: false
+    muc_khac:
+    - '30'
+  - ten: Tổng coliforms
+    khoa: coliform
+    don_vi: MPN/ 100 mL
+    muc: 5 000
+    tien_le: 2/3
+    ho_so:
+    - Q326D137824
+    - Q326D138702
+    xac_nhan: false
+    muc_khac:
+    - '3000'
+  - ten: pH
+    khoa: ph
+    don_vi: '-'
+    muc: 5,5 – 9
+    tien_le: 2/3
+    ho_so:
+    - Q326D137824
+    - Q326D138702
+    xac_nhan: false
+    muc_khac:
+    - 5 – 9
+  - ten: Tổng chất rắn lơ lửng (TSS)
+    khoa: tss
+    don_vi: mg/L
+    muc: '100'
+    tien_le: 2/3
+    ho_so:
+    - Q326D137824
+    - Q326D138702
+    xac_nhan: false
+    muc_khac:
+    - '50'
+  - ten: Nhu cầu oxy hóa học (COD) quy về O2
+    khoa: cod
+    don_vi: mg/L
+    muc: '150'
+    tien_le: 2/2
+    ho_so:
+    - Q326D137824
+    - Q326D138702
+    xac_nhan: false
+  - ten: Tổng nitơ
+    khoa: tong nito
+    don_vi: mg/L
+    muc: '40'
+    tien_le: 2/2
+    ho_so:
+    - Q326D137824
+    - Q326D138702
+    xac_nhan: false
+  - ten: Tổng phốt pho
+    khoa: tong phot pho
+    don_vi: mg/L
+    muc: '6'
+    tien_le: 2/2
+    ho_so:
+    - Q326D137824
+    - Q326D138702
+    xac_nhan: false
+  - ten: Dầu mỡ động, thực vật
+    khoa: dau mo dong, thuc vat
+    don_vi: mg/L
+    muc: '10'
+    tien_le: 1/1
+    ho_so:
+    - Q326D128696
+    xac_nhan: false
+  - ten: Nitrat (NO3-) tính theo N
+    khoa: nitrat
+    don_vi: mg/L
+    muc: '30'
+    tien_le: 1/1
+    ho_so:
+    - Q326D128696
+    xac_nhan: false
+  - ten: Phosphat (PO43-) tính theo P
+    khoa: phosphat
+    don_vi: mg/L
+    muc: '6'
+    tien_le: 1/1
+    ho_so:
+    - Q326D128696
+    xac_nhan: false
+  - ten: Sunfua (tính theo H2S)
+    khoa: s2-
+    don_vi: mg/l
+    muc: 1,0
+    tien_le: 1/1
+    ho_so:
+    - Q326D128696
+    xac_nhan: false
+  - ten: Tổng chất rắn hòa tan (TDS)
+    khoa: tds
+    don_vi: mg/l
+    muc: '500'
+    tien_le: 1/1
+    ho_so:
+    - Q326D128696
+    xac_nhan: false
+  - ten: Tổng các chất hoạt động bề mặt
+    khoa: tong cac chat hoat dong be mat
+    don_vi: mg/L
+    muc: '5'
+    tien_le: 1/1
+    ho_so:
+    - Q326D128696
+    xac_nhan: false
+QCVN 40:2025/BTNMT:
+  ten: Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp
+  thong_so:
+  - ten: Nhu cầu oxy sinh hóa sau 5 ngày (BOD₅)
+    khoa: bod5
+    don_vi: mg/L
+    muc: '60'
+    tien_le: 1/1
+    ho_so:
+    - Q326D144585
+    xac_nhan: false
+  - ten: Hàm lượng cadmi (Cd)
+    khoa: cd
+    don_vi: mg/L
+    muc: 0,1
+    tien_le: 1/1
+    ho_so:
+    - Q326D144585
+    xac_nhan: false
+  - ten: Hàm lượng xyanua tổng (CN⁻)
+    khoa: cn-
+    don_vi: mg/L
+    muc: 1,0
+    tien_le: 1/1
+    ho_so:
+    - Q326D144585
+    xac_nhan: false
+  - ten: Nhu cầu oxy hóa học (COD)
+    khoa: cod
+    don_vi: mg/L
+    muc: '90'
+    tien_le: 1/1
+    ho_so:
+    - Q326D144585
+    xac_nhan: false
+  - ten: Coliforms
+    khoa: coliform
+    don_vi: MPN/ 100 mL
+    muc: 5 000
+    tien_le: 1/1
+    ho_so:
+    - Q326D144585
+    xac_nhan: false
+  - ten: Hàm lượng đồng (Cu)
+    khoa: cu
+    don_vi: mg/L
+    muc: 3,0
+    tien_le: 1/1
+    ho_so:
+    - Q326D144585
+    xac_nhan: false
+  - ten: Hàm lượng dầu mỡ động thực vật
+    khoa: dau mo dong thuc vat
+    don_vi: mg/L
+    muc: '30'
+    tien_le: 1/1
+    ho_so:
+    - Q326D144585
+    xac_nhan: false
+  - ten: Hàm lượng dầu mỡ khoáng (hydrocacbon)
+    khoa: dau mo khoang
+    don_vi: mg/L
+    muc: 5,0
+    tien_le: 1/1
+    ho_so:
+    - Q326D144585
+    xac_nhan: false
+  - ten: Độ màu
+    khoa: do mau
+    don_vi: Pt.Co
+    muc: '100'
+    tien_le: 1/1
+    ho_so:
+    - Q326D144585
+    xac_nhan: false
+  - ten: Hàm lượng sắt (Fe)
+    khoa: fe
+    don_vi: mg/L
+    muc: '10'
+    tien_le: 1/1
+    ho_so:
+    - Q326D144585
+    xac_nhan: false
+  - ten: Hàm lượng niken (Ni)
+    khoa: ni
+    don_vi: mg/L
+    muc: 3,0
+    tien_le: 1/1
+    ho_so:
+    - Q326D144585
+    xac_nhan: false
+  - ten: Hàm lượng chì (Pb)
+    khoa: pb
+    don_vi: mg/L
+    muc: 0,5
+    tien_le: 1/1
+    ho_so:
+    - Q326D144585
+    xac_nhan: false
+  - ten: Độ pH
+    khoa: ph
+    don_vi: '-'
+    muc: 6 – 9
+    tien_le: 1/1
+    ho_so:
+    - Q326D144585
+    xac_nhan: false
+  - ten: Hàm lượng sunfua (S²⁻)
+    khoa: s2-
+    don_vi: mg/L
+    muc: 0,5
+    tien_le: 1/1
+    ho_so:
+    - Q326D144585
+    xac_nhan: false
+  - ten: Hàm lượng tổng crom (Cr)
+    khoa: tong crom (cr)
+    don_vi: mg/L
+    muc: 2,0
+    tien_le: 1/1
+    ho_so:
+    - Q326D144585
+    xac_nhan: false
+  - ten: Hàm lượng tổng chất rắn lơ lửng (TSS)
+    khoa: tss
+    don_vi: mg/L
+    muc: '80'
+    tien_le: 1/1
+    ho_so:
+    - Q326D144585
+    xac_nhan: false
+  - ten: Hàm lượng kẽm (Zn)
+    khoa: zn
+    don_vi: mg/L
+    muc: 5,0
+    tien_le: 1/1
+    ho_so:
+    - Q326D144585
+    xac_nhan: false
+QCVN 98:2025/BNNMT:
+  ten: ''
+  thong_so:
+  - ten: Nhu cầu oxy sinh hoá (BOD5)
+    khoa: bod5
+    don_vi: mg/L
+    muc: ≤ 130
+    tien_le: 1/1
+    ho_so:
+    - Q326D068556
+    xac_nhan: false
+  - ten: Nhu cầu oxy hóa học (COD)
+    khoa: cod
+    don_vi: mg/L
+    muc: ≤ 200
+    tien_le: 1/1
+    ho_so:
+    - Q326D068556
+    xac_nhan: false
+  - ten: Tổng chất rắn lơ lửng (TSS)
+    khoa: tss
+    don_vi: mg/L
+    muc: ≤ 120
+    tien_le: 1/1
+    ho_so:
+    - Q326D068556
+    xac_nhan: false
+QCVN 98:2025/BTNMT:
+  ten: ''
+  thong_so:
+  - ten: Nhu cầu oxy sinh hoá (BOD5)
+    khoa: bod5
+    don_vi: mg/L
+    muc: ≤ 130
+    tien_le: 1/1
+    ho_so:
+    - Q326D028291
+    xac_nhan: false
+  - ten: Nhu cầu oxy hóa học (COD)
+    khoa: cod
+    don_vi: mg/L
+    muc: ≤ 200
+    tien_le: 1/1
+    ho_so:
+    - Q326D028291
+    xac_nhan: false
+  - ten: Tổng chất rắn lơ lửng (TSS)
+    khoa: tss
+    don_vi: mg/L
+    muc: ≤ 120
+    tien_le: 1/1
+    ho_so:
+    - Q326D028291
+    xac_nhan: false

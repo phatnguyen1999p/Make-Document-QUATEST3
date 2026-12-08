@@ -13,6 +13,7 @@ Checks:
 - Word COM test-open + page count verification (Bẫy 11, 24, 27, 36)
 - Khoảng trắng mỗi trang PDF TBKQ/BCKQ < 20 % vùng in — [Page Blank] / [Page Gap] (AGENTS mục 3, 4)
 """
+import json
 import os
 import re
 import sys
@@ -397,6 +398,57 @@ def check_page_fill(pdf_path: str, max_blank: float = PAGE_BLANK_MAX) -> tuple[l
     return issues, warnings
 
 
+# Đầu ra gọn (mặc định — người dùng 08/12/2026: "tối ưu thuật toán để giảm thời gian chạy, và tiết kiệm Token"): file
+# sạch một dòng, cảnh báo cùng loại gộp một dòng kèm số lần, dòng dài cắt bớt; ``--day-du`` in đủ như trước.
+COMPACT = True
+_MSG_MAX = 230
+
+
+def _short(msg: str, n: int = _MSG_MAX) -> str:
+    msg = re.sub(r"\s+", " ", msg).strip()
+    return msg if len(msg) <= n else msg[:n - 1] + "…"
+
+
+def _grouped(msgs: list[str]) -> list[str]:
+    """Gộp các dòng cùng nhãn đầu ([Tag]) thành một dòng: '[Tag] ×N — <dòng đầu>'."""
+    order, groups = [], {}
+    for m in msgs:
+        tag = (re.match(r"\[[^\]]+\]", m) or [m[:40]])[0]
+        if tag not in groups:
+            order.append(tag)
+            groups[tag] = []
+        groups[tag].append(m)
+    out = []
+    for t in order:
+        g = groups[t]
+        out.append(_short(g[0]) if len(g) == 1 else _short(f"{t} ×{len(g)} — {g[0][len(t):].strip()}"))
+    return out
+
+
+def is_dossier_dir(path: str) -> bool:
+    return os.path.isdir(path) and any(os.path.isdir(os.path.join(path, d)) for d in ("TBKQ", "ThucHien"))
+
+
+def is_result_docx(path: str, dossier: str) -> bool:
+    """DOCX nằm ngay trong <hồ sơ>\\TBKQ hoặc <hồ sơ>\\ThucHien (kết quả AI dựng)."""
+    parent = os.path.dirname(os.path.abspath(path))
+    return (os.path.basename(parent).lower() in ("tbkq", "thuchien")
+            and os.path.normcase(os.path.dirname(parent)) == os.path.normcase(os.path.abspath(dossier)))
+
+
+def _print_compact(name: str, status: str, issues: list[str], pending: list[str], warnings: list[str]) -> None:
+    if status == "CLEAN" and not warnings:
+        print(f"[CLEAN] {name}")
+        return
+    print(f"=== {name} [{status}] ===")
+    for x in _grouped(issues):
+        print(f"  [ERROR] {x}")
+    for x in _grouped(pending):
+        print(f"  [PENDING] {x}")
+    for x in _grouped(warnings):
+        print(f"  [WARN]  {x}")
+
+
 def check_page_fill_targets(targets: list[str], max_blank: float = PAGE_BLANK_MAX) -> bool:
     """In kết quả [Page Blank]/[Page Gap] cho các PDF TBKQ/BCKQ. Trả False nếu có lỗi."""
     pdfs = []
@@ -410,7 +462,7 @@ def check_page_fill_targets(targets: list[str], max_blank: float = PAGE_BLANK_MA
         elif is_page_fill_target(t):
             pdfs.append(t)
     print(f"\n--- [Page Fill] Khoảng trắng trang < {max_blank:.0%} (AGENTS mục 3) — {len(pdfs)} PDF ---")
-    ok = True
+    ok, n_ok = True, 0
     for p in pdfs:
         try:
             iss, warn = check_page_fill(p, max_blank)
@@ -418,12 +470,16 @@ def check_page_fill_targets(targets: list[str], max_blank: float = PAGE_BLANK_MA
             print(f"  [WARN]  [Page Fill Skipped] {os.path.basename(p)}: {e}")
             continue
         for i in iss:
-            print(f"  [ERROR] {i}")
+            print(f"  [ERROR] {_short(i) if COMPACT else i}")
         for w in warn:
-            print(f"  [WARN]  {w}")
+            print(f"  [WARN]  {_short(w) if COMPACT else w}")
         if not iss and not warn:
-            print(f"  [OK]    {os.path.basename(p)}")
+            n_ok += 1
+            if not COMPACT:
+                print(f"  [OK]    {os.path.basename(p)}")
         ok = ok and not iss
+    if COMPACT and n_ok:
+        print(f"  [OK]    {n_ok} PDF")
     return ok
 
 
@@ -435,7 +491,15 @@ def _pdf_of_docx(docx_path: str):
         cand = os.path.join(base, "pdf", stem)
         if os.path.isfile(cand):
             return cand
-    return None
+    # PDF TBKQ đặt tên theo Odoo (`Q326D139329.03.pdf`, `-EN`) theo số chứng thư ở header (AGENTS mục 1)
+    try:
+        try:
+            from .qa_cheo import tbkq_pdf
+        except ImportError:
+            from Core.Tools.qa_cheo import tbkq_pdf
+        return tbkq_pdf(docx_path)
+    except Exception:
+        return None
 
 
 PENDING_TAGS = ("[Placeholder Found]", "[Yellow Highlight]")
@@ -934,6 +998,43 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
         except Exception as e:
             warnings.append(f"[Note Label Skipped] {e}")
 
+    # Ngưỡng đánh giá theo thư viện quy chuẩn + đánh giá / in đậm tính lại từ kết quả (người dùng 08/12/2026, 139329:
+    # nước cấp ghi nitrat 2 / nitrit 0,05 của QCVN 01-1:2018 trong khi căn cứ QCVN 01-1:2024/BYT) — Core/Tools/nguong.py
+    if not is_tem and not is_bckq:
+        try:
+            from Core.Tools.nguong import check_docx as _limit_check
+            li, lw = _limit_check(docx_path)
+            issues.extend(li)
+            warnings.extend(lw)
+        except Exception as e:
+            warnings.append(f"[Limit Check Skipped] {e}")
+        try:                                   # kết quả TBKQ so phiếu KQTN KQ-*.pdf của hồ sơ (AGENTS mục 4, 13)
+            from Core.Tools.nguong import kqtn_qa as _kqtn_qa
+            ki, kw = _kqtn_qa(docx_path)
+            issues.extend(ki)
+            warnings.extend(kw)
+        except Exception as e:
+            warnings.append(f"[Result Check Skipped] {e}")
+
+    # QA chéo (người dùng yêu cầu 08/12/2026) — Core/Tools/qa_cheo.py: VN ↔ EN, TBKQ ↔ BCKQ ↔ phiếu Excel, ngưỡng EN 12469 /
+    # SEFA / ISO 14644-1 / GMP / ISO 8573-1 + cột Đánh giá, giấy hiệu chuẩn, chỉ tiêu 9.1 = bảng kết quả (TBKQ); thứ tự
+    # ngày, KQTN trễ hạn, số phiếu viện dẫn (BCKQ); số tem, ngày, nội dung kiểm tra (tem tủ)
+    try:
+        try:
+            from . import qa_cheo as _qc
+        except ImportError:
+            from Core.Tools import qa_cheo as _qc
+        if is_tem:
+            ci, cw = _qc.check_seal(docx_path)
+        elif is_bckq:
+            ci, cw = _qc.check_bckq(docx_path)
+        else:
+            ci, cw = _qc.check_tbkq(docx_path)
+        issues.extend(ci)
+        warnings.extend(cw)
+    except Exception as e:
+        warnings.append(f"[Cross Check Skipped] {type(e).__name__}: {e}")
+
     # Sơ đồ draw.io sửa sau khi dựng DOCX -> DOCX đang chứa sơ đồ cũ (AGENTS 8C)
     if not is_tem:
         warnings.extend(check_layout_stale(docx_path))
@@ -965,21 +1066,22 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
             issues.append("[Pending Not Highlighted] " + i[len("[Placeholder Found] "):]
                           + " — ô thiếu số liệu phải tô vàng (AGENTS mục 13).")
     status = "ISSUES_FOUND" if issues else ("CHO_SO_LIEU" if pending else "CLEAN")
-    print(f"\n=== QA Check: {os.path.basename(docx_path)} [{status}] ===")
-    if issues:
+    if COMPACT:
+        _print_compact(os.path.basename(docx_path), status, issues, pending, warnings)
+    else:
+        print(f"\n=== QA Check: {os.path.basename(docx_path)} [{status}] ===")
         for iss in issues:
             print(f"  [ERROR] {iss}")
-    for iss in pending:
-        print(f"  [PENDING] {iss}")
-    if warnings:
+        for iss in pending:
+            print(f"  [PENDING] {iss}")
         for w in warnings:
             print(f"  [WARN]  {w}")
-    print(f"  Placeholders ('……'/'...'): {len(dots)} paragraph(s)")
-    for d in dots[:10]:
-        print(f"    - {d}")
-    print(f"  Yellow Highlights (<w:highlight>): {len(highlights)} paragraph(s)")
-    for h in highlights[:10]:
-        print(f"    - {h}")
+        print(f"  Placeholders ('……'/'...'): {len(dots)} paragraph(s)")
+        for d in dots[:10]:
+            print(f"    - {d}")
+        print(f"  Yellow Highlights (<w:highlight>): {len(highlights)} paragraph(s)")
+        for h in highlights[:10]:
+            print(f"    - {h}")
 
     return {
         "file": docx_path,
@@ -1062,12 +1164,60 @@ def check_pdf_with_upchungthu(targets: list[str], cert_date: str = None, add_bg:
         print("  No TBKQ PDF files found to verify.")
         return True
 
-    all_ok = True
+    # Cache theo file (kích thước + giờ sửa): UpChungThu đọc chữ mọi trang bằng PyPDF2 (139329: 16 PDF, 27 s) — PDF
+    # không đổi thì lấy kết quả lần trước (08/12/2026). Chỉ khi chỉ kiểm (không chèn nền) và in gọn; cache 1 ngày.
+    use_cache = COMPACT and not add_bg and os.environ.get("LAMKQ_QA_PDF_CACHE", "1") != "0"
+    cache, cpath = ({}, _pdf_qa_cache_path(pdf_targets)) if use_cache else ({}, None)
+    if cpath:
+        try:
+            with open(cpath, encoding="utf-8") as fh:
+                cache = json.load(fh)
+        except (OSError, ValueError):
+            cache = {}
+    now = time.time()
+    all_ok, passed = True, []
     for p in pdf_targets:
-        res = process_tbkq_pdf(p, cert_date=cert_date, add_bg=add_bg, print_log=True)
+        st = os.stat(p)
+        key = f"{os.path.normcase(os.path.abspath(p))}|{st.st_size}|{int(st.st_mtime)}|{cert_date or ''}|" \
+              f"{os.environ.get('LAMKQ_HEADER_NGAY', '')}"
+        c = cache.get(key) if cpath else None
+        if c and now - c.get("t", 0) < 86400:
+            res = c["res"]
+        else:
+            res = process_tbkq_pdf(p, cert_date=cert_date, add_bg=add_bg, print_log=not COMPACT)
+            if cpath:
+                cache[key] = {"t": now, "res": {k: res.get(k) for k in ("status", "issues", "signers", "signer_status",
+                                                                         "id_status", "page_status", "date_status")}}
         if res.get("status") != "OK":
             all_ok = False
+            if COMPACT:
+                insp, boss = res.get("signers") or ("?", "?")
+                print(f"  ❌ {os.path.basename(p)}: {_short(', '.join(res.get('issues') or []) or 'ISSUES')} "
+                      f"(mã: {res.get('id_status')}; ký: {res.get('signer_status')} GĐV={insp or '?'}; "
+                      f"trang: {res.get('page_status')})")
+        else:
+            passed.append(os.path.basename(p))
+    if COMPACT and passed:
+        print(f"  ✅ {len(passed)} PDF đạt" + (f": {', '.join(passed)}" if len(passed) <= 6 else ""))
+    if cpath:
+        try:
+            cache = {k: v for k, v in cache.items() if now - v.get("t", 0) < 86400}
+            with open(cpath + ".tmp", "w", encoding="utf-8") as fh:
+                json.dump(cache, fh, ensure_ascii=False, default=str)
+            os.replace(cpath + ".tmp", cpath)
+        except OSError:
+            pass
     return all_ok
+
+
+def _pdf_qa_cache_path(pdfs: list[str]) -> str:
+    """<hồ sơ>\\ThucHien\\_checkpoint\\pdf_qa.json khi thư mục đó đã có (PDF trong <hồ sơ>\\pdf), không thì thư mục tạm."""
+    import tempfile
+    d = os.path.dirname(os.path.dirname(os.path.abspath(pdfs[0]))) if pdfs else ""
+    ck = os.path.join(d, "ThucHien", "_checkpoint")
+    if d and os.path.isdir(ck) and not d.lower().startswith("z:"):
+        return os.path.join(ck, "pdf_qa.json")
+    return os.path.join(tempfile.gettempdir(), "lamkq_pdf_qa.json")
 
 
 def main():
@@ -1078,6 +1228,9 @@ def main():
     p_fc.add_argument("target", help="Path to .docx file or directory")
     p_fc.add_argument("--code", help="Expected profile code e.g. Q326D108033")
     p_fc.add_argument("--old", help="Comma-separated list of old strings to check against")
+    p_fc.add_argument("--tat-ca", action="store_true",
+                      help="thư mục hồ sơ: kiểm mọi DOCX (mặc định chỉ file kết quả trong TBKQ\\, ThucHien\\)")
+    p_fc.add_argument("--day-du", action="store_true", help="in đủ từng dòng (mặc định gọn)")
 
     p_to = sub.add_parser("test-open", help="Open .docx file(s) in Word COM and verify page counts")
     p_to.add_argument("target", help="Path to .docx file or directory")
@@ -1087,6 +1240,7 @@ def main():
     p_cp.add_argument("target", help="Path to PDF file or directory")
     p_cp.add_argument("--date", help="Expected certificate date (dd/mm/yyyy)")
     p_cp.add_argument("--add-bg", action="store_true", help="Also apply background template if missing")
+    p_cp.add_argument("--day-du", action="store_true", help="in đủ từng dòng (mặc định gọn)")
 
     p_pf = sub.add_parser("page-fill", help="Kiểm khoảng trắng mỗi trang PDF TBKQ/BCKQ < 20 %% vùng in (AGENTS mục 3)")
     p_pf.add_argument("target", help="PDF hoặc thư mục (hồ sơ / pdf\\)")
@@ -1097,6 +1251,8 @@ def main():
     p_zf.add_argument("--z", help="thư mục hồ sơ trên Z (khi tìm thấy nhiều)")
 
     args = parser.parse_args()
+    global COMPACT
+    COMPACT = not getattr(args, "day_du", False)
     if args.cmd == "z-folder":
         try:
             from . import ai_files
@@ -1128,6 +1284,15 @@ def main():
 
     has_issues = False
     pending_files = []
+    if args.cmd == "final-check" and is_dossier_dir(args.target) and not args.tat_ca:
+        # Thư mục hồ sơ: chỉ file kết quả ngay trong TBKQ\ / ThucHien\ (AGENTS mục 1). Form, phiếu ghi chép / BBLM dạng
+        # Word, hồ sơ cũ người dùng để trong thư mục hồ sơ (_Z, KQ Cu 2025, THUC HIEN -…) không phải kết quả — trước đây
+        # kiểm cả, 139329 mất 67 s và in ~100 KB (08/12/2026).
+        keep = [t for t in targets if is_result_docx(t, args.target)]
+        if len(keep) < len(targets):
+            print(f"(final-check: {len(keep)} DOCX kết quả trong TBKQ\\, ThucHien\\; bỏ qua {len(targets) - len(keep)} "
+                  "DOCX khác — form / đầu vào / bản cũ; --tat-ca để kiểm cả)")
+        targets = keep
     if args.cmd == "final-check":
         old_list = [x.strip() for x in args.old.split(",") if x.strip()] if args.old else []
         for t in targets:
@@ -1136,6 +1301,26 @@ def main():
                 has_issues = True
             elif res.get("status") == "CHO_SO_LIEU":
                 pending_files.append(os.path.basename(t))
+        # Edoc của hồ sơ (AGENTS mục 8A): BBLM / Ghi Chép, trang trắng, trang mang mã hồ sơ khác, hướng trang
+        if os.path.isdir(args.target) and os.path.isdir(os.path.join(args.target, "TBKQ")):
+            try:
+                try:
+                    from . import qa_cheo as _qc
+                except ImportError:
+                    from Core.Tools import qa_cheo as _qc
+                ei, ew = _qc.check_dossier(args.target)
+            except Exception as e:
+                ei, ew = [], [f"[Edoc Check Skipped] {type(e).__name__}: {e}"]
+            st = "ISSUES_FOUND" if ei else "CLEAN"
+            if COMPACT and not ei and not ew:
+                print("[CLEAN] Edoc + tính toán sẵn")
+            else:
+                print(f"\n=== QA Check: Edoc + tính toán sẵn [{st}] ===")
+                for x in (_grouped(ei) if COMPACT else ei):
+                    print(f"  [ERROR] {x}")
+                for x in (_grouped(ew) if COMPACT else ew):
+                    print(f"  [WARN]  {x}")
+            has_issues = has_issues or bool(ei)
         # Also auto-check TBKQ PDFs if target is a dossier directory
         if os.path.isdir(args.target):
             pdf_dir = os.path.join(args.target, "pdf")
