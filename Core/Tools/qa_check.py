@@ -934,6 +934,24 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
         except Exception as e:
             warnings.append(f"[Note Label Skipped] {e}")
 
+    # Ngưỡng đánh giá theo thư viện quy chuẩn + đánh giá / in đậm tính lại từ kết quả (người dùng 08/12/2026, 139329:
+    # nước cấp ghi nitrat 2 / nitrit 0,05 của QCVN 01-1:2018 trong khi căn cứ QCVN 01-1:2024/BYT) — Core/Tools/nguong.py
+    if not is_tem and not is_bckq:
+        try:
+            from Core.Tools.nguong import check_docx as _limit_check
+            li, lw = _limit_check(docx_path)
+            issues.extend(li)
+            warnings.extend(lw)
+        except Exception as e:
+            warnings.append(f"[Limit Check Skipped] {e}")
+        try:                                   # kết quả TBKQ so phiếu KQTN KQ-*.pdf của hồ sơ (AGENTS mục 4, 13)
+            from Core.Tools.nguong import kqtn_qa as _kqtn_qa
+            ki, kw = _kqtn_qa(docx_path)
+            issues.extend(ki)
+            warnings.extend(kw)
+        except Exception as e:
+            warnings.append(f"[Result Check Skipped] {e}")
+
     # Sơ đồ draw.io sửa sau khi dựng DOCX -> DOCX đang chứa sơ đồ cũ (AGENTS 8C)
     if not is_tem:
         warnings.extend(check_layout_stale(docx_path))
