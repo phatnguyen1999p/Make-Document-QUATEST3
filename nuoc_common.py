@@ -1393,9 +1393,30 @@ def apply_methods(rows, methods, label=""):
         r["method"] = m
 
 
+def split_edoc(cfg):
+    """Tách Edoc từ scan (AGENTS mục 8A; người dùng yêu cầu 08/12/2026: "Thêm bước tách Edoc cho nước").
+    cfg ``edoc``: không khai -> tự gom scan ở gốc ``Input\\<6 số>`` (``scan_splitter.split_root_scans``: BBLM, PYC,
+    YCTN, báo giá, Payment…; bỏ phiếu KQTN); ``{BBLM: [[file, [trang]]], Ghi Chep: [...], Khac: [...]}`` -> tách tay
+    theo trang (``write_edoc``, như bộ dựng tủ); ``false`` -> bỏ bước này. Lỗi không dừng việc dựng chứng thư."""
+    edoc = cfg.get("edoc")
+    if edoc is False:
+        return None
+    inp = os.path.join(WORKSPACE, "Input", cfg["code6"])
+    try:
+        from Core.Tools import scan_splitter
+        if isinstance(edoc, dict):
+            return scan_splitter.write_edoc(inp, cfg["code6"], {k: [(os.path.normpath(f), p) for f, p in v]
+                                                                for k, v in edoc.items()})
+        return scan_splitter.split_root_scans(inp, cfg["code6"])
+    except Exception as e:                           # OCR / file scan đang mở… -> vẫn dựng TBKQ, QA báo [Edoc Missing]
+        print(f"[CẢNH BÁO] [Edoc] {cfg['code6']}: không tách được Edoc ({type(e).__name__}: {e})")
+        return None
+
+
 def run(cfg, pdf=False, only=None):
     global KPH_LOD
     KPH_LOD = bool(cfg.get("kph_lod"))
+    split_edoc(cfg)
     by, qc = find_kqtn(cfg)
     for s_ in cfg["samples"]:                       # viết tắt trong tên vị trí (KV -> Khu vực, 20/11/2026) — AGENTS mục 15
         for d_ in [s_] + list(s_.get("members") or []):
