@@ -44,7 +44,10 @@ mo_ta: |
     1. Nước cấp 1 / 2 / 3 (KQTN) = vị trí theo ảnh người dùng xếp thư mục: NC1 Bếp nấu (bồn rửa bếp), NC2 V61-13 Tiền xử lý,
        NC3 vòi nước thành phố (vòi ngoài trời) — khác thứ tự BBLM 8 / 9 / 10.
     2. Căn cứ QCVN 01-1:2024/BYT, quy trình N2.TC.N.01 (AGENTS 8C). Mức nhóm A theo khung NSH đã dùng (134486, 141523);
-       mức Mn 0,1; nitrat 2; nitrit 0,05; sulfate 250; Fe 0,3; độ cứng 300 mg/L là AI tra QCVN — tô vàng.
+       mức Mn 0,1; nitrat 11; nitrit 0,9; sulfate 250; Fe 0,3; độ cứng 300 mg/L — 08/12/2026 đối chiếu khớp TBKQ nước cấp
+       Sanofi Q2/2026 (Q326D059905/7, cùng căn cứ). Bản 01/12 – 05/12 ghi nhầm nitrat 2 / nitrit 0,05 (mức QCVN 01-1:2018/BYT)
+       — phát hiện trong ghi chú `Q326D139329 - Noi dung con sot.md` trên Z (phiên AI khác, 08/12/2026); kết luận không đổi
+       (NC1 / NC2 / NC3 nitrat 0,8 / 0,6 / 0,8, nitrit < 0,01 — đạt cả hai mức).
     3. pH, nhiệt độ, clo dư nước cấp đọc từ ảnh màn hình máy (1 lần đọc, chưa đối chiếu phiếu ghi chép /1); clo NC2 0,00 ->
        "< 0,1" (dưới 0,2 – 1,0 -> không đạt). Giờ lấy mẫu nước cấp: ảnh vị trí NC2, NC3 chụp sau giờ kết thúc BBLM (13:30)
        -> "………" tô vàng.
@@ -300,8 +303,8 @@ cau_hinh:
       Độ màu: '15'
       Độ đục: '2'
       Hàm lượng mangan (Mn): 0,1
-      Hàm lượng nitrat (NO₃⁻ tính theo N): '2'
-      Hàm lượng nitrit (NO₂⁻ tính theo N): 0,05
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '11'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): 0,9
       Hàm lượng sulfate (SO₄²⁻): '250'
       Hàm lượng sắt (Fe): 0,3
       Độ cứng tổng số (tính theo CaCO₃): '300'
@@ -344,8 +347,8 @@ cau_hinh:
       Độ màu: '15'
       Độ đục: '2'
       Hàm lượng mangan (Mn): 0,1
-      Hàm lượng nitrat (NO₃⁻ tính theo N): '2'
-      Hàm lượng nitrit (NO₂⁻ tính theo N): 0,05
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '11'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): 0,9
       Hàm lượng sulfate (SO₄²⁻): '250'
       Hàm lượng sắt (Fe): 0,3
       Độ cứng tổng số (tính theo CaCO₃): '300'
@@ -388,8 +391,8 @@ cau_hinh:
       Độ màu: '15'
       Độ đục: '2'
       Hàm lượng mangan (Mn): 0,1
-      Hàm lượng nitrat (NO₃⁻ tính theo N): '2'
-      Hàm lượng nitrit (NO₂⁻ tính theo N): 0,05
+      Hàm lượng nitrat (NO₃⁻ tính theo N): '11'
+      Hàm lượng nitrit (NO₂⁻ tính theo N): 0,9
       Hàm lượng sulfate (SO₄²⁻): '250'
       Hàm lượng sắt (Fe): 0,3
       Độ cứng tổng số (tính theo CaCO₃): '300'
