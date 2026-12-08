@@ -1,0 +1,191 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D143234 — Doanh nghiệp Chế xuất Nitori Việt Nam - Chi nhánh Hồ Chí Minh — nước sinh hoạt N1 – N4
+  (QCVN 01-1:2024/BYT, 10 thông số nhóm A) và nước uống N5, N6 (QCVN 06-1:2010/BYT, phụ lục II và III); 6 chứng thư
+  /1 – /6 + BCKQ. CHƯA CÓ KQTN -> bản khung, "………" tô vàng.
+
+  Nguồn (chép từ Z `Q326D143234 - Nitori VN - NSH - NU` về Input\143234, chỉ đọc):
+    - `0. BBLM 143234.pdf` (2 trang, scan): BBLM ngày 03/12/2026, PYC Q326D143234 ngày 09/11/2026, 09:00 – 11:00;
+      "DOANH NGHIỆP CHẾ XUẤT NITORI VIỆT NAM – CHI NHÁNH HỒ CHÍ MINH", "Đường N2, Lô G KCN Phú Mỹ 3, phường Tân Phước,
+      Tp. HCM"; "nước sinh hoạt theo QCVN 01-1:2024/BYT và nước uống theo QCVN 6-1:2010/BYT"; địa điểm (viết tay) "Phase 1,
+      phase 2 của doanh nghiệp chế xuất Nitori Việt Nam - chi nhánh Hồ Chí Minh" + địa chỉ; Mettler S2 + Hach DR900;
+      QTGĐ 3030.2025, N2.TC.N.02, N2.TC.N.07; chỉ định: chị Nguyễn Thị Cẩm Nhung – nhân viên; 06 vị trí, không niêm phong.
+      N1 Bể chứa Phase 1 "SH1 - SF1" 10:25 pH 7,33 / 31,8 °C, clo dư 0,23; N2 Bể chứa Phase 2 "SH1 - NF2" 10:00 7,18 / 31,7,
+      0,07; N3 Vòi sử dụng Canteen - Phase 1 "SH2 - NF1" 10:40 8,12 / 29,6, 0,00; N4 Vòi sử dụng Canteen - Phase 2
+      "SH2 - NF2" 09:50 7,31 / 32,3, 0,04 (loại mẫu "Nước uống" gạch, sửa "sinh hoạt"); mùi: không có mùi lạ (N1 – N4);
+      N5 Phase 1 "DW1 - NF1" 10:15, N6 Phase 2 "DW1 - NF2" 09:35 (nước uống, chỉ lấy mẫu). Kiểm tra pH 4,03 / 6,98 /
+      10,08 đạt. Người thực hiện: Hồ Nguyễn Huy.
+    - `0. Phiếu YCTN-Q326D143234.N2.1.pdf` (MTTN26022348): nhận 16/11/2026, dự kiến trả 15/12/2026; N1 – N4: permanganat,
+      amoni, As, độ màu, độ đục + vi sinh nhóm A; N5, N6: 18 kim loại / anion + tổng clo + clorit, clorat, bromat + vi sinh
+      QCVN 6-1:2010/BYT; QC (amoni).
+    - `Payment Q326D143234.pdf`: MST 2500223223-001. tax_helper 07/12/2026: "DOANH NGHIỆP CHẾ XUẤT NITORI VIỆT NAM - CHI
+      NHÁNH HỒ CHÍ MINH", "Đường N2, Lô G - Khu Công nghiệp Phú Mỹ 3, Phường Tân Phước, TP Hồ Chí Minh", đang hoạt động,
+      khớp 100%; tên EN "NITORI FURNITURE VIETNAM EPE - HO CHI MINH BRANCH".
+    - Form: `Q326D145046 - TBKQ\3. TBKQ - Q326D137037.docx` (NSH 10 thông số nhóm A — đủ bộ YCTN N1 – N4) -> khung + form
+      N1 – N4. `3. TBKQ - 1.docx` (NU chỉ 5 vi sinh) và `3. TBKQ - 2.docx` (NSH 12 thông số) của Thuận Hải 133022 không đủ /
+      thừa bộ chỉ tiêu -> N5, N6 giữ đủ 26 chỉ tiêu YCTN (AGENTS mục 13), mức như 139854 / chứng thư Nitori 094661.
+    - Ảnh `0. Photo\Nn - Vị trí lấy mẫu.jpg`.
+
+  Quyết định của người dùng: (chưa có)
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. Không có PYC của khách trên Z -> chưa biết ngôn ngữ chứng thư (PYC mục 15); hồ sơ Nitori 094661 làm cả VN + EN.
+       Bản này chỉ dựng VN.
+    2. N1 ký hiệu vị trí đọc "SH1 - SF1" (các vị trí khác dạng NF) — giữ theo BBLM.
+    3. Clo dư đọc dưới 0,1 mg/L (N2 0,07; N3 0,00; N4 0,04) -> "< 0,1".
+    4. Quy trình NSH N2.TC.N.01 (form / AGENTS), NU N2.TC.N.07; BBLM ghi N2.TC.N.02, N2.TC.N.07.
+
+  Chạy:  python lam.py 143234 [--pdf]
+cau_hinh:
+  code6: '143234'
+  loai: nuoc
+  kind: nsh
+  client_vn: Doanh nghiệp Chế xuất Nitori Việt Nam - Chi nhánh Hồ Chí Minh
+  address_vn: Đường N2, lô G, Khu công nghiệp Phú Mỹ 3, phường Tân Phước, Thành phố Hồ Chí Minh
+  reg_date: 09/11/2026
+  dates: [03/12/2026]
+  time_bckq: Ngày 03/12/2026 từ 09:00 đến 11:00
+  site_vn: Phase 1, Phase 2 của Doanh nghiệp Chế xuất Nitori Việt Nam - Chi nhánh Hồ Chí Minh, đường N2, lô G, Khu công
+    nghiệp Phú Mỹ 3, phường Tân Phước, Thành phố Hồ Chí Minh
+  scope_vn: Lấy mẫu và giám định chất lượng nước sinh hoạt
+  scope_bckq: Lấy mẫu và giám định chất lượng nước sinh hoạt, nước uống
+  procedure: QUATEST 3 3030:2025, N2.TC.N.01
+  procedure_bckq: QUATEST 3 3030:2025, N2.TC.N.01, N2.TC.N.07
+  equip: [mettler_s2, hach_dr900]
+  executor: Huy
+  witness_vn: chị Nguyễn Thị Cẩm Nhung – nhân viên
+  req_date: 15/12/2026
+  field_devices:
+    pH: Mettler Toledo Seven2Go S2
+    Nhiệt độ: Mettler Toledo Seven2Go S2
+    Clo dư tự do: Hach DR900
+    Mùi: '-'
+  samples:
+  - $nsh_base: !in 'Q326D145046 - TBKQ/3. TBKQ - Q326D137037.docx'
+    ky_hieu: 143234-N1
+    kqtn_key: N1
+    time: '10:25'
+    vi_tri: Bể chứa Phase 1 – SH1 – SF1
+    photo: !in '0. Photo/N1 - Vị trí lấy mẫu.jpg'
+    field:
+      pH: '7,33'
+      Nhiệt độ: '31,8'
+      Clo dư tự do: '0,23'
+      Mùi: Không có mùi lạ
+  - $nsh_base: !in 'Q326D145046 - TBKQ/3. TBKQ - Q326D137037.docx'
+    ky_hieu: 143234-N2
+    kqtn_key: N2
+    time: '10:00'
+    vi_tri: Bể chứa Phase 2 – SH1 – NF2
+    photo: !in '0. Photo/N2 - Vị trí lấy mẫu.jpg'
+    field:
+      pH: '7,18'
+      Nhiệt độ: '31,7'
+      Clo dư tự do: < 0,1
+      Mùi: Không có mùi lạ
+  - $nsh_base: !in 'Q326D145046 - TBKQ/3. TBKQ - Q326D137037.docx'
+    ky_hieu: 143234-N3
+    kqtn_key: N3
+    time: '10:40'
+    vi_tri: Vòi sử dụng Canteen - Phase 1 – SH2 – NF1
+    photo: !in '0. Photo/N3 - Vị trí lấy mẫu.jpg'
+    field:
+      pH: '8,12'
+      Nhiệt độ: '29,6'
+      Clo dư tự do: < 0,1
+      Mùi: Không có mùi lạ
+  - $nsh_base: !in 'Q326D145046 - TBKQ/3. TBKQ - Q326D137037.docx'
+    ky_hieu: 143234-N4
+    kqtn_key: N4
+    time: 09:50
+    vi_tri: Vòi sử dụng Canteen - Phase 2 – SH2 – NF2
+    photo: !in '0. Photo/N4 - Vị trí lấy mẫu.jpg'
+    field:
+      pH: '7,31'
+      Nhiệt độ: '32,3'
+      Clo dư tự do: < 0,1
+      Mùi: Không có mùi lạ
+  - &nu
+    kind: nu
+    word: chỉ tiêu
+    ky_hieu: 143234-N5
+    kqtn_key: N5
+    time: '10:15'
+    vi_tri: Phase 1 – DW1 – NF1
+    photo: !in '0. Photo/N5 - Vị trí lấy mẫu.jpg'
+    scope_vn: Lấy mẫu và giám định chất lượng nước uống
+    procedure: QUATEST 3 3030:2025, N2.TC.N.07
+    field: {}
+    field_tbkq: []
+    equip: []
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limit_head: Giới hạn tối đa ^(1)
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước uống nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT,
+      phụ lục II và phụ lục III:'
+    params:
+    - [Hàm lượng asen (As), mg/L, US EPA 200.8]
+    - [Hàm lượng bari (Ba), mg/L, US EPA 200.8]
+    - [Hàm lượng bor (B), mg/L, US EPA 200.8]
+    - [Hàm lượng cadmi (Cd), mg/L, US EPA 200.8]
+    - [Hàm lượng chì (Pb), mg/L, US EPA 200.8]
+    - [Hàm lượng crom (Cr), mg/L, US EPA 200.8]
+    - [Hàm lượng cyanid (CN⁻), mg/L, 'TCVN 6181:1996']
+    - [Hàm lượng fluorid (F‾), mg/L, 'SMEWW 4110B:2023']
+    - [Hàm lượng mangan (Mn), mg/L, US EPA 200.8]
+    - [Hàm lượng molybden (Mo), mg/L, US EPA 200.8]
+    - [Hàm lượng niken (Ni), mg/L, US EPA 200.8]
+    - [Hàm lượng nitrat (NO₃⁻), mg/L, 'SMEWW 4110B:2023']
+    - [Hàm lượng nitrit (NO₂⁻), mg/L, 'SMEWW 4110B:2023']
+    - [Hàm lượng selen (Se), mg/L, US EPA 200.8]
+    - [Hàm lượng stibi (Sb), mg/L, US EPA 200.8]
+    - [Hàm lượng thủy ngân (Hg), mg/L, US EPA 200.8]
+    - [Hàm lượng tổng clo (Cl₂), mg/L, 'TCVN 6225-2:2021']
+    - [Hàm lượng đồng (Cu), mg/L, US EPA 200.8]
+    - [Hàm lượng bromat (BrO₃⁻), mg/L, 'SMEWW 4110D:2023']
+    - [Hàm lượng clorate (ClO₃⁻), mg/L, 'SMEWW 4110D:2023']
+    - [Hàm lượng clorit (ClO₂⁻), mg/L, 'SMEWW 4110D:2023']
+    - [Coliforms, CFU/ 250 mL, 'ISO 9308-1:2014/Amd 1:2016']
+    - [Escherichia coli, CFU/ 250 mL, 'ISO 9308-1:2014/Amd 1:2016']
+    - [Pseudomonas aeruginosa, CFU/ 250 mL, 'ISO 16266:2006']
+    - [Enterococci (Streptococci faecal), CFU/ 250 mL, 'ISO 7899-2:2000 (QCVN 06-1:2010/BYT)']
+    - [Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia), CFU/ 50 mL, 'ISO 6461-2:1986']
+    limits:
+      Hàm lượng asen (As): 0,01
+      Hàm lượng bari (Ba): 0,7
+      Hàm lượng bor (B): 0,5
+      Hàm lượng cadmi (Cd): 0,003
+      Hàm lượng chì (Pb): 0,01
+      Hàm lượng crom (Cr): 0,05
+      Hàm lượng cyanid (CN⁻): 0,07
+      Hàm lượng fluorid (F‾): 1,5
+      Hàm lượng mangan (Mn): 0,4
+      Hàm lượng molybden (Mo): 0,07
+      Hàm lượng niken (Ni): 0,07
+      Hàm lượng nitrat (NO₃⁻): '50'
+      Hàm lượng nitrit (NO₂⁻): '3'
+      Hàm lượng selen (Se): 0,01
+      Hàm lượng stibi (Sb): 0,02
+      Hàm lượng thủy ngân (Hg): 0,006
+      Hàm lượng tổng clo (Cl₂): '5'
+      Hàm lượng đồng (Cu): '2'
+      Hàm lượng bromat (BrO₃⁻): 0,01
+      Hàm lượng clorate (ClO₃⁻): 0,7
+      Hàm lượng clorit (ClO₂⁻): 0,7
+      Coliforms: Không phát hiện
+      Escherichia coli: Không phát hiện
+      Pseudomonas aeruginosa: Không phát hiện
+      Enterococci (Streptococci faecal): Không phát hiện
+      Bào tử vi khuẩn kỵ khí khử sulfit (Clostridia): Không phát hiện
+  - <<: *nu
+    ky_hieu: 143234-N6
+    kqtn_key: N6
+    time: 09:35
+    vi_tri: Phase 2 – DW1 – NF2
+    photo: !in '0. Photo/N6 - Vị trí lấy mẫu.jpg'
+  form_ketqua:                # form NSH 10 thông số nhóm A cho N1 – N4 (AGENTS mục 13); N5, N6 không có form đủ bộ
+    1: !in 'Q326D145046 - TBKQ/3. TBKQ - Q326D137037.docx'
+    2: !in 'Q326D145046 - TBKQ/3. TBKQ - Q326D137037.docx'
+    3: !in 'Q326D145046 - TBKQ/3. TBKQ - Q326D137037.docx'
+    4: !in 'Q326D145046 - TBKQ/3. TBKQ - Q326D137037.docx'
