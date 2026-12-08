@@ -23,6 +23,9 @@ Suy luận của AI (cần người dùng xác nhận):
   2. Ngày gửi mẫu = ngày BBLM 26/11/2026 (chưa có biên bản gửi mẫu).
   3. Tên chỉ tiêu theo form, sửa lỗi gõ "Streptococci feacal" -> "faecal"; KQTN về thì ghi theo KQTN.
 
+KQTN 08/12/2026: MTTN26023159 (26 chỉ tiêu, đủ bộ form; phiếu không ghi ngày -> tạm ngày kết thúc thử nghiệm 07/12/2026),
+  chép từ Z `TBKQ\Edoc` về Inputd115\KQTN. Người dùng 08/12/2026: "chạy hồ sơ … 144115".
+
 Chạy:  python build_144115.py [--pdf]
 """
 import argparse
@@ -55,11 +58,12 @@ CONFIG = dict(
     procedure="QUATEST 3 3030:2025, N2.TC.N.07",
     equip=[], executor="Minh",
     witness_vn="Nguyễn Ngọc Hải",
-    req_date="14/12/2026", send_date="26/11/2026",
+    req_date=None, send_date="26/11/2026",   # 08/12/2026: KQTN đủ -> ngày yêu cầu cấp = ngày KQTN (người dùng 26/11/2026)
     samples=[dict(kind="nu", ky_hieu="144115-NU", kqtn_key="NU", vi_tri="Máy lọc nước Water Cooler 7",
                   time="-", field={}, field_tbkq=[], equip=[], params=PARAMS, limits=LIMITS,
                   order=[p[0] for p in PARAMS], ct_form=True,
-                  photo=os.path.join(IN, "0. vi tri", "20261126_092514.jpg"),
+                  col_widths=[6, 35, 12, 22, 13, 12],   # nới cột tên chỉ tiêu (1 dòng) — [Page Blank] trang 3 (08/12/2026)
+                  photo=os.path.join(IN, "0. vi tri", "20261126_092514.jpg"), photo_cm=7, split_merge_rows=[6],   # [Page Blank]: tách nhóm US EPA 200.8 hàng 3–8 (08/12/2026)
                   chi_tieu=f"21 chỉ tiêu hóa lý và 05 chỉ tiêu vi sinh nêu tại {QC06}, phụ lục II và phụ lục III",
                   standard_vn=f"{QC06} - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai",
                   limit_head="Giới hạn tối đa ^(1)",

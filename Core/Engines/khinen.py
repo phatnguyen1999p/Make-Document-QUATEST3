@@ -13,7 +13,8 @@ cau_hinh:
   location_vn, location_en, executor
   scope_vn, scope_en                           # mặc định "Lấy mẫu/ phân tích chất lượng khí nén"
   procedure                                    # mặc định "QUATEST 3 3030:2025, N2.TC.KN.01"
-  edoc: !in "0. BBLM.pdf"                      # scan BBLM -> TBKQ/Edoc/<6 số> - BBLM.pdf
+  edoc: !in "0. BBLM.pdf"                      # scan BBLM -> TBKQ/Edoc/<6 số> - BBLM.pdf (chưa có scan: bỏ khóa)
+  edoc_ghi_chep: !in "0. ghi chep.pdf"         # scan ghi chép riêng -> TBKQ/Edoc/<6 số> - Ghi Chep.pdf
   anh_toi_uu: !in "<thư mục ảnh>/_optimized"   # nơi lưu ảnh vị trí đã nén (ảnh dọc xoay ngang)
   diem_suong_toi_uu: !in "<…>/_optimized"      # nơi lưu ảnh màn hình DP510 đã đổi JPEG (mặc định cạnh ảnh gốc)
   he_thong_tbkq: true                          # false: BBLM không cho thể hiện sơ đồ hệ thống / ảnh tại TBKQ
@@ -30,6 +31,7 @@ cau_hinh:
     ghi_chu_phuong_phap: true                  # thêm "Phương pháp thực hiện theo ISO 8573-2 và ISO 8573-5" tô vàng
     to_vang: [chuỗi, …]                        # tô vàng cả đoạn chứa chuỗi (VN + EN)
     to_vang_ten_en: true                       # tô vàng tên EN khách hàng ở TBKQ EN
+    anh_cm: 7.0                                # cỡ ảnh vị trí TBKQ (7 – 8 cm; mặc định 8)
   chung_thu:
     - sym: KN1
       name_vn, name_en
@@ -256,6 +258,17 @@ def highlight_text(doc, needles) -> int:
     return n
 
 
+def untab_location_count(doc):
+    """Câu 'Số lượng vị trí … theo chỉ định của <KH>	: 01 vị trí': tên khách dài xuống dòng thì tab đẩy ': 01 …'
+    ra xa (căn đều) -> bỏ tab, ghi liền '<KH>: 01 vị trí' (151502 EN, 08/12/2026)."""
+    for p in doc.paragraphs:
+        t = p.text
+        if t.startswith(("Số lượng vị trí thực hiện", "The number of performance locations")) and "	:" in t:
+            for tab in list(p._p.iter(_qn("w:tab"))):
+                if tab.getparent().tag == _qn("w:r"):
+                    tab.getparent().remove(tab)
+
+
 def fix_cover_lists(doc):
     """Thiết bị / Căn cứ (Table 0): bỏ numPr (tránh '- - '), thụt 0 (AGENTS mục 14)."""
     for row in doc.tables[0].rows:
@@ -273,12 +286,21 @@ def fix_cover_lists(doc):
 
 
 def keep_headings_with_tables(doc):
-    for el in doc.element.body.iterchildren(_qn("w:tbl")):
+    for el in list(doc.element.body.iterchildren(_qn("w:tbl"))):
         prev = el.getprevious()
         if prev is not None and prev.tag == _qn("w:p") and ptext(prev).strip():
             keep(prev)
             rows = el.findall(_qn("w:tr"))
             keep_rows(rows[:min(5, len(rows) - 1)])
+            # tiêu đề cấp trên ngay trước ("9.2. Kết quả giám định" + đoạn trống + "9.2.1 …") đi liền bảng — không rớt
+            # lẻ cuối trang (146038, 07/12/2026); dừng ở đoạn có ảnh / đoạn dài (thân văn bản)
+            p = prev.getprevious()
+            for _ in range(3):
+                if p is None or p.tag != _qn("w:p") or p.find(".//" + _qn("w:drawing")) is not None \
+                        or len(ptext(p).strip()) > 60:
+                    break
+                keep(p)
+                p = p.getprevious()
 
 
 def superscript_note_marks(doc):
@@ -649,6 +671,8 @@ def build_tbkq(cfg: dict, t: dict, d, is_en: bool, multi: bool) -> str:
     rd = d.results_data
     show_system = cfg.get("he_thong_tbkq", True)
     chain = None if show_system else rd.pop("system_chain_vn", None)   # chỉ BCKQ có sơ đồ hệ thống
+    if op.get("anh_cm"):            # ảnh vị trí trong khung 7 – 8 cm (AGENTS mục 3) — thu để bỏ [Page Blank]
+        rd["photo_single_width_cm"] = float(op["anh_cm"])
     try:
         src = CompressedAirHandler(d).build_tbkq(is_en=is_en)
     finally:
@@ -666,6 +690,7 @@ def build_tbkq(cfg: dict, t: dict, d, is_en: bool, multi: bool) -> str:
     if op.get("ghi_chu_phuong_phap"):
         add_method_note(doc, is_en)
     fix_cover_lists(doc)
+    untab_location_count(doc)
     if op.get("bia_gon"):
         shrink_cover_break(doc, compact=True)
     keep_headings_with_tables(doc)
@@ -773,15 +798,21 @@ def split_edoc(cfg: dict, input_dir: str) -> list:
     from Core.Tools.scan_splitter import finish_edoc
     code6 = cfg["code"][-6:]
     edoc = os.path.join(input_dir, "TBKQ", "Edoc")
-    os.makedirs(edoc, exist_ok=True)
-    pdf = fitz.open()
-    pdf.insert_pdf(fitz.open(os.path.normpath(cfg["edoc"])))
-    name = f"{code6} - BBLM.pdf"
-    finish_edoc(pdf, input_dir, name)
-    p = os.path.join(edoc, name)
-    pdf.save(p)
-    print(f"[khinen] Edoc -> {p}")
-    return [p]
+    out = []
+    # edoc: scan BBLM (chưa có scan thì bỏ — 151502); edoc_ghi_chep: scan ghi chép riêng -> "<6 số> - Ghi Chep.pdf"
+    for key, label in (("edoc", "BBLM"), ("edoc_ghi_chep", "Ghi Chep")):
+        if not cfg.get(key):
+            continue
+        os.makedirs(edoc, exist_ok=True)
+        pdf = fitz.open()
+        pdf.insert_pdf(fitz.open(os.path.normpath(cfg[key])))
+        name = f"{code6} - {label}.pdf"
+        finish_edoc(pdf, input_dir, name)
+        p = os.path.join(edoc, name)
+        pdf.save(p)
+        print(f"[khinen] Edoc -> {p}")
+        out.append(p)
+    return out
 
 
 # ---------------------------------------------------------------------------

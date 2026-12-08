@@ -817,6 +817,8 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
     _keep_rows(t._tbl, trs[-2:])
     if follow and sample.get("split_merge_tail", True):  # ô gộp dọc tách ở 2 hàng cuối -> bảng ngắt được; mặc định mọi
         split_merge_at(t._tbl, len(trs) - 2)             # hồ sơ nước (AGENTS mục 3, người dùng 05/12/2026), tắt: False
+    for k in sample.get("split_merge_rows", []):    # tách thêm ô gộp dọc trước hàng STT k (nhóm phương pháp dài giữ cả khối
+        split_merge_at(t._tbl, k)                   # đầu bảng -> nhảy trang, [Page Blank] 144115, 08/12/2026)
     byt = kind in ("nu", "nsh")
     notes = [] if byt else [("●", L("Các thông số được chứng nhận VIMCERTS 078.",
                                      "Parameters are accredited to VIMCERTS 078."))]
@@ -1259,8 +1261,9 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
             dev = cfg.get("field_devices", {}).get(k, "-")
             cell_text(t.rows[-1].cells[j], dev, italic=dev != "-")
         trs_ = t._tbl.findall(qn("w:tr"))
-        # bảng dài (> 10 mẫu) được ngắt trang: chỉ giữ liền tiêu đề + 2 dòng đầu, 2 dòng cuối (AGENTS mục 3; 139920)
-        _keep_rows(t._tbl, trs_[:-1] if len(trs_) <= 12 else trs_[:2] + trs_[-3:-1])
+        # bảng > 4 mẫu được ngắt trang: chỉ giữ liền tiêu đề + 2 dòng đầu, 2 dòng cuối (AGENTS mục 3; 139920;
+        # 132930 08/12/2026: 9 mẫu giữ cả khối -> trang 4 BCKQ trống 22% [Page Blank])
+        _keep_rows(t._tbl, trs_[:-1] if len(trs_) <= 6 else trs_[:2] + trs_[-3:-1])
     ev = [(sm, rw) for sm, rw, kq in zip(samples, all_rows, kqs) if kq and sm.get("limits")]
     if ev and len(ev) == len(samples):              # đủ KQTN + có mức -> Đánh giá theo từng mẫu, khớp TBKQ (AGENTS mục 7)
         b.para("Đánh giá:", keep_next=True, space_before=6)
@@ -1366,6 +1369,18 @@ def find_kqtn(cfg):
                     qc.append(k)
             else:
                 by[tail] = k
+    for key_, parts in (cfg.get("kqtn_gop") or {}).items():   # {mẫu: [phiếu A, phiếu B]} -> 1 chứng thư gộp các phiếu
+        got = [by.pop(p) for p in parts if p in by]        # (141523 NSH nhóm A + B, 02/12/2026; YAML 08/12/2026)
+        if len(got) != len(parts):
+            print(f"[kqtn_gop] {key_}: có {len(got)}/{len(parts)} phiếu {parts} -> chưa gộp")
+            for g in got:
+                by[cfg["kqtn_map"].get(g["so_phieu"], g["so_phieu"])] = g
+            continue
+        m = dict(got[0])
+        m["rows"] = [r for g in got for r in g["rows"]]
+        m["ngay"] = max((g["ngay"] for g in got), key=lambda x: x[6:] + x[3:5] + x[:2])
+        m["so_phieu"] = " và ".join(g["so_phieu"] for g in got)
+        by[key_] = m
     drop = cfg.get("kqtn_drop_groups")              # regex tên dòng nhóm cần bỏ, cấu tử lên 1 cấp (138952: phiếu M có
     if drop:                                        # "Dư lượng thuốc BVTV họ chlor hữu cơ", phiếu N không -> cùng khuôn)
         import copy
@@ -1442,8 +1457,18 @@ def run(cfg, pdf=False, only=None):
         kq = by.get(s["kqtn_key"])
         kqs.append(kq)
         rows = (field_rows(s) + kqtn_rows(kq)) if kq else placeholder_rows(s)
+        if kq and s.get("kq_extra"):                # phiếu KQTN bổ sung đọc tay (vd .S1 E. coli 132930, 08/12/2026):
+            rows += [dict(name=e[0], unit=unit_fmt(e[1]), method=e[2], result=e[3], loq=False, vim=True, group=False)
+                     for e in s["kq_extra"]]        # [[tên, đơn vị, phương pháp, kết quả], …]
         if kq and s.get("methods"):                 # phương pháp theo chứng thư cũ cùng khách (người dùng 25/11/2026, 139584)
             apply_methods(rows, s["methods"], s.get("ky_hieu", ""))
+        if kq and s.get("ket_qua_ghi_de"):          # {tên chỉ tiêu: kết quả} — cách ghi người dùng sửa tay trên Z (vd vi sinh
+            want = {short_name(k): v for k, v in s["ket_qua_ghi_de"].items()}   # "75" thay "7,5 × 10¹", 141523 08/12/2026)
+            for r in rows:
+                v = s["ket_qua_ghi_de"].get(r["name"]) or want.get(short_name(r["name"]))
+                if v is not None and not r.get("group"):
+                    print(f"[ket_qua_ghi_de] {s.get('ky_hieu', '')} {r['name']}: '{r['result']}' -> '{v}'")
+                    r["result"] = str(v)
         rows = _shape_rows(s, rows) if kq else _shape_rows(dict(s, rename=None), rows)
         all_rows.append(rows)
         if kq:

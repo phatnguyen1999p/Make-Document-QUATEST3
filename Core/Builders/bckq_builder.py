@@ -333,11 +333,14 @@ def compressed_air_summary_rows(d: Dossier) -> list:
         sizes = ("0,1 < d ≤ 0,5 µm", "0,5 < d ≤ 1,0 µm", "1,0 < d ≤ 5,0 µm")
         for r in hat["dong"]:
             pre = f"{r['vi_tri'].splitlines()[0]} - " if many else ""
+            # Phân loại của TBKQ mang ký hiệu ghi chú "(3)" / "(2)"; BCKQ không có ghi chú đó -> ghi rõ lý do
+            cls = re.sub(r"\s*\(\d\)\s*$", "", (r.get("phan_loai") or "").replace("\n", " ")).strip()
+            if cls.startswith("Không phân loại"):
+                cls = "Không phân loại do có hạt d > 5,0 µm"
             for sz, v in zip(sizes, r["v"]):
                 last = sz == sizes[-1]
                 rows.append({"stt": "", "ten": f"{pre}Hạt có kích thước {sz}",
-                             "kq": unit(v, "hạt/m³") + (f" ({r['phan_loai']})".replace("\n", " ") if last and
-                                                        r.get("phan_loai") else ""), "muc": "-", "dg": "-"})
+                             "kq": unit(v, "hạt/m³") + (f" ({cls})" if last and cls else ""), "muc": "-", "dg": "-"})
         for r in hat.get("yc_dong") or []:
             rows.append({"stt": "", "ten": (f"{r['vi_tri']} - " if many else "") + "Tổng hạt d > 0,5 µm",
                          "kq": unit(r["d05"], "hạt/m³"), "muc": unit(hat["yc"], "hạt/m³"),

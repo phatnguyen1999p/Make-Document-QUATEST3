@@ -1,0 +1,67 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D154076 — Công ty Cổ phần Đầu tư và Kinh doanh Nước sạch Sài Gòn — nước mặt (nước thô trạm bơm Hóa An), 1 mẫu,
+  1 chứng thư (mã trần). CHƯA CÓ KQTN -> bản khung, kết quả + phương pháp phòng thí nghiệm "………" tô vàng.
+
+  Nguồn (chép từ Z `0.VIMCERTS078\Q326D154076 - Nước sạch Sài Gòn - NM` về Input\154076, chỉ đọc):
+    - `0. BBLM 154076.pdf`: ngày 07/12/2026, PYC Q326D154076 ngày 01/12/2026, 13:00 – 13:45; "theo QCVN 08:2023/BTNMT";
+      địa điểm "Trạm bơm nước thô Hóa An, phường Biên Hòa, tỉnh Đồng Nai"; Hanna HI 9142 (DO) + Mettler Seven2Go S2;
+      N2.TC.N.04; chỉ định: anh Nguyễn Ngọc Quốc – nhân viên vận hành; 154076-NM "Nước thô trạm bơm Hóa An": pH 6,91,
+      t° 30,8 °C, DO 4,8 mg/L; ghi chú: nước chảy chậm, nước đục, có cặn lơ lửng; trời nắng, gió nhẹ.
+      Người thực hiện: Hồ Nguyễn Huy.
+    - `0. PYC-Q326D154076.N2.1.pdf` (MTTN26023911): dự kiến trả 22/12/2026; NM 37 mục (gồm nhóm VOCs, thuốc BVTV clo /
+      phospho hữu cơ, PCBs, phóng xạ, vi sinh) — trùng bộ 49 dòng của form 131874; QC xyanua.
+    - Form ở gốc thư mục `3. TBKQ - Q326D131874.docx` (thông số, phương pháp, mức theo bảng giới hạn nguồn nước thô của
+      khách hàng `0. Quy chuẩn so sánh - Bang chi tieu gioi han ve nguon nuoc tho.pdf`, QCVN 08:2023/BTNMT).
+    - Ảnh `0. Photo\Vị trí lấy mẫu.jpg`.
+    - MST 0310610319 (Payment Q326D154076): tên, địa chỉ khớp (tra 07/12/2026).
+
+  Quyết định của người dùng: có form làm sẵn thì làm theo form (AGENTS 13; 140604 27/11/2026).
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. Danh sách thông số, phương pháp, mức theo form 131874 (PYC đủ bộ). Khi có KQTN dựng lại và điền kết quả vào form.
+    2. Địa điểm ghi "tỉnh Đồng Nai" theo BBLM tháng 12 (140604 tháng 11 ghi "Thành phố Đồng Nai") — giữ "Thành phố Đồng
+       Nai" như 140604 vì đơn vị hành chính hiện hành là Thành phố Đồng Nai.
+
+  Chạy:  python lam.py 154076 [--pdf]
+cau_hinh:
+  code6: '154076'
+  loai: nuoc mat
+  kind: nt
+  client_vn: Công ty Cổ phần Đầu tư và Kinh doanh Nước sạch Sài Gòn
+  address_vn: Số 2A1 Lê Văn Chí, phường Linh Xuân, Thành phố Hồ Chí Minh
+  reg_date: 01/12/2026
+  dates: [07/12/2026]
+  time_bckq: Ngày 07/12/2026 từ 13:00 đến 13:45
+  site_vn: Trạm bơm nước thô Hóa An, phường Biên Hòa, Thành phố Đồng Nai
+  scope_vn: Lấy mẫu và giám định chất lượng nước mặt
+  procedure: QUATEST 3 3030:2025, N2.TC.N.04
+  equip: [mettler_s2, hanna_hi9142]
+  executor: Huy
+  witness_vn: anh Nguyễn Ngọc Quốc – nhân viên vận hành
+  req_date: 22/12/2026
+  field_devices:
+    pH: Mettler Toledo Seven2Go S2
+    Nhiệt độ: Mettler Toledo Seven2Go S2
+    DO: Hanna HI 9142
+  bckq_notes: ['- Hiện trạng: nước chảy chậm, nước đục, có cặn lơ lửng; trời nắng, gió nhẹ (theo BBLM).']
+  samples:
+  - ky_hieu: 154076-NM
+    kqtn_key: NM
+    time: 13:00 – 13:45
+    vi_tri: Nước thô trạm bơm Hóa An
+    chi_tieu: 49 thông số tại bảng 1 và bảng 2, QCVN 08:2023/BTNMT   # giữ chữ của form (AGENTS 13, 27/11/2026)
+    ct_form: true
+    params: !draft_params {path: !in '3. TBKQ - Q326D131874.docx'}
+    limits: !draft_limits {path: !in '3. TBKQ - Q326D131874.docx'}
+    hl_limits: false
+    standard_vn: QCVN 08:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước mặt
+    field:
+      pH: 6,91
+      Nhiệt độ: 30,8
+      DO: 4,8
+    field_tbkq: [pH, DO]
+    limit_head: Giới hạn ^(1)
+    limit_note: Giới hạn theo bảng chỉ tiêu giới hạn về nguồn nước thô do khách hàng cung cấp (QCVN 08:2023/BTNMT).
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước mặt nêu trên với mức giới hạn tương ứng:'
+    photo: !in '0. Photo/Vị trí lấy mẫu.jpg'

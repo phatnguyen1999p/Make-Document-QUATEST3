@@ -87,6 +87,13 @@ cau_hinh:
     MTTN26021837.03: NSH1B
     MTTN26021837.04: NSH2B
     MTTN26021837.05: QC
+    MTTN26021838.01: NT1
+    MTTN26021838.02: NT2
+    MTTN26021838.03: NT3
+    MTTN26021838.04: QC
+  kqtn_gop:                   # gộp phiếu nhóm A + B của từng mẫu NSH vào 1 chứng thư (02/12/2026)
+    NSH1: [NSH1A, NSH1B]
+    NSH2: [NSH2A, NSH2B]
   client_vn: Công ty TNHH Giấy Lee & Man Việt Nam
   address_vn: Cụm Công nghiệp tập trung Phú Hữu A - giai đoạn 1, xã Châu Thành, Thành phố Cần Thơ
   reg_date: 05/11/2026
@@ -1812,7 +1819,7 @@ cau_hinh:
     cert_date: 26/11/2026
     keep_cert_date: true
   - procedure: QUATEST 3 3030:2025, N2.TC.N.01
-    chi_tieu: ………
+    chi_tieu: null
     standard_vn: QCVN 01-1:2024/BYT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước sạch sử dụng cho mục đích sinh hoạt
     limits: !draft_limits {path: !in '3. TBKQ - 35.docx'}
     limit_head: Ngưỡng giới hạn cho phép ^(1)
@@ -1823,7 +1830,8 @@ cau_hinh:
     kqtn_key: NSH1
     cert_no: 35
     time: ………
-    vi_tri: Nước sinh hoạt 1
+    vi_tri: Điểm nước sinh hoạt 1        # người dùng sửa tay trên Z 02–03/12/2026
+    ket_qua_ghi_de: {Coliforms: '75', Pseudomonas aeruginosa: '5'}   # KQTN 7,5 × 10¹ / 5,0 × 10⁰; bản người dùng trên Z
     scope_vn: Lấy mẫu và giám định chất lượng nước sinh hoạt
     params: !draft_params {path: !in '3. TBKQ - 35.docx'}
     field:
@@ -1838,7 +1846,7 @@ cau_hinh:
     - [bor tính chung, Bo (B) (tính chung cho cả Borat và axit Boric)]
     highlight: [Không xác định]
   - procedure: QUATEST 3 3030:2025, N2.TC.N.01
-    chi_tieu: ………
+    chi_tieu: null
     standard_vn: QCVN 01-1:2024/BYT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước sạch sử dụng cho mục đích sinh hoạt
     limits: !draft_limits {path: !in '3. TBKQ - 35.docx'}
     limit_head: Ngưỡng giới hạn cho phép ^(1)
@@ -1849,7 +1857,8 @@ cau_hinh:
     kqtn_key: NSH2
     cert_no: 36
     time: ………
-    vi_tri: Nước sinh hoạt 2
+    vi_tri: Điểm nước sinh hoạt 2        # người dùng sửa tay trên Z 02–03/12/2026
+    ket_qua_ghi_de: {Coliforms: '2 000', Pseudomonas aeruginosa: '70'}   # KQTN 2,0 × 10³ / 7,0 × 10¹; bản người dùng trên Z
     scope_vn: Lấy mẫu và giám định chất lượng nước sinh hoạt
     params: !draft_params {path: !in '3. TBKQ - 35.docx'}
     field:
@@ -1868,13 +1877,13 @@ cau_hinh:
     kqtn_key: NT1
     cert_no: 37
     time: 10:15 – 10:30
-    vi_tri: Nước thải trước hồ sinh học
+    vi_tri: Điểm nước thải trước hồ sinh học   # người dùng sửa tay trên Z 02/12/2026
     photo: !in '0. vi tri/NT1.jpg'
     field:
       pH: 7,80
       Nhiệt độ: 33,4
       Clo dư: 0,2
-    chi_tieu: ………
+    chi_tieu: null
     standard_vn: |-
       - QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp;
       - QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy.
@@ -1941,13 +1950,13 @@ cau_hinh:
     kqtn_key: NT2
     cert_no: 38
     time: 10:40 – 10:50
-    vi_tri: Nước thải sau hồ sinh học
+    vi_tri: Điểm nước thải sau hồ sinh học   # người dùng sửa tay trên Z 02/12/2026
     photo: !in '0. vi tri/NT2.jpg'
     field:
       pH: 7,84
       Nhiệt độ: 32,3
       Clo dư: 0,1
-    chi_tieu: ………
+    chi_tieu: null
     standard_vn: |-
       - QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp;
       - QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy.
@@ -2014,13 +2023,13 @@ cau_hinh:
     kqtn_key: NT3
     cert_no: 39
     time: 11:00 – 11:15
-    vi_tri: Nước thải hồ thu gom
+    vi_tri: Điểm nước thải tại hồ thu gom   # người dùng sửa tay trên Z 02/12/2026
     photo: !in '0. vi tri/NT3.jpg'
     field:
       pH: 7,30
       Nhiệt độ: 32,3
       Clo dư: Không xác định
-    chi_tieu: ………
+    chi_tieu: null
     standard_vn: |-
       - QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp;
       - QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy.

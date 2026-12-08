@@ -1,0 +1,89 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D154355 — Công ty Cổ phần Đầu tư Nước Tân Hiệp — 2 mẫu, 2 chứng thư: /1 nước sinh hoạt (99 thông số QCVN
+  01-1:2024/BYT), /2 nước mặt (51 thông số bảng 1 và bảng 3 QCVN 08:2023/BTNMT, không đánh giá). CHƯA CÓ KQTN -> bản
+  khung, kết quả + phương pháp phòng thí nghiệm "………" tô vàng.
+
+  Nguồn (chép từ Z `0.1.Tân Hiệp\Q326D154355 - Nhà máy nước Tân Hiệp- Nước sinh hoạt - 07.12.2026 Full 99 chỉ tiêu + Nước
+  mặt Bảng 1 và 3` về Input\154355, chỉ đọc):
+    - `0. BBLM 154355.pdf`: ngày 07/12/2026, PYC Q326D154355 ngày 01/12/2026, 09:00 – 10:00; địa điểm "Phòng thí nghiệm
+      của Nhà máy nước Tân Hiệp 2"; Hanna HI 9142 + Hach DR900 + Mettler Seven2Go S2; QTGĐ N2.TC.N.02, N2.TC.N.04;
+      chỉ định: chị Mai Thị Hậu – trưởng ban hóa nghiệm. Người thực hiện: Hồ Nguyễn Huy.
+      154355-NSH "Vòi nước dịch vụ - Phòng thí nghiệm" 09:30: pH 7,63 – 30,0 °C, clo dư 0,93 mg/L, mùi: không có mùi lạ;
+      nước trong, không màu. 154355-NM "Vòi nước thô – Phòng thí nghiệm" 09:20: pH 7,01 – 30,3 °C, DO 2,1 mg/L; nước đục,
+      ít cặn lơ lửng.
+    - `0. PYC-Q326D154355.N2.1.pdf` (MTTN26023929): dự kiến trả 21/12/2026; NSH 46 mục (đủ bộ 99 thông số, gộp nhóm);
+      NM 38 mục (đủ bộ 51 dòng của form); QC amoni.
+    - Form ở gốc thư mục: `3. TBKQ NSH.docx` (99 thông số, có cột mức QCVN 01-1:2024/BYT), `3. TBKQ NM.docx` (51 dòng,
+      không cột mức); `2. BCKQ - nuoc sinh hoat - Q326D137040.docx`.
+    - Ảnh `0. Photo\NSH - Vị trí lấy mẫu.jpg`, `0. Photo\NM - Vị trí lấy mẫu.jpg`.
+    - MST 0312583043 (Payment Q326D154355): tên, địa chỉ khớp (tra 07/12/2026).
+
+  Quyết định của người dùng: nước sinh hoạt luôn N2.TC.N.01 (AGENTS 8C, 20/11/2026); chức vụ "trưởng ban hóa nghiệm"
+  đúng (137038, 16/11/2026); có form thì làm theo form, giữ chữ ô chỉ tiêu của form (AGENTS 13).
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. TDS trong form NSH ghi "Đo tại hiện trường" nhưng BBLM không có số TDS (không mang máy TDS) -> để "………".
+    2. Nước mặt không có mức trong form -> Căn cứ "-", không đánh giá.
+
+  Chạy:  python lam.py 154355 [--pdf]
+cau_hinh:
+  code6: '154355'
+  loai: nuoc
+  kind: nt
+  client_vn: Công ty Cổ phần Đầu tư Nước Tân Hiệp
+  address_vn: Số 226, đường Dương Công Khi, xã Hóc Môn, Thành phố Hồ Chí Minh
+  reg_date: 01/12/2026
+  dates: [07/12/2026]
+  time_bckq: Ngày 07/12/2026 từ 09:00 đến 10:00
+  site_vn: Phòng thí nghiệm của Nhà máy nước Tân Hiệp 2
+  scope_vn: Lấy mẫu và giám định chất lượng nước
+  scope_bckq: Lấy mẫu và giám định chất lượng nước sinh hoạt, nước mặt
+  procedure: QUATEST 3 3030:2025, N2.TC.N.01
+  procedure_bckq: QUATEST 3 3030:2025, N2.TC.N.01, N2.TC.N.04
+  equip: [mettler_s2, hach_dr900, hanna_hi9142]
+  executor: Huy
+  witness_vn: chị Mai Thị Hậu – trưởng ban hóa nghiệm
+  req_date: 21/12/2026
+  field_devices:
+    pH: Mettler Toledo Seven2Go S2
+    Nhiệt độ: Mettler Toledo Seven2Go S2
+    Clo dư tự do: Hach DR900
+    DO: Hanna HI 9142
+    Mùi: '-'
+  bckq_notes: ['- Mẫu nước sinh hoạt: nước trong, không màu; mẫu nước thô: nước đục, ít cặn lơ lửng (theo BBLM).']
+  samples:
+  - $nsh_base: !in '3. TBKQ NSH.docx'
+    ky_hieu: 154355-NSH
+    kqtn_key: NSH
+    time: '09:30'
+    vi_tri: Vòi nước dịch vụ - Phòng thí nghiệm
+    chi_tieu: 99 thông số nêu tại QCVN 01-1:2024/BYT
+    ct_form: true
+    procedure: QUATEST 3 3030:2025, N2.TC.N.01
+    equip: [mettler_s2, hach_dr900]
+    hl_limits: false
+    field:
+      pH: 7,63
+      Nhiệt độ: 30,0
+      Clo dư tự do: 0,93
+      Mùi: Không có mùi lạ
+    photo: !in '0. Photo/NSH - Vị trí lấy mẫu.jpg'
+  - ky_hieu: 154355-NM
+    kqtn_key: NM
+    kind: nt
+    time: '09:20'
+    vi_tri: Vòi nước thô – Phòng thí nghiệm
+    scope_vn: Lấy mẫu và giám định chất lượng nước mặt
+    procedure: QUATEST 3 3030:2025, N2.TC.N.04
+    equip: [mettler_s2, hanna_hi9142]
+    chi_tieu: 51 thông số nêu tại bảng 1 và bảng 3, QCVN 08:2023/BTNMT
+    ct_form: true
+    params: !draft_params {path: !in '3. TBKQ NM.docx'}
+    field:
+      pH: 7,01
+      Nhiệt độ: 30,3
+      DO: 2,1
+    field_tbkq: [pH, DO]
+    photo: !in '0. Photo/NM - Vị trí lấy mẫu.jpg'
+    photo_cm: 8                    # [Page Blank] trang 4 (khung 7 – 8 cm, AGENTS 3)

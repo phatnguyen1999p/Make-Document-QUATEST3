@@ -42,7 +42,8 @@ KEYMAP = [("=ph", "=ph"), ("clor (cl", "tổng clo"), ("nhiệt độ", "nhiệt
           ("sunfua", "sunfua"), ("florua", "florua"), ("fluoride", "florua"), ("clorua", "clorua"),
           ("chloride", "clorua"), ("tổng nitơ", "nitơ tổng"), ("photpho", "phospho"), ("phosphor", "phospho"),
           ("phốt pho", "phospho"), ("staphylococcus", "staphylococcus"), ("pseudomonas", "pseudomonas"),
-          ("streptococci", "streptococci"), ("enterococci", "streptococci"), ("bào tử", "bào tử")]   # vi sinh (145067)
+          ("streptococci", "streptococci"), ("enterococci", "streptococci"), ("bào tử", "bào tử"),   # vi sinh (145067)
+          ("cyanide", "cyanua"), ("lindane", "lindan"), ("tổng ddt", "ddt"), ("bis (2", "phthalate")]   # nước mặt (132930)
 
 
 def _nfc(s):
@@ -116,16 +117,21 @@ def find_built(fname, built, used):
         for i, b in enumerate(built):
             if i not in used and core(b["name"]) == cf:
                 return i
+    any_hit = False                                         # nhiều cặp cùng khớp tên form (cyanide -> xyanua / cyanua, 132930)
     for fk, bk in KEYMAP:
         hit = (f == fk[1:]) if fk.startswith("=") else f.startswith(fk[1:]) if fk.startswith("^") else fk in f
         if not hit:
             continue
+        any_hit = True
         for i, b in enumerate(built):
             if i in used:
                 continue
             ok = (b["low"] == bk[1:]) if bk.startswith("=") else bk in b["low"]
+            if bk == "=ph" and b["low"] in ("độ ph", "giá trị ph"):   # KQTN "Độ pH", form "pH" (140793, 08/12/2026)
+                ok = True
             if ok and not (bk == "clo dư" and "tự do" in b["low"] and "tự do" not in f):
                 return i
+    if any_hit:
         return None
     if len(cf) >= 5:                                        # 3) gần đúng theo tên lõi (≥ 0,85) hoặc chứa nhau (141523)
         import difflib
@@ -262,7 +268,7 @@ def fails_limit(val, lim):
     return not lt and x > nums[0]
 
 
-def apply_form(path, form_path, alias=None, kph=None):
+def apply_form(path, form_path, alias=None, kph=None, ct_full=False):
     """Thay bảng kết quả + bảng Ghi chú của TBKQ `path` bằng bản của form, điền theo bản dựng. Trả (report)."""
     d = docx.Document(path)
     rt = result_table(d)._tbl
@@ -316,6 +322,9 @@ def apply_form(path, form_path, alias=None, kph=None):
         meth_cells.append(tcs[3])
         want.append(None if b["method"].startswith(("Đo tại", "Cảm quan")) and txt(tcs[3]).strip().startswith(("Đo tại", "Cảm quan")) else b["method"])
         ugr = "µg" in b["unit"] and "mg" in txt(tcs[2]).lower()
+        for t_el in tcs[2].iter(qn("w:t")):                  # đơn vị luôn "mg/L" (AGENTS 8C; form 141523 nước thải ghi "mg/l")
+            if t_el.text and re.search(r"\bmg/l\b", t_el.text):
+                t_el.text = re.sub(r"\bmg/l\b", "mg/L", t_el.text)
         cell_ps = [p for p in tcs[4].findall(qn("w:p")) if txt(p).strip() or len(tcs[4].findall(qn("w:p"))) == 1]
         fcomps = []
         for p in fps[1:]:                                      # tên cấu tử xuống dòng ("Atrazine-desethyl-" / "desisopropyl") -> nối
@@ -454,7 +463,11 @@ def apply_form(path, form_path, alias=None, kph=None):
         trpr = tr.find(qn("w:trPr"))
         if trpr is None:
             trpr = OxmlElement("w:trPr"); tr.insert(0, trpr)
-        if trpr.find(qn("w:cantSplit")) is None:
+        tall = max(len(tc.findall(qn("w:p"))) for tc in tr.findall(qn("w:tc"))) >= 10
+        if tall:                                               # nhóm chất ≥ 10 dòng (lân hữu cơ 16 dòng) được ngắt trang
+            for cs in trpr.findall(qn("w:cantSplit")):          # giữa hàng, không đẩy cả hàng sang trang sau để trống
+                trpr.remove(cs)                                 # nửa trang trước ([Page Blank] 132930/1, 08/12/2026)
+        elif trpr.find(qn("w:cantSplit")) is None:
             trpr.append(OxmlElement("w:cantSplit"))
     for tr in ntbl.findall(qn("w:tr"))[-3:]:
         _kn(tr)
@@ -476,7 +489,8 @@ def apply_form(path, form_path, alias=None, kph=None):
               if theirs is not None else "")                     # (139911/8: "clo dư" / "(14 thông số )" từng ra "clo dư(14")
         ft = re.sub(r"tại(QCVN)", lambda m_: "tại " + m_.group(1), ft).replace(" ;", ";").replace(" )", ")")
         dropped = any(x.startswith(("BỎ dòng", "THÊM dòng")) for x in report)   # bộ chỉ tiêu khác form (vd 140604) -> ghi đủ
-        set_text(mine, ft if ft and ft != "………" and not dropped else chi_tieu_text(order))
+        full = bool(ct_full)                                   # CONFIG ct_day_du: ghi đủ từng thông số (AGENTS 8C; 132930, 08/12/2026)
+        set_text(mine, ft if ft and ft != "………" and not dropped and not full else chi_tieu_text(order))
     for t_el in list(ntbl.iter(qn("w:t"))) + (list(nn.iter(qn("w:t"))) if nn is not None else []):
         if t_el.text:                                          # lỗi gõ của form (AGENTS 8C — không chép lỗi mẫu cũ)
             for a_, b_ in FORM_TYPOS:
@@ -539,7 +553,7 @@ def run_with_form(cfg, forms, pdf=False, only=None):
         fp = forms(n) if callable(forms) else forms.get(n, forms.get("*"))
         if not fp:
             continue
-        rep = apply_form(f, fp, cfg.get("form_alias"), cfg.get("form_kph"))
+        rep = apply_form(f, fp, cfg.get("form_alias"), cfg.get("form_kph"), cfg.get("ct_day_du"))
         print(f"[form] {os.path.basename(f)} <- {os.path.basename(fp)}")
         for x in rep:
             print("    -", x)
