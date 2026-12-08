@@ -38,6 +38,9 @@ mo_ta: |
     - 05/12/2026: "Chạy lại 139329 - nước theo form biểu mẫu mới" -> dựng lại theo code hiện hành (header BM201.06 chỉ `Số`).
       NU /3 – /6: ô mức "Không phát hiện" gộp cả bảng làm bảng 9.2 nhảy sang trang 3 ([Page Blank] trang 2) -> AI đặt
       `split_merge_tail` (tách ô gộp ở 2 hàng cuối, hàng 4 – 5 ghi lại mức) để bảng ngắt sau hàng 3 như bản 01/12 trên Z.
+    - 08/12/2026: "Thêm dòng Mùi" (ghi chú `Q326D139329 - Noi dung con sot.md`: nước cấp quý 2, 4 là 15 chỉ tiêu, có Mùi)
+      -> /7 – /9 thêm Mùi `Không có mùi lạ`, phương pháp Cảm quan, mức `Không có mùi lạ` (như Q326D059905/7, Q2/2026);
+      BBLM 17/11 không ghi mùi — kết quả theo lời người dùng.
     - 27/11/2026: ảnh TBKQ nước uống rộng 16 cm — thay bằng 01/12/2026: "để ảnh ngang 8cm thôi ní" (áp cả nước cấp).
 
   Suy luận của AI (cần người dùng xác nhận):
@@ -296,6 +299,7 @@ cau_hinh:
       Clo dư: |-
         Trong khoảng
         (0,2 – 1,0)
+      Mùi: Không có mùi lạ
       Chỉ số permanganate: '2'
       Coliforms: < 1
       Escherichia coli: < 1
@@ -311,11 +315,11 @@ cau_hinh:
     limit_head: Ngưỡng giới hạn cho phép ^(1)
     limit_note: Ngưỡng giới hạn tối đa cho phép quy định tại QCVN 01-1:2024/BYT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước nêu trên so với mức quy định tương ứng tại QCVN 01-1:2024/BYT:'
-    chi_tieu: pH, clo dư (đo tại hiện trường); chỉ số permanganate, Coliform, Escherichia coli, As, Mn, nitrat, nitrit, sulfate,
+    chi_tieu: pH, clo dư (đo tại hiện trường), mùi (cảm quan tại hiện trường); chỉ số permanganate, Coliform, Escherichia coli, As, Mn, nitrat, nitrit, sulfate,
       Fe, độ màu, độ đục, độ cứng tổng số
     photo_cm: 8
     table_follow: true
-    field_tbkq: [pH, Clo dư]
+    field_tbkq: [pH, Clo dư, Mùi]
     equip: [mettler_s2, hach_dr300]
     hl_cert: false
     ky_hieu: NC1
@@ -327,6 +331,7 @@ cau_hinh:
       pH: 7,39
       Nhiệt độ: 30,0
       Clo dư: 0,36
+      Mùi: Không có mùi lạ
     photo: !in 'NuocUong/Photos2/NC1/NC1.jpg'
   - kind: nsh
     loai: nuoc cap
@@ -340,6 +345,7 @@ cau_hinh:
       Clo dư: |-
         Trong khoảng
         (0,2 – 1,0)
+      Mùi: Không có mùi lạ
       Chỉ số permanganate: '2'
       Coliforms: < 1
       Escherichia coli: < 1
@@ -355,11 +361,11 @@ cau_hinh:
     limit_head: Ngưỡng giới hạn cho phép ^(1)
     limit_note: Ngưỡng giới hạn tối đa cho phép quy định tại QCVN 01-1:2024/BYT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước nêu trên so với mức quy định tương ứng tại QCVN 01-1:2024/BYT:'
-    chi_tieu: pH, clo dư (đo tại hiện trường); chỉ số permanganate, Coliform, Escherichia coli, As, Mn, nitrat, nitrit, sulfate,
+    chi_tieu: pH, clo dư (đo tại hiện trường), mùi (cảm quan tại hiện trường); chỉ số permanganate, Coliform, Escherichia coli, As, Mn, nitrat, nitrit, sulfate,
       Fe, độ màu, độ đục, độ cứng tổng số
     photo_cm: 8
     table_follow: true
-    field_tbkq: [pH, Clo dư]
+    field_tbkq: [pH, Clo dư, Mùi]
     equip: [mettler_s2, hach_dr300]
     hl_cert: false
     ky_hieu: NC2
@@ -371,6 +377,7 @@ cau_hinh:
       pH: 7,47
       Nhiệt độ: 31,2
       Clo dư: < 0,1
+      Mùi: Không có mùi lạ
     photo: !in 'NuocUong/Photos2/NC2/NC2.jpg'
   - kind: nsh
     loai: nuoc cap
@@ -384,6 +391,7 @@ cau_hinh:
       Clo dư: |-
         Trong khoảng
         (0,2 – 1,0)
+      Mùi: Không có mùi lạ
       Chỉ số permanganate: '2'
       Coliforms: < 1
       Escherichia coli: < 1
@@ -399,11 +407,11 @@ cau_hinh:
     limit_head: Ngưỡng giới hạn cho phép ^(1)
     limit_note: Ngưỡng giới hạn tối đa cho phép quy định tại QCVN 01-1:2024/BYT.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước nêu trên so với mức quy định tương ứng tại QCVN 01-1:2024/BYT:'
-    chi_tieu: pH, clo dư (đo tại hiện trường); chỉ số permanganate, Coliform, Escherichia coli, As, Mn, nitrat, nitrit, sulfate,
+    chi_tieu: pH, clo dư (đo tại hiện trường), mùi (cảm quan tại hiện trường); chỉ số permanganate, Coliform, Escherichia coli, As, Mn, nitrat, nitrit, sulfate,
       Fe, độ màu, độ đục, độ cứng tổng số
     photo_cm: 8
     table_follow: true
-    field_tbkq: [pH, Clo dư]
+    field_tbkq: [pH, Clo dư, Mùi]
     equip: [mettler_s2, hach_dr300]
     hl_cert: false
     ky_hieu: NC3
@@ -415,4 +423,5 @@ cau_hinh:
       pH: 7,42
       Nhiệt độ: 30,9
       Clo dư: 0,44
+      Mùi: Không có mùi lạ
     photo: !in 'NuocUong/Photos2/NC3/NC3.jpg'
