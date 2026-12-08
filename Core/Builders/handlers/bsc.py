@@ -11,6 +11,7 @@ Outputs:
 """
 
 import os
+import re
 import shutil
 import math
 import docx
@@ -364,18 +365,22 @@ class BSCHandler:
                     ("Kích thước hạt d ≥ 0,3 µm", "Particle size d ≥ 0.3 µm", "0 hạt/m³", "0 particles/m³", "≤ 10 200\nhạt/m³ ⁽²⁾", "≤ 10,200\nparticles/m³ ⁽²⁾", pass_txt, pass_txt),
                     ("Kích thước hạt d ≥ 0,5 µm", "Particle size d ≥ 0.5 µm", "0 hạt/m³", "0 particles/m³", "≤ 3 520\nhạt/m³ ⁽²⁾", "≤ 3,520\nparticles/m³ ⁽²⁾", pass_txt, pass_txt),
                     ("Kích thước hạt d ≥ 1,0 µm", "Particle size d ≥ 1.0 µm", "0 hạt/m³", "0 particles/m³", "≤ 832\nhạt/m³ ⁽²⁾", "≤ 832\nparticles/m³ ⁽²⁾", pass_txt, pass_txt),
-                    ("Kích thước hạt d ≥ 5,0 µm", "Particle size d ≥ 5.0 µm", "0 hạt/m³", "0 particles/m³", "≤ 29\nhạt/m³ ⁽²⁾", "≤ 29\nparticles/m³ ⁽²⁾", pass_txt, pass_txt),
+                    ("Kích thước hạt d ≥ 5,0 µm", "Particle size d ≥ 5.0 µm", "0 hạt/m³", "0 particles/m³", "-", "-", "-", "-"),
                 ]
             for s_info in sizes:
                 lbl = s_info[1] if is_en else s_info[0]
                 val = s_info[3] if is_en else s_info[2]
                 lim = s_info[5] if is_en else s_info[4]
+                ass = s_info[7] if is_en else s_info[6]
+                # ISO 5 (ISO 14644-1:2015 Bảng 1) không quy định cỡ d ≥ 5 µm → mức và đánh giá "-"
+                # (người dùng chốt 08/12/2026: "ghi -"); dữ liệu hồ sơ cũ còn "≤ 29" thì tự đổi
+                if re.search(r"d\s*≥\s*5[,.]0?\s*µm", s_info[0] or "") and re.search(r"≤\s*29\b", str(lim)):
+                    lim, ass = "-", "-"
                 # Ensure unit (particles/m³ or hạt/m³) consistently wraps to line 2 for neat alignment
                 if "particles/m³" in lim and "\n" not in lim:
                     lim = lim.replace(" particles/m³", "\nparticles/m³")
                 elif "hạt/m³" in lim and "\n" not in lim:
                     lim = lim.replace(" hạt/m³", "\nhạt/m³")
-                ass = s_info[7] if is_en else s_info[6]
                 rows_def.append(("", lbl, val, lim, ass, False, False, False, 560))
 
         # Vi sinh không khí trong tủ (kết quả theo phiếu KQTN): results_data["microbial"] =

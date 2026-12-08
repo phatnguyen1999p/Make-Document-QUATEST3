@@ -84,4 +84,23 @@ def run_file(path: str, pdf: bool = False, only=None, **kw):
     if eng not in ENGINES:
         raise SystemExit(f"[LỖI] {os.path.basename(path)}: bo_dung '{eng}' chưa có (có: {', '.join(ENGINES)})")
     print(f"[lam] {os.path.relpath(path, WORKSPACE)} -> bộ dựng '{eng}'")
+    _check_user_calcs(path)
     return ENGINES[eng](data["cau_hinh"], pdf=pdf, only=only, **kw)
+
+
+def _check_user_calcs(path: str) -> None:
+    """Tính toán có sẵn của người dùng trong Input\\<6 số> mang số / ngày của hồ sơ khác (AGENTS mục 11, 08/12/2026):
+    in một dòng mỗi file cần soát, không dừng dựng (final-check báo lỗi nếu file LOẠI đang được dùng).
+    Tắt: $env:LAMKQ_TTS = "0"."""
+    import re
+    m = re.match(r"(\d{6})", os.path.basename(path))
+    if not m or os.environ.get("LAMKQ_TTS", "1") == "0":
+        return
+    try:
+        from Core.Tools import tinh_toan_san as tts
+        res = tts.check(m.group(1), [os.path.join(WORKSPACE, "Input", m.group(1))])
+        if any(r[0] != "DÙNG ĐƯỢC" for r in res["rows"]):
+            bad = any(r[0] == "LOẠI" and r[4] for r in res["rows"])
+            print(("[CẢNH BÁO] " if bad else "") + tts.report(m.group(1), res))
+    except Exception as e:                                         # noqa: BLE001 — không chặn dựng
+        print(f"[Tính toán sẵn] bỏ qua ({type(e).__name__}: {e})")

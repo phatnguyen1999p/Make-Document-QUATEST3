@@ -456,7 +456,7 @@ def create_132918_dossier() -> Dossier:
                     ("Kích thước hạt d ≥ 0,3 µm", "Particle size d ≥ 0.3 µm", "0 hạt/m³", "0 particles/m³", "≤ 10 200\nhạt/m³ ⁽²⁾", "≤ 10,200\nparticles/m³ ⁽²⁾", "Đạt", "Pass"),
                     ("Kích thước hạt d ≥ 0,5 µm", "Particle size d ≥ 0.5 µm", "0 hạt/m³", "0 particles/m³", "≤ 3 520\nhạt/m³ ⁽²⁾", "≤ 3,520\nparticles/m³ ⁽²⁾", "Đạt", "Pass"),
                     ("Kích thước hạt d ≥ 1,0 µm", "Particle size d ≥ 1.0 µm", "0 hạt/m³", "0 particles/m³", "≤ 832\nhạt/m³ ⁽²⁾", "≤ 832\nparticles/m³ ⁽²⁾", "Đạt", "Pass"),
-                    ("Kích thước hạt d ≥ 5,0 µm", "Particle size d ≥ 5.0 µm", "0 hạt/m³", "0 particles/m³", "≤ 29\nhạt/m³ ⁽²⁾", "≤ 29\nparticles/m³ ⁽²⁾", "Đạt", "Pass"),
+                    ("Kích thước hạt d ≥ 5,0 µm", "Particle size d ≥ 5.0 µm", "0 hạt/m³", "0 particles/m³", "-", "-", "-", "-"),
                 ]
             }
         },
@@ -571,7 +571,7 @@ def create_sample_laf_dossier() -> Dossier:
         results_data={
             "particle": {
                 "p1": ["0", "0", "0", "0"],
-                "limits": ["10 200", "3 520", "832", "29"]
+                "limits": ["10 200", "3 520", "832", "-"]
             },
             "velocity": {
                 "points": [("1", "0,40"), ("2", "0,33"), ("3", "0,49"), ("4", "0,36"), ("5", "0,34"), ("6", "0,45")],
