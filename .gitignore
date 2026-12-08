@@ -31,3 +31,7 @@ _optimized/
 /Nước/**
 !/Nước/**/
 !/Nước/**/*.md
+
+# UpChungThu: bản dựng PyInstaller (build.bat) — không vào git
+/CongCu/UpChungThu/build/
+/CongCu/UpChungThu/dist/

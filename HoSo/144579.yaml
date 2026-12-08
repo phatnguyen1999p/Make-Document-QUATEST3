@@ -1,0 +1,162 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D144579 — Công ty TNHH MTV Petrolimex Sài Gòn — nước thải sau xử lý 7 vị trí (NT1 – NT7), mỗi vị trí một chứng
+  thư /1 – /7 (người dùng 07/12/2026: "tách riêng kết quả từng vị trí thành từng TBKQ").
+  CHƯA CÓ KQTN -> bản khung, kết quả phòng thí nghiệm "………" tô vàng.
+
+  Nguồn (chép từ Z `0.VIMCERTS078\Q326D144579 - PETROLIMEX SG - NUOC THAI` về Input\144579, chỉ đọc):
+    - `0.  BBLM.pdf` (4 trang, scan) = 2 BBLM, PYC Q326D144579 ngày 11/11/2026, "Lấy mẫu/ phân tích nước thải sau xử lý",
+      quy trình QUATEST3 3030.2025, N2.TC.N.06; thiết bị in sẵn Hanna HI98192 (gạch, sửa tay "Hach HQ 2200") + Mettler
+      Seven2Go S2; đại diện Nguyễn Lưu Khang Thuần; GĐV Phạm Quốc Nghĩa; không niêm phong ("-"); đo hiện trường 3 lần.
+      + BBLM /1 ngày 04/12/2026, 9h15 – 10h15, "Tổng kho xăng dầu Nhà Bè số 79 Đặng Nhữ Lâm, ấp 10, xã Nhà Bè, Tp.HCM":
+        NT1 ống dẫn nước thải sau xử lý Kho B (9h20; pH 7,05 / 7,05 / 7,04; 29,8 / 29,7 / 29,8 °C),
+        NT2 … Kho C+D (9h35; 6,99 / 6,99 / 6,98; 29,8 / 29,8 / 29,9), NT3 … Kho A (9h55; 7,17 / 7,16 / 7,17; 30,6 / 30,5 /
+        30,6), NT4 ống dẫn nước thải sinh hoạt sau xử lý – Tổng kho Nhà Bè (10h10; 7,50 / 7,51 / 7,50; 32,1 / 32,2 / 32,1;
+        TDS 1294 / 1290 / 1293).
+      + BBLM /2 ngày 05/12/2026, 8h40 – 10h15; ghi chú: "Cửa hàng số 26: 410-414 Nguyễn Đình Chiểu, p. Bàn Cờ (có thải xe)",
+        "Cửa hàng số 38: 138 Pasteur, p. Xuân Hòa (không thải xe)", "Tòa nhà văn phòng Công ty: 15 Lê Duẩn, p. Sài Gòn,
+        Tp.HCM": NT5 hố thu nước thải sau xử lý cửa hàng 26 (8h40; 7,10 / 7,10 / 7,09; 30,3 / 30,4 / 30,3; TDS 357 / 359 /
+        357), NT6 … cửa hàng 38 (9h20; 7,46 ×3; 31,6 ×3; TDS 93,1 / 93,1 / 94,2), NT7 hố thu nước thải tại tòa nhà văn
+        phòng (10h05; 7,38 / 7,38 / 7,38; 29,9 / 29,9 / 29,8; TDS 78,9 / 78,9 (?) / 78,9).
+    - `144579 - Biên bản hiện trường.xlsx` (biên bản in sẵn, Phụ lục I): chỉ tiêu phân tích BOD5, TSS, COD, amoni, sunfua,
+      tổng dầu mỡ khoáng, dầu mỡ động thực vật, Coliform, phosphat, nitrat, CHĐBM; đo hiện trường pH, nhiệt độ, TDS.
+    - `KQ-Q326B082890-HLDL26003067 - GHC.pdf`: giấy hiệu chuẩn Hach HQ2200 (SN 250562200014), 09/07/2026, đến 09/07/2027
+      (còn hiệu lực ngày đo) — KHÔNG phải KQTN.
+    - Ảnh `PHOTO -\PHOTO USE -\NT1 … NT7.jpg` (khớp thư mục ảnh: Kho B, Kho C+D, Kho A, nước thải sinh hoạt, cửa hàng 26,
+      cửa hàng 38, văn phòng Tổng công ty).
+    - `2.  BCKQ - nuoc thai.docx`, `3.  TBKQ - viet - Nuoc thai.docx` trên Z: form của hồ sơ khác (Acecook 138702, ON
+      Semiconductor 124248) -> không dùng làm form kết quả.
+    - Chưa có PYC thử nghiệm (MTTN…), MST, báo giá / hợp đồng (quy chuẩn đánh giá).
+
+  Quyết định của người dùng:
+    - 07/12/2026: tách mỗi vị trí một TBKQ -> NT1 – NT7 = /1 – /7.
+    - 07/12/2026: quy chuẩn đánh giá "Để trống, chờ KQTN" -> Căn cứ "-", không Đánh giá cho tới khi có KQTN.
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. Số đo hiện trường = trung bình 3 lần đo trên BBLM (pH 2 số lẻ, nhiệt độ 1 số lẻ, TDS theo số lẻ máy) — tô vàng.
+    2. Chưa biết quy chuẩn / mức -> Căn cứ "-", không đánh giá (như 142430).
+    3. TDS chỉ có ở NT4 – NT7 (BBLM /1 không đo TDS NT1 – NT3).
+    4. Địa chỉ tổng kho "số 79 đường Đặng Nhữ Lâm" đọc chữ tay (kho B trên đường Đặng Nhữ Lâm theo báo); cửa hàng 38 BBLM
+       ghi 138 Pasteur (danh bạ web ghi 188 Pasteur) — giữ theo BBLM, tô vàng.
+    5. Tên khách hàng theo BBLM "CÔNG TY TNHH MTV PETROLIMEX SÀI GÒN" (chưa đối chiếu MST).
+    6. Ngày yêu cầu cấp KQTN chưa có -> "………".
+
+  Chạy:  python lam.py 144579 [--pdf] [--only 1,3]
+cau_hinh:
+  code6: '144579'
+  loai: nuoc thai
+  kind: nt
+  client_vn: Công ty TNHH MTV Petrolimex Sài Gòn
+  address_vn: 15 Lê Duẩn, phường Sài Gòn, Thành phố Hồ Chí Minh
+  reg_date: 11/11/2026
+  dates: [04/12/2026, 05/12/2026]
+  time_bckq: Ngày 04/12/2026 từ 09:15 đến 10:15 (Tổng kho xăng dầu Nhà Bè) và ngày 05/12/2026 từ 08:40 đến 10:15 (cửa
+    hàng số 26, cửa hàng số 38, tòa nhà văn phòng Công ty)
+  site_vn: Tổng kho xăng dầu Nhà Bè của Công ty TNHH MTV Petrolimex Sài Gòn, số 79 đường Đặng Nhữ Lâm, ấp 10, xã Nhà Bè, Thành phố Hồ Chí Minh
+  site_bckq: Tổng kho xăng dầu Nhà Bè của Công ty TNHH MTV Petrolimex Sài Gòn, số 79 đường Đặng Nhữ Lâm, ấp 10, xã Nhà Bè, Thành phố Hồ Chí Minh; cửa hàng xăng
+    dầu số 26, số 410 – 414 Nguyễn Đình Chiểu, phường Bàn Cờ, Thành phố Hồ Chí Minh; cửa hàng xăng dầu số 38, số 138
+    Pasteur, phường Xuân Hòa, Thành phố Hồ Chí Minh; tòa nhà văn phòng Công ty, 15 Lê Duẩn, phường Sài Gòn, Thành phố Hồ
+    Chí Minh
+  scope_vn: Lấy mẫu và giám định chất lượng nước thải
+  procedure: QUATEST 3 3030:2025, N2.TC.N.06
+  equip: [mettler_s2, hach_hq2200]
+  executor: Nghĩa
+  witness_vn: anh Nguyễn Lưu Khang Thuần
+  req_date: ………
+  field_devices:
+    pH: Mettler Toledo Seven2Go S2
+    Nhiệt độ: Mettler Toledo Seven2Go S2
+    TDS: Hach HQ2200
+  bckq_notes: ['- Số đo hiện trường ghi là trung bình 3 lần đo trên BBLM.']
+  samples:
+  - &nt
+    ky_hieu: 144579-NT1
+    kqtn_key: NT1
+    date: 04/12/2026
+    time: 09:20
+    site_vn: Tổng kho xăng dầu Nhà Bè của Công ty TNHH MTV Petrolimex Sài Gòn, số 79 đường Đặng Nhữ Lâm, ấp 10, xã Nhà Bè, Thành phố Hồ Chí Minh
+    equip: [mettler_s2]
+    vi_tri: Ống dẫn nước thải sau xử lý Kho B
+    chi_tieu: ''
+    params: &p3
+    - [Nhiệt độ, °C, Đo tại hiện trường]
+    - [pH, '-', Đo tại hiện trường]
+    - [Nhu cầu oxy sinh hóa (BOD₅), mg/L, ………]
+    - [Nhu cầu oxy hóa học (COD), mg/L, ………]
+    - [Tổng chất rắn lơ lửng (TSS), mg/L, ………]
+    - [Amoni (tính theo N), mg/L, ………]
+    - [Nitrat (tính theo N), mg/L, ………]
+    - [Phosphat (tính theo P), mg/L, ………]
+    - [Sunfua, mg/L, ………]
+    - [Tổng dầu mỡ khoáng, mg/L, ………]
+    - [Dầu mỡ động thực vật, mg/L, ………]
+    - [Tổng các chất hoạt động bề mặt, mg/L, ………]
+    - [Tổng Coliform, MPN/100 mL, ………]
+    field: {pH: '7,05', Nhiệt độ: '29,8'}
+    hl_field: true
+    photo: !glob1 'PHOTO USE/NT1*.jpg'
+  - <<: *nt
+    ky_hieu: 144579-NT2
+    kqtn_key: NT2
+    time: 09:35
+    vi_tri: Ống dẫn nước thải sau xử lý Kho C+D
+    field: {pH: '6,99', Nhiệt độ: '29,8'}
+    photo: !glob1 'PHOTO USE/NT2*.jpg'
+  - <<: *nt
+    ky_hieu: 144579-NT3
+    kqtn_key: NT3
+    time: 09:55
+    vi_tri: Ống dẫn nước thải sau xử lý Kho A
+    field: {pH: '7,17', Nhiệt độ: '30,6'}
+    photo: !glob1 'PHOTO USE/NT3*.jpg'
+  - &nt4
+    <<: *nt
+    ky_hieu: 144579-NT4
+    kqtn_key: NT4
+    time: '10:10'
+    equip: [mettler_s2, hach_hq2200]
+    vi_tri: Ống dẫn nước thải sinh hoạt sau xử lý – Tổng kho Nhà Bè
+    params: &p4
+    - [Nhiệt độ, °C, Đo tại hiện trường]
+    - [pH, '-', Đo tại hiện trường]
+    - [Tổng chất rắn hòa tan (TDS), mg/L, Đo tại hiện trường]
+    - [Nhu cầu oxy sinh hóa (BOD₅), mg/L, ………]
+    - [Nhu cầu oxy hóa học (COD), mg/L, ………]
+    - [Tổng chất rắn lơ lửng (TSS), mg/L, ………]
+    - [Amoni (tính theo N), mg/L, ………]
+    - [Nitrat (tính theo N), mg/L, ………]
+    - [Phosphat (tính theo P), mg/L, ………]
+    - [Sunfua, mg/L, ………]
+    - [Tổng dầu mỡ khoáng, mg/L, ………]
+    - [Dầu mỡ động thực vật, mg/L, ………]
+    - [Tổng các chất hoạt động bề mặt, mg/L, ………]
+    - [Tổng Coliform, MPN/100 mL, ………]
+    field: {pH: '7,50', Nhiệt độ: '32,1', TDS: '1292'}
+    photo: !glob1 'PHOTO USE/NT4*.jpg'
+  - <<: *nt4
+    ky_hieu: 144579-NT5
+    kqtn_key: NT5
+    date: 05/12/2026
+    time: 08:40
+    site_vn: Cửa hàng xăng dầu số 26 của Công ty TNHH MTV Petrolimex Sài Gòn, số 410 – 414 Nguyễn Đình Chiểu, phường Bàn Cờ, Thành phố Hồ Chí Minh
+    vi_tri: Hố thu nước thải sau xử lý cửa hàng xăng dầu số 26
+    field: {pH: '7,10', Nhiệt độ: '30,3', TDS: '358'}
+    photo: !glob1 'PHOTO USE/NT5*.jpg'
+  - <<: *nt4
+    ky_hieu: 144579-NT6
+    kqtn_key: NT6
+    date: 05/12/2026
+    time: 09:20
+    site_vn: Cửa hàng xăng dầu số 38 của Công ty TNHH MTV Petrolimex Sài Gòn, số 138 Pasteur, phường Xuân Hòa, Thành phố Hồ Chí Minh
+    vi_tri: Hố thu nước thải sau xử lý cửa hàng xăng dầu số 38
+    field: {pH: '7,46', Nhiệt độ: '31,6', TDS: '93,5'}
+    photo: !glob1 'PHOTO USE/NT6*.jpg'
+  - <<: *nt4
+    ky_hieu: 144579-NT7
+    kqtn_key: NT7
+    date: 05/12/2026
+    time: '10:05'
+    site_vn: Tòa nhà văn phòng Công ty TNHH MTV Petrolimex Sài Gòn, 15 Lê Duẩn, phường Sài Gòn, Thành phố Hồ Chí Minh
+    vi_tri: Hố thu nước thải tại tòa nhà văn phòng Công ty
+    field: {pH: '7,38', Nhiệt độ: '29,9', TDS: '78,9'}
+    photo: !glob1 'PHOTO USE/NT7*.jpg'

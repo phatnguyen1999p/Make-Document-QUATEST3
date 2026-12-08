@@ -87,7 +87,8 @@ def get_config():
 
 def get_background_paths(old_form: bool = False) -> Tuple[str, str]:
     """Returns (bg_path_vn, bg_path_en) absolute paths.
-    Nền mặc định = BM201.06 (02/12/2026: tiêu đề dời trái, nhãn "Ngày:" / "Date:" in sẵn dưới chỗ đóng QR).
+    Nền mặc định = BM201.06 (02/12/2026: tiêu đề dời trái; 08/12/2026 người dùng "Bỏ nhãn Ngày" -> nền không còn
+    nhãn "Ngày:" / "Date:", vùng ngày / QR để trống cho Odoo).
     ``old_form`` (MTLĐ, luồng form cũ LAMKQ_HEADER_NGAY=1 — header còn ghi ngày) -> nền BM201.05 cũ."""
     uct_dir = get_upchungthu_dir()
     if old_form:

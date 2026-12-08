@@ -173,6 +173,11 @@ EQUIPMENT: dict[str, tuple[str, str, str]] = {
         "TDS meter Hanna HI 98192, USA",
         r"hi\s*98192",
     ),
+    "hach_hq2200": (                      # 144579 (07/12/2026): TDS nước thải — BBLM sửa tay "Hach HQ 2200" thay Hanna
+        "Thiết bị đo đa chỉ tiêu Hach HQ2200, USA",   # HI98192; giấy HC Q326B082890 (HLDL26003067) đến 09/07/2027.
+        "Multi-parameter meter Hach HQ2200, USA",      # AI thêm theo BBLM, cần người dùng duyệt tên
+        r"hq\s*2200",
+    ),
     "hanna_hi98190": (
         "Thiết bị đo pH Hanna HI 98190, USA",
         "pH meter Hanna HI 98190, USA",
