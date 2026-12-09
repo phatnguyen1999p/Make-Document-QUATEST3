@@ -1,0 +1,275 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D151462 — Công ty TNHH MTV Dịch vụ Khu công nghiệp IDICO — KCN Phú Mỹ II — tháng 12: nước cấp NS1 – NS5 và nước thải
+  NT1 – NT7 (12 mẫu, 12 chứng thư /1 – /12 theo thứ tự BBLM). CHƯA CÓ KQTN (PYC YCTN dự kiến trả 25/12/2026) -> bản khung,
+  kết quả và phương pháp phòng thí nghiệm "………" tô vàng.
+
+  Nguồn (chép từ Z `0.VIMCERTS078\Q326D151462 - IDICO Phú Mỹ 2 - Nước thải tháng 12` về Input\151462, chỉ đọc):
+    - `0. BBLM 151462.pdf` (4 trang, tr. 4 trắng; Hồ Nguyễn Huy): ngày 08/12/2026, PYC Q326D151462 ngày 01/12/2026; "Lấy mẫu,
+      giám định chất lượng nước sinh hoạt theo QCVN 01-1:2024/BYT và nước thải theo QCVN 40:2011/BTNMT"; địa điểm (viết tay)
+      "Khu công nghiệp Phú Mỹ II, phường Tân Phước, TP. Hồ Chí Minh"; 09h15 – 14h00; Hach DR900 + Mettler Seven2Go S2; QTGĐ
+      3030.2025, N2.TC.N.02, N2.TC.N.06; chỉ định anh Cao Bá Vinh – chuyên viên; 12 vị trí:
+        NS1 11h50 pH 6,94 / 30,9 °C, clo dư 0,61; NS2 12h00 6,70 / 30,8, 0,55; NS3 13h05 6,73 / 31,1, 0,41; NS4 13h20 6,72 /
+        30,7, 0,52; NS5 12h15 6,71 / 30,8, 0,31 (mùi: không có mùi lạ; ký hiệu in sẵn "135229 – NS5");
+        NT1 đầu vào XLNT 09h45 7,52 / 30,9, clo dư 0,00; NT2 đầu ra 10h00 7,38 / 31,0, clo dư 0,52, clo dư tự do 0,10;
+        NT3 CN Hyosung Đồng Nai – BIO BR-VT 10h40 8,10 / 32,6; NT4 "TNHH HS HYOSUNG VINA CORE MATERIALS" 10h20 7,76 / 32,6;
+        NT5 Hong Ming – Vũng Tàu 11h05 7,89 / 31,5; NT6 "TNHH Cơ khí chính xác SMC Phú Mỹ" 11h25 7,40 / 32,5; NT7 "TNHH Gia
+        công thép SMC Phú Mỹ" 11h35 7,08 / 31,8. Kiểm tra pH 4,01 / 6,96 / 9,99 Đạt. Ghi chú: trời nắng, mọi vị trí đều có
+        nước; clo dư tự do của NT2 theo yêu cầu khách hàng.
+    - `0. PYC-Q326D151462.N2.1.pdf` (YCTN N2NV26005983, MTTN26023965 .01 – .13; nhận 02/12/2026, dự kiến trả 25/12/2026):
+      NS1 – NS5 permanganate, amoni, As, độ màu, độ đục, vi sinh nhóm A (Coliforms, E. coli); NT1, NT2 25 thông số + phóng xạ
+      α, β; NT3 – NT7 12 thông số + phóng xạ α, β; .13 QC (Fe).
+    - `Q326D151462 - Thực hiện\151462 - BBLM.docx`, `151462 - Ghi chép.docx`: khung in sẵn (không số liệu); Ghi chép ghi
+      tên NT6, NT7 đánh máy "Công ty TNHH Cơ khí chính xác SMC Phú Mỹ", "Công ty TNHH Gia công thép SMC Phú Mỹ".
+    - Form: `3. TBKQ - viet - 1 - nuoc sach - Q326D139911.docx` (NS), `3. TBKQ - viet - 8 - nuoc thai - Q326D139911.docx`
+      (NT3 – NT7); `_form_139911\TBKQ - viet - 6 / 7 - nuoc - Q326D139911.docx` (chép từ TBKQ tháng 11 trên Z) cho NT1, NT2.
+    - Ảnh `0. Vị trí\NSn / NTn - Vị trí lấy mẫu.jpg`.
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. Theo tháng 11 (139911, người dùng chốt): NS gọi "nước cấp", không cột mức, không Đánh giá, Căn cứ "-"; tên vị trí theo
+       cách gọi chứng thư tháng 11 ("Trụ nước cấp - …", "Hố ga nước thải - …"); NT4, NT6, NT7 là vị trí mới — tên theo BBLM.
+    2. NT1, NT2 dùng chứng thư tháng 11 /6, /7 làm form (form 8 trong thư mục hồ sơ chỉ có 12 thông số); phóng xạ α, β không
+       có trong form -> thêm dòng tô vàng; nhiệt độ NT1, NT2 không có trong form /6, /7 -> chỉ ghi ở BCKQ (như tháng 11).
+    3. Ký hiệu NS5 "151462-NS5" (BBLM in nhầm "135229 – NS5").
+    4. Clo dư NT1 đọc 0,00 -> "< 0,1" (AGENTS 8C).
+    5. Ngày gửi mẫu = ngày lấy mẫu 08/12/2026 (chưa có biên bản gửi mẫu; YCTN ghi nhận 02/12, trước ngày lấy mẫu như tháng 11).
+
+  Chạy:  python lam.py 151462 [--pdf] [--only 1,3]
+cau_hinh:
+  code6: '151462'
+  loai: nuoc
+  kind: nt
+  word: thông số
+  client_vn: Công ty TNHH MTV Dịch vụ Khu công nghiệp IDICO
+  address_vn: Số 48, khu phố 1, phường Long Hưng, Thành phố Đồng Nai
+  reg_date: 01/12/2026
+  dates: [08/12/2026]
+  time_bckq: Ngày 08/12/2026 từ 09:15 đến 14:00
+  site_vn: Khu công nghiệp Phú Mỹ II, phường Tân Phước, Thành phố Hồ Chí Minh
+  scope_vn: Lấy mẫu và giám định chất lượng nước thải
+  scope_bckq: Lấy mẫu và giám định chất lượng nước cấp, nước thải
+  procedure: QUATEST 3 3030:2025, N2.TC.N.06
+  procedure_bckq: QUATEST 3 3030:2025, N2.TC.N.01, N2.TC.N.06
+  equip: [mettler_s2, hach_dr900]
+  executor: Huy
+  witness_vn: anh Cao Bá Vinh – chuyên viên
+  req_date: 25/12/2026
+  send_date: 08/12/2026
+  bckq_rotate: true
+  field_devices:
+    pH: Mettler Toledo Seven2Go S2
+    Nhiệt độ: Mettler Toledo Seven2Go S2
+    Clo dư: Hach DR900
+    Clo dư tự do: Hach DR900
+    Mùi: '-'
+  bckq_notes: ['- Clo dư tự do của mẫu NT2 đo theo yêu cầu của khách hàng (theo BBLM).']
+  samples:
+  - $pyc_sample:
+      code6: '151462'
+      key: NS1
+      pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
+      time: '11:50'
+      vi_tri: 'Trụ nước cấp (mẫu chung 2 khu công nghiệp Phú Mỹ II và Phú Mỹ II mở rộng)'
+      field:
+        pH: '6,94'
+        Nhiệt độ: '30,9'
+        Clo dư: '0,61'
+        Mùi: Không có mùi lạ
+      tbkq: [pH, Nhiệt độ, Clo dư, Mùi]
+      equip: [mettler_s2, hach_dr900]
+      photo: !in '0. Vị trí/NS1 - Vị trí lấy mẫu.jpg'
+      kind: nsh
+      scope_vn: Lấy mẫu và giám định chất lượng nước cấp
+      procedure: QUATEST 3 3030:2025, N2.TC.N.01
+      limits: {}
+      standard_vn: '-'
+  - $pyc_sample:
+      code6: '151462'
+      key: NS2
+      pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
+      time: '12:00'
+      vi_tri: 'Trụ nước cấp - Giữa KCN PMII: Ngã 4 đường D3 x N6 (Gần Công ty TNHH Trần Tiến Thịnh)'
+      field:
+        pH: '6,70'
+        Nhiệt độ: '30,8'
+        Clo dư: '0,55'
+        Mùi: Không có mùi lạ
+      tbkq: [pH, Nhiệt độ, Clo dư, Mùi]
+      equip: [mettler_s2, hach_dr900]
+      photo: !in '0. Vị trí/NS2 - Vị trí lấy mẫu.jpg'
+      kind: nsh
+      scope_vn: Lấy mẫu và giám định chất lượng nước cấp
+      procedure: QUATEST 3 3030:2025, N2.TC.N.01
+      limits: {}
+      standard_vn: '-'
+  - $pyc_sample:
+      code6: '151462'
+      key: NS3
+      pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
+      time: '13:05'
+      vi_tri: 'Trụ nước cấp - Cuối KCN PMII: Ngã 3 đường N6 x N2 (Gần Công ty TNHH Kho Vận Cảng Bàn Thạch)'
+      field:
+        pH: '6,73'
+        Nhiệt độ: '31,1'
+        Clo dư: '0,41'
+        Mùi: Không có mùi lạ
+      tbkq: [pH, Nhiệt độ, Clo dư, Mùi]
+      equip: [mettler_s2, hach_dr900]
+      photo: !in '0. Vị trí/NS3 - Vị trí lấy mẫu.jpg'
+      kind: nsh
+      scope_vn: Lấy mẫu và giám định chất lượng nước cấp
+      procedure: QUATEST 3 3030:2025, N2.TC.N.01
+      limits: {}
+      standard_vn: '-'
+  - $pyc_sample:
+      code6: '151462'
+      key: NS4
+      pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
+      time: '13:20'
+      vi_tri: 'Trụ nước cấp - Giữa KCN PMII MR: Ngã 3 đường D3 x D9 (Gần Công ty TNHH Kính Nổi Siêu Trắng Phú Mỹ II)'
+      field:
+        pH: '6,72'
+        Nhiệt độ: '30,7'
+        Clo dư: '0,52'
+        Mùi: Không có mùi lạ
+      tbkq: [pH, Nhiệt độ, Clo dư, Mùi]
+      equip: [mettler_s2, hach_dr900]
+      photo: !in '0. Vị trí/NS4 - Vị trí lấy mẫu.jpg'
+      kind: nsh
+      scope_vn: Lấy mẫu và giám định chất lượng nước cấp
+      procedure: QUATEST 3 3030:2025, N2.TC.N.01
+      limits: {}
+      standard_vn: '-'
+  - $pyc_sample:
+      code6: '151462'
+      key: NS5
+      pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
+      time: '12:15'
+      vi_tri: 'Trụ nước cấp - Cuối KCN PMII MR: Cuối đường D9 (Gần Công ty Cổ phần Sản xuất Container Hòa Phát)'
+      field:
+        pH: '6,71'
+        Nhiệt độ: '30,8'
+        Clo dư: '0,31'
+        Mùi: Không có mùi lạ
+      tbkq: [pH, Nhiệt độ, Clo dư, Mùi]
+      equip: [mettler_s2, hach_dr900]
+      photo: !in '0. Vị trí/NS5 - Vị trí lấy mẫu.jpg'
+      kind: nsh
+      scope_vn: Lấy mẫu và giám định chất lượng nước cấp
+      procedure: QUATEST 3 3030:2025, N2.TC.N.01
+      limits: {}
+      standard_vn: '-'
+  - $pyc_sample:
+      code6: '151462'
+      key: NT1
+      pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
+      time: '09:45'
+      vi_tri: 'Bể nước thải đầu vào tại Nhà máy XLNT tập trung KCN Phú Mỹ II'
+      field:
+        pH: '7,52'
+        Nhiệt độ: '30,9'
+        Clo dư: '< 0,1'
+      tbkq: [pH, Clo dư]
+      equip: [mettler_s2, hach_dr900]
+      photo: !in '0. Vị trí/NT1 - Vị trí lấy mẫu.jpg'
+      limits: {}
+      standard_vn: '-'
+  - $pyc_sample:
+      code6: '151462'
+      key: NT2
+      pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
+      time: '10:00'
+      vi_tri: 'Mương nước thải đầu ra tại Nhà máy XLNT tập trung KCN Phú Mỹ II'
+      field:
+        pH: '7,38'
+        Nhiệt độ: '31,0'
+        Clo dư: '0,52'
+        Clo dư tự do: '0,10'
+      tbkq: [pH, Clo dư, Clo dư tự do]
+      equip: [mettler_s2, hach_dr900]
+      photo: !in '0. Vị trí/NT2 - Vị trí lấy mẫu.jpg'
+      limits: {}
+      standard_vn: '-'
+  - $pyc_sample:
+      code6: '151462'
+      key: NT3
+      pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
+      time: '10:40'
+      vi_tri: 'Hố ga nước thải - Chi nhánh Công ty TNHH Hyosung Đồng Nai - BIO Bà Rịa - Vũng Tàu'
+      field:
+        pH: '8,10'
+        Nhiệt độ: '32,6'
+      tbkq: [pH, Nhiệt độ]
+      equip: [mettler_s2]
+      photo: !in '0. Vị trí/NT3 - Vị trí lấy mẫu.jpg'
+      limits: {}
+      standard_vn: '-'
+  - $pyc_sample:
+      code6: '151462'
+      key: NT4
+      pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
+      time: '10:20'
+      vi_tri: 'Hố ga nước thải - Công ty TNHH HS Hyosung Vina Core Materials'
+      field:
+        pH: '7,76'
+        Nhiệt độ: '32,6'
+      tbkq: [pH, Nhiệt độ]
+      equip: [mettler_s2]
+      photo: !in '0. Vị trí/NT4 - Vị trí lấy mẫu.jpg'
+      limits: {}
+      standard_vn: '-'
+  - $pyc_sample:
+      code6: '151462'
+      key: NT5
+      pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
+      time: '11:05'
+      vi_tri: 'Hố ga nước thải - Công ty TNHH Sản xuất Thương mại Hong Ming Vũng Tàu'
+      field:
+        pH: '7,89'
+        Nhiệt độ: '31,5'
+      tbkq: [pH, Nhiệt độ]
+      equip: [mettler_s2]
+      photo: !in '0. Vị trí/NT5 - Vị trí lấy mẫu.jpg'
+      limits: {}
+      standard_vn: '-'
+  - $pyc_sample:
+      code6: '151462'
+      key: NT6
+      pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
+      time: '11:25'
+      vi_tri: 'Hố ga nước thải - Công ty TNHH Cơ khí Chính xác SMC Phú Mỹ'
+      field:
+        pH: '7,40'
+        Nhiệt độ: '32,5'
+      tbkq: [pH, Nhiệt độ]
+      equip: [mettler_s2]
+      photo: !in '0. Vị trí/NT6 - Vị trí lấy mẫu.jpg'
+      limits: {}
+      standard_vn: '-'
+  - $pyc_sample:
+      code6: '151462'
+      key: NT7
+      pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
+      time: '11:35'
+      vi_tri: 'Hố ga nước thải - Công ty TNHH Gia công Thép SMC Phú Mỹ'
+      field:
+        pH: '7,08'
+        Nhiệt độ: '31,8'
+      tbkq: [pH, Nhiệt độ]
+      equip: [mettler_s2]
+      photo: !in '0. Vị trí/NT7 - Vị trí lấy mẫu.jpg'
+      limits: {}
+      standard_vn: '-'
+  form_ketqua:                # điền kết quả vào form làm sẵn (fill_form_ketqua.run_with_form; AGENTS 13)
+    1: !in '3. TBKQ - viet - 1 - nuoc sach - Q326D139911.docx'
+    2: !in '3. TBKQ - viet - 1 - nuoc sach - Q326D139911.docx'
+    3: !in '3. TBKQ - viet - 1 - nuoc sach - Q326D139911.docx'
+    4: !in '3. TBKQ - viet - 1 - nuoc sach - Q326D139911.docx'
+    5: !in '3. TBKQ - viet - 1 - nuoc sach - Q326D139911.docx'
+    6: !in '_form_139911/TBKQ - viet - 6 - nuoc - Q326D139911.docx'
+    7: !in '_form_139911/TBKQ - viet - 7 - nuoc - Q326D139911.docx'
+    8: !in '3. TBKQ - viet - 8 - nuoc thai - Q326D139911.docx'
+    9: !in '3. TBKQ - viet - 8 - nuoc thai - Q326D139911.docx'
+    10: !in '3. TBKQ - viet - 8 - nuoc thai - Q326D139911.docx'
+    11: !in '3. TBKQ - viet - 8 - nuoc thai - Q326D139911.docx'
+    12: !in '3. TBKQ - viet - 8 - nuoc thai - Q326D139911.docx'
