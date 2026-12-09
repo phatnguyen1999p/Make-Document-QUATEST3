@@ -18,6 +18,7 @@ mo_ta: |
 
   Quyết định của người dùng: 08/12/2026 "chạy hồ sơ 131774" + chọn "Dựng lại đầy đủ" -> dựng lại theo quy tắc hiện hành
   (form BM201.06, PDF tên DocHub), giữ nội dung bản người dùng, điền KQTN vào bản TBKQ người dùng (`form_ketqua`).
+  08/12/2026 "Sửa và chép lại": bỏ đuôi "(29 thông số)" ở ô Chỉ tiêu thử nghiệm của bản form (`_form`) — [Chi Tieu Gop].
 
   Suy luận của AI (cần người dùng xác nhận):
     1. Coliforms ghi "7,9 × 10²" như KQTN (bản tay ghi 790) — AGENTS 13.

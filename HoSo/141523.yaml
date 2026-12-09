@@ -16,7 +16,9 @@ mo_ta: "Q326D141523 — Công ty TNHH Giấy Lee & Man Việt Nam (Cần Thơ) �
   \ làm lại cho Lee & Man.\n  - Chia riêng 4 mẫu nước sinh hoạt, chia riêng 34 mẫu nước uống, 3 mẫu nước thải gộp chung 1\
   \ chứng thư.\n  - 17/11/2026: mỗi mẫu một chứng thư -> nước thải NT1, NT2, NT3 = /39, /40, /41; quy chuẩn \"khoan hãy so\"\
   \ (giữ ………)\n    — đã thay bằng quyết định 18/11/2026 dưới.\n  - Chỉ tiêu nước thải, nước sinh hoạt, nước uống: để trống\
-  \ (tô vàng).\n\nQuyết định của người dùng (18/11/2026): \"so kết quả nước thải theo QCVN 40:2011/BTNMT và QCVN 12:2015/BTNMT,\
+  \ (tô vàng).\n\nQuyết định của người dùng (08/12/2026, tối): ghi chú ⁽¹⁾ ⁽²⁾ nước thải sửa thành theo Giấy phép môi trường số 557/GPMT-BTNMT\n  \ ngày 27/12/2023 (người dùng chọn ngày 27/12/2023).
+
+Quyết định của người dùng (18/11/2026): \"so kết quả nước thải theo QCVN 40:2011/BTNMT và QCVN 12:2015/BTNMT,\
   \ cột A,\n(Kq=1,2 và Kf=0,9) so cả 2 quy chuẩn. Nước sinh hoạt thì theo QCVN 01-1:2024/BYT. nước uống thì theo QCVN 6-1:2010/BYT\"\
   .\n  - Nước thải: 2 cột mức, Cmax = C × Kq × Kf = C × 1,08 (QCVN 40 mục 2.1.2: nhiệt độ, màu, pH, coliform, α, β lấy\n \
   \   Cmax = C; QCVN 12 mục 2.1.2: nhiệt độ, pH lấy Cmax = C; QCVN 12 COD / độ màu theo cơ sở mới — áp cho mọi cơ sở từ\n\
@@ -94,12 +96,49 @@ cau_hinh:
   kqtn_gop:                   # gộp phiếu nhóm A + B của từng mẫu NSH vào 1 chứng thư (02/12/2026)
     NSH1: [NSH1A, NSH1B]
     NSH2: [NSH2A, NSH2B]
+  form_gioi_han:              # bảng giới hạn khách hàng gửi 08/12/2026 (1 cột; ⁽¹⁾ QCVN 12, ⁽²⁾ QCVN 40); NT3 bỏ giới hạn
+    37: &gh_kh
+      tieu_de: Giá trị giới hạn cho phép
+      gia_tri:
+        Nhiệt độ: ['40', 1]
+        pH: [6 – 9, 1]
+        Độ màu: ['54', 1]
+        Nhu cầu oxy sinh hoá (BOD5) quy về O2: ['32,4', 1]
+        Nhu cầu oxy hóa học (COD) quy về O2: ['81', 1]
+        Tổng chất rắn lơ lửng (TSS): ['54', 1]
+        Asen (As): ['0,054', 2]
+        Thủy ngân (Hg): ['0,0054', 2]
+        Chì (Pb): ['0,108', 2]
+        Cadimi (Cd): ['0,054', 2]
+        Xyanua tổng (CN-): ['0,0756', 2]
+        Crom (VI): ['0,054', 2]
+        Crom (III): ['0,216', 2]
+        Đồng (Cu): ['2,16', 2]
+        Kẽm (Zn): ['3,24', 2]
+        Niken (Ni): ['0,216', 2]
+        Mangan (Mn): ['0,54', 2]
+        Sắt (Fe): ['1,08', 2]
+        Phenol: ['0,108', 2]
+        Dầu mỡ khoáng: ['5,4', 2]
+        Clo dư: ['1,08', 2]
+        Sunfua (S2-): ['0,216', 2]
+        Florua (F-): ['5,4', 2]
+        Clorua (Cl-): ['540', 2]
+        Amoni (NH4+ tính theo Nitơ): ['5,4', 2]
+        Tổng nitơ: ['21,6', 2]
+        Tổng photpho: ['4,32', 2]
+        Coliform: [3 000, 2]
+      ghi_chu:
+      - ['(1)', 'Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023, tính theo QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9).']
+      - ['(2)', 'Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023, tính theo QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9).']
+    38: *gh_kh
+    39: bo
   client_vn: Công ty TNHH Giấy Lee & Man Việt Nam
   address_vn: Cụm Công nghiệp tập trung Phú Hữu A - giai đoạn 1, xã Châu Thành, Thành phố Cần Thơ
   reg_date: 05/11/2026
   dates: [12/11/2026]
   time_bckq: Ngày 12/11/2026 từ 09:30 đến 16:30
-  site_vn: Cụm Công nghiệp tập trung Phú Hữu A - giai đoạn 1, xã Châu Thành, Thành phố Cần Thơ
+  site_vn: Nhà máy của Công ty TNHH Giấy Lee & Man Việt Nam, Cụm Công nghiệp tập trung Phú Hữu A - giai đoạn 1, xã Châu Thành, Thành phố Cần Thơ
   scope_vn: Lấy mẫu và giám định chất lượng nước uống
   scope_bckq: Lấy mẫu và giám định chất lượng nước uống, nước sinh hoạt, nước thải
   procedure: QUATEST 3 3030:2025, N2.TC.N.07
@@ -1885,11 +1924,12 @@ cau_hinh:
       Clo dư: 0,2
     chi_tieu: null
     standard_vn: |-
-      - QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp;
-      - QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy.
+      - Giá trị giới hạn cho phép do đại diện Công ty TNHH Giấy Lee & Man Việt Nam cung cấp (08/12/2026);
+      - QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy;
+      - QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp.
     limits:
       Nhiệt độ: '40'
-      Độ màu: '50'
+      Độ màu: '54'   # bảng khách hàng
       BOD₅: 32,4
       COD: '81'
       TSS: '54'
@@ -1921,25 +1961,10 @@ cau_hinh:
       Tổng hoạt độ phóng xạ α: 0,1
       Tổng hoạt độ phóng xạ β: '1'
       pH: 6 – 9
-    limits2:
-      Nhiệt độ: '40'
-      BOD₅: 32,4
-      COD: '81'
-      TSS: '54'
-      Độ màu: '54'
-      Halogen hữu cơ dễ bị hấp thụ (AOX): 8,1
-      Dioxin: 16,2
-      pH: 6 – 9
-    limit_head: QCVN 40:2011/BTNMT cột A ^(1)
-    limit_head2: QCVN 12:2015/BTNMT cột A ^(2)
-    limit_note: Giá trị tối đa cho phép Cmax = C × Kq × Kf theo QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9); nhiệt độ,
-      màu, pH, coliform, tổng hoạt độ phóng xạ α, β áp dụng Cmax = C.
-    limit_note2: Giá trị tối đa cho phép Cmax = C × Kq × Kf theo QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9); nhiệt độ,
-      pH áp dụng Cmax = C.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
-      QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
-    intro2: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
-      QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
+    limit_head: Giá trị giới hạn cho phép
+    bckq_std: giá trị giới hạn cho phép do đại diện Công ty TNHH Giấy Lee & Man Việt Nam cung cấp
+    limit_note: Giá trị giới hạn cho phép do đại diện Công ty TNHH Giấy Lee & Man Việt Nam cung cấp.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị giới hạn cho phép do đại diện Công ty TNHH Giấy Lee & Man Việt Nam cung cấp:'
     scope_vn: Lấy mẫu và giám định chất lượng nước thải
     procedure: QUATEST 3 3030:2025, N2.TC.N.06
     params: !draft_params {path: !in '3. TBKQ - 37.docx'}
@@ -1958,11 +1983,12 @@ cau_hinh:
       Clo dư: 0,1
     chi_tieu: null
     standard_vn: |-
-      - QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp;
-      - QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy.
+      - Giá trị giới hạn cho phép do đại diện Công ty TNHH Giấy Lee & Man Việt Nam cung cấp (08/12/2026);
+      - QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy;
+      - QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp.
     limits:
       Nhiệt độ: '40'
-      Độ màu: '50'
+      Độ màu: '54'   # bảng khách hàng
       BOD₅: 32,4
       COD: '81'
       TSS: '54'
@@ -1994,25 +2020,10 @@ cau_hinh:
       Tổng hoạt độ phóng xạ α: 0,1
       Tổng hoạt độ phóng xạ β: '1'
       pH: 6 – 9
-    limits2:
-      Nhiệt độ: '40'
-      BOD₅: 32,4
-      COD: '81'
-      TSS: '54'
-      Độ màu: '54'
-      Halogen hữu cơ dễ bị hấp thụ (AOX): 8,1
-      Dioxin: 16,2
-      pH: 6 – 9
-    limit_head: QCVN 40:2011/BTNMT cột A ^(1)
-    limit_head2: QCVN 12:2015/BTNMT cột A ^(2)
-    limit_note: Giá trị tối đa cho phép Cmax = C × Kq × Kf theo QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9); nhiệt độ,
-      màu, pH, coliform, tổng hoạt độ phóng xạ α, β áp dụng Cmax = C.
-    limit_note2: Giá trị tối đa cho phép Cmax = C × Kq × Kf theo QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9); nhiệt độ,
-      pH áp dụng Cmax = C.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
-      QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
-    intro2: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
-      QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
+    limit_head: Giá trị giới hạn cho phép
+    bckq_std: giá trị giới hạn cho phép do đại diện Công ty TNHH Giấy Lee & Man Việt Nam cung cấp
+    limit_note: Giá trị giới hạn cho phép do đại diện Công ty TNHH Giấy Lee & Man Việt Nam cung cấp.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị giới hạn cho phép do đại diện Công ty TNHH Giấy Lee & Man Việt Nam cung cấp:'
     scope_vn: Lấy mẫu và giám định chất lượng nước thải
     procedure: QUATEST 3 3030:2025, N2.TC.N.06
     params: !draft_params {path: !in '3. TBKQ - 37.docx'}
@@ -2030,62 +2041,7 @@ cau_hinh:
       Nhiệt độ: 32,3
       Clo dư: Không xác định
     chi_tieu: null
-    standard_vn: |-
-      - QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp;
-      - QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy.
-    limits:
-      Nhiệt độ: '40'
-      Độ màu: '50'
-      BOD₅: 32,4
-      COD: '81'
-      TSS: '54'
-      Asen (As): 0,054
-      Thủy ngân (Hg): 0,0054
-      Chì (Pb): 0,108
-      Cadmi (Cd): 0,054
-      Crom VI (Cr⁶⁺): 0,054
-      Crom III (Cr³⁺): 0,216
-      Đồng (Cu): 2,16
-      Kẽm (Zn): 3,24
-      Niken (Ni): 0,216
-      Mangan (Mn): 0,54
-      Sắt (Fe): 1,08
-      Xyanua (CN⁻): 0,0756
-      Tổng phenol: 0,108
-      Dầu mỡ khoáng: 5,4
-      Sunfua (S²⁻): 0,216
-      Florua (F⁻): 5,4
-      Amoni (NH₄⁺ tính theo N): 5,4
-      Tổng nitơ: 21,6
-      Tổng phospho: 4,32
-      Clorua (Cl⁻): '540'
-      Clo dư: 1,08
-      Hóa chất BVTV clo hữu cơ: 0,054
-      Hóa chất BVTV phospho hữu cơ: 0,324
-      Polychlorinated biphenyl (PCB): 0,00324
-      Coliform: '3000'
-      Tổng hoạt độ phóng xạ α: 0,1
-      Tổng hoạt độ phóng xạ β: '1'
-      pH: 6 – 9
-    limits2:
-      Nhiệt độ: '40'
-      BOD₅: 32,4
-      COD: '81'
-      TSS: '54'
-      Độ màu: '54'
-      Halogen hữu cơ dễ bị hấp thụ (AOX): 8,1
-      Dioxin: 16,2
-      pH: 6 – 9
-    limit_head: QCVN 40:2011/BTNMT cột A ^(1)
-    limit_head2: QCVN 12:2015/BTNMT cột A ^(2)
-    limit_note: Giá trị tối đa cho phép Cmax = C × Kq × Kf theo QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9); nhiệt độ,
-      màu, pH, coliform, tổng hoạt độ phóng xạ α, β áp dụng Cmax = C.
-    limit_note2: Giá trị tối đa cho phép Cmax = C × Kq × Kf theo QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9); nhiệt độ,
-      pH áp dụng Cmax = C.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
-      QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
-    intro2: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
-      QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
+    standard_vn: '-'   # hồ thu gom: không so giới hạn (người dùng 08/12/2026)
     scope_vn: Lấy mẫu và giám định chất lượng nước thải
     procedure: QUATEST 3 3030:2025, N2.TC.N.06
     params: !draft_params {path: !in '3. TBKQ - 37.docx'}
