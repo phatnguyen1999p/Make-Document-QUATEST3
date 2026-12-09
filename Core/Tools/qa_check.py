@@ -1254,6 +1254,27 @@ def _pdf_qa_cache_path(pdfs: list[str]) -> str:
     return os.path.join(tempfile.gettempdir(), "lamkq_pdf_qa.json")
 
 
+def _log_final_check(target, code, rows, pending, has_issues) -> None:
+    """Một dòng log chạy chung cho mỗi lần final-check (AGENTS mục 17) — không bao giờ đổi mã thoát."""
+    try:
+        try:
+            from . import runlog
+        except ImportError:
+            from Core.Tools import runlog
+        n = {}
+        for _, st, iss in rows:
+            k = "LỖI" if (st not in ("CLEAN", "CHO_SO_LIEU") or iss) else st
+            n[k] = n.get(k, 0) + 1
+        tags = sorted({m for _, _, iss in rows for x in iss for m in re.findall(r"\[[^\]]+\]", str(x))[:1]})
+        kq = "final-check " + ", ".join(f"{k} {v}" for k, v in sorted(n.items()))
+        if has_issues:
+            kq += " — CÒN LỖI" + (f": {' '.join(tags[:8])}" if tags else " (Edoc / PDF)")
+        thieu = [f"ô ……… tô vàng (chờ số liệu): {'; '.join(pending)}"] if pending else []
+        runlog.ghi(runlog.code_of(code, target), "final-check", kq, con_thieu=thieu, files=[target])
+    except Exception as e:  # noqa: BLE001
+        print(f"[log] bỏ qua ({type(e).__name__}: {e})")
+
+
 def main():
     parser = argparse.ArgumentParser(description="QA & Final Check Tool for QUATEST 3")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -1329,8 +1350,10 @@ def main():
         targets = keep
     if args.cmd == "final-check":
         old_list = [x.strip() for x in args.old.split(",") if x.strip()] if args.old else []
+        fc_rows = []
         for t in targets:
             res = check_single_docx(t, args.code, old_list)
+            fc_rows.append((os.path.basename(t), res.get("status"), res.get("issues") or []))
             if res.get("status") not in ("CLEAN", "CHO_SO_LIEU") or res.get("issues"):
                 has_issues = True
             elif res.get("status") == "CHO_SO_LIEU":
@@ -1365,6 +1388,7 @@ def main():
         if pending_files:
             print(f"\n[CHỜ SỐ LIỆU] {len(pending_files)} file còn ô ……… tô vàng (chờ KQTN / số liệu) — vẫn chép Z được, "
                   "liệt kê ô thiếu trong báo cáo cuối; đủ số liệu thì dựng lại tới CLEAN: " + "; ".join(pending_files))
+        _log_final_check(args.target, args.code, fc_rows, pending_files, has_issues)
         if has_issues:
             sys.exit(1)
     elif args.cmd == "test-open":

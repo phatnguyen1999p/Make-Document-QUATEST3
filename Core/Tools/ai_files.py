@@ -415,6 +415,7 @@ def cmd_copy(code: str, z_override: str | None, write: bool) -> int:
         return 2
     blocked = fix_z_names(z, write)
     copied = 0
+    done: list[str] = []
     for rel in ai_files(code):
         src = os.path.join(input_dir(code), rel)
         dst = z_path(z, rel)
@@ -438,13 +439,43 @@ def cmd_copy(code: str, z_override: str | None, write: bool) -> int:
             try:
                 shutil.copy2(src, dst)
                 copied += 1
+                done.append(dst)
             except OSError as e:  # file đang mở trên Z (ERROR 32)…
                 blocked += 1
                 print(f"  [ERROR] {rel}: {e}")
     if write:
         save(code, led)
     print(f"{code}: {'đã chép' if write else 'chạy thử'} {copied}, chặn {blocked} — Z: {z}")
+    if write:
+        _after_copy(code, copied, blocked, done)
     return 1 if blocked else 0
+
+
+def _after_copy(code: str, copied: int, blocked: int, files: list[str]) -> None:
+    """Sau khi chép chứng thư: đẩy data hồ sơ (YAML / script) lên Z và ghi log chung (AGENTS mục 17).
+    Lỗi ở bước này chỉ in cảnh báo — chứng thư đã chép xong."""
+    note = ""
+    try:
+        try:
+            from . import zdata
+        except ImportError:
+            from Core.Tools import zdata
+        if zdata.enabled() and zdata.repo_files(code):
+            b = zdata.push(code, write=True)
+            note = "; data đã lên Z" if not b else f"; data: {b} file lệch bản Z, chưa ghi"
+    except Exception as e:  # noqa: BLE001
+        print(f"[zdata] {code}: {type(e).__name__}: {e}")
+        note = f"; data chưa lên Z ({e})"
+    try:
+        try:
+            from . import runlog
+        except ImportError:
+            from Core.Tools import runlog
+        runlog.ghi(code, "chép Z (ai_files chep)", f"đã chép {copied}, chặn {blocked}{note}", files=files,
+                   chep_z=blocked == 0,
+                   con_thieu=[f"{blocked} file chưa chép lên Z (Z EDITED / file đang mở)"] if blocked else None)
+    except Exception as e:  # noqa: BLE001
+        print(f"[log] bỏ qua ({type(e).__name__}: {e})")
 
 
 def main(argv=None) -> int:

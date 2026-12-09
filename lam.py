@@ -11,11 +11,14 @@ thay cho việc viết ``build_<6 số>.py`` riêng (người dùng yêu cầu 0
     python lam.py 139329 tu --khac-phuc  # thêm chứng thư thay thế /n/R (bộ dựng tủ, khóa khac_phuc)
     python lam.py --ds                   # liệt kê các file HoSo và bộ dựng
 
-Không đồng bộ Z (chép lên Z theo AGENTS mục 0: ``python Core/Tools/ai_files.py chep <6 số> --ghi``).
+Không chép chứng thư lên Z (chép theo AGENTS mục 0: ``python Core/Tools/ai_files.py chep <6 số> --ghi``).
+Data hồ sơ (YAML, script) lấy bản gốc trên Z và ghi bản mới về Z; mỗi lần chạy ghi một dòng log chung
+(AGENTS mục 17 — ``Core/Tools/zdata.py``, ``Core/Tools/runlog.py``; chạy không Z: ``$env:LAMKQ_ZDATA = "0"``).
 """
 import argparse
 import os
 import sys
+import time
 
 sys.stdout.reconfigure(encoding="utf-8")
 WORKSPACE = os.path.dirname(os.path.abspath(__file__))
@@ -23,6 +26,7 @@ if WORKSPACE not in sys.path:
     sys.path.insert(0, WORKSPACE)
 
 from Core.Engines import run_file, find, HOSO_DIR, ENGINES  # noqa: E402
+from Core.Tools import zdata, runlog  # noqa: E402
 
 
 def die(msg):
@@ -59,14 +63,42 @@ def main():
         print(f"Bộ dựng: {', '.join(ENGINES)}")
         return
     code6 = a.code6[-6:]
+    viec = "lam.py dựng" + (" + PDF" if a.pdf else "") + (f" ({a.phan})" if a.phan else "")
+    # Data hồ sơ: bản gốc trên Z (AGENTS mục 17) — kéo file máy này chưa có; bản máy này ≠ bản Z thì DỪNG
+    if zdata.enabled():
+        try:
+            ok = zdata.prepare(code6)
+        except zdata.ZUnavailable as e:
+            die(f"[LỖI] {e} — data hồ sơ lấy bản gốc trên Z nên không dựng (AGENTS mục 16, 17). "
+                f"Chạy không Z (thử nghiệm): $env:LAMKQ_ZDATA = \"0\"")
+        if not ok:
+            runlog.ghi(code6, viec, "DỪNG: data máy này khác bản Z — chờ người dùng chọn (zdata keo / day --de)",
+                       chep_z=False)
+            die(f"[LỖI] {code6}: dừng dựng — xem khác biệt ở trên.")
     files = find(code6, a.phan)
     if not files:
-        die(f"[LỖI] Không có HoSo/{code6}{' - ' + a.phan if a.phan else ''}.yaml")
+        die(f"[LỖI] Không có HoSo/{code6}{' - ' + a.phan if a.phan else ''}.yaml (máy này lẫn trên Z)")
     if len(files) > 1:
         names = ", ".join(os.path.basename(f) for f in files)
         die(f"[LỖI] {code6} có nhiều file ({names}) — ghi thêm <phần>, vd: python lam.py {code6} nuoc")
     only = {999} if a.bckq else ({int(x) for x in a.only.split(",") if x.strip()} or None)
-    run_file(files[0], pdf=a.pdf, only=only, bckq_rieng=a.bckq_rieng, khac_phuc=a.khac_phuc, dung_lai=a.dung_lai)
+    t0 = time.time()
+    try:
+        run_file(files[0], pdf=a.pdf, only=only, bckq_rieng=a.bckq_rieng, khac_phuc=a.khac_phuc,
+                 dung_lai=a.dung_lai)
+    except BaseException as e:
+        runlog.ghi(code6, viec, f"LỖI {type(e).__name__}: {e}"[:300], files=runlog.files_since(code6, t0),
+                   chep_z=False)
+        raise
+    kq = "dựng xong"
+    if zdata.enabled():
+        try:
+            blocked = zdata.push(code6, write=True)
+            kq += "; data đã lên Z" if not blocked else f"; data: {blocked} file chưa lên Z (lệch bản Z)"
+        except (zdata.ZUnavailable, zdata.LockBusy) as e:
+            print(f"[zdata] {code6}: {e}")
+            kq += f"; data chưa lên Z ({e})"
+    runlog.ghi(code6, viec, kq, files=runlog.files_since(code6, t0), chep_z=False)
 
 
 if __name__ == "__main__":

@@ -1000,6 +1000,19 @@ def main(argv=None) -> int:
         return 1
 
 
+def _migrate(name: str, rc: int) -> int:
+    """Chuyển dần data hồ sơ lên Z (AGENTS mục 17): mở / khóa được hồ sơ mà `Claude - Work\\data` trên Z chưa có
+    gì → chép YAML / script của máy này lên. Không ghi đè, không đổi mã thoát."""
+    if rc == 0:
+        try:
+            from Core.Tools import zdata
+        except ImportError:
+            sys.path.insert(0, ROOT)
+            from Core.Tools import zdata
+        zdata.migrate(norm_code(name))
+    return rc
+
+
 def _dispatch(a) -> int:
     if a.cmd == "duong-dan":
         return cmd_duong_dan(a.ma)
@@ -1011,13 +1024,13 @@ def _dispatch(a) -> int:
     if a.cmd == "xem":
         return cmd_xem(a.day_du)
     if a.cmd == "khoa":
-        return cmd_khoa(a.ten, a.ai, a.ghi_chu, a.ep)
+        return _migrate(a.ten, cmd_khoa(a.ten, a.ai, a.ghi_chu, a.ep))
     if a.cmd == "tra":
         return cmd_tra(a.ten, a.ai, a.ep)
     if a.cmd == "moi":
-        return cmd_moi(a.ma, a.khach, a.doi_tuong, a.ai)
+        return _migrate(a.ma, cmd_moi(a.ma, a.khach, a.doi_tuong, a.ai))
     if a.cmd == "mo":
-        return cmd_mo(a.ma, a.ai)
+        return _migrate(a.ma, cmd_mo(a.ma, a.ai))
     if a.cmd == "phien":
         return cmd_phien(a.chu_de, a.ai)
     if a.cmd == "viec":

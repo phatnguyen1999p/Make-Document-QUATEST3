@@ -210,6 +210,18 @@ def convert_docx_to_pdf(
     return abs_pdf
 
 
+def _log_pdfs(viec: str, sources: List[str], created: List[str]) -> None:
+    """Một dòng log chạy chung cho mỗi lần xuất (AGENTS mục 17) — không bao giờ chặn việc xuất."""
+    try:
+        from ..Tools import runlog
+        code = runlog.code_of(*(list(created) + list(sources)))
+        miss = len([s for s in sources if os.path.isfile(s)]) - len(created)
+        kq = f"{len(created)} PDF" + (f"; {miss} file KHÔNG xuất được" if miss > 0 else "")
+        runlog.ghi(code, viec, kq, files=created, chep_z=False)
+    except Exception as e:  # noqa: BLE001
+        print(f"[log] bỏ qua ({type(e).__name__}: {e})")
+
+
 def convert_xlsx_to_pdf(xlsx_path: str, pdf_path: Optional[str] = None) -> str:
     """
     Converts a calculation workbook .xlsx to .pdf using Microsoft Excel COM.
@@ -367,6 +379,7 @@ class PDFExporter:
             del word
             gc.collect()
 
+        _log_pdfs("xuất PDF (Word)", docx_paths, created_pdfs)
         return created_pdfs
 
     def export_excel_files(self, xlsx_paths: List[str]) -> List[str]:
@@ -463,6 +476,7 @@ class PDFExporter:
             del excel
             gc.collect()
 
+        _log_pdfs("xuất PDF (Excel)", xlsx_paths, created_pdfs)
         return created_pdfs
 
     def apply_background_to_dossier_pdfs(self, force_bg: bool = False) -> List[Dict[str, Any]]:
