@@ -1258,9 +1258,10 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
                 groups.append((key_, [sm['ky_hieu']]))
         for (std_, lines_), kys in groups:
             b.para(f"- Mẫu {', '.join(kys)} so với {std_}:", keep_next=True)
-            for w, kind_, txt in lines_:
+            for k_, (w, kind_, txt) in enumerate(lines_):
                 # thụt 1 cm + tab 6,5 cm (tab đầu dòng cũ nhảy tới 5,5 cm -> dòng lùi sâu, ":" lệch — 139329, 01/12/2026)
-                b.para(f"+ {w} {kind_}\t: {txt}", indent_cm=1.0, tab_cm=6.5)
+                # khối một mẫu không chẻ qua trang (149070, 09/12/2026: "không đạt" cuối trang 2, "đạt" đầu trang 3)
+                b.para(f"+ {w} {kind_}\t: {txt}", indent_cm=1.0, tab_cm=6.5, keep_next=k_ < len(lines_) - 1)
     else:
         b.para("Đánh giá: -", keep_next=True, space_before=6)
     from Core.Tools.kqtn_late import tre_han_text

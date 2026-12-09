@@ -78,7 +78,7 @@ def read_kqtn_all(path):
             out = pickle.load(f)
         for k in out:
             k["path"] = path
-        return out
+        return _fix_ngay(out, path)
     except Exception:
         pass
     out = _read_kqtn_all(path)
@@ -116,15 +116,40 @@ def read_kqtn(path):
     return _parse(pymupdf.open(path), path)
 
 
+def _ngay(first):
+    """Ngày phiếu KQTN trên trang 1."""
+    # khoảng trắng / dòng trống chen giữa tùy bản in ("T E S T  R E P O R T" 2 dấu cách — 128967 VSTN; "(HDTN…)" rồi
+    # 3 dòng trống — 122266; rà 09/12/2026: 90 / 145 phiếu trong Input không đọc được ngày với mẫu cũ)
+    m = re.search(r"T E S T\s+R E P O R T\s*?\n\s*(\d{2}/\d{2}/\d{4})", first) or \
+        re.search(r"\([A-Z]{2,5}TN[\d.]+\)\s*?\n(?:\s*\([^)\n]*\)[ \t]*\n)?\s*(\d{2}/\d{2}/\d{4})", first) or \
+        re.search(r"PHÓ GIÁM ĐỐC[ \t]*\n(?:[^\n\d]*\n){0,3}?[ \t]*(\d{2}/\d{2}/\d{4})[ \t]*(?:\n|$)", first)
+    # mẫu 12/2026 (149070): ngày ký in dưới tên người ký "… PHÓ GIÁM ĐỐC / <tên> / <tên> / 08/12/2026"
+    return m.group(1) if m else ""
+
+
+def _fix_ngay(out, path):
+    """Bản cache đọc trước khi có mẫu ngày mới (ngày rỗng) -> đọc lại riêng ngày từ chữ trang 1 (không đọc lại bảng)."""
+    if all(k.get("ngay") for k in out):
+        return out
+    doc = pymupdf.open(path)
+    for k in out:
+        if k.get("ngay"):
+            continue
+        for page in doc:
+            t = page.get_text()
+            if not k.get("so_phieu") or f"({k['so_phieu']})" in t:
+                k["ngay"] = _ngay(t)
+                break
+    return out
+
+
 def _parse(doc, path):
     first = doc[0].get_text()
     info = {"path": path}
     m = re.search(r"\((MTTN\d+(?:\.\d+)?|HDTN\d+(?:\.\d+)?|[A-Z]{2,5}TN\d+(?:\.\d+)?)\)", first)   # phiếu 1 mẫu: không đuôi .01 (137037)
     info["so_phieu"] = m.group(1) if m else ""
     # mẫu BM105.02.VIL (phiếu vi sinh, 142705): ngày nằm sau số phiếu, nhãn "1." / "Tên mẫu" / ":" tách dòng
-    m = re.search(r"T E S T R E P O R T[ \t]*\n[ \t]*(\d{2}/\d{2}/\d{4})", first) or \
-        re.search(r"\([A-Z]{2,5}TN[\d.]+\)[ \t]*\n(?:[ \t]*\([^)\n]*\)[ \t]*\n)?[ \t]*(\d{2}/\d{2}/\d{4})", first)   # (MT.…/n) xen giữa
-    info["ngay"] = m.group(1) if m else ""
+    info["ngay"] = _ngay(first)
     # số niêm phong (131873: "- Niêm phong: niêm nhựa số KT3 72818" -> "KT372818"); đối chiếu BBLM khi ghép mẫu
     m = re.search(r"Niêm phong:[^\n]*?số[ \t]*([A-Z]{1,3}[ \t]*\d[\d \t]*\d)", first)
     info["niem"] = re.sub(r"\s+", "", m.group(1)) if m else ""
