@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 r"""
 Q326D149070 — Công ty Cổ phần Unity Architects — nước uống 6 mẫu (máy lọc nước Coway, QCVN 06-1:2010/BYT), chứng thư
-Việt - Anh /1 – /6 + BCKQ gộp. CHƯA CÓ KQTN (MTTN26023161, dự kiến 14/12/2026) -> bản khung, kết quả PTN "………".
+Việt - Anh /1 – /6 + BCKQ gộp. KQTN MTTN26023161 ngày 08/12/2026 (.01 – .06) đã điền.
 
 Nguồn (chép từ Z `Q326D149070 - Unity Architect - Nuoc uong` về Input\149070, chỉ đọc):
   - `0. BBLM.pdf` (2 trang scan, = `4. edoc\149070 - BBLM.pdf`): ngày 26/11/2026, PYC Q326D149070 ngày 19/11/2026; đơn vị
@@ -17,21 +17,25 @@ Nguồn (chép từ Z `Q326D149070 - Unity Architect - Nuoc uong` về Input\149
   - Form người dùng ở gốc thư mục Z: `3. TBKQ - 1 - vn.docx`, `3. TBKQ - 1 - en.docx` (= chứng thư Q326D096118/4.1, 26
     chỉ tiêu, mức QCVN 06-1:2010/BYT), `2. BCKQ.docx`. Form có đủ bộ chỉ tiêu PYC -> làm theo form (AGENTS mục 13).
   - Ảnh `0. vi tri\NU1.jpg` … `NU6.jpg`.
-  - MST: không có trong giấy tờ của hồ sơ -> chưa đối chiếu MST (AGENTS mục 15).
+  - MST 0311800947 (người dùng cung cấp 09/12/2026). tax_helper 09/12/2026: tên VN EXACT_MATCH, tên quốc tế "UNITY
+    ARCHITECTS JOINT STOCK COMPANY" (= tên EN đang dùng), NNT đang hoạt động; ĐỊA CHỈ ĐKKD theo MST "Số 6 Đường số 13,
+    Phường Tân Hưng, TP Hồ Chí Minh" KHÁC PYC / BBLM "145/38C Nguyễn Thiện Thuật, phường Bàn Cờ" -> giữ địa chỉ PYC / BBLM
+    như bản đã giao GĐV, chờ người dùng quyết (AGENTS mục 0, 15).
 
 Quyết định của người dùng: 01/12/2026 "chạy hồ sơ … mỗi hồ sơ đều có form sẵn, chạy hồ sơ cập nhật form cho từng hồ sơ".
   09/12/2026 (KQTN MTTN26023161 về, ngày 08/12/2026): "có form sẵn trong thư mục không ? nếu có thì xem dựa vào đó, còn
   không thì cứ làm theo cách B" -> bảng kết quả theo form (tên, thứ tự, đơn vị, mức của form; Kết quả + Phương pháp theo
   KQTN — AGENTS mục 13): `RENAME` đổi tên KQTN ("Hàm lượng asen (As)", "Coliforms" …) về tên form. Lần dựng đầu với KQTN
   chưa có RENAME -> bảng theo tên / thứ tự KQTN, 17 chỉ tiêu mất mức (mức "-"), trang 2 phụ lục trống 32 %.
+  09/12/2026 (trả lời 4 điểm, ghi ở context hồ sơ; dựng lại 09/12/2026): ngày lấy mẫu 26/11/2026 theo BBLM (KQTN ghi
+  lấy / nhận mẫu 25/11/2026 "do khách hàng lấy mẫu" -> không theo KQTN; ngày gửi mẫu 26/11/2026); MST 0311800947; địa
+  điểm ghi "lầu 5 và lầu 7" theo BBLM; giữ tên EN hiện tại "Unity Architects Joint Stock Company" (trùng tên quốc tế theo
+  MST). Quy tắc chung 09/12/2026: BBLM > KQTN > form; ngày yêu cầu cấp KQTN = ngày trả kết quả trên KQTN (08/12/2026;
+  phiếu chưa ký số thì để trống, tô vàng), không để trễ hạn.
 
 Suy luận của AI (cần người dùng xác nhận):
-  1. Chứng thư Việt - Anh theo form (có bản EN); tên EN khách "Unity Architects Joint Stock Company" do AI dịch.
-  2. Địa điểm: "tầng 5" viết tay thêm cạnh "tầng 7" in sẵn -> "tầng 5 và tầng 7"; "GSK VN" -> "GSK Việt Nam".
-  3. Ngày gửi mẫu = ngày BBLM 26/11/2026 (chưa có biên bản gửi mẫu; PYC thử nghiệm ghi nhận 25/11/2026 — sớm hơn BBLM).
-  4. Tên chỉ tiêu theo form (cả khi có KQTN — người dùng 09/12/2026), sửa lỗi gõ "Streptococci feacal" -> "faecal".
-  5. KQTN ghi "Thời gian lấy mẫu 25/11/2026", "Ngày nhận mẫu 25/11/2026", "do khách hàng lấy mẫu" — BBLM lấy mẫu
-     26/11/2026 13:30 – 14:30; ngày gửi mẫu giữ 26/11/2026 (ngày BBLM), chờ người dùng xác nhận.
+  1. Địa điểm: "GSK VN" -> "GSK Việt Nam" (không viết tắt — AGENTS mục 15), thêm "tòa nhà", "số" (giữ như bản đã giao).
+  2. Tên chỉ tiêu theo form (cả khi có KQTN — người dùng 09/12/2026), sửa lỗi gõ "Streptococci feacal" -> "faecal".
 
 Chạy:  python build_149070.py [--pdf]
 """
@@ -70,7 +74,7 @@ RENAME = [("escherichia", "Escherichia coli"), ("coliform", "Coliform tổng s�
           ("(mo)", "Molybden (Mo)"), ("(ni)", "Nickel (Ni)"), ("(no₃", "Nitrat (NO₃⁻)"), ("(no3", "Nitrat (NO₃⁻)"),
           ("(no₂", "Nitrit (NO₂⁻)"), ("(no2", "Nitrit (NO₂⁻)"), ("(se)", "Selen (Se)")]
 HCM = "Thành phố Hồ Chí Minh"
-SITE = f"Văn phòng Công ty GSK Việt Nam, tầng 5 và tầng 7, tòa nhà Metropolitan, số 235 Đồng Khởi, phường Sài Gòn, {HCM}"
+SITE = f"Văn phòng Công ty GSK Việt Nam, lầu 5 và lầu 7, tòa nhà Metropolitan, số 235 Đồng Khởi, phường Sài Gòn, {HCM}"
 SITE_EN = ("Office of GSK Vietnam Company, 5th and 7th floor, Metropolitan building, No. 235 Dong Khoi street, "
            "Sai Gon ward, Ho Chi Minh City")
 VT = [("Máy lọc nước Coway phòng HCM07-01", "Coway water purifier, room HCM07-01"),
@@ -112,7 +116,8 @@ CONFIG = dict(
     procedure="QUATEST 3 3030:2025, N2.TC.N.07",
     equip=[], executor="Minh",
     witness_vn="Trần Hoài Nam",
-    req_date="14/12/2026", send_date="26/11/2026",
+    # ngày yêu cầu cấp KQTN = ngày trả kết quả trên KQTN (người dùng 09/12/2026; PYC dự kiến 14/12/2026 không dùng)
+    req_date="kqtn", send_date="26/11/2026",
     samples=[mau(i, vn, en) for i, (vn, en) in enumerate(VT, start=1)],
 )
 

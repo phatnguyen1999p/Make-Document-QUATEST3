@@ -604,10 +604,13 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
             if bad_7:
                 issues.append(f"[Bẫy 5 - 7-digit code] in {ent}: {bad_7}")
 
-            # Check foreign Q3 codes
+            # Check foreign Q3 codes — tem gộp nhiều hồ sơ (`tem_gop.py`: "Tem gop - 143231 - 146827 - 153857.docx")
+            # mang mã của mọi hồ sơ có tên trong tên file (146827, 09/12/2026: báo nhầm Q326D153857)
+            gop = (set(re.findall(r"(?<!\d)\d{6}(?!\d)", os.path.basename(docx_path)))
+                   if re.match(r"(?i)tem gop\b", os.path.basename(docx_path)) else set())
             found_codes = re.findall(r"Q3\d{2}[A-Z]\d{5,6}", full_text)
             for fc in set(found_codes):
-                if code and fc != code:
+                if code and fc != code and fc[-6:] not in gop:
                     issues.append(f"[Foreign Code] in {ent}: found '{fc}' (expected '{code}')")
 
             # Check old terms

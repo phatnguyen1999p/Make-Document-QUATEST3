@@ -1214,12 +1214,12 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
                     done_ref.add(s["bckq_ref"])
                     b.para(s["bckq_ref"]).alignment = WD_ALIGN_PARAGRAPH.LEFT
                 continue
-            so = f"{kq['so_phieu']} ngày {kq['ngay']}" if kq else PLACEHOLDER
+            so = f"{kq['so_phieu']} ngày {kq['ngay'] or PLACEHOLDER}" if kq else PLACEHOLDER   # phiếu chưa ký số: không ngày
             b.para(f"- KQTN mẫu {s['ky_hieu']}: xem tại phiếu KQTN số {so};").alignment = WD_ALIGN_PARAGRAPH.LEFT
     for q in qc:
         qn_ = re.sub(r"^(?i:mẫu)\s+", "", q['ten_mau'].split('-')[-1].strip())   # "Mẫu QC" -> "QC"
         b.para(f"- KQTN mẫu {qn_} (mẫu kiểm soát chất lượng): xem tại phiếu KQTN "
-               f"số {q['so_phieu']} ngày {q['ngay']}.").alignment = WD_ALIGN_PARAGRAPH.LEFT
+               f"số {q['so_phieu']} ngày {q['ngay'] or PLACEHOLDER}.").alignment = WD_ALIGN_PARAGRAPH.LEFT
     fsamples = ([m for s in samples for m in (s.get("members") or [s])] if cfg.get("bckq_expand_members")
                 else samples)
     fcols = [k for k in ("pH", "Nhiệt độ", "Clo dư", "Clo dư tự do", "TDS", "DO", "Mùi", "Độ dẫn điện")
@@ -1271,9 +1271,14 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
     got = [k for k in kqs if k] + list(qc)
     if got:
         roots = sorted({k["so_phieu"].split(".")[0] for k in got})
-        kq_date = max(got, key=lambda k: datetime.datetime.strptime(k["ngay"], "%d/%m/%Y"))["ngay"]
+        # phiếu chưa ký số không in ngày (137824 QC MTTN26023052, 09/12/2026) -> chưa biết ngày KQTN muộn nhất: "………"
+        undated = [k["so_phieu"] for k in got if not k.get("ngay")]
+        if undated:
+            print(f"[CẢNH BÁO] [KQTN] phiếu không có ngày (chưa ký số?): {', '.join(undated)} -> ngày KQTN để {PLACEHOLDER}")
+        kq_date = PLACEHOLDER if undated else \
+            max(got, key=lambda k: datetime.datetime.strptime(k["ngay"], "%d/%m/%Y"))["ngay"]
         send = min((k["ngay_nhan_mau"] for k in got if k["ngay_nhan_mau"]),
-                   key=lambda x: datetime.datetime.strptime(x, "%d/%m/%Y"))
+                   key=lambda x: datetime.datetime.strptime(x, "%d/%m/%Y"), default=PLACEHOLDER)
         parts = []                                  # mỗi số phiếu gốc một nhóm đuôi (139329: MTTN … + VSTN …)
         for rt in roots:
             sl = ["." + k["so_phieu"].split(".")[1] for k in sorted(got, key=lambda x: x["so_phieu"])
@@ -1287,13 +1292,15 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
     if got and cfg.get("send_date"):                # ngày trên BIÊN BẢN GỬI MẪU (AGENTS mục 13, người dùng chốt 18/11/2026); không có biên bản mới lấy ngày nhận mẫu KQTN
         send = cfg["send_date"]
     # ngày yêu cầu cấp KQTN = ngày KQTN (người dùng 26–27/11/2026, kể cả khi PYC thử nghiệm có ngày dự kiến)
-    req = (kq_date if got and cfg.get("req_date") in (None, "kqtn") else cfg.get("req_date")) or PLACEHOLDER
+    # "kqtn" mà chưa có phiếu (bản khung) -> để trống, tô vàng (người dùng 09/12/2026, 151462) — trước in nguyên chữ "kqtn"
+    rd = cfg.get("req_date")
+    req = ((kq_date if rd in (None, "kqtn") else rd) if got else (None if rd == "kqtn" else rd)) or PLACEHOLDER
     for line in (f"Phiếu KQTN số {so} ngày {kq_date}", f"Ngày gửi mẫu\t: {cfg.get('send_text') or send}",
                  f"Ngày yêu cầu cấp KQTN\t: {req}", f"Ngày nhận KQTN\t: {kq_date}"):
         b.para(line, keep_next=True, tab_cm=5.5)
     if "tre_han" in cfg:                            # người dùng chốt riêng (vd để trống, tô vàng)
         b.para(f"KQTN có trễ hạn so với yêu cầu của GĐV hay không? {cfg['tre_han']}")
-    elif got and PLACEHOLDER not in req:
+    elif got and PLACEHOLDER not in req and PLACEHOLDER not in kq_date and PLACEHOLDER not in send:
         b.para(f"KQTN có trễ hạn so với yêu cầu của GĐV hay không? {tre_han_text(kq_date, send, req, PLACEHOLDER)}")
     else:
         b.para(f"KQTN có trễ hạn so với yêu cầu của GĐV hay không? {PLACEHOLDER}")

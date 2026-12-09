@@ -24,15 +24,37 @@ mo_ta: |
     - Form: `3. TBKQ - viet - 1 - nuoc sach - Q326D139911.docx` (NS), `3. TBKQ - viet - 8 - nuoc thai - Q326D139911.docx`
       (NT3 – NT7); `_form_139911\TBKQ - viet - 6 / 7 - nuoc - Q326D139911.docx` (chép từ TBKQ tháng 11 trên Z) cho NT1, NT2.
     - Ảnh `0. Vị trí\NSn / NTn - Vị trí lấy mẫu.jpg`.
+    - Tên vị trí nguyên văn BBLM (cột "Tên gọi/ Khu vực/ Vị trí lấy mẫu (đo)", đọc lại 09/12/2026): NS1 "Mẫu chung 2 khu
+      công nghiệp Phú Mỹ II và Phú Mỹ II mở rộng"; NS2 "Giữa KCN PMII: Ngã 4 đường D3 x N6 (Gần Công ty TNHH Trần Tiến
+      Thịnh)"; NS3 "Cuối KCN PMII: Ngã 3 đường N6 x N2 (Gần Công ty TNHH Kho Vận Cảng Bàn Thạch)"; NS4 "Giữa KCN PMII MR: Ngã
+      3 đường D3xD9 (Gần Công ty TNHH Kính Nổi Siêu Trắng Phú Mỹ II)"; NS5 "Cuối KCN PMII MR: Cuối đường D9 (Gần Công ty cổ
+      phần Sản Xuất Container Hòa Phát)"; NT1 / NT2 "Mẫu nước thải đầu vào / đầu ra Nhà máy XLNT TT KCN Phú Mỹ II"; NT3 "Mẫu
+      nước thải CN Cty TNHH Hyosung Đồng Nai – BIO Bà Rịa – Vũng Tàu"; NT4 – NT7 "Mẫu nước thải Công ty" in sẵn + viết tay
+      "TNHH HS HYOSUNG VINA CORE MATERIALS", "TNHH Sản xuất thương mại Hong Ming – Vũng Tàu", "TNHH Cơ Khí chính xác SMC
+      phú Mỹ", "TNHH Gia công thép SMC phú Mỹ".
+    - MST 3602478261 (người dùng cung cấp 09/12/2026). tax_helper 09/12/2026: NORMALIZED_MATCH — tên theo MST "Công ty TNHH
+      Một thành viên Dịch vụ Khu công nghiệp IDICO" (MTV = Một thành viên), tên quốc tế "IDICO Industrial Zone Service
+      Company Limited", địa chỉ "Số 48, Khu phố 1, Phường Long Hưng, TP Đồng Nai" khớp, NNT đang hoạt động -> giữ tên "Công
+      ty TNHH MTV Dịch vụ Khu công nghiệp IDICO" như các hồ sơ IDICO đã giao (134486, 135225, 135228).
+
+  Quyết định của người dùng (09/12/2026, trả lời 4 điểm, ghi ở context hồ sơ; dựng lại 09/12/2026):
+    - "Tên vị trí theo nguyên văn BBLM (không theo cách gọi tháng 11)" -> vi_tri = chữ BBLM, chỉ mở rộng viết tắt KCN, PMII,
+      MR, XLNT, TT, CN, Cty (AGENTS mục 15; như 135225 "Nhà máy xử lý nước thải tập trung Khu công nghiệp Mỹ Xuân A").
+    - "Tạm dùng form tháng 11 (/6, /7 cho NT1, NT2) khi không có form gốc".
+    - NT4 "TNHH HS Hyosung Vina Core Material"; NT6 "TNHH Cơ Khí chính xác SMC Phú Mỹ"; NT7 "TNHH Gia Công thép SMC Phú Mỹ".
+    - MST 3602478261.
+    - Quy tắc chung 09/12/2026: BBLM > KQTN > form; câu GĐV -> tô vàng, không hỏi lại; ngày yêu cầu cấp KQTN = ngày trả kết
+      quả trên KQTN (chưa có / phiếu chưa ký số -> để trống, tô vàng), không để trễ hạn.
 
   Suy luận của AI (cần người dùng xác nhận):
-    1. Theo tháng 11 (139911, người dùng chốt): NS gọi "nước cấp", không cột mức, không Đánh giá, Căn cứ "-"; tên vị trí theo
-       cách gọi chứng thư tháng 11 ("Trụ nước cấp - …", "Hố ga nước thải - …"); NT4, NT6, NT7 là vị trí mới — tên theo BBLM.
-    2. NT1, NT2 dùng chứng thư tháng 11 /6, /7 làm form (form 8 trong thư mục hồ sơ chỉ có 12 thông số); phóng xạ α, β không
-       có trong form -> thêm dòng tô vàng; nhiệt độ NT1, NT2 không có trong form /6, /7 -> chỉ ghi ở BCKQ (như tháng 11).
+    1. Theo tháng 11 (139911, người dùng chốt): NS gọi "nước cấp", không cột mức, không Đánh giá, Căn cứ "-".
+    2. Form tháng 11 /6, /7 cho NT1, NT2: phóng xạ α, β không có trong form -> thêm dòng tô vàng; nhiệt độ NT1, NT2 không có
+       trong form /6, /7 -> chỉ ghi ở BCKQ (như tháng 11).
     3. Ký hiệu NS5 "151462-NS5" (BBLM in nhầm "135229 – NS5").
     4. Clo dư NT1 đọc 0,00 -> "< 0,1" (AGENTS 8C).
     5. Ngày gửi mẫu = ngày lấy mẫu 08/12/2026 (chưa có biên bản gửi mẫu; YCTN ghi nhận 02/12, trước ngày lấy mẫu như tháng 11).
+    6. Mở rộng viết tắt trong tên vị trí: "PMII" = Phú Mỹ II, "MR" = mở rộng (theo NS1 "Phú Mỹ II và Phú Mỹ II mở rộng"),
+       "XLNT TT" = xử lý nước thải tập trung, "CN Cty" = Chi nhánh Công ty.
 
   Chạy:  python lam.py 151462 [--pdf] [--only 1,3]
 cau_hinh:
@@ -53,7 +75,7 @@ cau_hinh:
   equip: [mettler_s2, hach_dr900]
   executor: Huy
   witness_vn: anh Cao Bá Vinh – chuyên viên
-  req_date: 25/12/2026
+  req_date: kqtn              # = ngày trả kết quả trên KQTN; chưa có KQTN -> "………" tô vàng (người dùng 09/12/2026)
   send_date: 08/12/2026
   bckq_rotate: true
   field_devices:
@@ -69,7 +91,7 @@ cau_hinh:
       key: NS1
       pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
       time: '11:50'
-      vi_tri: 'Trụ nước cấp (mẫu chung 2 khu công nghiệp Phú Mỹ II và Phú Mỹ II mở rộng)'
+      vi_tri: 'Mẫu chung 2 khu công nghiệp Phú Mỹ II và Phú Mỹ II mở rộng'
       field:
         pH: '6,94'
         Nhiệt độ: '30,9'
@@ -88,7 +110,7 @@ cau_hinh:
       key: NS2
       pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
       time: '12:00'
-      vi_tri: 'Trụ nước cấp - Giữa KCN PMII: Ngã 4 đường D3 x N6 (Gần Công ty TNHH Trần Tiến Thịnh)'
+      vi_tri: 'Giữa Khu công nghiệp Phú Mỹ II: Ngã 4 đường D3 x N6 (Gần Công ty TNHH Trần Tiến Thịnh)'
       field:
         pH: '6,70'
         Nhiệt độ: '30,8'
@@ -107,7 +129,7 @@ cau_hinh:
       key: NS3
       pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
       time: '13:05'
-      vi_tri: 'Trụ nước cấp - Cuối KCN PMII: Ngã 3 đường N6 x N2 (Gần Công ty TNHH Kho Vận Cảng Bàn Thạch)'
+      vi_tri: 'Cuối Khu công nghiệp Phú Mỹ II: Ngã 3 đường N6 x N2 (Gần Công ty TNHH Kho Vận Cảng Bàn Thạch)'
       field:
         pH: '6,73'
         Nhiệt độ: '31,1'
@@ -126,7 +148,7 @@ cau_hinh:
       key: NS4
       pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
       time: '13:20'
-      vi_tri: 'Trụ nước cấp - Giữa KCN PMII MR: Ngã 3 đường D3 x D9 (Gần Công ty TNHH Kính Nổi Siêu Trắng Phú Mỹ II)'
+      vi_tri: 'Giữa Khu công nghiệp Phú Mỹ II mở rộng: Ngã 3 đường D3xD9 (Gần Công ty TNHH Kính Nổi Siêu Trắng Phú Mỹ II)'
       field:
         pH: '6,72'
         Nhiệt độ: '30,7'
@@ -145,7 +167,7 @@ cau_hinh:
       key: NS5
       pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
       time: '12:15'
-      vi_tri: 'Trụ nước cấp - Cuối KCN PMII MR: Cuối đường D9 (Gần Công ty Cổ phần Sản xuất Container Hòa Phát)'
+      vi_tri: 'Cuối Khu công nghiệp Phú Mỹ II mở rộng: Cuối đường D9 (Gần Công ty cổ phần Sản Xuất Container Hòa Phát)'
       field:
         pH: '6,71'
         Nhiệt độ: '30,8'
@@ -164,7 +186,7 @@ cau_hinh:
       key: NT1
       pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
       time: '09:45'
-      vi_tri: 'Bể nước thải đầu vào tại Nhà máy XLNT tập trung KCN Phú Mỹ II'
+      vi_tri: 'Mẫu nước thải đầu vào Nhà máy xử lý nước thải tập trung Khu công nghiệp Phú Mỹ II'
       field:
         pH: '7,52'
         Nhiệt độ: '30,9'
@@ -179,7 +201,7 @@ cau_hinh:
       key: NT2
       pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
       time: '10:00'
-      vi_tri: 'Mương nước thải đầu ra tại Nhà máy XLNT tập trung KCN Phú Mỹ II'
+      vi_tri: 'Mẫu nước thải đầu ra Nhà máy xử lý nước thải tập trung Khu công nghiệp Phú Mỹ II'
       field:
         pH: '7,38'
         Nhiệt độ: '31,0'
@@ -195,7 +217,7 @@ cau_hinh:
       key: NT3
       pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
       time: '10:40'
-      vi_tri: 'Hố ga nước thải - Chi nhánh Công ty TNHH Hyosung Đồng Nai - BIO Bà Rịa - Vũng Tàu'
+      vi_tri: 'Mẫu nước thải Chi nhánh Công ty TNHH Hyosung Đồng Nai – BIO Bà Rịa – Vũng Tàu'
       field:
         pH: '8,10'
         Nhiệt độ: '32,6'
@@ -209,7 +231,7 @@ cau_hinh:
       key: NT4
       pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
       time: '10:20'
-      vi_tri: 'Hố ga nước thải - Công ty TNHH HS Hyosung Vina Core Materials'
+      vi_tri: 'Mẫu nước thải Công ty TNHH HS Hyosung Vina Core Material'
       field:
         pH: '7,76'
         Nhiệt độ: '32,6'
@@ -223,7 +245,7 @@ cau_hinh:
       key: NT5
       pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
       time: '11:05'
-      vi_tri: 'Hố ga nước thải - Công ty TNHH Sản xuất Thương mại Hong Ming Vũng Tàu'
+      vi_tri: 'Mẫu nước thải Công ty TNHH Sản xuất thương mại Hong Ming – Vũng Tàu'
       field:
         pH: '7,89'
         Nhiệt độ: '31,5'
@@ -237,7 +259,7 @@ cau_hinh:
       key: NT6
       pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
       time: '11:25'
-      vi_tri: 'Hố ga nước thải - Công ty TNHH Cơ khí Chính xác SMC Phú Mỹ'
+      vi_tri: 'Mẫu nước thải Công ty TNHH Cơ Khí chính xác SMC Phú Mỹ'
       field:
         pH: '7,40'
         Nhiệt độ: '32,5'
@@ -251,7 +273,7 @@ cau_hinh:
       key: NT7
       pyc: !in '0. PYC-Q326D151462.N2.1.pdf'
       time: '11:35'
-      vi_tri: 'Hố ga nước thải - Công ty TNHH Gia công Thép SMC Phú Mỹ'
+      vi_tri: 'Mẫu nước thải Công ty TNHH Gia Công thép SMC Phú Mỹ'
       field:
         pH: '7,08'
         Nhiệt độ: '31,8'

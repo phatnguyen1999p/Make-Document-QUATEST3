@@ -36,9 +36,19 @@ mo_ta: |
     - "Serial BSB170408-01".
     - "Hạt bụi trả đủ 4" -> 4 cỡ 0,3 / 0,5 / 1,0 / 5,0 µm.
 
+  Quyết định của người dùng (09/12/2026):
+    - "chạy 3 hồ sơ này 137824, 149426, 146827, vừa có KQTN rồi" -> KQTN VSTN26031964.01 – .07 (Z TBKQ/Edoc, chép
+      09/12/2026 13:09 -> Input/146827/TBKQ/Edoc): tên mẫu trên phiếu ".01 – .06 Vi sinh không khí – Vị trí 1 … 6",
+      ".07 Vi sinh không khí – Mẫu blank" -> VT1 – VT6 theo đúng số vị trí; mọi phiếu tổng số vi sinh vật hiếu khí
+      "< 1 ⁽ᶜ⁾" CFU/Đĩa (ISO 4833-1:2013/Amd 1:2022; ⁽ᶜ⁾ "< 1 CFU" = không phát hiện) -> ghi "< 1" (AGENTS mục 13).
+      Nhận mẫu 03/12/2026, thử nghiệm 03/12 – 07/12/2026.
+
   Suy luận của AI (cần người dùng xác nhận):
     - Giờ thực hiện theo BBLM 09:30 – 11:50; inflow ghi TSI 8380 (mặc định, phiếu in sẵn "TSI 8375").
-    - Vi sinh VT1 – VT6 chờ KQTN ("………" tô vàng).
+    - Phiếu VSTN26031964 trên Z là bản CHƯA KÝ SỐ (ô chữ ký trống, không in ngày phiếu) -> ngày KQTN, ngày nhận KQTN,
+      "KQTN có trễ hạn" để "………" tô vàng chờ bản ký số / người dùng cho ngày (09/12/2026).
+    - Ngày gửi mẫu = ngày nhận mẫu trên phiếu 03/12/2026 (không có biên bản gửi mẫu trong scan — AGENTS mục 13).
+    - Ngày yêu cầu cấp KQTN 11/12/2026 = ngày lấy mẫu + 8 (PYC 16/11/2026 để trống "Ngày dự kiến trả kết quả").
 
   Chạy:  python lam.py 146827            (DOCX + XLSX, không PDF)
          python lam.py 146827 --pdf      (thêm PDF qua Word/Excel COM + UpChungThu, chỉ Windows)
@@ -69,6 +79,17 @@ cau_hinh:
     Khac:
     - [Q326D146827 - Nippon Chemiphar - Scan PYC.pdf, null]
   to_vang: true
+  bckq:
+    tham_chieu_them: ['- Kết quả thử khả năng lọc vô trùng của tủ (tổng số vi sinh vật hiếu khí tại VT1 - VT6): xem tại phiếu
+        Kết quả thử nghiệm số VSTN26031964.01 - .06 ngày ………', + KQ được biểu thị < 1 CFU/đĩa → không phát hiện vi
+        sinh vật mục tiêu trên đĩa lấy mẫu., '+ KQTN của mẫu Blank (phiếu số VSTN26031964.07): < 1 CFU/đĩa → môi trường lấy
+        mẫu đảm bảo kết quả.']
+    khoi_kqtn:
+      so: VSTN26031964.01 - .07
+      ngay: null                  # phiếu chưa ký số, không in ngày -> "………" (09/12/2026)
+      gui: 03/12/2026
+      yc: 11/12/2026
+      nhan: null
   tu:
   - loai: bsc
     anh: Photo/USE
@@ -89,7 +110,7 @@ cau_hinh:
             1179 lux, 'Độ ồn khi vận hành 62,6 dBA (độ ồn nền 53,4 dBA)', 'Mức rò rỉ của lọc khí cấp 0,0002 %, lọc khí thải
             0,0004 %', 'Hình thái dòng khí: dòng khói hướng xuống, không có điểm tù, khói không thoát ra ngoài tủ; dòng khói
             hướng vào các lưới đục lỗ trên tủ, không lan trên bề mặt làm việc', 'Nồng độ hạt bụi trong tủ (d ≥ 0,3 µm; 0,5 µm;
-            1,0 µm; 5,0 µm: 0 hạt/m³)', 'Thử khả năng lọc vô trùng của tủ (tổng số vi sinh vật hiếu khí VT1 - VT6: chờ KQTN)']
+            1,0 µm; 5,0 µm: 0 hạt/m³)', 'Thử khả năng lọc vô trùng của tủ (tổng số vi sinh vật hiếu khí VT1 - VT6: < 1 CFU/đĩa)']
       procedure_vn: QUATEST 3 3030:2025, N2.TC.BSC.02, N2.TC.09
       procedure_en: QUATEST 3 3030:2025, N2.TC.BSC.02, N2.TC.09
       scope_vn: Giám định tủ an toàn sinh học cấp 2
@@ -159,12 +180,12 @@ cau_hinh:
         task_vn: Thử khả năng lọc vô trùng của tủ.
         task_en: Sterile filtration test of the cabinet.
         points:
-        - {name_vn: VT1, name_en: VT1, result_vn: ………, result_en: ………}
-        - {name_vn: VT2, name_en: VT2, result_vn: ………, result_en: ………}
-        - {name_vn: VT3, name_en: VT3, result_vn: ………, result_en: ………}
-        - {name_vn: VT4, name_en: VT4, result_vn: ………, result_en: ………}
-        - {name_vn: VT5, name_en: VT5, result_vn: ………, result_en: ………}
-        - {name_vn: VT6, name_en: VT6, result_vn: ………, result_en: ………}
+        - {name_vn: VT1, name_en: VT1, result_vn: < 1, result_en: < 1}     # VSTN26031964.01 – .06
+        - {name_vn: VT2, name_en: VT2, result_vn: < 1, result_en: < 1}
+        - {name_vn: VT3, name_en: VT3, result_vn: < 1, result_en: < 1}
+        - {name_vn: VT4, name_en: VT4, result_vn: < 1, result_en: < 1}
+        - {name_vn: VT5, name_en: VT5, result_vn: < 1, result_en: < 1}
+        - {name_vn: VT6, name_en: VT6, result_vn: < 1, result_en: < 1}
         caption_vn: 'Sơ đồ 1: Vị trí lấy mẫu thử khả năng lọc vô trùng trong tủ'
         caption_en: 'Diagram 1: Sampling locations for cabinet sterile filtration test'
         heading_vn: 'Sơ đồ vị trí lấy mẫu thử khả năng lọc vô trùng:'
