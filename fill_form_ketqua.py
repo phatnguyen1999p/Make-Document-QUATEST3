@@ -268,7 +268,108 @@ def fails_limit(val, lim):
     return not lt and x > nums[0]
 
 
-def apply_form(path, form_path, alias=None, kph=None, ct_full=False):
+def _tc_w(tc, add):
+    pr = tc.find(qn("w:tcPr"))
+    w = pr.find(qn("w:tcW")) if pr is not None else None
+    if w is not None and w.get(qn("w:type"), "dxa") == "dxa":
+        w.set(qn("w:w"), str(int(w.get(qn("w:w"))) + add))
+
+
+def _gioi_han(ntbl, nn, gh):
+    """Thay cột giới hạn của form (cột 6 trở đi) theo `gh` (CONFIG form_gioi_han — 141523, 08/12/2026: khách gửi bảng
+    giới hạn riêng, 1 cột; mẫu hồ thu gom bỏ giới hạn).
+    gh = "bo": bỏ mọi cột giới hạn + ghi chú ⁽¹⁾ ⁽²⁾ của form (giới hạn định lượng đánh lại thành (1)) -> không Đánh giá.
+    gh = {tieu_de, gia_tri: {tên thông số trên form: [giá trị, số ghi chú]}, ghi_chu: [[ký hiệu, nội dung], …]}:
+    giữ 1 cột giới hạn, ghi giá trị + ký hiệu theo bảng, thay nội dung ghi chú theo ký hiệu."""
+    rep = []
+    trs = ntbl.findall(qn("w:tr"))
+    grid = ntbl.find(qn("w:tblGrid"))
+    gcols = grid.findall(qn("w:gridCol"))
+    keep = 0 if gh == "bo" else 1                              # số cột giới hạn giữ lại
+    drop_n = len(gcols) - 5 - keep
+    if drop_n < 0:
+        return [f"form_gioi_han: form chỉ có {len(gcols) - 5} cột giới hạn"]
+    freed = sum(int(g.get(qn("w:w"))) for g in gcols[5 + keep:])
+    for g in gcols[5 + keep:]:
+        grid.remove(g)
+    gcols[1].set(qn("w:w"), str(int(gcols[1].get(qn("w:w"))) + freed))   # dồn bề rộng vào cột Thông số
+    for j, tr in enumerate(trs):
+        tcs = tr.findall(qn("w:tc"))
+        if len(tcs) < 5:
+            continue
+        if j == 0:                                             # tiêu đề: ô "Giá trị tối đa" gộp ngang 2 cột
+            for tc in tcs[5:]:
+                if keep:
+                    pr = tc.find(qn("w:tcPr"))
+                    for gs in (pr.findall(qn("w:gridSpan")) if pr is not None else []):
+                        pr.remove(gs)
+                    w = pr.find(qn("w:tcW")) if pr is not None else None
+                    if w is not None:
+                        w.set(qn("w:w"), gcols[5].get(qn("w:w")))
+                    set_text(tc, gh.get("tieu_de", txt(tc)))
+                    keep_tc = tc
+                    break
+                tr.remove(tc)
+            _tc_w(tcs[1], freed)
+            continue
+        for tc in tcs[5 + keep:]:
+            tr.remove(tc)
+        _tc_w(tcs[1], freed)
+        if not keep:
+            continue
+        name = _nfc(txt(tcs[1].find(qn("w:p")))).strip()
+        spec = (gh.get("gia_tri") or {})
+        v = spec.get(name) or next((x for k, x in spec.items() if norm(k) == norm(name)), None)
+        if v is None:
+            set_text(tcs[5], "-")
+            rep.append(f"form_gioi_han: không có giá trị cho '{name}' -> '-'")
+            continue
+        val, mk = (v + [None])[:2] if isinstance(v, list) else (v, None)
+        runs = [r for r in tcs[5].iter(qn("w:r")) if r.find(qn("w:t")) is not None]
+        sup_r = next((r for r in runs if r.find(qn("w:rPr")) is not None and r.find(qn("w:rPr")).find(qn("w:vertAlign")) is not None), None)
+        num_r = next((r for r in runs if r is not sup_r), runs[0] if runs else None)
+        for r in runs:
+            if r is not num_r and r is not sup_r:
+                r.find(qn("w:t")).text = ""
+        if num_r is None:
+            set_text(tcs[5], str(val)); continue
+        t_ = num_r.find(qn("w:t"))
+        t_.text = f"{val} " if mk else str(val)
+        t_.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+        if mk:
+            if sup_r is None:
+                sup_r = copy.deepcopy(num_r)
+                rp = sup_r.find(qn("w:rPr"))
+                if rp is None:
+                    rp = OxmlElement("w:rPr"); sup_r.insert(0, rp)
+                va = OxmlElement("w:vertAlign"); va.set(qn("w:val"), "superscript"); rp.append(va)
+                num_r.addnext(sup_r)
+            sup_r.find(qn("w:t")).text = f"({mk})"
+        elif sup_r is not None:
+            sup_r.find(qn("w:t")).text = ""
+    if nn is not None:
+        nrows = nn.findall(qn("w:tr"))
+        if not keep:
+            for tr in nrows:
+                t0 = txt(tr).strip()
+                if re.match(r"^\((1|2)\)", t0) and "định lượng" not in _nfc(t0).lower():
+                    nn.remove(tr)
+            for tr in nn.findall(qn("w:tr")):                  # "(3) Giới hạn định lượng" -> "(1)" (ký hiệu có thể
+                tc0 = tr.findall(qn("w:tc"))[0]                # chia nhiều run "(", "3", ")")
+                if re.match(r"^\s*\(\d\)", txt(tc0)):
+                    set_text(tc0, "(1)")
+        else:
+            for mk_, text_ in gh.get("ghi_chu") or []:
+                row = next((tr for tr in nn.findall(qn("w:tr")) if txt(tr).strip().startswith(mk_)), None)
+                if row is None:
+                    rep.append(f"form_gioi_han: không thấy ghi chú {mk_}")
+                    continue
+                set_text(row.findall(qn("w:tc"))[-1], text_)
+    rep.append("form_gioi_han: " + ("bỏ cột giới hạn" if not keep else "1 cột giới hạn theo bảng khách hàng"))
+    return rep
+
+
+def apply_form(path, form_path, alias=None, kph=None, ct_full=False, gh=None):
     """Thay bảng kết quả + bảng Ghi chú của TBKQ `path` bằng bản của form, điền theo bản dựng. Trả (report)."""
     d = docx.Document(path)
     rt = result_table(d)._tbl
@@ -293,6 +394,8 @@ def apply_form(path, form_path, alias=None, kph=None, ct_full=False):
     else:
         nn = bnote
     report, used = [], set()
+    if gh is not None:
+        report += _gioi_han(ntbl, nn, gh)
     mark = "(2)"
     if nn is not None:
         mrow = next((tr for tr in nn.findall(qn("w:tr")) if "định lượng" in _nfc(txt(tr)).lower()
@@ -488,6 +591,8 @@ def apply_form(path, form_path, alias=None, kph=None, ct_full=False):
         ft = (re.sub(r"\s+", " ", _nfc(" ".join(txt(p_) for p_ in theirs.findall(qn("w:p"))))).strip()   # nối đoạn bằng dấu cách
               if theirs is not None else "")                     # (139911/8: "clo dư" / "(14 thông số )" từng ra "clo dư(14")
         ft = re.sub(r"tại(QCVN)", lambda m_: "tại " + m_.group(1), ft).replace(" ;", ";").replace(" )", ")")
+        if "," in ft:                                          # đã liệt kê đủ tên -> bỏ đuôi "(28 thông số)" (QA [Chi Tieu Gop]; 141523, 08/12/2026)
+            ft = re.sub(r"\s*\(\s*\d+\s*(thông số|chỉ tiêu)\s*\)\s*$", "", ft)
         dropped = any(x.startswith(("BỎ dòng", "THÊM dòng")) for x in report)   # bộ chỉ tiêu khác form (vd 140604) -> ghi đủ
         full = bool(ct_full)                                   # CONFIG ct_day_du: ghi đủ từng thông số (AGENTS 8C; 132930, 08/12/2026)
         set_text(mine, ft if ft and ft != "………" and not dropped and not full else chi_tieu_text(order))
@@ -553,7 +658,9 @@ def run_with_form(cfg, forms, pdf=False, only=None):
         fp = forms(n) if callable(forms) else forms.get(n, forms.get("*"))
         if not fp:
             continue
-        rep = apply_form(f, fp, cfg.get("form_alias"), cfg.get("form_kph"), cfg.get("ct_day_du"))
+        ghs = cfg.get("form_gioi_han") or {}
+        rep = apply_form(f, fp, cfg.get("form_alias"), cfg.get("form_kph"), cfg.get("ct_day_du"),
+                         ghs.get(n, ghs.get(str(n), ghs.get("*"))))
         print(f"[form] {os.path.basename(f)} <- {os.path.basename(fp)}")
         for x in rep:
             print("    -", x)
@@ -562,4 +669,7 @@ def run_with_form(cfg, forms, pdf=False, only=None):
         from nuoc_common import make_dossier
         from Core.Exporters.pdf_exporter import PDFExporter
         bckq = glob.glob(os.path.join(WS, "Input", cfg["code6"], "ThucHien", f"BCKQ - *{code}.docx"))
+        if only:                                    # --only: chỉ xuất PDF chứng thư đã chọn (+ BCKQ khi có 999) —
+            tb = outs                               # 141523 08/12/2026 từng xuất lại cả 39 chứng thư
+            bckq = bckq if 999 in only else []
         PDFExporter(make_dossier(dict(cfg), None, None, False)).export_files(tb + bckq)

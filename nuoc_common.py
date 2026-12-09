@@ -729,6 +729,9 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
     for j, h in enumerate(hdr):
         cell_text(t.rows[0].cells[j], h)
     loq_mark = "(3)" if has_lim2 else "(2)" if has_lim else "(1)"
+    lnotes = sample.get("limit_notes") if has_lim else None   # 1 cột mức, ký hiệu ⁽ⁿ⁾ theo từng dòng (142430, 08/12/2026:
+    if lnotes:                                      # giấy phép môi trường ghi ⁽¹⁾ QCVN 12 / ⁽²⁾ QCVN 40 trong cùng cột)
+        loq_mark = f"({len(lnotes) + 1})"
     for i, r in enumerate(rows, start=1):
         c = t.rows[i].cells
         res = r["result"]
@@ -746,6 +749,9 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
         if is_en:
             vals.update(name=names_en.get(r["name"], r["name"]), method=EN_METHOD.get(r["method"], r["method"]),
                         result=num(res), limit=EN_LIMIT.get(lim, num(lim)) if lim else lim)
+        mk_ = lim_of(dict(limits=sample.get("limit_marks") or {}), r["name"]) if lnotes else "-"
+        if mk_ != "-" and vals["limit"] and vals["limit"] != "-":
+            vals["limit"] = f"{vals['limit']} ^{mk_}"
         if sample.get("members") and sample.get("rows") is None:
             cols = ["name", "unit", "method"] + [f"res{k}" for k in range(len(members))] + (
                 ["limit"] if has_lim and sample.get("member_limit") else [])
@@ -822,7 +828,9 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
     byt = kind in ("nu", "nsh")
     notes = [] if byt else [("●", L("Các thông số được chứng nhận VIMCERTS 078.",
                                      "Parameters are accredited to VIMCERTS 078."))]
-    if has_lim:
+    if lnotes:
+        notes += [(m_, L(vn_, en_ or vn_)) for m_, vn_, *en_l in lnotes for en_ in [(en_l or [None])[0]]]
+    elif has_lim:
         notes.append(("(1)", L(sample["limit_note"], sample.get("limit_note_en", sample["limit_note"]))))
     if has_lim2:
         notes.append(("(2)", sample["limit_note2"]))
@@ -1265,11 +1273,13 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
         # 132930 08/12/2026: 9 mẫu giữ cả khối -> trang 4 BCKQ trống 22% [Page Blank])
         _keep_rows(t._tbl, trs_[:-1] if len(trs_) <= 6 else trs_[:2] + trs_[-3:-1])
     ev = [(sm, rw) for sm, rw, kq in zip(samples, all_rows, kqs) if kq and sm.get("limits")]
-    if ev and len(ev) == len(samples):              # đủ KQTN + có mức -> Đánh giá theo từng mẫu, khớp TBKQ (AGENTS mục 7)
+    # mẫu không có mức (vd hồ thu gom 141523, người dùng 08/12/2026) không đánh giá, các mẫu còn lại vẫn đánh giá
+    n_lim = sum(1 for sm in samples if sm.get("limits"))
+    if ev and len(ev) == n_lim:                     # đủ KQTN + có mức -> Đánh giá theo từng mẫu, khớp TBKQ (AGENTS mục 7)
         b.para("Đánh giá:", keep_next=True, space_before=6)
         groups = []                                 # cfg bckq_group_eval: gom mẫu cùng kết luận (138952 32 giếng, 02/12/2026)
         for sm, rw in ev:
-            key_ = (sm.get('standard_vn', '').split(' - ')[0] or 'mức quy định', eval_lines(rw, sm))
+            key_ = (sm.get('bckq_std') or sm.get('standard_vn', '').split(' - ')[0] or 'mức quy định', eval_lines(rw, sm))
             hit = next((g for g in groups if g[0] == key_), None) if cfg.get("bckq_group_eval") else None
             if hit:
                 hit[1].append(sm['ky_hieu'])
@@ -1286,6 +1296,8 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
     b.para("Gửi mẫu thử nghiệm:", bold=True, keep_next=True, space_before=6)
     got = [k for k in kqs if k] + list(qc)
     if got:
+        # phiếu gộp (kqtn_gop: "MTTN….01 và MTTN….03") -> tách từng số phiếu
+        got = [dict(k, so_phieu=sp.strip()) for k in got for sp in k["so_phieu"].split(" và ")]
         roots = sorted({k["so_phieu"].split(".")[0] for k in got})
         kq_date = max(got, key=lambda k: datetime.datetime.strptime(k["ngay"], "%d/%m/%Y"))["ngay"]
         send = min((k["ngay_nhan_mau"] for k in got if k["ngay_nhan_mau"]),
@@ -1494,7 +1506,10 @@ def run(cfg, pdf=False, only=None):
                       else dict(m, _cert=m.get("cert_no") or pos_))
             fr.append(rows)
             fk.append(kq[s["members"].index(m)] if isinstance(kq, list) else kq)
-    docs.insert(0, build_bckq(dict(cfg, samples=fs), fr, fk, qc))
+    if not only or 999 in only:                     # --only n: chỉ dựng / xuất đúng chứng thư /n, không đụng BCKQ
+        docs.insert(0, build_bckq(dict(cfg, samples=fs), fr, fk, qc))   # (141523 08/12/2026: --only 37,38 từng dựng
+    else:                                           # lại BCKQ + xuất PDF cả 39 chứng thư); thêm 999 để dựng BCKQ
+        print("[--only] bỏ qua BCKQ (thêm 999 vào --only, hoặc --bckq, để dựng lại BCKQ)")
     if pdf:
         from Core.Exporters.pdf_exporter import PDFExporter
         PDFExporter(make_dossier(cfg, None, None, False)).export_files(docs)

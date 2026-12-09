@@ -44,7 +44,7 @@ def main():
     ap.add_argument("code6", nargs="?", help="6 số cuối mã hồ sơ")
     ap.add_argument("phan", nargs="?", help="phần (khi có nhiều file HoSo/<6 số> - <phần>.yaml)")
     ap.add_argument("--pdf", action="store_true", help="xuất PDF + UpChungThu")
-    ap.add_argument("--only", default="", help="chỉ dựng các chứng thư /n (vd 1,3)")
+    ap.add_argument("--only", default="", help="chỉ dựng + xuất PDF các chứng thư /n (vd 1,3); không đụng BCKQ, thêm 999 để dựng cả BCKQ")
     ap.add_argument("--ds", action="store_true", help="liệt kê file HoSo")
     ap.add_argument("--bckq-rieng", action="store_true", help="hồ sơ nhiều tủ: BCKQ từng tủ (mặc định gộp)")
     ap.add_argument("--khac-phuc", action="store_true", help="dựng thêm chứng thư thay thế /n/R (khóa khac_phuc)")
