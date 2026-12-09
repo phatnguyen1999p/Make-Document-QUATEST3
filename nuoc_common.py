@@ -233,6 +233,8 @@ FIELD_NAMES = {"DO": "Oxy hòa tan (DO)"}
 # Gói chỉ tiêu trên PYC -> chỉ tiêu con (tạm, KQTN về thì ghi theo KQTN)
 PKG = {
     "QCVN 40:2025/BTNMT - Vi sinh": [("Coliforms", "MPN/100mL", "SMEWW 9221B:2023")],
+    "QCVN 01-1:2024/BYT Nhóm A - Vi sinh": [("Coliforms", "CFU/ 100 mL", "ISO 9308-1:2014/Amd 1:2016"),     # 151462
+                                            ("Escherichia coli", "CFU/ 100 mL", "ISO 9308-1:2014/Amd 1:2016")],
     "Hoạt độ phóng xạ": [("Tổng hoạt độ phóng xạ α", "Bq/L", PLACEHOLDER),
                          ("Tổng hoạt độ phóng xạ β", "Bq/L", PLACEHOLDER)],
 }

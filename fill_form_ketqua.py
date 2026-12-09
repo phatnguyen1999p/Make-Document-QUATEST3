@@ -498,6 +498,9 @@ def apply_form(path, form_path, alias=None):
     for t_el in ntbl.iter(qn("w:t")):                          # ô còn chờ KQTN "………" -> tô vàng (AGENTS mục 13)
         if t_el.text and "………" in t_el.text:
             hl(t_el.getparent())
+    for t_el in ntbl.iter(qn("w:t")):                          # đơn vị luôn "mg/L" (AGENTS 8C; form cũ ghi "mg/l" — 151462)
+        if t_el.text and re.search(r"\bmg/l\b", t_el.text):
+            t_el.text = re.sub(r"\bmg/l\b", "mg/L", t_el.text)
     for r in ntbl.iter(qn("w:r")):                             # bảng kết quả 13pt (AGENTS mục 3, 15)
         if r.find(qn("w:t")) is None:
             continue

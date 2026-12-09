@@ -44,6 +44,7 @@ _ORG_VN = re.compile(r"(Công ty|Chi nhánh|Tổng công ty|Tập đoàn|Bệnh 
                      r"Nhà máy|Xí nghiệp|Hợp tác xã|Doanh nghiệp|Cơ sở|Văn phòng|Cục|Sở|Ngân hàng|QUATEST|"
                      r"Tòa nhà|Toà nhà)",  # tòa nhà có tên riêng (156148 The Nexus — BBLM mục 5)
                      re.IGNORECASE)
+_ZONE_START_VN = re.compile(r"(Khu công nghiệp|Khu chế xuất|Cụm công nghiệp|Khu công nghệ cao)\s", re.IGNORECASE)
 _ORG_EN = re.compile(r"(Company|Branch|Limited|Corporation|Corp\.|Co\.|Group|Hospital|Clinic|Center|Centre|"
                      r"Institute|University|School|Factory|Plant|Enterprise|Bank|QUATEST|\bof\b|\bat\b|Building)",
                      re.IGNORECASE)
@@ -97,6 +98,8 @@ def location_missing_org(location: str, is_en: bool = False) -> bool:
     đối chiếu BBLM mục 5 (Địa điểm thực hiện)."""
     s = _nfc(location).strip()
     if not s:
+        return False
+    if not is_en and _ZONE_START_VN.match(s):     # cả KCN là nơi lấy mẫu (khách quản lý KCN — IDICO 151462, BBLM mục 5)
         return False
     return not (_ORG_EN if is_en else _ORG_VN).search(s)
 
