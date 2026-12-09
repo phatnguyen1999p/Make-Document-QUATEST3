@@ -502,6 +502,38 @@ def _pdf_of_docx(docx_path: str):
         return None
 
 
+_FORM_CT = {}
+
+
+def _form_chi_tieu(docx_path: str, text: str) -> bool:
+    """Ô "Chỉ tiêu thử nghiệm" ghi gộp nhưng **trùng chữ form TBKQ người dùng làm sẵn** (`3. TBKQ*.docx` ở gốc thư mục
+    hồ sơ, cạnh TBKQ\\ / ThucHien\\) -> giữ chữ form, không báo [Chi Tieu Gop] (AGENTS mục 13, người dùng 27/11/2026,
+    139920: "sửa giúp tôi phần chỉ tiêu thử nghiệm theo form đi"; 149070, 09/12/2026)."""
+    import glob
+    root = os.path.dirname(os.path.dirname(os.path.abspath(docx_path)))
+    if root not in _FORM_CT:
+        found = set()
+        for f in glob.glob(os.path.join(root, "3. TBKQ*.docx")):
+            try:
+                with zipfile.ZipFile(f) as zf:
+                    r = etree.fromstring(zf.read("word/document.xml"))
+            except Exception:
+                continue
+            for tbl in r.iter(f"{{{W_NS}}}tbl"):
+                trs = tbl.findall(f"{{{W_NS}}}tr")
+                if not trs:
+                    continue
+                heads = [to_nfc("".join(tc.itertext())).strip() for tc in trs[0].findall(f"{{{W_NS}}}tc")]
+                col = next((i for i, h_ in enumerate(heads)
+                            if h_.startswith(("Chỉ tiêu thử nghiệm", "Test parameter"))), None)
+                for tr in trs[1:] if col is not None else []:
+                    tcs = tr.findall(f"{{{W_NS}}}tc")
+                    if col < len(tcs):
+                        found.add(re.sub(r"\s+", "", to_nfc("".join(tcs[col].itertext()))).lower())   # bỏ hết khoảng trắng: form xuống dòng bằng <w:br/>
+        _FORM_CT[root] = found
+    return re.sub(r"\s+", "", text).lower() in _FORM_CT[root]
+
+
 PENDING_TAGS = ("[Placeholder Found]", "[Yellow Highlight]")
 
 
@@ -909,7 +941,8 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
                             tcs = tr.findall(f"{{{W_NS}}}tc")
                             if col < len(tcs):
                                 v = to_nfc("".join(tcs[col].itertext())).strip()
-                                if re.search(r"\b\d+\s*(thông số|chỉ tiêu|parameters?)\b", v, re.IGNORECASE):
+                                if re.search(r"\b\d+\s*(thông số|chỉ tiêu|parameters?)\b", v, re.IGNORECASE) \
+                                        and not _form_chi_tieu(docx_path, v):
                                     issues.append(f"[Chi Tieu Gop] ô Chỉ tiêu thử nghiệm ghi gộp '{v[:60]}' -> ghi đủ tên "
                                                   "từng thông số như bảng kết quả (AGENTS mục 8C)")
 

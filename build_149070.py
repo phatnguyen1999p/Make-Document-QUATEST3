@@ -20,12 +20,18 @@ Nguồn (chép từ Z `Q326D149070 - Unity Architect - Nuoc uong` về Input\149
   - MST: không có trong giấy tờ của hồ sơ -> chưa đối chiếu MST (AGENTS mục 15).
 
 Quyết định của người dùng: 01/12/2026 "chạy hồ sơ … mỗi hồ sơ đều có form sẵn, chạy hồ sơ cập nhật form cho từng hồ sơ".
+  09/12/2026 (KQTN MTTN26023161 về, ngày 08/12/2026): "có form sẵn trong thư mục không ? nếu có thì xem dựa vào đó, còn
+  không thì cứ làm theo cách B" -> bảng kết quả theo form (tên, thứ tự, đơn vị, mức của form; Kết quả + Phương pháp theo
+  KQTN — AGENTS mục 13): `RENAME` đổi tên KQTN ("Hàm lượng asen (As)", "Coliforms" …) về tên form. Lần dựng đầu với KQTN
+  chưa có RENAME -> bảng theo tên / thứ tự KQTN, 17 chỉ tiêu mất mức (mức "-"), trang 2 phụ lục trống 32 %.
 
 Suy luận của AI (cần người dùng xác nhận):
   1. Chứng thư Việt - Anh theo form (có bản EN); tên EN khách "Unity Architects Joint Stock Company" do AI dịch.
   2. Địa điểm: "tầng 5" viết tay thêm cạnh "tầng 7" in sẵn -> "tầng 5 và tầng 7"; "GSK VN" -> "GSK Việt Nam".
   3. Ngày gửi mẫu = ngày BBLM 26/11/2026 (chưa có biên bản gửi mẫu; PYC thử nghiệm ghi nhận 25/11/2026 — sớm hơn BBLM).
-  4. Tên chỉ tiêu theo form, sửa lỗi gõ "Streptococci feacal" -> "faecal"; KQTN về thì ghi theo KQTN.
+  4. Tên chỉ tiêu theo form (cả khi có KQTN — người dùng 09/12/2026), sửa lỗi gõ "Streptococci feacal" -> "faecal".
+  5. KQTN ghi "Thời gian lấy mẫu 25/11/2026", "Ngày nhận mẫu 25/11/2026", "do khách hàng lấy mẫu" — BBLM lấy mẫu
+     26/11/2026 13:30 – 14:30; ngày gửi mẫu giữ 26/11/2026 (ngày BBLM), chờ người dùng xác nhận.
 
 Chạy:  python build_149070.py [--pdf]
 """
@@ -52,6 +58,17 @@ def fx(s):
 PARAMS = [(fx(n), u, m) for n, u, m in params_from_draft(FORM)]
 LIMITS = {fx(k): v for k, v in limits_from_draft(FORM).items()}
 NAMES_EN = {fx(k): fx(v) for k, v in names_en_from_forms(FORM, FORM_EN).items()}
+# tên KQTN (chữ thường, khớp chuỗi con) -> tên form; theo ký hiệu hóa học để không lẫn clo / clorat / clorit
+RENAME = [("escherichia", "Escherichia coli"), ("coliform", "Coliform tổng số"),
+          ("streptococci", "Streptococci faecal"), ("enterococci", "Streptococci faecal"),
+          ("pseudomonas", "Pseudomonas aeruginosa"), ("sulfit", "Bào tử vi khuẩn kị khí khử sulfit"),
+          ("(sb)", "Stibi (Sb)"), ("(as)", "Arsen (As)"), ("(ba)", "Bari (Ba)"), ("(b)", "Bor (B)"),
+          ("(bro", "Bromat (BrO₃⁻)"), ("(cd)", "Cadmi (Cd)"), ("(cl₂)", "Clor (Cl₂)"), ("(cl2)", "Clor (Cl₂)"),
+          ("(clo₃", "Clorat (ClO₃⁻)"), ("(clo3", "Clorat (ClO₃⁻)"), ("(clo₂", "Clorit (ClO₂⁻)"),
+          ("(clo2", "Clorit (ClO₂⁻)"), ("(cr)", "Crom (Cr)"), ("(cu)", "Đồng (Cu)"), ("(cn", "Cyanid (CN⁻)"),
+          ("(f", "Fluorid (F⁻)"), ("(pb)", "Chì (Pb)"), ("(mn)", "Mangan (Mn)"), ("(hg)", "Thủy ngân (Hg)"),
+          ("(mo)", "Molybden (Mo)"), ("(ni)", "Nickel (Ni)"), ("(no₃", "Nitrat (NO₃⁻)"), ("(no3", "Nitrat (NO₃⁻)"),
+          ("(no₂", "Nitrit (NO₂⁻)"), ("(no2", "Nitrit (NO₂⁻)"), ("(se)", "Selen (Se)")]
 HCM = "Thành phố Hồ Chí Minh"
 SITE = f"Văn phòng Công ty GSK Việt Nam, tầng 5 và tầng 7, tòa nhà Metropolitan, số 235 Đồng Khởi, phường Sài Gòn, {HCM}"
 SITE_EN = ("Office of GSK Vietnam Company, 5th and 7th floor, Metropolitan building, No. 235 Dong Khoi street, "
@@ -68,6 +85,7 @@ def mau(n, vi_tri, vi_tri_en):
     return dict(kind="nu", cert_no=n, ky_hieu=f"149070-NU{n}", kqtn_key=f"NU{n}", vi_tri=vi_tri, vi_tri_en=vi_tri_en,
                 time="-", field={}, field_tbkq=[], equip=[], params=PARAMS, limits=LIMITS, order=[p[0] for p in PARAMS],
                 photo=os.path.join(IN, "0. vi tri", f"NU{n}.jpg"), ct_form=True,   # giữ chữ form (AGENTS mục 13)
+                rename=RENAME,
                 chi_tieu=f"21 chỉ tiêu hóa lý và 05 chỉ tiêu vi sinh tại {QC06}, phụ lục II và phụ lục III",
                 chi_tieu_en=f"21 physicochemical and 05 microbiological parameters in {QC06}, annex II and annex III",
                 standard_vn=f"{QC06} - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai",
