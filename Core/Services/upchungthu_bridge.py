@@ -87,9 +87,10 @@ def get_config():
 
 def get_background_paths(old_form: bool = False) -> Tuple[str, str]:
     """Returns (bg_path_vn, bg_path_en) absolute paths.
-    Nền mặc định = BM201.06 (02/12/2026: tiêu đề dời trái; 07/12/2026: KHÔNG còn nhãn "Ngày:" / "Date:" — người dùng
-    "bỏ hẳn ngày ra khỏi background luôn"). Nền lấy từ CongCu/UpChungThu trong repo (git đồng bộ mọi máy) khi có —
-    bản UpChungThu riêng của máy có thể còn nền cũ có nhãn ngày.
+    Nền mặc định = BM201.06 (02/12/2026: tiêu đề dời trái; 08/12/2026 người dùng "Bỏ nhãn Ngày" -> nền không còn
+    nhãn "Ngày:" / "Date:", vùng ngày / QR để trống cho Odoo).
+    Nền lấy từ CongCu/UpChungThu trong repo (git đồng bộ mọi máy) khi có — bản UpChungThu riêng của máy có thể
+    còn nền cũ có nhãn ngày.
     ``old_form`` (MTLĐ, luồng form cũ LAMKQ_HEADER_NGAY=1 — header còn ghi ngày) -> nền BM201.05 cũ."""
     uct_dir = get_upchungthu_dir()
     if os.path.isfile(os.path.join(BUNDLED_UPCHUNGTHU_DIR, "GIAY TIEU DE.pdf")):

@@ -36,7 +36,9 @@ Quyết định của người dùng (05/12/2026):
   - "bật hiệu chỉnh theo giấy cho hồ sơ" -> hiệu chỉnh riêng hồ sơ này (AP_HIEU_CHINH chung vẫn tắt): SATO MT53
     giấy Q326C087309 (27/07/2026) cho nhiệt độ, độ ẩm; Kanomax "máy 1" = MT01-1 giấy KT3-02665AHL5 (17/12/2025,
     hiệu lực tới 17/12/2026) cho tốc độ gió. Phiếu: a) số đọc, b) sau hiệu chỉnh (công thức, sheet ẩn HieuChuan).
-  - Phụ lục khổ ngang cả phần; tên máy SATO SK-170GT theo danh mục: đồng ý.
+  - Tên máy SATO SK-170GT theo danh mục: đồng ý. ("Phụ lục khổ ngang cả phần" đồng ý lúc đầu, thay bằng dòng dưới.)
+  - "trang 2 chỉnh lại trang đứng" (05/12/2026) -> phụ lục như form 039562: trang 2 (9.1 + ảnh) khổ dọc, 9.2 bảng
+    PMV khổ ngang; số trang phụ lục liên tục, tổng {= {NUMPAGES} - 1}.
 
 Suy luận của AI (cần người dùng xác nhận):
   - Nhiệt độ cầu đen Tg không hiệu chỉnh: giấy SATO chỉ có bảng nhiệt độ không khí và độ ẩm.
@@ -46,7 +48,6 @@ Suy luận của AI (cần người dùng xác nhận):
     PYC không có MST -> chưa đối chiếu MST.
   - TBKQ VN + EN (PYC mục 15 trống; báo giá có phí chứng thư tiếng Anh, 039562 cũng VN + EN).
   - Căn cứ "-", không đánh giá (như 039562: "Khách hàng tự đánh giá theo yêu cầu nội bộ").
-  - Phụ lục để khổ ngang cả phần (039562: 9.1 khổ dọc, bảng PMV khổ ngang) để bảng PMV nằm tiếp ảnh (AGENTS 3).
 
 Chạy:  python build_156148.py [--pdf]
 Không đồng bộ ổ mạng Z (chép theo AGENTS mục 0).
@@ -93,7 +94,7 @@ Z_FORM = Path(r"Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026\Q326D039562 - The 
 FORM_TBKQ = {"vn": Z_FORM / "039562 - TBKQ" / "39562 - TBKQ - viet.docx",
              "en": Z_FORM / "039562 - TBKQ" / "39562 - TBKQ - en.docx"}
 FORM_BCKQ = Z_FORM / "ThucHien" / "BM3030.03- BCKQ - 039562.docx"
-PHOTO_CM = 7.0
+PHOTO_CM = 8.0  # trang 2 khổ dọc: ảnh tối đa 8 cm để lấp trang (AGENTS 3)
 PHOTOS = sorted((IN / "Photos-1-001 (10)" / "Use").glob("*.jpg"))
 
 CLIENT_VN = "Công ty Cổ phần Đầu tư và Kinh doanh Bất động sản Phương Nam 3A-1"
@@ -348,8 +349,12 @@ def build_tbkq(lang: str, res: list) -> Path:
     start = next(e for e in els if e.tag == W + "p" and ptext(e).strip().startswith(
         ("Measurement result of TVOC", "Kết quả đo nồng độ các chất")))
     i0, i1 = els.index(start), els.index(brks[1])
-    for e in els[i0:i1 + 1]:
+    for e in els[i0:i1]:
         body.remove(e)
+    # giữ ngắt section phụ lục 1 (khổ dọc) -> 9.1 + ảnh trang dọc, 9.2 bảng PMV khổ ngang (người dùng 05/12/2026)
+    for k in list(brks[1]):
+        if k.tag != W + "pPr":
+            brks[1].remove(k)
 
     # 9.1 Nội dung thực hiện
     for p in doc.paragraphs:
@@ -370,6 +375,7 @@ def build_tbkq(lang: str, res: list) -> Path:
     set_cell(ucells(t_loc.rows[0])[2], "Location" if en else "Vị trí thực hiện")  # không "vị trí đo"/"point" (AGENTS 6)
     polish_table(t_loc)
     compact_rows(t_loc)
+    set_widths(t_loc, (1.3, 3.5, 3.9, 7.8))  # trang dọc: cột chỉ tiêu đủ 1 dòng
     t_ph = next(t for t in doc.tables if "graphic" in t._tbl.xml and len(t.rows) == 2)
     fill_photos(t_ph)
     Paragraph(t_ph._tbl.getprevious(), None).paragraph_format.keep_with_next = True  # đoạn dẫn đi liền ảnh
@@ -398,6 +404,10 @@ def build_tbkq(lang: str, res: list) -> Path:
             pg = OxmlElement("w:pgNumType")
             s._sectPr.append(pg)
         pg.set(qn("w:start"), "1")
+    for s in doc.sections[2:]:  # phần khổ ngang đánh số tiếp (form để start=4)
+        pg = s._sectPr.find(qn("w:pgNumType"))
+        if pg is not None and pg.get(qn("w:start")) is not None:
+            del pg.attrib[qn("w:start")]
     from Core.Builders.tag_context import style_note_tables
     style_note_tables(doc)
     ensure_ending_line(doc)
@@ -426,6 +436,8 @@ def build_tbkq(lang: str, res: list) -> Path:
         for k, v in tpl_m.items():  # header / footer phụ lục theo form 2026, trái / phải theo khổ ngang
             if v is not None:
                 pm_land.set(qn("w:" + k), v)
+    from Core.Builders.tag_context import appendix_total_field
+    appendix_total_field(doc)  # phụ lục 2 section -> tổng trang {= {NUMPAGES} - 1} (AGENTS 4)
     fix_old_code(doc)
     for p in doc.paragraphs:  # tiêu đề mục đi liền bảng
         if re.match(r"\s*9\.\d", p.text):

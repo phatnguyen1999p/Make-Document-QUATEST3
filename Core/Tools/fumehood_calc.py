@@ -708,7 +708,8 @@ def build_fumehood_calculation_workbook(dossier_data: Dict[str, Any], output_exc
 
     # Update Page Setup Header for Bảng tính
     cert_no_str = f"{code}/{sub_no}" if sub_no else code
-    cert_date_str = sample_date_raw if isinstance(sample_date_raw, str) else (sample_date_dt.strftime("%d/%m/%Y") if sample_date_dt else "")
+    # Ngày ở header phiếu = ngày dựng (= ngày BCKQ viện dẫn phiếu) — người dùng chốt 08/12/2026 ("ghi theo ngày dựng")
+    cert_date_str = cert_date_raw if isinstance(cert_date_raw, str) else (cert_date_dt.strftime("%d/%m/%Y") if cert_date_dt else "")
     ws_calc.oddHeader.left.text = f"Số: {cert_no_str}"
     ws_calc.oddHeader.right.text = f"{cert_date_str}"
 

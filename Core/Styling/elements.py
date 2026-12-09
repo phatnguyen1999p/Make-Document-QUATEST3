@@ -203,8 +203,8 @@ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
 # ---------------------------------------------------------------------------
 # Form mới BM201.06 CTGD VI-EN "Auto Date & QR" (người dùng chốt 02/12/2026, AGENTS mục 2):
 #  - mọi header (trang bìa + phụ lục): chỉ "Số: <số>" / "No: <số>" (bỏ "Ngày" / "Date").
-#  - nhãn "Ngày:" nằm sẵn trong FILE NỀN giấy tiêu đề BM201.06 (dưới mã QR) — người dùng chốt 02/12/2026: "file nền sẽ
-#    có luôn cái 'Ngày: ' để không cần thêm khi tạo file word nữa". Khung nhãn (_date_label_frame) giữ lại làm dự phòng:
+#  - không có nhãn "Ngày:" ở trang 1: người dùng 08/12/2026 "Bỏ nhãn Ngày" -> đã xóa khỏi FILE NỀN BM201.06 (trước đó
+#    02/12/2026 nhãn in sẵn trong nền); Word cũng không thêm. Khung nhãn (_date_label_frame) giữ lại làm dự phòng:
 #    apply_new_form_header(doc, date_label=True) đặt nhãn tại x 423,4 pt / y 141,4 pt (chân chữ 152,9 pt = dòng "Số").
 # Chỉ áp khi header đang để trống ngày (MTLĐ, luồng form cũ LAMKQ_HEADER_NGAY=1 còn ngày -> không khớp, giữ nguyên).
 # ---------------------------------------------------------------------------

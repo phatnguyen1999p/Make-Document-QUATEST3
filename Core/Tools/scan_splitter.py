@@ -233,6 +233,76 @@ def find_candidate_scan_pdfs(dossier_dir: str) -> List[str]:
     return candidates
 
 
+# Scan người dùng đặt ở gốc hồ sơ theo loại giấy (hồ sơ nước, khí nén tổng dầu: "0. BBLM 14604.pdf",
+# "0. Phiếu YCTN-….pdf", "PYC-Q326D….N2.1.pdf", "Payment ….pdf", "QONV… - <khách>.pdf" báo giá…) — tên đã normalize_text.
+# Phiếu KQTN (KQ-…, MTTN / VSTN / HDTN), kết quả (TBKQ, BCKQ, tem, Edoc, phiếu tính toán) không phải scan đầu vào.
+_NAME_SKIP_RE = re.compile(
+    r"^kq\b|\bkqtn\b|\b(?:mttn|vstn|hdtn)\d|\b(?:tbkq|bckq|tem tu|edoc)\b|tinh ?toan"
+    r"|^q3\d{2}[a-d]\d{6}(?: \d{2})?(?: en| ve)?$|^\d{6} (?:bblm|ghi chep|khac)$")
+_NAME_BBLM_RE = re.compile(r"\b(?:bblm|bbgdht|bien ban)\b")
+_NAME_KHAC_RE = re.compile(
+    r"\b(?:pyc|yctn|phieu yeu cau|yeu cau|bao gia|quotation|payment|po|don hang|don dat hang|hoa don|invoice"
+    r"|danh sach|de cuong|gcn|dang ky|hop dong|kiem soat)\b|^qo[a-z]*\d")
+_SCAN_DIR_RE = re.compile(r"\b(?:scan|bblm|bien ban)\b")
+_USER_EDOC_DIR_RE = re.compile(r"\bedoc\b")       # thư mục "4. edoc" người dùng đặt ở gốc (BBLM + KQTN + BCKQ)
+
+
+def root_scan_pdfs(dossier_dir: str) -> List[tuple]:
+    """Scan đầu vào ở gốc hồ sơ (và thư mục con tên `Scan` / `BBLM`) kèm gợi ý loại theo tên file:
+    [(đường dẫn, "BBLM" | "KHAC" | None), ...] — BBLM trước, rồi file chưa rõ loại, rồi giấy tờ khác.
+    "BBLM": OCR từng trang, trang không rõ tiêu đề vẫn thuộc BBLM (trang 2 BBLM), trang có tiêu đề Ghi chép /
+    giấy tờ khác thì tách ra; "KHAC": cả file vào Khac (không OCR); None: phân loại như `split_dossier_scans`."""
+    if not os.path.isdir(dossier_dir):
+        return []
+    subs = [d for d in sorted(os.listdir(dossier_dir)) if os.path.isdir(os.path.join(dossier_dir, d))]
+    dirs = [dossier_dir] + [os.path.join(dossier_dir, d) for d in subs if _SCAN_DIR_RE.search(normalize_text(d))]
+
+    def scan(d, only_bblm=False):
+        res = []
+        for f in sorted(os.listdir(d)):
+            if not f.lower().endswith(".pdf") or f.startswith("~$"):
+                continue
+            n = normalize_text(os.path.splitext(f)[0])
+            if _NAME_SKIP_RE.search(n):
+                continue
+            hint = "BBLM" if _NAME_BBLM_RE.search(n) else "KHAC" if _NAME_KHAC_RE.search(n) else None
+            if hint == "BBLM" or not only_bblm:
+                res.append((os.path.join(d, f), hint))
+        return res
+
+    out = [x for d in dirs for x in scan(d)]
+    if not any(h == "BBLM" for _, h in out):       # BBLM chỉ nằm trong "4. edoc" của người dùng (144954)
+        out += [x for d in subs if _USER_EDOC_DIR_RE.search(normalize_text(d))
+                for x in scan(os.path.join(dossier_dir, d), only_bblm=True)]
+    order = {"BBLM": 0, None: 1, "KHAC": 2}
+    return sorted(out, key=lambda x: order[x[1]])
+
+
+def _apply_hint(cat: str, norm: str, hint: Optional[str]) -> str:
+    """Trang của file tên BBLM: chỉ tách sang Ghi chép / Khác khi tiêu đề đầu trang nói rõ, còn lại là BBLM."""
+    if hint != "BBLM" or cat in ("BBLM", "BLANK"):
+        return cat
+    head = (norm or "")[:HEAD_CHARS]
+    if cat == "GHI_CHEP" and GHI_CHEP_HEAD_RE.search(head):
+        return cat
+    if cat == "KHAC" and any(_has_phrase(head, k) for k in KHAC_KEYWORDS):
+        return cat
+    return "BBLM"
+
+
+def split_root_scans(dossier_dir: str, code6: Optional[str] = None, force_ocr: bool = False) -> Dict[str, Any]:
+    """Bước tách Edoc của bộ dựng nước (người dùng yêu cầu 08/12/2026: "Thêm bước tách Edoc cho nước"):
+    scan ở gốc hồ sơ (`root_scan_pdfs`) -> `TBKQ\\Edoc\\<6 số> - BBLM / Ghi Chep / Khac.pdf` (AGENTS mục 8A — bỏ trang
+    trắng, xoay đúng hướng, OCR header một lần lưu checkpoint). Không xóa file nào trong Edoc."""
+    items = root_scan_pdfs(dossier_dir)
+    if not items:
+        print(f"[Edoc] Không thấy scan BBLM / giấy tờ ở gốc {dossier_dir} -> chưa tách Edoc "
+              f"(chép scan từ thư mục hồ sơ trên Z về rồi chạy lại)")
+        return {}
+    return split_dossier_scans(dossier_dir, code_override=code6, force_ocr=force_ocr,
+                               scan_pdfs=[p for p, _ in items], hints=dict(items), cleanup_legacy=False)
+
+
 def ocr_images_batch(image_paths: List[str]) -> Dict[str, str]:
     """Run Windows.Media.Ocr on a batch of image paths via Core/Tools/ocr_helper.ps1."""
     if not image_paths:
@@ -305,6 +375,9 @@ def split_dossier_scans(
     dpi: int = 150,
     store: Any = None,
     force_ocr: bool = False,
+    scan_pdfs: Optional[List[str]] = None,
+    hints: Optional[Dict[str, Optional[str]]] = None,
+    cleanup_legacy: bool = True,
 ) -> Dict[str, Any]:
     """
     Scans a dossier folder for raw scan PDFs, classifies each page, and outputs:
@@ -315,6 +388,8 @@ def split_dossier_scans(
 
     OCR header từng trang được lưu ở ThucHien/_checkpoint/header_ocr.json (khóa theo mã băm PDF + số trang
     + dpi), lần sau cùng file thì không OCR lại. `force_ocr=True` để OCR lại.
+    `scan_pdfs`: danh sách scan cho sẵn (mặc định `find_candidate_scan_pdfs`); `hints`: {scan: "BBLM" | "KHAC"} gợi
+    ý theo tên file (`root_scan_pdfs`); `cleanup_legacy=False`: không xóa file Edoc tên cũ.
     """
     dossier_dir = os.path.abspath(dossier_dir)
     if store is None:
@@ -335,7 +410,9 @@ def split_dossier_scans(
         output_dir = os.path.join(dossier_dir, "TBKQ", "Edoc")
     os.makedirs(output_dir, exist_ok=True)
 
-    scan_pdfs = find_candidate_scan_pdfs(dossier_dir)
+    if scan_pdfs is None:
+        scan_pdfs = find_candidate_scan_pdfs(dossier_dir)
+    hints = hints or {}
     if not scan_pdfs:
         print(f"[Info] No raw scan PDFs found in: {dossier_dir}")
         return {
@@ -397,6 +474,17 @@ def split_dossier_scans(
                         "img_path": None,
                         "norm_text": "",
                         "category": "BLANK",
+                    })
+                    global_page_idx += 1
+                    continue
+                if hints.get(pdf_p) == "KHAC":       # tên file đã nói rõ là giấy tờ khác (PYC, báo giá…) -> không OCR
+                    page_registry.append({
+                        "global_idx": global_page_idx,
+                        "pdf_path": pdf_p,
+                        "page_no": pno,
+                        "img_path": None,
+                        "norm_text": "",
+                        "category": "KHAC",
                     })
                     global_page_idx += 1
                     continue
@@ -477,6 +565,9 @@ def split_dossier_scans(
                         to_cache[item["cache_key"]] = ocr_raw
             if store is not None and to_cache:
                 store.put_header_ocr(to_cache)
+
+        for item in page_registry:                   # gợi ý theo tên file (root_scan_pdfs)
+            item["category"] = _apply_hint(item["category"], item["norm_text"], hints.get(item["pdf_path"]))
 
         # Print classification summary
         print("\n--- Page Classification Summary ---")
@@ -562,7 +653,7 @@ def split_dossier_scans(
 
         # Clean up legacy / redundant misnamed files in output_dir (e.g. Q326D<code_6> - BBLM.pdf)
         valid_names = {f"{code_6} - BBLM.pdf", f"{code_6} - Ghi Chep.pdf", f"{code_6} - Khac.pdf"}
-        for legacy_f in os.listdir(output_dir):
+        for legacy_f in (os.listdir(output_dir) if cleanup_legacy else []):
             if legacy_f in valid_names:
                 continue
             if code_6 in legacy_f and (legacy_f.endswith(" - BBLM.pdf") or legacy_f.endswith(" - Ghi Chep.pdf")):
@@ -620,11 +711,16 @@ def main():
     parser.add_argument("-o", "--output-dir", help="Explicit output directory (default: <dossier>/TBKQ/Edoc)")
     parser.add_argument("--all-input", action="store_true", help="Split scan PDFs across all dossier folders in Input/")
     parser.add_argument("--force-ocr", action="store_true", help="Bỏ qua checkpoint header OCR, OCR lại")
+    parser.add_argument("--goc", action="store_true",
+                        help="Scan người dùng đặt tên theo loại ở gốc hồ sơ (0. BBLM…, PYC, YCTN, báo giá…) — "
+                             "như bước tách Edoc của bộ dựng nước (split_root_scans)")
 
     args = parser.parse_args()
 
     if args.all_input:
         split_all_dossiers_in_input("Input")
+    elif args.target and args.goc:
+        split_root_scans(args.target, code6=args.code, force_ocr=args.force_ocr)
     elif args.target:
         split_dossier_scans(args.target, output_dir=args.output_dir, code_override=args.code, force_ocr=args.force_ocr)
     else:

@@ -986,6 +986,13 @@ def main(argv=None) -> int:
         print(f"[LỖI] Không truy cập được Z ({Z_ROOT}) — context, khóa hồ sơ nằm trên Z nên KHÔNG làm hồ sơ "
               f"cho tới khi Z kết nối lại (2 máy chạy song song cần khóa chung). Báo người dùng.")
         return 3
+    if a.cmd == "dau-phien":
+        # Thư viện ngưỡng QCVN tự học từ TBKQ trên Z (người dùng 08/12/2026) — in phần mới, cập nhật nền mỗi 24 giờ
+        try:
+            from Core.Tools.nguong import cap_nhat_nen
+            cap_nhat_nen()
+        except Exception as e:
+            print(f"[CẢNH BÁO] [Ngưỡng] không cập nhật được thư viện ngưỡng: {e}")
     try:
         return _dispatch(a)
     except ZAmbiguous as e:

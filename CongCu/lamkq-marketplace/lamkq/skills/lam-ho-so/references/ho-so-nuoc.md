@@ -39,6 +39,8 @@ Câu công nhận xét theo **quy chuẩn**, không theo thư mục Z: nước `
 - Ô gộp dọc (mức `Không phát hiện`, phương pháp chung) gộp hết thân bảng → tách ở ranh giới 2 hàng cuối, nhóm sau ghi lại cùng chữ (`split_merge_tail`, mặc định) — không thì cả bảng nhảy trang, `[Page Blank]` (139329, 05/12/2026; AGENTS mục 3).
 - Ghi chú dùng hết bề rộng ô, không thụt phải (dòng ⁽¹⁾ không gãy `QCVN 06-` / `1:2010/BYT`) — `note_table` tự gỡ (05/12/2026).
 
+- **Mức theo quy chuẩn** — đối chiếu thư viện `Core/Data/nguong_qcvn.yaml` (`python Core/Tools/nguong.py xem "QCVN 01-1:2024/BYT"`), không chép mức từ khung / hồ sơ cũ khi chưa soát: QCVN 01-1:2024/BYT nitrat **11**, nitrit **0,9** mg/L (tính theo N) — mức 2 / 0,05 là của bản 2018 (139329, 08/12/2026). `final-check` tự báo `[Limit Mismatch]` (mức lệch thư viện), `[Assessment Mismatch]` (in đậm / Đánh giá lệch kết quả tính lại), `[Result Mismatch]` (ô Kết quả lệch phiếu `KQ-*.pdf` trong `Input\<6 số>\`) — AGENTS mục 4. QCVN mới chưa có trong thư viện: đối chiếu văn bản quy chuẩn bằng tay; thư viện tự học từ Z mỗi 24 giờ.
+
 ## BCKQ
 
 4.5 bảng vị trí / niêm phong / ảnh như TBKQ; 4.6 `- KQTN mẫu <ký hiệu> : xem tại phiếu KQTN số MTTN…` + bảng đo hiện trường `Kí hiệu mẫu | pH | Nhiệt độ [°C] | Clo dư [mg/L] | Mùi` (dòng `Thiết bị sử dụng`); bùn thải viện dẫn thêm `phiếu Tính toán hàm lượng tuyệt đối theo mẫu rắn khô số <mã> ngày …`; Đánh giá; Gửi mẫu thử nghiệm (mỗi phiếu KQTN một khối); trễ hạn theo `kqtn_late.tre_han_text`.

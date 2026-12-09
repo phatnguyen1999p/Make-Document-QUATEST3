@@ -237,7 +237,7 @@ cau_hinh:
             wrap: true
           L106: Đạt
           A79: null
-          D136: =IF(AND(D130<=D133,F130<=F133,H130<=H133,J130<=J133),"Đạt","Không đạt")
+          D136: =IF(AND(D130<=D133,F130<=F133,H130<=H133),"Đạt","Không đạt")
         TBKQ-VN:
           B101: '- Khu vực dọc theo chu vi phía bên ngoài của vùng mở cửa tủ'
         TBKQ - ENG:

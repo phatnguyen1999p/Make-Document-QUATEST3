@@ -792,7 +792,10 @@ def build_bsc_calculation_workbook(dossier_data: Dict[str, Any], output_excel_pa
 
     # Update Page Setup Headers for all sheets
     cert_no_str = f"{code}/{sub_no}" if sub_no else code
-    cert_date_str = sample_date or dossier_data.get("cert_date") or reg_date
+    # Ngày ở header phiếu = ngày dựng (= ngày BCKQ viện dẫn phiếu) — người dùng chốt 08/12/2026 ("ghi theo ngày dựng")
+    cert_date_str = dossier_data.get("cert_date") or sample_date or reg_date
+    if hasattr(cert_date_str, "strftime"):
+        cert_date_str = cert_date_str.strftime("%d/%m/%Y")
     for sname in wb.sheetnames:
         s = wb[sname]
         s.oddHeader.left.text = f"Số: {cert_no_str}"
@@ -1190,12 +1193,15 @@ def build_bsc_calculation_workbook(dossier_data: Dict[str, Any], output_excel_pa
         if p_readings is not None:
             has_particle = True
 
+    # ISO 14644-1:2015 Bảng 1: cấp ISO 5 không quy định cỡ hạt d ≥ 5 µm → ô mức ghi "-",
+    # không xét cỡ này khi đánh giá (người dùng chốt 08/12/2026: "ghi -")
+    ws["J133"] = "-"
     if has_particle and p_readings is not None:
         ws["A125"] = "8. Đo nồng độ hạt bụi trong tủ"
         cols = ["D", "F", "H", "J"]
         for col_name, v in zip(cols, p_readings):
             ws[f"{col_name}130"] = v
-        ws["D136"] = '=IF(AND(D130<=D133, F130<=F133, H130<=H133, J130<=J133), "Đạt", "Không đạt")'
+        ws["D136"] = '=IF(AND(D130<=D133, F130<=F133, H130<=H133), "Đạt", "Không đạt")'
         if part_data.get("file_zero"):
             ws["C126"] = part_data["file_zero"]
         if part_data.get("file_ghi"):
@@ -1639,7 +1645,8 @@ def parse_bsc_excel(excel_path: str) -> Dict[str, Any]:
                 ("Kích thước hạt d ≥ 0,3 µm", "Particle size d ≥ 0.3 µm", f"{p_vals[0] if p_vals[0] not in (None, '-') else 0} hạt/m³", f"{p_vals[0] if p_vals[0] not in (None, '-') else 0} particles/m³", "≤ 10 200\nhạt/m³ ⁽²⁾", "≤ 10,200\nparticles/m³ ⁽²⁾", ass_vn[0], ass_en[0]),
                 ("Kích thước hạt d ≥ 0,5 µm", "Particle size d ≥ 0.5 µm", f"{p_vals[1] if p_vals[1] not in (None, '-') else 0} hạt/m³", f"{p_vals[1] if p_vals[1] not in (None, '-') else 0} particles/m³", "≤ 3 520\nhạt/m³ ⁽²⁾", "≤ 3,520\nparticles/m³ ⁽²⁾", ass_vn[1], ass_en[1]),
                 ("Kích thước hạt d ≥ 1,0 µm", "Particle size d ≥ 1.0 µm", f"{p_vals[2] if p_vals[2] not in (None, '-') else 0} hạt/m³", f"{p_vals[2] if p_vals[2] not in (None, '-') else 0} particles/m³", "≤ 832\nhạt/m³ ⁽²⁾", "≤ 832\nparticles/m³ ⁽²⁾", ass_vn[2], ass_en[2]),
-                ("Kích thước hạt d ≥ 5,0 µm", "Particle size d ≥ 5.0 µm", f"{p_vals[3] if p_vals[3] not in (None, '-') else 0} hạt/m³", f"{p_vals[3] if p_vals[3] not in (None, '-') else 0} particles/m³", "≤ 29\nhạt/m³ ⁽²⁾", "≤ 29\nparticles/m³ ⁽²⁾", ass_vn[3], ass_en[3]),
+                # ISO 5 không quy định d ≥ 5 µm (ISO 14644-1:2015 Bảng 1) → mức, đánh giá "-" (người dùng chốt 08/12/2026)
+                ("Kích thước hạt d ≥ 5,0 µm", "Particle size d ≥ 5.0 µm", f"{p_vals[3] if p_vals[3] not in (None, '-') else 0} hạt/m³", f"{p_vals[3] if p_vals[3] not in (None, '-') else 0} particles/m³", "-", "-", "-", "-"),
             ]
         }
 

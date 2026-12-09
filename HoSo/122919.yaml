@@ -1,0 +1,114 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D122919 — Ban Quản trị Nhà chung cư Ruby - Khu dân cư Sài Gòn Pearl — nước sinh hoạt 5 mẫu N1 – N5
+  (QCVN 01-1:2024/BYT), 5 chứng thư /1 – /5 + BCKQ. CHƯA CÓ KQTN -> bản khung, "………" tô vàng.
+
+  Nguồn (chép từ Z `Q326D122919 - Sài Gòn Pearl - NSH` về Input\122919, chỉ đọc):
+    - `0. BBLM 122919.pdf` (2 trang, scan): BBLM ngày 04/12/2026, PYC Q326D122919 ngày 30/09/2026, 08:15 – 10:15;
+      "BAN QUẢN TRỊ NHÀ CHUNG CƯ RUBY – KHU DÂN CƯ SÀI GÒN PEARL", "Tòa nhà Sài Gòn Pearl Ruby, số 92 Nguyễn Hữu Cảnh,
+      phường Thạnh Mỹ Tây, Tp. Hồ Chí Minh"; "Lấy mẫu, giám định chất lượng nước sinh hoạt theo QCVN 01-1:2024/BYT";
+      địa điểm (viết tay) "Tòa nhà RUBY 1 và RUBY 2 của" + địa chỉ; Hach DR900 + Mettler S2; QTGĐ 3030.2025, N2.TC.N.02;
+      chỉ định: anh Nguyễn Tố Cường – kỹ thuật tòa nhà (BQL); không niêm phong.
+      N1 Căn hộ 1008 Ruby 1 08:25 pH 7,79 / 30,7 °C, clo dư tự do 0,38; N2 Bể nước sinh hoạt Ruby 1 08:40 7,88 / 31,0, 0,34;
+      N3 Căn hộ 2203 Ruby 2 09:00 8,08 / 30,8, 0,27; N4 Bể nước sinh hoạt Ruby 2 09:35 7,82 / 31,1, 0,31;
+      N5 Bể nước tầng hầm 09:50 7,69 / 31,9, 0,69; mùi: không có mùi lạ (cả 5). Kiểm tra pH 4,01 / 6,96 / 10,00 đạt.
+      Người thực hiện: Hồ Nguyễn Huy.
+    - `0. Phiếu yêu cầu KH _ Báo giá.pdf` (scan): PYC ngày 30/09/2026, MST 0317418396, chứng thư Tiếng Việt, 5 mẫu,
+      theo báo giá QONV26013431 (đọc chữ viết tay).
+    - `0. PYC-Q326D122919.N2.1.pdf` (N2NV26004980, MTTN26023799): nhận 01/12/2026, dự kiến trả 19/12/2026; N1 – N5:
+      permanganat, amoni, As, độ màu, độ đục + vi sinh QCVN 01-1:2024/BYT; mẫu QC (amoni).
+    - Form `3. TBKQ - Q326D137036.docx` (chứng thư NSH Tân Hiệp, 10 thông số nhóm A — đủ bộ chỉ tiêu YCTN) -> khung
+      thông số / mức + form điền kết quả (AGENTS mục 13).
+    - Ảnh `0. Photo\Nn - Vị trí lấy mẫu.jpg`.
+    - MST 0317418396 (tax_helper 07/12/2026): "BAN QUẢN TRỊ NHÀ CHUNG CƯ RUBY - KHU DÂN CƯ SÀI GÒN PEARL", "92 Nguyễn
+      Hữu Cảnh, Phường Thạnh Mỹ Tây, TP Hồ Chí Minh", đang hoạt động -> khớp (chỉ khác cách viết).
+
+  Quyết định của người dùng: (chưa có)
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. Quy trình theo form / AGENTS (N2.TC.N.01 nước sinh hoạt); BBLM ghi N2.TC.N.02.
+    2. Địa điểm "Tòa nhà Ruby 1 và Ruby 2 của Tòa nhà Sài Gòn Pearl Ruby, …" (chữ viết tay BBLM).
+    3. Người chứng kiến "anh Nguyễn Tố Cường – kỹ thuật tòa nhà (BQL)" (chữ viết tay; PYC ghi người liên hệ Nguyễn Tố Cường).
+    4. N1, N2 trên BBLM chỉ đánh "Lấy mẫu" (không đánh "Đo") nhưng vẫn có số đo hiện trường -> vẫn ghi số đo.
+
+  Chạy:  python lam.py 122919 [--pdf]
+cau_hinh:
+  code6: '122919'
+  loai: nuoc sinh hoat
+  kind: nsh
+  client_vn: Ban Quản trị Nhà chung cư Ruby - Khu dân cư Sài Gòn Pearl
+  address_vn: Tòa nhà Sài Gòn Pearl Ruby, số 92 Nguyễn Hữu Cảnh, phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh
+  reg_date: 30/09/2026
+  dates: [04/12/2026]
+  time_bckq: Ngày 04/12/2026 từ 08:15 đến 10:15
+  site_vn: Tòa nhà Ruby 1 và Ruby 2 của Tòa nhà Sài Gòn Pearl Ruby, số 92 Nguyễn Hữu Cảnh, phường Thạnh Mỹ Tây, Thành phố
+    Hồ Chí Minh
+  scope_vn: Lấy mẫu và giám định chất lượng nước sinh hoạt
+  procedure: QUATEST 3 3030:2025, N2.TC.N.01
+  equip: [mettler_s2, hach_dr900]
+  executor: Huy
+  witness_vn: anh Nguyễn Tố Cường – kỹ thuật tòa nhà (BQL)
+  req_date: 19/12/2026
+  field_devices:
+    pH: Mettler Toledo Seven2Go S2
+    Nhiệt độ: Mettler Toledo Seven2Go S2
+    Clo dư tự do: Hach DR900
+    Mùi: '-'
+  samples:
+  - $nsh_base: !in '3. TBKQ - Q326D137036.docx'
+    ky_hieu: 122919-N1
+    kqtn_key: N1
+    time: 08:25
+    vi_tri: Căn hộ 1008 Ruby 1
+    photo: !in '0. Photo/N1 - Vị trí lấy mẫu.jpg'
+    field:
+      pH: '7,79'
+      Nhiệt độ: '30,7'
+      Clo dư tự do: '0,38'
+      Mùi: 'Không có mùi lạ'
+  - $nsh_base: !in '3. TBKQ - Q326D137036.docx'
+    ky_hieu: 122919-N2
+    kqtn_key: N2
+    time: 08:40
+    vi_tri: Bể nước sinh hoạt Ruby 1
+    photo: !in '0. Photo/N2 - Vị trí lấy mẫu.jpg'
+    field:
+      pH: '7,88'
+      Nhiệt độ: '31,0'
+      Clo dư tự do: '0,34'
+      Mùi: 'Không có mùi lạ'
+  - $nsh_base: !in '3. TBKQ - Q326D137036.docx'
+    ky_hieu: 122919-N3
+    kqtn_key: N3
+    time: 09:00
+    vi_tri: Căn hộ 2203 Ruby 2
+    photo: !in '0. Photo/N3 - Vị trí lấy mẫu.jpg'
+    field:
+      pH: '8,08'
+      Nhiệt độ: '30,8'
+      Clo dư tự do: '0,27'
+      Mùi: 'Không có mùi lạ'
+  - $nsh_base: !in '3. TBKQ - Q326D137036.docx'
+    ky_hieu: 122919-N4
+    kqtn_key: N4
+    time: 09:35
+    vi_tri: Bể nước sinh hoạt Ruby 2
+    photo: !in '0. Photo/N4 - Vị trí lấy mẫu.jpg'
+    field:
+      pH: '7,82'
+      Nhiệt độ: '31,1'
+      Clo dư tự do: '0,31'
+      Mùi: 'Không có mùi lạ'
+  - $nsh_base: !in '3. TBKQ - Q326D137036.docx'
+    ky_hieu: 122919-N5
+    kqtn_key: N5
+    time: 09:50
+    vi_tri: Bể nước tầng hầm
+    photo: !in '0. Photo/N5 - Vị trí lấy mẫu.jpg'
+    field:
+      pH: '7,69'
+      Nhiệt độ: '31,9'
+      Clo dư tự do: '0,69'
+      Mùi: 'Không có mùi lạ'
+  form_ketqua:                # form NSH 10 thông số nhóm A (AGENTS mục 13)
+    '*': !in '3. TBKQ - Q326D137036.docx'

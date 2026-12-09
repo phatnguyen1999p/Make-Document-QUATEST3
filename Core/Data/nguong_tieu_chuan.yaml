@@ -1,0 +1,91 @@
+# Thư viện ngưỡng theo tiêu chuẩn — tủ (BSC, LAF, tủ hút), phòng sạch, khí nén.
+# Dùng bởi Core/Tools/qa_cheo.py (final-check): mức trên chứng thư có ghi chú nguồn là tiêu chuẩn này phải khớp thư viện
+# (lệch -> [Limit Mismatch]); bảng hạt ISO 14644-1 / GMP kiểm dòng giới hạn theo cấp sạch; ISO 8573-1 tính lại phân loại
+# (lệch -> [Class Mismatch]). Người dùng yêu cầu 08/12/2026 ("thư viện ngưỡng cho tủ / phòng sạch / khí nén").
+# Mức tủ theo AGENTS mục 8C (người dùng chốt 30/10/2026); bảng cấp sạch theo văn bản tiêu chuẩn (ISO 14644-1:2015 Bảng 1,
+# WHO TRS 961 (2011) Phụ lục 6, ISO 8573-1:2010 Bảng 1–4). Mức của nhà sản xuất / khách hàng không thuộc thư viện này.
+# Số viết theo dấu chấm thập phân; mức tủ ghi như chứng thư VN ("≥ 0,40", "0,25 - 0,50").
+
+tu:
+  EN 12469:2000:
+    nguon: AGENTS mục 8C — mặc định TBKQ tủ ATSH / tủ cấy (người dùng chốt 30/10/2026)
+    chi_tieu:
+      - khoa: inflow
+        khop: "qua cua lam viec|inflow"
+        muc: "≥ 0,40"
+        muc_khac: ["0,70 - 1,00"]        # tủ ATSH cấp I (134804/1, người dùng chốt 02/11/2026)
+      - khoa: downflow
+        khop: "cap qua loc hepa|downflow velocity|dong khi cap"
+        muc: "0,25 - 0,50"
+      - khoa: lux
+        khop: "cuong do sang|do roi|illuminance"
+        muc: "≥ 750"
+      - khoa: noise
+        khop: "do on khi van hanh|operation noise|noise level in operation"
+        muc: "≤ 65"
+      - khoa: hepa
+        khop: "^loc khi (cap|thai)|downflow filter|exhaust filter|supply filter"
+        muc: "≤ 0,01"
+  SEFA 1-2010:
+    nguon: AGENTS mục 8C — mức khuyến nghị tủ hút (form không đánh giá 132488/2–4)
+    chi_tieu:
+      - khoa: inflow
+        khop: "qua cua lam viec|van toc mat|face velocity|inflow"
+        muc: "0,35 - 0,51"
+      - khoa: lux
+        khop: "cuong do sang|do roi|illuminance"
+        muc: "≥ 861"
+      - khoa: noise
+        khop: "do on|noise"
+        muc: "≤ 85"
+
+# ISO 14644-1:2015 Bảng 1 — nồng độ tối đa (hạt/m³, cộng dồn d ≥ cỡ hạt µm). Ô không có = tiêu chuẩn không quy định
+# (ISO 5 ở 5 µm ghi "-" kèm ghi chú — AGENTS mục 15).
+iso_14644_1:
+  1: {0.1: 10}
+  2: {0.1: 100, 0.2: 24, 0.3: 10}
+  3: {0.1: 1000, 0.2: 237, 0.3: 102, 0.5: 35}
+  4: {0.1: 10000, 0.2: 2370, 0.3: 1020, 0.5: 352, 1: 83}
+  5: {0.1: 100000, 0.2: 23700, 0.3: 10200, 0.5: 3520, 1: 832}
+  6: {0.1: 1000000, 0.2: 237000, 0.3: 102000, 0.5: 35200, 1: 8320, 5: 293}
+  7: {0.5: 352000, 1: 83200, 5: 2930}
+  8: {0.5: 3520000, 1: 832000, 5: 29300}
+  9: {0.5: 35200000, 1: 8320000, 5: 293000}
+
+# Cấp GMP (AGENTS 8C, 127215 — người dùng chốt 10/11/2026: mức theo WHO TRS 961 (2011) Phụ lục 6). Ghi kèm bản EU GMP
+# Annex 1 (2022) ở muc_khac: ô 5 µm 2 930 / 29 300 thay 2 900 / 29 000.
+gmp:
+  nghi:
+    A: {0.5: 3520, 5: 20}
+    B: {0.5: 3520, 5: 29}
+    C: {0.5: 352000, 5: 2900}
+    D: {0.5: 3520000, 5: 29000}
+  hoat_dong:
+    A: {0.5: 3520, 5: 20}
+    B: {0.5: 352000, 5: 2900}
+    C: {0.5: 3520000, 5: 29000}
+  muc_khac:
+    nghi: {B: {5: null}, C: {5: 2930}, D: {5: 29300}, A: {5: null}}
+    hoat_dong: {B: {5: 2930}, C: {5: 29300}, A: {5: null}}
+  vi_sinh_khong_khi: {A: 1, B: 10, C: 100, D: 200}      # CFU/m³ (A: < 1)
+
+# ISO 8573-1:2010 — phân loại chất lượng khí nén.
+iso_8573_1:
+  hat:            # hạt/m³ theo dải kích thước (µm); dải không có = không quy định ở cấp đó
+    1: {"0.1-0.5": 20000, "0.5-1": 400, "1-5": 10}
+    2: {"0.1-0.5": 400000, "0.5-1": 6000, "1-5": 100}
+    3: {"0.5-1": 90000, "1-5": 1000}
+    4: {"1-5": 10000}
+    5: {"1-5": 100000}
+  diem_suong:     # nhiệt độ điểm sương ở áp suất (°C), ≤
+    1: -70
+    2: -40
+    3: -20
+    4: 3
+    5: 7
+    6: 10
+  tong_dau:       # tổng dầu (mg/m³), ≤
+    1: 0.01
+    2: 0.1
+    3: 1
+    4: 5
