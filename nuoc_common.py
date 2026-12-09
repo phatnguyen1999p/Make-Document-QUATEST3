@@ -1000,6 +1000,12 @@ def _shape_rows(s, rows):
         rows = [r_ for r_ in rows if any(k_ in r_["name"].lower() for k_ in s["keep"])]
     if s.get("drop"):
         rows = [r_ for r_ in rows if not any(k_ in r_["name"].lower() for k_ in s["drop"])]
+    if s.get("kph_text"):                           # "KPH" không LOD (vi sinh định tính) -> chữ của form (149426 như 146198)
+        for r_ in rows:
+            if str(r_.get("result", "")).strip().upper() == "KPH":
+                r_["result"] = s["kph_text"]
+            if r_.get("results"):
+                r_["results"] = [s["kph_text"] if str(v).strip().upper() == "KPH" else v for v in r_["results"]]
     if s.get("order"):                              # thứ tự chỉ tiêu chung cho mọi chứng thư (phiếu KQTN xếp khác nhau)
         pos_ = {nm: i for i, nm in enumerate(s["order"])}
         rows = sorted(rows, key=lambda r: pos_.get(r["name"], pos_.get(r["name"].split("\n")[0], len(pos_))))

@@ -36,14 +36,20 @@ mo_ta: |
   Quyết định của người dùng (08/12/2026): "Dựng lại theo quy tắc mới" — BCKQ, phiếu Excel, TBKQ theo quy tắc hiện hành,
     giữ 4 chứng thư theo từng chỉ tiêu, số liệu từ các file người dùng đã làm.
     08/12/2026: "giữ số phiếu của tôi" — bụi 105 622 / 14 383 (nhiệt độ khí làm tròn 36,2 °C), T2 2,3 °C như bản 20/11.
+    09/12/2026 (trả lời câu hỏi): vi sinh 3 cột như bản người dùng (tổng số VSV hiếu khí | tổng số nấm men | tổng số nấm
+      mốc — vi_sinh.cot); tạm chỉ làm bản VN; ngày theo BBLM (ngày gửi mẫu = ngày BBLM 03/11/2026, không có biên bản gửi
+      mẫu); ngày yêu cầu cấp KQTN = ngày trả kết quả trên từng phiếu KQTN (AGENTS mục 13), không trễ hạn; tên vị trí theo
+      BBLM (AGENTS mục 13: BBLM > form) "Khí nén tại khu vực máy nén khí sau lọc Parker", tô vàng; giữ phiếu tính toán làm
+      tay của người dùng (không chép phiếu TinhToanKhiNen bản code lên Z); PDF cũ trên Z người dùng xóa tay.
 
   Suy luận của AI (cần người dùng xác nhận):
     - Chỉ dựng TBKQ tiếng Việt như bản người dùng (không có PYC giám định để xem mục 15).
-    - Ký hiệu KN1 (AGENTS mục 6; bản người dùng ghi KN); tên vị trí theo bản người dùng, viết hoa "Parker".
-    - Vi sinh 2 dòng theo KQTN (tổng số VSV hiếu khí; tổng số nấm men, nấm mốc); bản người dùng 3 cột.
+    - Ký hiệu KN1 (AGENTS mục 6; bản người dùng ghi KN).
+    - Tên vị trí EN do AI dịch: "Compressed air at the air compressor area after Parker filter" (chỉ dùng cho tem / Excel).
+    - Vi sinh: KQTN ghi gộp "tổng số nấm men, nấm mốc" < 1 -> cột nấm men và cột nấm mốc cùng "Không có chỉ thị".
     - Điểm sương quy đổi 7 bar: code tính từ số đọc (phiếu người dùng ghi 2,24 °C; TBKQ người dùng ghi T1 2,4 / T2 2,3).
-    - Ngày gửi mẫu dầu 04/11/2026 theo BCKQ người dùng (KQTN ghi nhận mẫu 02/11/2026, trước ngày lấy mẫu); KQTN dầu
-      hơi ngày 13/11/2026 theo phiếu (BCKQ người dùng ghi 17/11/2026).
+    - KQTN dầu hơi ngày 13/11/2026 theo phiếu (BCKQ người dùng ghi 17/11/2026); KQTN dầu ghi nhận mẫu 02/11/2026 (trước
+      ngày lấy mẫu) — không dùng, ngày gửi mẫu theo BBLM.
 
   Chạy:  python lam.py 138947 [--pdf]
   Không đồng bộ ổ mạng Z: trong code — chép lên Z theo AGENTS mục 0.
@@ -53,7 +59,7 @@ cau_hinh:
   sample_date: 03/11/2026
   start: 09:15
   end: '14:00'
-  ngay_yc_kqtn: 12/11/2026
+  ngay_yc_kqtn: ………          # không dùng: mỗi phiếu ngay_yc = ngày trả kết quả trên KQTN (09/12/2026)
   client:
     name_vn: Công ty Cổ phần Thực phẩm Quốc tế Nuti KD
     name_en: Nuti KD International Food Joint Stock Company
@@ -76,15 +82,18 @@ cau_hinh:
     lit: 500
     blank: VSTN26028627.02
     ngay: 11/11/2026
+    cot: true             # 3 cột như bản người dùng (09/12/2026)
     chi_tieu:
     - [Tổng số vi sinh vật hiếu khí, Total aerobic microorganisms, < 1 CFU/đĩa, Không có chỉ thị, No indication]
-    - ['Tổng số nấm men, nấm mốc', Total yeasts and molds, < 1 CFU/đĩa, Không có chỉ thị, No indication]
+    - [Tổng số nấm men, Total yeasts, < 1 CFU/đĩa, Không có chỉ thị, No indication]
+    - [Tổng số nấm mốc, Total molds, < 1 CFU/đĩa, Không có chỉ thị, No indication]
     blank_bckq: '- KQTN của mẫu Blank (phiếu {blank}): tổng số vi sinh vật hiếu khí, tổng số nấm men, nấm mốc < 1 CFU/đĩa
       → môi trường lấy mẫu đảm bảo kết quả.'
   tbkq:
     ghi_chu_3_thanh_2: true
     bia_gon: true
     anh_cm: 7.0
+    to_vang: [Khí nén tại khu vực máy nén khí sau lọc Parker]
   tach_chi_tieu:
   - {chi_tieu: particles, thiet_bi: [lasair_iii_110_hpd2]}
   - {chi_tieu: dewpoint, thiet_bi: [cs_dp510]}
@@ -92,8 +101,8 @@ cau_hinh:
   - {chi_tieu: vi_sinh, thiet_bi: [sas_pinocchio]}
   chung_thu:
   - sym: KN1
-    name_vn: Đường ống khí nén sau lọc Parker
-    name_en: Compressed air pipeline after Parker filter
+    name_vn: Khí nén tại khu vực máy nén khí sau lọc Parker    # theo BBLM (09/12/2026), tô vàng
+    name_en: Compressed air at the air compressor area after Parker filter
     anh: !in 'photo/KN.jpg'
     thiet_bi: [lasair_iii_110_hpd2, cs_dp510, oil_kit, sas_pinocchio]
     phieu:
@@ -153,11 +162,14 @@ cau_hinh:
     kqtn:
     - so: MTTN26020813
       ngay: 13/11/2026
-      ngay_nhan_mau: 04/11/2026
+      ngay_nhan_mau: 03/11/2026
+      ngay_yc: 13/11/2026
     - so: HDTN26014225
       ngay: 10/11/2026
-      ngay_nhan_mau: 04/11/2026
+      ngay_nhan_mau: 03/11/2026
+      ngay_yc: 10/11/2026
     - so: VSTN26028627
       ngay: 11/11/2026
       ngay_nhan_mau: 03/11/2026
+      ngay_yc: 11/11/2026
     vi_sinh: VSTN26028627.01

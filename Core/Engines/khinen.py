@@ -556,8 +556,77 @@ def drop_system_and_photo(doc, is_en):
                 body.remove(nxt)
 
 
-def add_micro(doc, is_en, sym, rows):
-    """Mục vi sinh khí nén (template chưa có): chép tiêu đề + bảng + Ghi chú của mục tổng dầu."""
+def _micro_columns(tbl, sym, rows, is_en, total):
+    """Bảng vi sinh xếp theo CỘT như bản người dùng (138947, người dùng 09/12/2026 "vi sinh 3 cột"):
+    hàng 1 'Vị trí thực hiện' | 'Số khuẩn lạc trong khí nén, CFU/m³' (gộp ngang); hàng 2 tên từng chỉ tiêu; hàng 3 kết quả."""
+    n = len(rows)
+    trs = tbl.findall(_qn("w:tr"))
+    hdr, data = trs[0], trs[1]
+    name_row = copy.deepcopy(hdr)
+    h_tcs, n_tcs, d_tcs = hdr.findall(_qn("w:tc")), name_row.findall(_qn("w:tc")), data.findall(_qn("w:tc"))
+    widths = [round(total * 0.22)] + [round(total * 0.78 / n)] * n
+
+    def width(tc, w, span=1):
+        tcPr = tc.get_or_add_tcPr()
+        tcW = tcPr.find(_qn("w:tcW"))
+        if tcW is not None:
+            tcW.set(_qn("w:w"), str(w))
+            tcW.set(_qn("w:type"), "dxa")
+        for old in tcPr.findall(_qn("w:gridSpan")):
+            tcPr.remove(old)
+        if span > 1:
+            gs = _el("w:gridSpan")
+            gs.set(_qn("w:val"), str(span))
+            tcPr.insert(1 if tcW is not None else 0, gs)
+    # hàng 1: Vị trí (gộp dọc 2 hàng) | tiêu đề chung gộp ngang n cột
+    vmerge(h_tcs[0], restart=True)
+    width(h_tcs[0], widths[0])
+    h_tcs[1].getparent().remove(h_tcs[2])
+    set_cell(h_tcs[1], "Colony-forming units in compressed air, CFU/m³ " if is_en else
+             "Số khuẩn lạc trong khí nén, CFU/m³ ", "(1)")
+    width(h_tcs[1], sum(widths[1:]), span=n)
+    # hàng 2: ô gộp dọc | tên từng chỉ tiêu
+    set_cell(n_tcs[0], "")
+    vmerge(n_tcs[0], restart=False)
+    width(n_tcs[0], widths[0])
+    proto_name = n_tcs[1]
+    name_row.remove(n_tcs[2])
+    for i, (vn, en, *_r) in enumerate(rows):
+        tc = proto_name if i == 0 else copy.deepcopy(proto_name)
+        if i:
+            name_row.append(tc)
+        set_cell(tc, en if is_en else vn)
+        width(tc, widths[1 + i])
+    hdr.addnext(name_row)
+    # hàng 3: ký hiệu | kết quả từng chỉ tiêu
+    tcPr0 = d_tcs[0].get_or_add_tcPr()
+    for old in tcPr0.findall(_qn("w:vMerge")):
+        tcPr0.remove(old)
+    set_cell(d_tcs[0], sym)
+    width(d_tcs[0], widths[0])
+    proto_val = d_tcs[2]
+    data.remove(d_tcs[1])
+    for i, (_vn, _en, _kq, val_vn, val_en) in enumerate(rows):
+        tc = proto_val if i == 0 else copy.deepcopy(proto_val)
+        if i:
+            data.append(tc)
+        set_cell(tc, val_en if is_en else val_vn)
+        width(tc, widths[1 + i])
+    for tr in trs[2:]:
+        tbl.remove(tr)
+    grid = tbl.find(_qn("w:tblGrid"))
+    for g in grid.findall(_qn("w:gridCol")):
+        grid.remove(g)
+    for w in widths:
+        g = _el("w:gridCol")
+        g.set(_qn("w:w"), str(w))
+        grid.append(g)
+    keep_rows(tbl.findall(_qn("w:tr")))
+
+
+def add_micro(doc, is_en, sym, rows, cot=False):
+    """Mục vi sinh khí nén (template chưa có): chép tiêu đề + bảng + Ghi chú của mục tổng dầu.
+    `cot=True` (cfg vi_sinh.cot): mỗi chỉ tiêu một cột như bản người dùng (138947)."""
     body = doc.element.body
     last_param = "Concentration of particle sizes (0.1-5.0) µm." if is_en else "Nồng độ hạt bụi có kích thước (0,1-5,0) µm."
     for p in list(body.iter(_qn("w:p"))):
@@ -630,6 +699,8 @@ def add_micro(doc, is_en, sym, rows):
             if tcW is not None:
                 tcW.set(_qn("w:w"), str(w))
                 tcW.set(_qn("w:type"), "dxa")
+    if cot:
+        _micro_columns(tbl, sym, rows, is_en, total)
     for g in between:
         put(copy.deepcopy(g))
     lines = [
@@ -797,7 +868,7 @@ def build_tbkq(cfg: dict, t: dict, d, is_en: bool, multi: bool) -> str:
     if not show_system:
         drop_system_and_photo(doc, is_en)
     if t.get("vi_sinh"):
-        add_micro(doc, is_en, t["sym"], cfg["vi_sinh"]["chi_tieu"])
+        add_micro(doc, is_en, t["sym"], cfg["vi_sinh"]["chi_tieu"], cot=bool(cfg["vi_sinh"].get("cot")))
         if t.get("_chi_vi_sinh"):
             drop_oil_section(doc, is_en)
     if op.get("hat_03"):

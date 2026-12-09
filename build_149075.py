@@ -15,12 +15,14 @@ Nguồn (chép từ Z `0.VIMCERTS078\Q326D149075 - Topband Smart- nuoc thai` v�
   - Form người dùng ở gốc thư mục Z: `3. TBKQ.docx` (= chứng thư Q326D134314 KHCN Việt Nam, 2 mẫu NT1 | NT2, 18 thông số,
     không có mức), `2. BCKQ.docx`. 17 chỉ tiêu PTN + pH = đủ 18 dòng form -> làm theo form (AGENTS mục 13).
   - Ảnh `0. vi tri\NT1.jpg`, `NT2.jpg`.
-  - MST: không có trong giấy tờ của hồ sơ -> chưa đối chiếu MST (AGENTS mục 15).
+  - MST 3603699009 (người dùng 09/12/2026): tax_helper EXACT_MATCH — CÔNG TY TNHH TOPBAND SMART ĐỒNG NAI (VIỆT NAM),
+    Lô D, KCN Lộc An - Bình Sơn, Phường Long Thành, TP Đồng Nai; đang hoạt động.
 
-Quyết định của người dùng: 01/12/2026 "chạy hồ sơ … mỗi hồ sơ đều có form sẵn, chạy hồ sơ cập nhật form cho từng hồ sơ".
+Quyết định của người dùng: 01/12/2026 "chạy hồ sơ … mỗi hồ sơ đều có form sẵn, chạy hồ sơ cập nhật form cho từng hồ sơ"; 09/12/2026: ghi "không châm Javen" / "có châm Javen" theo BBLM; MST
+3603699009; ngày yêu cầu cấp KQTN = ngày trả kết quả trên KQTN (chưa có -> trống); form BM201.06, PDF tên DocHub.
 
 Suy luận của AI (cần người dùng xác nhận):
-  1. Tên vị trí đọc chữ viết tay: NT1 "… - không châm Javen", NT2 "… - có châm Javen".
+  1. (đã chốt 09/12/2026) Tên vị trí theo BBLM: NT1 "… - không châm Javen", NT2 "… - có châm Javen".
   2. pH = trung bình 3 lần: NT1 6,25; NT2 5,24.
   3. Không có mức (như form) -> bảng 5 cột, Căn cứ "-", không Đánh giá.
   4. Ngày gửi mẫu = ngày BBLM 30/11/2026 (chưa có biên bản gửi mẫu).
@@ -48,7 +50,7 @@ CONFIG = dict(
     procedure="QUATEST 3 3030:2025, N2.TC.N.06",
     equip=["mettler_s2"], executor="Minh",
     witness_vn="đại diện Công ty TNHH Topband Smart Đồng Nai (Việt Nam)",
-    req_date="14/12/2026", send_date="30/11/2026",
+    req_date="kqtn", send_date="30/11/2026",
     field_devices={"pH": "Mettler Toledo Seven2Go S2"},
     samples=[dict(kind="nt", ky_hieu="149075-NT1, NT2", kqtn_key="NT", members=MEMBERS, field_tbkq=["pH"],
                   vi_tri="Bể thu nước thải đầu ra 1", time="09:55 – 10:20", equip=["mettler_s2"],
