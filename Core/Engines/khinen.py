@@ -9,6 +9,8 @@ Mỗi vị trí KN một chứng thư (``chung_thu``; từ 2 chứng thư tự �
 cau_hinh:
   code, reg_date, sample_date, start, end      # BBLM
   ngay_yc_kqtn: dd/mm/yyyy                     # PYC "Ngày dự kiến trả kết quả" (không có: ngày lấy mẫu + 8)
+  ngay_hien_truong: [d1, d2]                   # nhiều ngày hiện trường (TBKQ "Từ ngày d1 và d2")
+  thoi_gian_vn: "Ngày d1 từ … đến …; ngày d2 …" # dòng thời gian BCKQ (mặc định từ sample_date, start, end)
   client: {name_vn, name_en, address_vn, address_en}
   location_vn, location_en, executor
   scope_vn, scope_en                           # mặc định "Lấy mẫu/ phân tích chất lượng khí nén"
@@ -18,6 +20,7 @@ cau_hinh:
   anh_toi_uu: !in "<thư mục ảnh>/_optimized"   # nơi lưu ảnh vị trí đã nén (ảnh dọc xoay ngang)
   diem_suong_toi_uu: !in "<…>/_optimized"      # nơi lưu ảnh màn hình DP510 đã đổi JPEG (mặc định cạnh ảnh gốc)
   he_thong_tbkq: true                          # false: BBLM không cho thể hiện sơ đồ hệ thống / ảnh tại TBKQ
+  bckq_anh_cm: 7.0                             # cỡ ảnh vị trí BCKQ (7 – 8 cm; mặc định 8)
   bckq_khong_so_do: "(…)"                      # câu nghiêng ngay dưới sơ đồ hệ thống trong BCKQ
   bckq_khong_anh: "- Hình ảnh vị trí lấy mẫu: …"
   vi_sinh:                                     # khi có vị trí lấy mẫu vi sinh khí nén
@@ -32,6 +35,10 @@ cau_hinh:
     to_vang: [chuỗi, …]                        # tô vàng cả đoạn chứa chuỗi (VN + EN)
     to_vang_ten_en: true                       # tô vàng tên EN khách hàng ở TBKQ EN
     anh_cm: 7.0                                # cỡ ảnh vị trí TBKQ (7 – 8 cm; mặc định 8)
+  tach_chi_tieu:                               # 1 vị trí, mỗi chỉ tiêu một chứng thư (138947, 08/12/2026):
+    - {chi_tieu: particles, thiet_bi: [lasair_iii_110_hpd2]}   # theo thứ tự /1, /2…; chi_tieu: particles | dewpoint |
+    - {chi_tieu: vi_sinh, thiet_bi: [sas_pinocchio]}           # oil | vi_sinh. Phiếu Excel + BCKQ: 1 bản đủ chỉ tiêu
+  chi_vn: true                                 # chỉ dựng TBKQ tiếng Việt (PYC mục 15)
   chung_thu:
     - sym: KN1
       name_vn, name_en
@@ -53,11 +60,13 @@ cau_hinh:
       kiem: {bui: [4 số D4:D7], dung: false, t2: 1.42}   # đối chiếu sau khi Excel tính lại
       he_thong_vn: [...], he_thong_en: [...]   # chuỗi sơ đồ hệ thống
       dau_cho: true                            # chưa có KQTN tổng dầu: kết quả / phân loại ………
+      bui_cho: true                            # chưa có số bụi: giữ chỉ tiêu, kết quả / phân loại ………
+      bui_ghi_de: [105622, 14383, 5117, 8]     # số bụi theo phiếu người dùng (TBKQ / BCKQ), như t2_ghi_de
       bo_chi_tieu: {particles: thay | rong, dewpoint: …, oil: …}   # chỉ tiêu không đo
       hl_nuoc_nguyen: true                     # hàm lượng nước ghi số nguyên
       t2_ghi_de: -60.42                        # điểm sương quy đổi 7 bar theo phiếu người dùng
       kqtn_vi_tri: "- Dầu hơi: …\\n- Dầu hạt: …"
-      kqtn: [{so, ngay, ngay_nhan_mau}, {cho: MTTN}, …]
+      kqtn: [{so, ngay, ngay_nhan_mau, ngay_yc}, {cho: MTTN}, …]   # ngay_yc: riêng phiếu (mặc định ngay_yc_kqtn)
       vi_sinh: VSTN….01                        # số phiếu KQTN vi sinh của vị trí (không có: không lấy mẫu)
 """
 from __future__ import annotations
@@ -405,6 +414,8 @@ def prepare_workbook(path: str, t: dict):
     except ImportError as e:
         print(f"[khinen] Excel COM warning: {e}")
         return
+    from Core.Exporters.pdf_exporter import avoid_label_printer
+    avoid_label_printer()      # Excel lưu khổ giấy theo máy in mặc định: máy in tem HPRT -> phiếu ra khổ tem
     xl = win32com.client.DispatchEx("Excel.Application")
     xl.Visible = False
     xl.DisplayAlerts = False
@@ -453,7 +464,7 @@ def make_dossier(cfg: dict, t: dict, xlsx: str, sub_no, input_dir: str):
     client = ClientInfo(**cfg["client"])
     d = create_dossier_from_compressed_air_workbooks(
         [xlsx], code=cfg["code"], cert_date=t.get("cert_date") or date.today().strftime("%d/%m/%Y"),
-        sample_date=sample, sample_time_vn=f"Ngày {sample} từ {cfg['start']} đến {cfg['end']}",
+        sample_date=sample, sample_time_vn=cfg.get("thoi_gian_vn") or f"Ngày {sample} từ {cfg['start']} đến {cfg['end']}",
         sample_time_en=f"From {sample}", client=client, personnel=PersonnelInfo(executor=cfg["executor"]),
         equipments=[eq(c) for c in t.get("thiet_bi") or []],
         scope_vn=cfg.get("scope_vn", "Lấy mẫu/ phân tích chất lượng khí nén"),
@@ -462,12 +473,18 @@ def make_dossier(cfg: dict, t: dict, xlsx: str, sub_no, input_dir: str):
         basis_vn="ISO 8573-1:2010", basis_en="ISO 8573-1:2010", **kw,
     )
     d.reg_date = cfg["reg_date"]
+    if cfg.get("ngay_hien_truong"):          # nhiều ngày hiện trường -> "Từ ngày d1 và d2" (AGENTS mục 2)
+        d.inspection_dates = list(cfg["ngay_hien_truong"])
     d.procedure_vn = d.procedure_en = cfg.get("procedure", "QUATEST 3 3030:2025, N2.TC.KN.01")   # BBLM mục 8
     d.location_desc_vn, d.location_desc_en = cfg["location_vn"], cfg["location_en"]
     loc = d.locations[0]
     loc.name_vn, loc.name_en = t["name_vn"], t["name_en"]
     d.photos = [{"path": jpg(t["anh"], cfg["anh_toi_uu"]), "caption_vn": "", "caption_en": ""}] if t.get("anh") else []
     rd = d.results_data
+    if (cfg.get("tbkq") or {}).get("hat_03"):   # AeroTrak từ 0,3 µm -> nhãn dải 0,3 – 0,5 µm ở bảng Đánh giá BCKQ
+        rd["hat_03"] = True
+    if cfg.get("bckq_anh_cm"):        # ảnh vị trí BCKQ trong khung 7 – 8 cm — thu để bỏ [Page Blank] trang 1
+        rd["photo_single_width_cm"] = float(cfg["bckq_anh_cm"])
     rd["system_status_vn"], rd["factory_status_vn"] = "Đang hoạt động", "Đang hoạt động sản xuất"   # BBLM mục 9
     rd["system_status_en"], rd["factory_status_en"] = "In operation", "In operation"
     if t.get("he_thong_vn"):
@@ -489,13 +506,31 @@ def make_dossier(cfg: dict, t: dict, xlsx: str, sub_no, input_dir: str):
                 print(f"[WARNING] [Data Mismatch] điểm sương 7 bar: code {r['values'][3]}, phiếu người dùng {t2} "
                       f"-> dùng {t2}")
                 r["values"][3] = t2
+    if t.get("bui_ghi_de"):                   # số bụi theo phiếu người dùng [0,1(0,3)–0,5; 0,5–1; 1–5; > 5]
+        b = [int(v) for v in t["bui_ghi_de"]]
+        sp = lambda v: f"{v:,}".replace(",", " ")
+        for r in rd["particles"]["rows"]:
+            old_v = list(r["values"][:3])
+            r["values"][:3] = [sp(v) for v in b[:3]]
+            r["d_gt_50"] = b[3]
+            if old_v != r["values"][:3]:
+                print(f"[WARNING] [Data Mismatch] bụi {t['sym']}: code {old_v}, phiếu người dùng {r['values'][:3]} "
+                      f"-> dùng số phiếu")
+        for pp in rd.get("parsed_points") or []:
+            (pp.get("particles") or {})["d_gt_05_total"] = sum(b[1:])
+    if t.get("bui_cho"):                      # chưa có số bụi: giữ chỉ tiêu, ô kết quả ……… (tô vàng)
+        for r in rd["particles"]["rows"]:
+            r["values"] = [PLACEHOLDER] * 4
+            r["d_gt_50"], r["class_vi"], r["class_en"] = PLACEHOLDER, PLACEHOLDER, PLACEHOLDER
+        for pp in rd.get("parsed_points") or []:
+            (pp.get("particles") or {})["d_gt_05_total"] = PLACEHOLDER
     if t.get("dau_cho"):
         for r in rd["oil"]["rows"]:
             r["val"], r["class"] = PLACEHOLDER, PLACEHOLDER
     if t.get("kqtn_vi_tri"):
         rd["kqtn_by_location"] = {t["sym"]: t["kqtn_vi_tri"]}
     if "kqtn" in t:
-        rd["kqtn"] = [kqtn_entry(k, cfg["ngay_yc_kqtn"]) for k in t["kqtn"] or []]
+        rd["kqtn"] = [kqtn_entry(k, k.get("ngay_yc") or cfg["ngay_yc_kqtn"]) for k in t["kqtn"] or []]
     rd["bckq_label"] = "khi nen"
     d.input_dir, d.output_dir, d.network_dir = input_dir, "", ""
     d.thuchien_dir = os.path.join(input_dir, "ThucHien")
@@ -613,6 +648,85 @@ def add_micro(doc, is_en, sym, rows):
     keep_rows(note.findall(_qn("w:tr"))[:-1])
 
 
+def drop_oil_section(doc, is_en):
+    """Chứng thư chỉ vi sinh (tach_chi_tieu): add_micro chép khung từ mục tổng dầu -> xong thì bỏ mục tổng dầu
+    (tiêu đề, bảng, đoạn giữa, bảng Ghi chú) và dòng 'Hàm lượng tổng dầu' ở bảng 9.1."""
+    body = doc.element.body
+    tbls = list(body.iterchildren(_qn("w:tbl")))
+    oil = next(t for t in tbls if ("Total oil content, mg/m" if is_en else "Hàm lượng tổng dầu, mg/m") in ptext(t))
+    head = prev_text_p(oil)
+    rm, nxt = [head, oil], oil.getnext()
+    while nxt is not None and not is_note_table(nxt):
+        rm.append(nxt)
+        nxt = nxt.getnext()
+    rm.append(nxt)
+    nxt = nxt.getnext()
+    while nxt is not None and nxt.tag == _qn("w:p") and not ptext(nxt).strip():
+        rm.append(nxt)
+        nxt = nxt.getnext()
+    el = head.getprevious()      # đoạn trống trước tiêu đề mục tổng dầu
+    while el is not None and el.tag == _qn("w:p") and not ptext(el).strip():
+        rm.append(el)
+        el = el.getprevious()
+    for el in rm:
+        if el is not None and el.getparent() is not None:
+            el.getparent().remove(el)
+    micro = "Microbial contamination." if is_en else "Độ nhiễm bẩn vi sinh vật."
+    has_micro = any(ptext(p).strip() == micro for p in body.iter(_qn("w:p")))
+    for p in list(body.iter(_qn("w:p"))):
+        t = ptext(p).strip()
+        if t.startswith(("Total oil content", "Hàm lượng tổng dầu")) and len(t) < 40:
+            if has_micro and len(p.getparent().findall(_qn("w:p"))) > 1:
+                p.getparent().remove(p)
+            else:                    # ô chỉ còn dòng này (ô Word phải có ít nhất 1 đoạn) -> đổi thành dòng vi sinh
+                set_text(p, micro)
+                has_micro = True
+
+
+TACH_PP = {"particles": ("ISO 8573-4", "ISO 8573-4"), "dewpoint": ("ISO 8573-3", "ISO 8573-3"),
+           "oil": ("ISO 8573-2 và ISO 8573-5", "ISO 8573-2 and ISO 8573-5"), "vi_sinh": ("ISO 8573-7", "ISO 8573-7")}
+
+
+def tach_tidy(doc, is_en, part):
+    """Chứng thư 1 chỉ tiêu (tach_chi_tieu, theo form người dùng 138947): ô chỉ tiêu 9.1 một dòng không gạch đầu dòng;
+    mục 9.2 chỉ một tiểu mục -> bỏ số '9.2.1 '; thêm ghi chú phương pháp trước câu công nhận."""
+    body = doc.element.body
+
+    def unnumber(p):
+        ppr = p.find(_qn("w:pPr"))
+        num = ppr.find(_qn("w:numPr")) if ppr is not None else None
+        if num is None:
+            return False
+        ppr.remove(num)
+        ind = ppr.find(_qn("w:ind"))
+        if ind is None:
+            ind = _el("w:ind")
+            ppr.append(ind)
+        for a in list(ind.attrib):
+            del ind.attrib[a]
+        ind.set(_qn("w:left"), "0")
+        ind.set(_qn("w:firstLine"), "0")
+        return True
+    for p in list(body.iter(_qn("w:p"))):       # gạch đầu dòng tự động của ô chỉ tiêu 9.1 (chỉ 1 dòng)
+        t = ptext(p).strip()
+        cell = p.getparent()
+        if t.endswith(".") and len(t) < 70 and cell.tag == _qn("w:tc") \
+                and len([q for q in cell.findall(_qn("w:p")) if ptext(q).strip()]) == 1:
+            unnumber(p)
+    # tiểu mục 9.2.x (đánh số tự động mức 3) chỉ có một -> bỏ số
+    subs = [p for p in body.iterchildren(_qn("w:p")) if ptext(p).strip()
+            and (p.find(".//" + _qn("w:numPr") + "/" + _qn("w:ilvl")) is not None
+                 and p.find(".//" + _qn("w:numPr") + "/" + _qn("w:ilvl")).get(_qn("w:val")) == "2")]
+    heads = [p for p in body.iterchildren(_qn("w:p")) if re.match(r"^9\.2\.\d\s", ptext(p).strip())]
+    if len(subs) == 1 and not heads:
+        unnumber(subs[0])
+    elif len(heads) == 1 and not subs:
+        set_text(heads[0], re.sub(r"^9\.2\.\d\s+", "", ptext(heads[0]).strip()))
+    vn, en = TACH_PP[part]
+    add_method_note(doc, is_en, f"The method is performed according to {en}." if is_en else
+                    f"Phương pháp thực hiện theo {vn}.", yellow=False)
+
+
 def aerotrak_band_headers(doc):
     """AeroTrak đo từ 0,3 µm -> tiêu đề cột '0,1 µm < d ≤ 0,5 µm' đổi thành 0,3 µm (như build_137035)."""
     n = 0
@@ -637,11 +751,12 @@ def renumber_note3(doc):
     replace_in_paragraphs(body, {"(3)": "(2)"})
 
 
-def add_method_note(doc, is_en):
+def add_method_note(doc, is_en, text=None, yellow=True):
     """Ghi chú phương pháp (bản nháp người dùng 136248) thêm vào bảng Ghi chú tổng dầu, ngay trước câu công nhận;
-    tô vàng (người dùng 16/11/2026 "highlight vàng giúp tôi")."""
-    text = ("The method is performed according to ISO 8573-2 and ISO 8573-5." if is_en else
-            "Phương pháp thực hiện theo ISO 8573-2 và ISO 8573-5.")
+    tô vàng (người dùng 16/11/2026 "highlight vàng giúp tôi"). ``text``: câu riêng (tach_chi_tieu, theo form người dùng
+    138947 — không tô vàng)."""
+    text = text or ("The method is performed according to ISO 8573-2 and ISO 8573-5." if is_en else
+                    "Phương pháp thực hiện theo ISO 8573-2 và ISO 8573-5.")
     for tbl in doc.element.body.iterchildren(_qn("w:tbl")):
         if not is_note_table(tbl):
             continue
@@ -652,7 +767,7 @@ def add_method_note(doc, is_en):
         tr = copy.deepcopy(acc)
         acc.addprevious(tr)
         set_cell(tr.findall(_qn("w:tc"))[1], text)
-        for r in tr.findall(_qn("w:tc"))[1].iter(_qn("w:r")):
+        for r in (tr.findall(_qn("w:tc"))[1].iter(_qn("w:r")) if yellow else []):
             rpr = r.find(_qn("w:rPr"))
             if rpr is None:
                 rpr = _el("w:rPr")
@@ -683,12 +798,16 @@ def build_tbkq(cfg: dict, t: dict, d, is_en: bool, multi: bool) -> str:
         drop_system_and_photo(doc, is_en)
     if t.get("vi_sinh"):
         add_micro(doc, is_en, t["sym"], cfg["vi_sinh"]["chi_tieu"])
+        if t.get("_chi_vi_sinh"):
+            drop_oil_section(doc, is_en)
     if op.get("hat_03"):
         print(f"[khinen] tiêu đề cột 0,3 µm: {aerotrak_band_headers(doc)} chỗ")
     if op.get("ghi_chu_3_thanh_2"):
         renumber_note3(doc)
     if op.get("ghi_chu_phuong_phap"):
         add_method_note(doc, is_en)
+    if t.get("_tach"):
+        tach_tidy(doc, is_en, t["_tach"])
     fix_cover_lists(doc)
     untab_location_count(doc)
     if op.get("bia_gon"):
@@ -821,6 +940,8 @@ def run(cfg: dict, pdf: bool = False, only=None, **_):
     from Core.Tools.qa_check import check_single_docx
     from .hoso_yaml import WORKSPACE
     input_dir = os.path.join(WORKSPACE, "Input", cfg["code"][-6:])
+    if cfg.get("tach_chi_tieu"):
+        return run_tach(cfg, input_dir, pdf=pdf, only=only)
     pts = cfg["chung_thu"]
     multi = len(pts) > 1
     xlsx = [build_workbook(cfg, t, input_dir) for t in pts]
@@ -848,5 +969,57 @@ def run(cfg: dict, pdf: bool = False, only=None, **_):
     print("\n===== QA =====")
     for _d, files in docs:
         for p in files:
+            print(f"  {check_single_docx(p, code=cfg['code']).get('status')}\t{os.path.basename(p)}")
+    return docs
+
+
+def run_tach(cfg: dict, input_dir: str, pdf: bool = False, only=None):
+    """1 vị trí, mỗi chỉ tiêu một chứng thư /1, /2… (như bản người dùng làm tay 138947); phiếu Excel và BCKQ một bản
+    đủ chỉ tiêu (BCKQ số = mã trần)."""
+    from Core.Models import assign_cert_numbers
+    from Core.Tools.qa_check import check_single_docx
+    t0 = cfg["chung_thu"][0]
+    x0 = build_workbook(cfg, t0, input_dir)
+    if (t0.get("excel") or {}).get("thoi_diem") == "truoc":
+        prepare_workbook(x0, t0)
+    full = make_dossier(cfg, t0, x0, None, input_dir)
+    full.sub_no, full.is_multi_cert = None, False      # BCKQ gộp: số = mã trần (create_dossier mặc định sub_no 2)
+    full.ensure_output_directories()
+    if (t0.get("excel") or {}).get("thoi_diem", "sau") == "sau":
+        prepare_workbook(x0, t0)
+    ts, ds = [], []
+    for i, part in enumerate(cfg["tach_chi_tieu"]):
+        k = part["chi_tieu"]
+        tv = copy.deepcopy(t0)
+        tv["thiet_bi"] = part.get("thiet_bi") or tv.get("thiet_bi")
+        keep_oil = k in ("oil", "vi_sinh")        # vi sinh chép khung từ mục tổng dầu rồi bỏ mục đó
+        tv["bo_chi_tieu"] = {c: "rong" for c in ("particles", "dewpoint", "oil")
+                             if c != k and not (c == "oil" and keep_oil)}
+        tv["_tach"] = k
+        if k != "vi_sinh":
+            tv.pop("vi_sinh", None)
+        else:
+            tv["_chi_vi_sinh"] = True
+        ts.append(tv)
+        ds.append(make_dossier(cfg, tv, x0, i + 1, input_dir))
+    assign_cert_numbers(ds)
+    split_edoc(cfg, input_dir)
+    files = [build_bckq(cfg, t0, full)]
+    docs = [(full, files[:])]
+    for tv, d in zip(ts, ds):
+        if only and d.sub_no not in only:
+            continue
+        fs = [build_tbkq(cfg, tv, d, False, True)]
+        if not cfg.get("chi_vn"):
+            fs.append(build_tbkq(cfg, tv, d, True, True))
+        docs.append((d, fs))
+    if pdf:
+        from Core.Exporters.pdf_exporter import PDFExporter
+        for d, fs in docs:
+            PDFExporter(d).export_files(fs)
+        PDFExporter(full).export_excel_files([x0])
+    print("\n===== QA =====")
+    for _d, fs in docs:
+        for p in fs:
             print(f"  {check_single_docx(p, code=cfg['code']).get('status')}\t{os.path.basename(p)}")
     return docs

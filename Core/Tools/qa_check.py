@@ -101,7 +101,9 @@ def is_vimcerts(table0_text: str) -> bool:
     m = re.search(r"(nội dung yêu cầu giám định|inspection request content)(.{0,200})", t, re.S)
     scope = m.group(2) if m else ""
     # chỉ xét "Nội dung yêu cầu" (+ "Căn cứ"), không xét cả bảng: tên khách có chữ "Nước sạch" (140604) không phải BYT
-    if _BYT_WATER_RE.search(scope.split("địa điểm")[0].split("location")[0]):
+    # cắt trước "Địa điểm": tên khách "Nước giải khát" (150039) nằm ở dòng địa điểm, không phải loại mẫu
+    scope = scope.split("địa điểm")[0].split("location")[0]
+    if _BYT_WATER_RE.search(scope):
         return False
     return bool(_ENV_WATER_RE.search(scope))
 

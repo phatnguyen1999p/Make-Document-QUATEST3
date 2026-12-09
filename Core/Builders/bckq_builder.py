@@ -330,7 +330,8 @@ def compressed_air_summary_rows(d: Dossier) -> list:
         hat = c["hat"]
         rows.append({"stt": str(n), "ten": "Nồng độ hạt bụi", "cha": True})
         many = len(hat["dong"]) > 1
-        sizes = ("0,1 < d ≤ 0,5 µm", "0,5 < d ≤ 1,0 µm", "1,0 < d ≤ 5,0 µm")
+        d_min = "0,3" if (d.results_data or {}).get("hat_03") else "0,1"   # AeroTrak đo từ 0,3 µm
+        sizes = (f"{d_min} < d ≤ 0,5 µm", "0,5 < d ≤ 1,0 µm", "1,0 < d ≤ 5,0 µm")
         for r in hat["dong"]:
             pre = f"{r['vi_tri'].splitlines()[0]} - " if many else ""
             # Phân loại của TBKQ mang ký hiệu ghi chú "(3)" / "(2)"; BCKQ không có ghi chú đó -> ghi rõ lý do
