@@ -32,10 +32,12 @@ mo_ta: |
     - 08/12/2026: "Dựng lại trên máy này" — dựng từ đầu vào trên Z; dầu hơi, bụi KN2 để ……… tô vàng; được chép Z.
     - 08/12/2026: "giữ số phiếu của tôi" — bụi KN1 908 634 / 9 012 / 617 / 6 (nhiệt độ khí làm tròn 27,9 °C), T2 KN1
       2,8 °C, KN2 2,0 °C như phiếu người dùng.
+    - 09/12/2026 (máy N2-PHAT, sửa thẳng DOCX trên Z): "ở phần kí hiệu mẫu, sửa theo như này cho tôi * Khí nén cao áp -
+      Mẫu khí nén lấy tại máy thổi chai Line 3 * Khí nén thấp áp - Mẫu khí nén lấy tại máy chiết Line 3" -> tên vị trí
+      KN1 / KN2 (TBKQ VN/EN bảng 9.1, BCKQ); ký hiệu KN1 / KN2 giữ nguyên. Tên EN do AI dịch.
 
   Suy luận của AI (cần người dùng xác nhận):
-    - KN1 = cao áp, KN2 = thấp áp theo thứ tự BBLM và tên vị trí trong phiếu người dùng; tên "Đường ống khí nén cao áp /
-      thấp áp" (BBLM chỉ ghi "khí nén cao áp và khí nén thấp áp").
+    - KN1 = cao áp, KN2 = thấp áp theo thứ tự BBLM và tên vị trí trong phiếu người dùng (tên vị trí đã chốt 09/12/2026).
     - AeroTrak KN1 đọc là số vi phân (Diff) như người dùng gom dải — chưa có phiếu in để kiểm Count Mode.
     - HDTN26015455.01 -> KN1, .02 -> KN2; VSTN26030980.01 -> VSKN1, .02 -> VSKN2, .03 -> blank (theo thứ tự, tên mẫu
       không có ký hiệu).
@@ -89,8 +91,8 @@ cau_hinh:
     to_vang_ten_en: true
   chung_thu:
   - sym: KN1
-    name_vn: Đường ống khí nén cao áp
-    name_en: High-pressure compressed air pipeline
+    name_vn: Khí nén cao áp - Mẫu khí nén lấy tại máy thổi chai Line 3
+    name_en: High-pressure compressed air - Compressed air sample taken at the bottle blowing machine Line 3
     anh: !in 'Q326D150039 - Photo/IMG_8054.jpg'
     thiet_bi: [aerotrak_9350_hpd3, cs_dp510, oil_kit, sas_pinocchio]
     phieu:
@@ -167,8 +169,8 @@ cau_hinh:
       ngay_yc: 02/12/2026
     vi_sinh: VSTN26030980.01
   - sym: KN2
-    name_vn: Đường ống khí nén thấp áp
-    name_en: Low-pressure compressed air pipeline
+    name_vn: Khí nén thấp áp - Mẫu khí nén lấy tại máy chiết Line 3
+    name_en: Low-pressure compressed air - Compressed air sample taken at the filling machine Line 3
     anh: !in 'Q326D150039 - Photo/IMG_8047.jpg'
     thiet_bi: [aerotrak_9350_hpd3, cs_dp510, oil_kit, sas_pinocchio]
     phieu:
