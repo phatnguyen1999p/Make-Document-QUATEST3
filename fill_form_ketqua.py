@@ -641,6 +641,29 @@ FORM_TYPOS = [("feacal", "faecal"), ("auresus", "aureus"), ("SWEWW", "SMEWW"), (
               ("8231 B", "8321 B")]
 
 
+def add_notes(path, lines):
+    """Chèn dòng vào bảng Ghi chú dưới bảng kết quả (CONFIG form_ghi_chu_them: {n: [[ký hiệu, nội dung], …]}),
+    ngay sau dòng VIMCERTS (dòng đầu luôn là VIMCERTS — AGENTS mục 3); chép định dạng dòng có sẵn. 141523/39, 09/12/2026."""
+    d = docx.Document(path)
+    el = result_table(d)._tbl.getnext()
+    while el is not None and not (el.tag == qn("w:tbl") and txt(el).strip().startswith("Ghi chú")):
+        el = el.getnext()
+    if el is None:
+        return ["form_ghi_chu_them: không thấy bảng Ghi chú"]
+    rows = el.findall(qn("w:tr"))
+    anchor = next((tr for tr in rows if "VIMCERTS" in txt(tr)), rows[0])
+    proto = rows[1] if len(rows) > 1 else rows[0]
+    for mk_, text_ in lines:
+        tr = copy.deepcopy(proto)
+        tcs = tr.findall(qn("w:tc"))
+        set_text(tcs[0], mk_)
+        set_text(tcs[-1], text_)
+        anchor.addnext(tr)
+        anchor = tr
+    d.save(path)
+    return [f"form_ghi_chu_them: thêm {len(lines)} dòng Ghi chú"]
+
+
 def run_with_form(cfg, forms, pdf=False, only=None):
     """nuoc_common.run (không PDF) -> áp form cho từng TBKQ -> xuất PDF (TBKQ + BCKQ).
     forms: {số chứng thư (None = mã trần): đường dẫn form} hoặc hàm n -> đường dẫn."""
@@ -661,6 +684,10 @@ def run_with_form(cfg, forms, pdf=False, only=None):
         ghs = cfg.get("form_gioi_han") or {}
         rep = apply_form(f, fp, cfg.get("form_alias"), cfg.get("form_kph"), cfg.get("ct_day_du"),
                          ghs.get(n, ghs.get(str(n), ghs.get("*"))))
+        ghts = cfg.get("form_ghi_chu_them") or {}
+        them = ghts.get(n, ghts.get(str(n)))
+        if them:
+            rep += add_notes(f, them)
         print(f"[form] {os.path.basename(f)} <- {os.path.basename(fp)}")
         for x in rep:
             print("    -", x)

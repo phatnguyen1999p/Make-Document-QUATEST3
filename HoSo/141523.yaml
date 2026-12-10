@@ -17,6 +17,8 @@ mo_ta: "Q326D141523 — Công ty TNHH Giấy Lee & Man Việt Nam (Cần Thơ) �
   \ chứng thư.\n  - 17/11/2026: mỗi mẫu một chứng thư -> nước thải NT1, NT2, NT3 = /39, /40, /41; quy chuẩn \"khoan hãy so\"\
   \ (giữ ………)\n    — đã thay bằng quyết định 18/11/2026 dưới.\n  - Chỉ tiêu nước thải, nước sinh hoạt, nước uống: để trống\
   \ (tô vàng).\n\nQuyết định của người dùng (08/12/2026, tối): ghi chú ⁽¹⁾ ⁽²⁾ nước thải sửa thành theo Giấy phép môi trường số 557/GPMT-BTNMT\n  \ ngày 27/12/2023 (người dùng chọn ngày 27/12/2023).
+  09/12/2026: ghi chú (1) (2) /37, /38 ghi \"… số 557/GPMT-BTNMT cấp ngày 27/12/2023 của Công ty TNHH Giấy Lee&Man, tính theo …\";
+  /39 thêm dòng \"● Giấy phép môi trường số 557/GPMT-BTNMT cấp ngày 27/12/2023 của Công ty TNHH Giấy Lee&Man.\"
 
 Quyết định của người dùng (18/11/2026): \"so kết quả nước thải theo QCVN 40:2011/BTNMT và QCVN 12:2015/BTNMT,\
   \ cột A,\n(Kq=1,2 và Kf=0,9) so cả 2 quy chuẩn. Nước sinh hoạt thì theo QCVN 01-1:2024/BYT. nước uống thì theo QCVN 6-1:2010/BYT\"\
@@ -129,10 +131,12 @@ cau_hinh:
         Tổng photpho: ['4,32', 2]
         Coliform: [3 000, 2]
       ghi_chu:
-      - ['(1)', 'Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023, tính theo QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9).']
-      - ['(2)', 'Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023, tính theo QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9).']
+      - ['(1)', 'Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT cấp ngày 27/12/2023 của Công ty TNHH Giấy Lee&Man, tính theo QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9).']
+      - ['(2)', 'Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT cấp ngày 27/12/2023 của Công ty TNHH Giấy Lee&Man, tính theo QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9).']
     38: *gh_kh
     39: bo
+  form_ghi_chu_them:          # người dùng 09/12/2026: NT3 không giới hạn -> thêm dòng giấy phép sau dòng VIMCERTS
+    39: [['●', 'Giấy phép môi trường số 557/GPMT-BTNMT cấp ngày 27/12/2023 của Công ty TNHH Giấy Lee&Man.']]
   client_vn: Công ty TNHH Giấy Lee & Man Việt Nam
   address_vn: Cụm Công nghiệp tập trung Phú Hữu A - giai đoạn 1, xã Châu Thành, Thành phố Cần Thơ
   reg_date: 05/11/2026

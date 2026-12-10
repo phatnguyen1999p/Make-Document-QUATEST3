@@ -1318,6 +1318,9 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
         so = ", ".join(parts)
     else:
         kq_date = send = so = PLACEHOLDER
+    if got and any(k.get("chua_ky") for k in got):  # phiếu "đang xử lý" chưa ký -> ngày KQTN / yêu cầu cấp để trống, tô vàng
+        print("[KQTN] phiếu chưa ký -> ngày KQTN, ngày yêu cầu cấp để '………' tô vàng")   # (người dùng 10/12/2026)
+        kq_date = PLACEHOLDER
     if got and cfg.get("send_date"):                # ngày trên BIÊN BẢN GỬI MẪU (AGENTS mục 13, người dùng chốt 18/11/2026); không có biên bản mới lấy ngày nhận mẫu KQTN
         send = cfg["send_date"]
     # ngày yêu cầu cấp KQTN = ngày KQTN (người dùng 26–27/11/2026, kể cả khi PYC thử nghiệm có ngày dự kiến)

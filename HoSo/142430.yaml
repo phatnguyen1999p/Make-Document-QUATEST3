@@ -22,6 +22,7 @@ mo_ta: |
   trường (mục 2.3.3, bảng 30 chất ô nhiễm) -> 1 cột "Giá trị giới hạn cho phép" như giấy phép (người dùng chọn), ký hiệu ⁽¹⁾ QCVN 12
   cột A / ⁽²⁾ QCVN 40 cột A (Kq = 1,2; Kf = 0,9); ghi chú theo Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023 (như 141523);
   thay quyết định 17/11 "Căn cứ -, không đánh giá". AOX, dioxin có trong giấy phép nhưng không có trong KQTN -> không thêm.
+  09/12/2026 người dùng: ghi chú (1) (2) ghi "… số 557/GPMT-BTNMT cấp ngày 27/12/2023 của Công ty TNHH Giấy Lee&Man, tính theo …".
 
   Quyết định của người dùng (17/11/2026):
     - Quy chuẩn / mức: "Cứ để đó, chưa cần thêm gì vào" -> Căn cứ "-", không đánh giá.
@@ -133,8 +134,8 @@ cau_hinh:
         Coliforms: '(2)'
       limit_head: Giá trị giới hạn cho phép
       limit_notes: &ln142430
-      - ['(1)', 'Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023, tính theo QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9).']
-      - ['(2)', 'Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023, tính theo QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9).']
+      - ['(1)', 'Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT cấp ngày 27/12/2023 của Công ty TNHH Giấy Lee&Man, tính theo QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9).']
+      - ['(2)', 'Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT cấp ngày 27/12/2023 của Công ty TNHH Giấy Lee&Man, tính theo QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9).']
       limit_note: Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023.
       standard_vn: |-
         - Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023;

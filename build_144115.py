@@ -26,7 +26,11 @@ Suy luận của AI (cần người dùng xác nhận):
 KQTN 08/12/2026: MTTN26023159 (26 chỉ tiêu, đủ bộ form; phiếu không ghi ngày -> tạm ngày kết thúc thử nghiệm 07/12/2026),
   chép từ Z `TBKQ\Edoc` về Inputd115\KQTN. Người dùng 08/12/2026: "chạy hồ sơ … 144115".
 
-Chạy:  python build_144115.py [--pdf]
+09/12/2026 người dùng: "bạn đã tự ý sửa form … chỉ cần giữ nguyên chỉ tiêu, điền mỗi kết quả và ghép hình thôi, làm đúng
+  theo như form bên ngoài" -> TBKQ điền thẳng vào form bằng fill_144115.py (chạy SAU script này); script này chỉ còn dùng
+  cho BCKQ (đổi tên chỉ tiêu KQTN về tên form — RENAME — để giới hạn / Đánh giá đúng form; trước đó 17 chỉ tiêu mất giới hạn).
+
+Chạy:  python build_144115.py && python fill_144115.py --pdf
 """
 import argparse
 import os
@@ -47,6 +51,9 @@ def fx(s):
 
 PARAMS = [(fx(n), u, m) for n, u, m in params_from_draft(FORM)]
 LIMITS = {fx(k): v for k, v in limits_from_draft(FORM).items()}
+# Tên chỉ tiêu KQTN -> tên form (giới hạn, Đánh giá BCKQ theo form — người dùng 09/12/2026: "làm đúng theo như form")
+from fill_144115 import KEY as _KEY   # noqa: E402
+RENAME = [(kq, next(n for n, _u, _m in PARAMS if n.lower().startswith(fm) or fm in n.lower())) for fm, kq in _KEY]
 SITE = "Đường số 2, khu công nghiệp Tam Phước, phường Tam Phước, Thành phố Đồng Nai"
 
 CONFIG = dict(
@@ -61,7 +68,7 @@ CONFIG = dict(
     req_date=None, send_date="26/11/2026",   # 08/12/2026: KQTN đủ -> ngày yêu cầu cấp = ngày KQTN (người dùng 26/11/2026)
     samples=[dict(kind="nu", ky_hieu="144115-NU", kqtn_key="NU", vi_tri="Máy lọc nước Water Cooler 7",
                   time="-", field={}, field_tbkq=[], equip=[], params=PARAMS, limits=LIMITS,
-                  order=[p[0] for p in PARAMS], ct_form=True,
+                  order=[p[0] for p in PARAMS], ct_form=True, rename=RENAME,
                   col_widths=[6, 35, 12, 22, 13, 12],   # nới cột tên chỉ tiêu (1 dòng) — [Page Blank] trang 3 (08/12/2026)
                   photo=os.path.join(IN, "0. vi tri", "20261126_092514.jpg"), photo_cm=7, split_merge_rows=[6],   # [Page Blank]: tách nhóm US EPA 200.8 hàng 3–8 (08/12/2026)
                   chi_tieu=f"21 chỉ tiêu hóa lý và 05 chỉ tiêu vi sinh nêu tại {QC06}, phụ lục II và phụ lục III",
