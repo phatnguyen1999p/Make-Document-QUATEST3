@@ -372,8 +372,47 @@ def _gioi_han(ntbl, nn, gh):
 LAST_MAP = []          # [(tên bản dựng | None, tên form, giới hạn form)] của lần apply_form gần nhất — BCKQ theo form
 
 
-def apply_form(path, form_path, alias=None, kph=None, ct_full=False, gh=None, add_rows=False):
-    """Thay bảng kết quả + bảng Ghi chú của TBKQ `path` bằng bản của form, điền theo bản dựng. Trả (report)."""
+def _drop_row(tr):
+    """Xóa một dòng bảng, giữ ô gộp dọc của form cho các dòng còn lại: ô "restart" của dòng bị xóa chuyển sang dòng
+    kế tiếp (chữ + định dạng ô) — QUY TẮC FORM GỐC 10/12/2026."""
+    nxt = tr.getnext()
+    while nxt is not None and nxt.tag != qn("w:tr"):
+        nxt = nxt.getnext()
+    if nxt is not None:
+        def cols(row):
+            out, c = [], 0
+            for tc in row.findall(qn("w:tc")):
+                pr = tc.find(qn("w:tcPr"))
+                gs = pr.find(qn("w:gridSpan")) if pr is not None else None
+                out.append((c, tc))
+                c += int(gs.get(qn("w:val"))) if gs is not None else 1
+            return out
+        nmap = dict(cols(nxt))
+        for c, tc in cols(tr):
+            pr = tc.find(qn("w:tcPr"))
+            vm = pr.find(qn("w:vMerge")) if pr is not None else None
+            if vm is None or (vm.get(qn("w:val")) or "continue") != "restart":
+                continue
+            tc2 = nmap.get(c)
+            if tc2 is None:
+                continue
+            pr2 = tc2.find(qn("w:tcPr"))
+            vm2 = pr2.find(qn("w:vMerge")) if pr2 is not None else None
+            if vm2 is None or (vm2.get(qn("w:val")) or "continue") == "restart":
+                continue
+            for p in tc2.findall(qn("w:p")):                   # dòng kế tiếp nhận chữ của ô gộp
+                tc2.remove(p)
+            for p in tc.findall(qn("w:p")):
+                tc2.append(copy.deepcopy(p))
+            vm2.set(qn("w:val"), "restart")
+    tr.getparent().remove(tr)
+
+
+def apply_form(path, form_path, alias=None, kph=None, ct_full=False, gh=None, add_rows=False, yctn=None):
+    """Thay bảng kết quả + bảng Ghi chú của TBKQ `path` bằng bản của form, điền theo bản dựng. Trả (report).
+    QUY TẮC FORM GỐC (AGENTS 13, 10/12/2026): form = cách trình bày, YCTN = bộ chỉ tiêu. Dòng form hồ sơ không yêu cầu
+    -> xóa (giữ ô gộp), STT đánh lại từ 1; chỉ tiêu YCTN (``yctn`` — tên) chưa có KQTN -> giữ dòng, ô Kết quả tô vàng;
+    bản dựng có chỉ tiêu form không có -> KHÔNG lưu (dừng), report có dòng "[Form Thiếu Chỉ Tiêu]"."""
     LAST_MAP.clear()
     d = docx.Document(path)
     rt = result_table(d)._tbl
@@ -419,8 +458,20 @@ def apply_form(path, form_path, alias=None, kph=None, ct_full=False, gh=None, ad
         i = find_built(fname, built, used)
         if i is None and fname.lower() in (alias or {}):       # tên form khác tên bản dựng (139911: "Clo dư tự do" <- "Clo dư")
             i = find_built(alias[fname.lower()], built, used)
-        if i is None:                                      # QUY TẮC FORM GỐC (10/12/2026): không bớt dòng của form —
-            report.append(f"THIẾU KQTN (giữ dòng form, ô Kết quả tô vàng): {fname}")   # ô Kết quả "………" tô vàng, báo
+        if i is None:
+            yi = None
+            bnames = {_nfc(b["name"]).lower() for b in built}
+            yb = [dict(name=y, low=_nfc(y).lower()) for y in (yctn or []) if _nfc(y).lower() not in bnames]
+            if yb:                                             # chỉ chỉ tiêu YCTN chưa có dòng trong bản dựng (151462: "mangan"
+                                                               # từng khớp chuỗi con "permanganate")
+                yi = find_built(fname, yb, set())
+                if yi is None and fname.lower() in (alias or {}):
+                    yi = find_built(alias[fname.lower()], yb, set())
+            if yi is None:                                     # hồ sơ không yêu cầu -> xóa dòng, giữ ô gộp (10/12/2026)
+                report.append(f"BỎ dòng form (hồ sơ không yêu cầu): {fname}")
+                _drop_row(tr)
+                continue
+            report.append(f"THIẾU KQTN (YCTN có — giữ dòng form, ô Kết quả tô vàng): {fname}")
             for p in [p for p in tcs[4].findall(qn("w:p")) if txt(p).strip()][:1] or tcs[4].findall(qn("w:p"))[:1]:
                 _set_val(p, "………", False, mark)
                 for r in p.findall(qn("w:r")):
@@ -434,9 +485,7 @@ def apply_form(path, form_path, alias=None, kph=None, ct_full=False, gh=None, ad
         meth_cells.append(tcs[3])
         want.append(None if b["method"].startswith(("Đo tại", "Cảm quan")) and txt(tcs[3]).strip().startswith(("Đo tại", "Cảm quan")) else b["method"])
         ugr = "µg" in b["unit"] and "mg" in txt(tcs[2]).lower()
-        for t_el in tcs[2].iter(qn("w:t")):                  # đơn vị luôn "mg/L" (AGENTS 8C; form 141523 nước thải ghi "mg/l")
-            if t_el.text and re.search(r"\bmg/l\b", t_el.text):
-                t_el.text = re.sub(r"\bmg/l\b", "mg/L", t_el.text)
+        # đơn vị giữ đúng chữ của form (QUY TẮC FORM GỐC 10/12/2026 — không đổi "mg/l" -> "mg/L")
         cell_ps = [p for p in tcs[4].findall(qn("w:p")) if txt(p).strip() or len(tcs[4].findall(qn("w:p"))) == 1]
         fcomps = []
         for p in fps[1:]:                                      # tên cấu tử xuống dòng ("Atrazine-desethyl-" / "desisopropyl") -> nối
@@ -479,7 +528,7 @@ def apply_form(path, form_path, alias=None, kph=None, ct_full=False, gh=None, ad
         if i in used or not data:
             continue
         if not add_rows:
-            report.append(f"[Form] KQTN có, form không có (không thêm — báo người dùng): {b['name']}")
+            report.append(f"[Form Thiếu Chỉ Tiêu] hồ sơ có, form không có: {b['name']}")
             continue
         new = copy.deepcopy(data[-1])
         tcs = new.findall(qn("w:tc"))
@@ -608,19 +657,8 @@ def apply_form(path, form_path, alias=None, kph=None, ct_full=False, gh=None, ad
         dropped = any(x.startswith(("BỎ dòng", "THÊM dòng")) for x in report)   # bộ chỉ tiêu khác form (vd 140604) -> ghi đủ
         full = bool(ct_full)                                   # CONFIG ct_day_du: ghi đủ từng thông số (AGENTS 8C; 132930, 08/12/2026)
         set_text(mine, ft if ft and ft != "………" and not dropped and not full else chi_tieu_text(order))
-    for t_el in list(ntbl.iter(qn("w:t"))) + (list(nn.iter(qn("w:t"))) if nn is not None else []):
-        if t_el.text:                                          # lỗi gõ của form (AGENTS 8C — không chép lỗi mẫu cũ)
-            for a_, b_ in FORM_TYPOS:
-                t_el.text = t_el.text.replace(a_, b_)
-    if nn is not None:                                         # câu VIMCERTS 078 luôn dòng đầu bảng Ghi chú (AGENTS mục 3)
-        nrows = nn.findall(qn("w:tr"))
-        vim = next((tr for tr in nrows[1:] if "VIMCERTS" in txt(tr)), None)
-        if vim is not None and len(nrows) > 1 and nrows[1] is not vim:
-            nrows[1].addprevious(vim)
-    if nn is not None:                                         # "(1) ..." của form -> "(1)" (final-check coi "..." là ô trống)
-        for t_el in nn.iter(qn("w:t")):
-            if t_el.text and re.search(r"\.{3}|…", t_el.text) and "………" not in t_el.text:
-                t_el.text = re.sub(r"\s*(\.{3,}|…)\s*", " ", t_el.text).rstrip() or ""
+    # QUY TẮC FORM GỐC (10/12/2026): không sửa chữ của form — bỏ sửa lỗi gõ (feacal, auresus…), đảo dòng VIMCERTS,
+    # bỏ "..." trong Ghi chú; QA hạ các lỗi đó thành [Form Text]
     for tr in ntbl.findall(qn("w:tr"))[1:]:                    # tô vàng sẵn của form trên dòng đã điền -> bỏ
         if tr.get("_added") == "1":
             del tr.attrib["_added"]                            # dòng THÊM giữ tô vàng; không để thuộc tính lạ vào DOCX
@@ -632,23 +670,9 @@ def apply_form(path, form_path, alias=None, kph=None, ct_full=False, gh=None, ad
     for t_el in ntbl.iter(qn("w:t")):                          # ô còn chờ KQTN "………" -> tô vàng (AGENTS mục 13)
         if t_el.text and "………" in t_el.text:
             hl(t_el.getparent())
-    for t_el in ntbl.iter(qn("w:t")):                          # đơn vị luôn "mg/L" (AGENTS 8C; form cũ ghi "mg/l" — 151462)
-        if t_el.text and re.search(r"\bmg/l\b", t_el.text):
-            t_el.text = re.sub(r"\bmg/l\b", "mg/L", t_el.text)
-    for r in ntbl.iter(qn("w:r")):                             # bảng kết quả 13pt (AGENTS mục 3, 15)
-        if r.find(qn("w:t")) is None:
-            continue
-        rp = r.find(qn("w:rPr"))
-        if rp is None:
-            rp = OxmlElement("w:rPr"); r.insert(0, rp)
-        for tag in ("w:sz", "w:szCs"):
-            e = rp.find(qn(tag))
-            if e is None:
-                e = OxmlElement(tag); rp.append(e)
-            e.set(qn("w:val"), "26")
-    from Core.Builders.tag_context import style_note_tables
-    style_note_tables(d)
-    d.save(path)
+    if any(x.startswith("[Form Thiếu Chỉ Tiêu]") for x in report):   # DỪNG: form thiếu chỉ tiêu hồ sơ yêu cầu
+        return report                                          # -> không lưu, chứng thư giữ bản dựng (chep chặn)
+    d.save(path)                                               # không style_note_tables: Ghi chú giữ định dạng form
     return report
 
 
@@ -679,9 +703,10 @@ def add_notes(path, lines):
     return [f"form_ghi_chu_them: thêm {len(lines)} dòng Ghi chú"]
 
 
-def apply_forms(cfg, docs, forms):
+def apply_forms(cfg, docs, forms, yctn_of=None):
     """Điền bảng kết quả từng TBKQ (VN) trong ``docs`` vào form gốc. forms: {n | None | '*': form} hoặc hàm n -> form,
-    hoặc list form (tự chọn bằng ``form_goc.pick_form``). Trả {n: LAST_MAP}."""
+    hoặc list form (tự chọn bằng ``form_goc.pick_form``). yctn_of: {n: [tên chỉ tiêu YCTN]}. Trả {n: LAST_MAP};
+    chứng thư form thiếu chỉ tiêu -> không áp form, in [Form Thiếu Chỉ Tiêu] (DỪNG — báo người dùng nhờ GĐV cập nhật form)."""
     from Core.Tools import form_goc as fg
     maps = {}
     for f in docs:
@@ -703,7 +728,15 @@ def apply_forms(cfg, docs, forms):
             continue
         ghs = cfg.get("form_gioi_han") or {}
         rep = apply_form(f, fp, cfg.get("form_alias"), cfg.get("form_kph"), cfg.get("ct_day_du"),
-                         ghs.get(n, ghs.get(str(n), ghs.get("*"))), add_rows=bool(cfg.get("form_them_dong")))
+                         ghs.get(n, ghs.get(str(n), ghs.get("*"))), add_rows=bool(cfg.get("form_them_dong")),
+                         yctn=(yctn_of or {}).get(n))
+        miss = [x for x in rep if x.startswith("[Form Thiếu Chỉ Tiêu]")]
+        if miss:
+            print(f"[CẢNH BÁO] [Form Thiếu Chỉ Tiêu] {b}: form {os.path.basename(fp)} thiếu {len(miss)} chỉ tiêu hồ sơ yêu "
+                  f"cầu -> DỪNG chứng thư này (không áp form, không chép Z) — báo người dùng nhờ GĐV cập nhật form:")
+            for x in miss:
+                print("    -", x.split(": ", 1)[1])
+            continue
         maps[n] = list(LAST_MAP)
         ghts = cfg.get("form_ghi_chu_them") or {}
         them = ghts.get(n, ghts.get(str(n)))

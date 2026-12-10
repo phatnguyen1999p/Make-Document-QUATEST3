@@ -55,7 +55,7 @@ def find_forms(dossier_dir, code6=None):
     for f in sorted(os.listdir(dossier_dir)):
         p = os.path.join(dossier_dir, f)
         if os.path.isfile(p) and f.lower().endswith(".docx") and not f.startswith("~$") \
-                and "tbkq" in f.lower() and not AI_NAME.match(f.strip()):
+                and "tbkq" in f.lower() and (not AI_NAME.match(f.strip()) or (code6 and code6 not in f)):
             out.append(p)
     for d in sorted(os.listdir(dossier_dir)):
         p = os.path.join(dossier_dir, d)
@@ -67,7 +67,7 @@ def find_forms(dossier_dir, code6=None):
             bx = os.path.basename(x)
             if "tbkq" not in bx.lower() or bx.startswith("~$"):
                 continue
-            if other or not AI_NAME.match(bx.strip()):       # thư mục của chính hồ sơ: form GĐV đặt trong TBKQ /
+            if other or not AI_NAME.match(bx.strip()) or (code6 and code6 not in bx):   # chứng thư hồ sơ khác = form       # thư mục của chính hồ sơ: form GĐV đặt trong TBKQ /
                 out.append(x)                                 # Thuc hien (140839 "Q326D140839 - TBKQ.docx", 146198 "3. TBKQ.docx")
     return out
 
@@ -105,7 +105,7 @@ def pick_form(tbkq_path, forms):
 def _best_by_structure(docx_path, forms):
     def sig(p):
         infos = [table_info(t) for t in result_tables(p)]
-        return [x["head"] for x in infos], {r["name"] for x in infos for r in x["rows"] if r["name"]}
+        return [loose(h) for x in infos for h in x["head"]], {loose(r["name"]) for x in infos for r in x["rows"] if r["name"]}
     try:
         heads, names = sig(docx_path)
     except Exception:
@@ -116,7 +116,7 @@ def _best_by_structure(docx_path, forms):
             fh, fn = sig(f)
         except Exception:
             continue
-        sc = sum(1 for h in heads if h in fh) * 10 + len(names & fn) - abs(len(fh) - len(heads))
+        sc = len(names & fn) * 10 - len(names - fn) * 10 + sum(1 for h in heads if h in fh)   # tên chỉ tiêu quyết định
         if best is None or sc > best:
             best, bf = sc, f
     return bf
@@ -253,13 +253,16 @@ def table_info(tbl):
     if name_c is None:
         name_c = 1 if _col_index(tbl, nh, ("stt",)) == 0 else 0
     unit_c = _col_index(tbl, nh, ("đơn vị", "unit"))
+    stt_c = _col_index(tbl, nh, ("stt",))
     lim_c = _col_index(tbl, nh, ("mức", "giới hạn", "qcvn", "quy định", "tccp", "limit", "tiêu chuẩn"))
     rows = []
     for tr in trs[nh:]:
         tcn, vmn = _cell_at(tr, name_c)
         tcu, _ = _cell_at(tr, unit_c) if unit_c is not None else (None, None)
         tcl, vml = _cell_at(tr, lim_c) if lim_c is not None else (None, None)
-        rows.append(dict(name="" if vmn == "continue" or loc else _first_line(tcn),
+        stt_tc = _cell_at(tr, 0)[0] if stt_c == 0 else None
+        rows.append(dict(stt=None if stt_tc is None else _all_text(stt_tc),
+                         name="" if vmn == "continue" or loc else _first_line(tcn),
                          unit=_all_text(tcu).replace("mg/l", "mg/L"),
                          lim=None if lim_c is None or vml == "continue" else _all_text(tcl),
                          sig=tuple((s, vm) for _, s, vm in _cells(tr))))
@@ -308,27 +311,37 @@ def compare(docx_path, form_path):
             kind = "khác cách viết" if [loose(x) for x in a["head"]] == [loose(x) for x in b["head"]] else "khác form"
             errs.append(f"[Form Mismatch] {tag}: tiêu đề cột {kind} — '{diff[0][:80]}' ≠ form '{diff[1][:80]}' ({fb})")
         ra, rb = a["rows"], b["rows"]
-        if len(ra) != len(rb):
-            errs.append(f"[Form Mismatch] {tag}: {len(ra)} dòng ≠ form {len(rb)} dòng ({fb})")
+        # QUY TẮC FORM GỐC (sửa 10/12/2026): YCTN quyết định bộ chỉ tiêu -> bộ dòng là TẬP CON của form, đúng thứ tự form,
+        # STT đánh lại liên tục = đúng; lệch khi đổi tên / thứ tự, có dòng không có trong form
         na = [r["name"] for r in ra if r["name"]]
         nb = [r["name"] for r in rb if r["name"]]
-        if na != nb and [loose(x) for x in na] == [loose(x) for x in nb]:
-            pairs = [f"'{x}' ≠ form '{y}'" for x, y in zip(na, nb) if x != y]
-            errs.append(f"[Form Mismatch] {tag}: tên chỉ tiêu khác cách viết (chỉ số, hoa thường): "
-                        f"{'; '.join(pairs[:3])}{' …' if len(pairs) > 3 else ''} ({fb})")
-        elif na != nb:
-            la, lb = [loose(x) for x in na], [loose(x) for x in nb]
-            if sorted(la) == sorted(lb):
+        la, lb = [loose(x) for x in na], [loose(x) for x in nb]
+        extra = [x for x, lx in zip(na, la) if lx not in lb]
+        if extra:
+            errs.append(f"[Form Mismatch] {tag}: chỉ tiêu không có trong form (hoặc bị đổi tên): {extra[:5]}"
+                        f"{' …' if len(extra) > 5 else ''} ({fb})")
+        else:
+            pos, ok_order = -1, True
+            for lx in la:                                    # tập con đúng thứ tự form
+                k_ = next((k for k in range(pos + 1, len(lb)) if lb[k] == lx), None)
+                if k_ is None:
+                    ok_order = False
+                    break
+                pos = k_
+            if not ok_order:
                 errs.append(f"[Form Mismatch] {tag}: thứ tự chỉ tiêu khác form ({fb})")
-            else:
-                miss = [x for x in nb if loose(x) not in la]
-                extra = [x for x in na if loose(x) not in lb]
-                if miss:
-                    errs.append(f"[Form Mismatch] {tag}: tên chỉ tiêu của form không có / bị đổi: {miss[:5]} ({fb})")
-                if extra:
-                    errs.append(f"[Form Mismatch] {tag}: chỉ tiêu không có trong form: {extra[:5]} ({fb})")
-                if not miss and not extra:
-                    errs.append(f"[Form Mismatch] {tag}: thứ tự / số lần chỉ tiêu khác form ({fb})")
+            bset = {loose(y): y for y in nb}
+            pairs = [f"'{x}' ≠ form '{bset[loose(x)]}'" for x in na if bset.get(loose(x)) not in (None, x)]
+            if pairs:
+                errs.append(f"[Form Mismatch] {tag}: tên chỉ tiêu khác cách viết (chỉ số, hoa thường): "
+                            f"{'; '.join(pairs[:3])}{' …' if len(pairs) > 3 else ''} ({fb})")
+        if not na and len(ra) != len(rb):                     # bảng không có cột tên (vi sinh theo vị trí): so số dòng
+            errs.append(f"[Form Mismatch] {tag}: {len(ra)} dòng ≠ form {len(rb)} dòng ({fb})")
+        stt = [r["stt"] for r in ra if r["name"] and r.get("stt") is not None]
+        if stt and any(re.fullmatch(r"\d+\.?", x) for x in stt):
+            nums = [int(re.sub(r"\D", "", x)) if re.fullmatch(r"\d+\.?", x) else None for x in stt]
+            if nums != list(range(1, len(nums) + 1)):
+                errs.append(f"[Form Mismatch] {tag}: STT không liên tục từ 1 ({[x for x in stt][:8]}) ({fb})")
         lost, diff_lim, diff_unit, diff_sig = [], [], [], 0
         bmap = {}
         for r in rb:
@@ -346,9 +359,16 @@ def compare(docx_path, form_path):
             if f_["unit"] and r["unit"] and f_["unit"] != r["unit"]:
                 kind = " (cách viết)" if loose(f_["unit"]) == loose(r["unit"]) else ""
                 diff_unit.append(f"{r['name']}: '{r['unit']}' ≠ form '{f_['unit']}'{kind}")
-        for i, (r, f_) in enumerate(zip(ra, rb)):
-            if r["sig"] != f_["sig"]:
-                diff_sig += 1
+        shape = lambda sig: tuple((sp, vm is not None) for sp, vm in sig)   # gộp hay không (restart/continue đổi khi xóa dòng)
+        if na:
+            for r in ra:
+                f_ = bmap.get(loose(r["name"])) if r["name"] else None
+                if f_ is not None and shape(r["sig"]) != shape(f_["sig"]):
+                    diff_sig += 1
+        else:
+            for r, f_ in zip(ra, rb):
+                if shape(r["sig"]) != shape(f_["sig"]):
+                    diff_sig += 1
         if lost:
             errs.append(f"[Form Limit Lost] {tag}: form có giới hạn, chứng thư ghi '-' / trống: {lost[:6]} ({fb})")
         if diff_lim:

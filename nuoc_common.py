@@ -1542,7 +1542,15 @@ def run(cfg, pdf=False, only=None):
             fg_cfg = find_forms(os.path.join(WORKSPACE, "Input", cfg["code6"]), cfg["code6"])
         if fg_cfg:
             from fill_form_ketqua import apply_forms
-            fmaps = apply_forms(cfg, docs, fg_cfg)
+            yctn_of = {}                            # bộ chỉ tiêu YCTN (PYC) của từng chứng thư: params / draft / yctn
+            for k_, s_ in enumerate(cfg["samples"]):
+                try:
+                    ps_ = s_.get("yctn") or s_.get("params") or (params_from_draft(s_["draft"]) if s_.get("draft") else None)
+                except Exception:
+                    ps_ = None
+                if ps_:
+                    yctn_of[cert_of.get(k_)] = [x if isinstance(x, str) else x[0] for x in ps_]
+            fmaps = apply_forms(cfg, docs, fg_cfg, yctn_of)
             for k_, (s_, rows_) in enumerate(zip(cfg["samples"], all_rows)):
                 mp = fmaps.get(cert_of.get(k_, "_"))
                 if not mp or s_.get("members"):

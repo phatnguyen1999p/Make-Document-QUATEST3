@@ -28,8 +28,10 @@ mo_ta: |
   Suy luận của AI (cần người dùng xác nhận):
     1. Theo tháng 11 (139911, người dùng chốt): NS gọi "nước cấp", không cột mức, không Đánh giá, Căn cứ "-"; tên vị trí theo
        cách gọi chứng thư tháng 11 ("Trụ nước cấp - …", "Hố ga nước thải - …"); NT4, NT6, NT7 là vị trí mới — tên theo BBLM.
-    2. NT1, NT2 dùng chứng thư tháng 11 /6, /7 làm form (form 8 trong thư mục hồ sơ chỉ có 12 thông số); phóng xạ α, β không
-       có trong form -> thêm dòng tô vàng; nhiệt độ NT1, NT2 không có trong form /6, /7 -> chỉ ghi ở BCKQ (như tháng 11).
+    2. NT1, NT2 dùng chứng thư tháng 11 /6, /7 làm form (form 8 trong thư mục hồ sơ chỉ có 12 thông số); nhiệt độ NT1, NT2
+       không có trong form /6, /7 -> chỉ ghi ở BCKQ (như tháng 11).
+       QUY TẮC FORM GỐC (người dùng 10/12/2026, AGENTS 13): NS /1 – /5 chỉ giữ 11 dòng YCTN của form 139911/1, STT 1 – 11.
+       /6 – /12: form thiếu phóng xạ α, β (/6 thiếu cả clo dư) -> DỪNG, không thêm dòng; chờ GĐV cập nhật form.
     3. Ký hiệu NS5 "151462-NS5" (BBLM in nhầm "135229 – NS5").
     4. Clo dư NT1 đọc 0,00 -> "< 0,1" (AGENTS 8C).
     5. Ngày gửi mẫu = ngày lấy mẫu 08/12/2026 (chưa có biên bản gửi mẫu; YCTN ghi nhận 02/12, trước ngày lấy mẫu như tháng 11).
