@@ -1518,6 +1518,7 @@ def run(cfg, pdf=False, only=None):
     if not cfg.get("keep_cert_date"):                # ngày ban hành = ngày dựng, kể cả có KQTN (AGENTS mục 2, 01/12/2026)
         from Core.Models import issue_date
         cfg["cert_date"] = issue_date()
+    cert_of = {}                                    # vị trí mẫu -> số chứng thư (form gốc)
     for pos, (s, rows) in enumerate(zip(cfg["samples"], all_rows), start=1):
         # cfg cert_by_key: số chứng thư = số của ký hiệu mẫu (N9 -> /9, bỏ trống số của mẫu không lấy được — người
         # dùng chốt 16/11/2026, 139925 / 140067); số khác thứ tự -> tô vàng
@@ -1526,8 +1527,32 @@ def run(cfg, pdf=False, only=None):
         if only and n not in only:
             continue
         docs.append(build_tbkq(cfg, n if multi else None, s, rows))
+        cert_of[pos - 1] = n if multi else None
         if cfg.get("en") or s.get("en"):           # chứng thư Việt - Anh (PYC mục 15 / người dùng chốt)
             docs.append(build_tbkq(cfg, n if multi else None, s, rows, is_en=True))
+    # QUY TẮC FORM GỐC (AGENTS mục 13, người dùng chốt 10/12/2026): thư mục hồ sơ có form GĐV để sẵn -> điền TBKQ vào
+    # form (giữ tên, thứ tự, số dòng, cột, giới hạn của form; chỉ thay Kết quả / Phương pháp) và BCKQ dùng tên + giới hạn
+    # theo form. cfg["form_goc"]: None = tự tìm (Core/Tools/form_goc.py), False = tắt, {n | '*': form} = chỉ định.
+    fg_cfg = cfg.get("form_goc")
+    if fg_cfg is not False:
+        if fg_cfg is None:
+            from Core.Tools.form_goc import find_forms
+            fg_cfg = find_forms(os.path.join(WORKSPACE, "Input", cfg["code6"]), cfg["code6"])
+        if fg_cfg:
+            from fill_form_ketqua import apply_forms
+            fmaps = apply_forms(cfg, docs, fg_cfg)
+            for k_, (s_, rows_) in enumerate(zip(cfg["samples"], all_rows)):
+                mp = fmaps.get(cert_of.get(k_, "_"))
+                if not mp or s_.get("members"):
+                    continue
+                s_["rename"] = [(b.lower(), f) for b, f, _l in mp if b] + list(s_.get("rename") or [])
+                s_["order"] = [f for _b, f, _l in mp]
+                lims = dict(s_.get("limits") or {})
+                for _b, f, l_ in mp:
+                    if l_ and re.sub(r"[\s\-–—]", "", l_) and f not in lims:
+                        lims[f] = re.sub(r"\s*[⁽(]\s*\d\s*[⁾)]\s*$", "", l_).strip()
+                s_["limits"] = lims
+                all_rows[k_] = _shape_rows(s_, rows_)
     fs, fr, fk = [], [], []                         # BCKQ liệt kê từng mẫu (bung chứng thư gộp)
     for pos_, (s, rows, kq) in enumerate(zip(cfg["samples"], all_rows, kqs), start=1):
         for m in (s.get("members") or [s]):

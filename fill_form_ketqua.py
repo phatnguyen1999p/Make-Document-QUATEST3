@@ -369,8 +369,12 @@ def _gioi_han(ntbl, nn, gh):
     return rep
 
 
-def apply_form(path, form_path, alias=None, kph=None, ct_full=False, gh=None):
+LAST_MAP = []          # [(tên bản dựng | None, tên form, giới hạn form)] của lần apply_form gần nhất — BCKQ theo form
+
+
+def apply_form(path, form_path, alias=None, kph=None, ct_full=False, gh=None, add_rows=False):
     """Thay bảng kết quả + bảng Ghi chú của TBKQ `path` bằng bản của form, điền theo bản dựng. Trả (report)."""
+    LAST_MAP.clear()
     d = docx.Document(path)
     rt = result_table(d)._tbl
     if any("………" in txt(tc) for tc in rt.iter(qn("w:tc"))):
@@ -415,12 +419,17 @@ def apply_form(path, form_path, alias=None, kph=None, ct_full=False, gh=None):
         i = find_built(fname, built, used)
         if i is None and fname.lower() in (alias or {}):       # tên form khác tên bản dựng (139911: "Clo dư tự do" <- "Clo dư")
             i = find_built(alias[fname.lower()], built, used)
-        if i is None:
-            report.append(f"BỎ dòng form (KQTN không có): {fname}")
-            tr.getparent().remove(tr)
+        if i is None:                                      # QUY TẮC FORM GỐC (10/12/2026): không bớt dòng của form —
+            report.append(f"THIẾU KQTN (giữ dòng form, ô Kết quả tô vàng): {fname}")   # ô Kết quả "………" tô vàng, báo
+            for p in [p for p in tcs[4].findall(qn("w:p")) if txt(p).strip()][:1] or tcs[4].findall(qn("w:p"))[:1]:
+                _set_val(p, "………", False, mark)
+                for r in p.findall(qn("w:r")):
+                    hl(r)
+            LAST_MAP.append((None, fname, txt(tcs[5]).strip() if len(tcs) > 5 else None))
             continue
         used.add(i)
         b = built[i]
+        LAST_MAP.append((b["name"], fname, txt(tcs[5]).strip() if len(tcs) > 5 else None))
         order.append({"name": b["name"]})
         meth_cells.append(tcs[3])
         want.append(None if b["method"].startswith(("Đo tại", "Cảm quan")) and txt(tcs[3]).strip().startswith(("Đo tại", "Cảm quan")) else b["method"])
@@ -464,10 +473,13 @@ def apply_form(path, form_path, alias=None, kph=None, ct_full=False, gh=None):
                     p.getparent().remove(p)
         for h in list(tcs[4].iter(qn("w:highlight"))):
             h.getparent().remove(h)
-    # KQTN có, form không có -> thêm dòng cuối, tô vàng
+    # KQTN có, form không có -> KHÔNG thêm dòng (QUY TẮC FORM GỐC 10/12/2026), chỉ báo; thêm như cũ khi add_rows=True
     data = [tr for tr in ntbl.findall(qn("w:tr"))[1:] if len(tr.findall(qn("w:tc"))) >= 5]
     for i, b in enumerate(built):
         if i in used or not data:
+            continue
+        if not add_rows:
+            report.append(f"[Form] KQTN có, form không có (không thêm — báo người dùng): {b['name']}")
             continue
         new = copy.deepcopy(data[-1])
         tcs = new.findall(qn("w:tc"))
@@ -664,39 +676,44 @@ def add_notes(path, lines):
     return [f"form_ghi_chu_them: thêm {len(lines)} dòng Ghi chú"]
 
 
-def run_with_form(cfg, forms, pdf=False, only=None):
-    """nuoc_common.run (không PDF) -> áp form cho từng TBKQ -> xuất PDF (TBKQ + BCKQ).
-    forms: {số chứng thư (None = mã trần): đường dẫn form} hoặc hàm n -> đường dẫn."""
-    import glob
-    from nuoc_common import run
-    run(cfg, pdf=False, only=only)
-    code = f"Q326D{cfg['code6']}"
-    tb = sorted(glob.glob(os.path.join(WS, "Input", cfg["code6"], "TBKQ", f"TBKQ - viet - *{code}.docx")))
-    outs = []
-    for f in tb:
-        m = re.search(r"TBKQ - viet - (\d+) - ", os.path.basename(f))
-        n = int(m.group(1)) if m else None
-        if only and n not in only:
+def apply_forms(cfg, docs, forms):
+    """Điền bảng kết quả từng TBKQ (VN) trong ``docs`` vào form gốc. forms: {n | None | '*': form} hoặc hàm n -> form,
+    hoặc list form (tự chọn bằng ``form_goc.pick_form``). Trả {n: LAST_MAP}."""
+    from Core.Tools import form_goc as fg
+    maps = {}
+    for f in docs:
+        b = os.path.basename(f)
+        if not b.startswith("TBKQ - viet - "):
             continue
-        fp = forms(n) if callable(forms) else forms.get(n, forms.get("*"))
+        m = re.search(r"TBKQ - viet - (\d+) - ", b)
+        n = int(m.group(1)) if m else None
+        if isinstance(forms, (list, tuple)):
+            fp = fg.pick_form(f, list(forms))
+        else:
+            fp = forms(n) if callable(forms) else forms.get(n, forms.get(str(n), forms.get("*")))
         if not fp:
+            continue
+        try:
+            result_table(docx.Document(fp))
+        except StopIteration:
+            print(f"[form] {b}: form {os.path.basename(fp)} không có bảng STT — điền tay theo form (vd fill_144115.py)")
             continue
         ghs = cfg.get("form_gioi_han") or {}
         rep = apply_form(f, fp, cfg.get("form_alias"), cfg.get("form_kph"), cfg.get("ct_day_du"),
-                         ghs.get(n, ghs.get(str(n), ghs.get("*"))))
+                         ghs.get(n, ghs.get(str(n), ghs.get("*"))), add_rows=bool(cfg.get("form_them_dong")))
+        maps[n] = list(LAST_MAP)
         ghts = cfg.get("form_ghi_chu_them") or {}
         them = ghts.get(n, ghts.get(str(n)))
         if them:
             rep += add_notes(f, them)
-        print(f"[form] {os.path.basename(f)} <- {os.path.basename(fp)}")
+        print(f"[form] {b} <- {os.path.basename(fp)}")
         for x in rep:
             print("    -", x)
-        outs.append(f)
-    if pdf:
-        from nuoc_common import make_dossier
-        from Core.Exporters.pdf_exporter import PDFExporter
-        bckq = glob.glob(os.path.join(WS, "Input", cfg["code6"], "ThucHien", f"BCKQ - *{code}.docx"))
-        if only:                                    # --only: chỉ xuất PDF chứng thư đã chọn (+ BCKQ khi có 999) —
-            tb = outs                               # 141523 08/12/2026 từng xuất lại cả 39 chứng thư
-            bckq = bckq if 999 in only else []
-        PDFExporter(make_dossier(dict(cfg), None, None, False)).export_files(tb + bckq)
+    return maps
+
+
+def run_with_form(cfg, forms, pdf=False, only=None):
+    """Dựng (nuoc_common.run) với form chỉ định: điền TBKQ vào form, BCKQ theo tên + giới hạn của form, xuất PDF.
+    forms: {số chứng thư (None = mã trần) | '*': đường dẫn form} hoặc hàm n -> đường dẫn."""
+    from nuoc_common import run
+    return run(dict(cfg, form_goc=forms), pdf=pdf, only=only)
