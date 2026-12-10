@@ -424,10 +424,9 @@ def form_blocked(code: str) -> set:
         b = os.path.basename(rel)
         if not (rel.replace("\\", "/").startswith("TBKQ/") and b.lower().endswith(".docx") and fg.AI_NAME.match(b)):
             continue
-        fm = fg.pick_form(os.path.join(root, rel), forms)
+        e, _w, fm = fg.check_docx(os.path.join(root, rel))     # form bộ dựng đã dùng (checkpoint) hoặc tự chọn
         if not fm:
             continue
-        e, _w = fg.compare(os.path.join(root, rel), fm)
         if e:
             m = _re.search(r" - (\d+) - ", b)
             bad.add((int(m.group(1)) if m else None, fg._is_en(b)))

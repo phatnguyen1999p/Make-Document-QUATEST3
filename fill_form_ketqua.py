@@ -656,7 +656,8 @@ def apply_form(path, form_path, alias=None, kph=None, ct_full=False, gh=None, ad
             ft = re.sub(r"\s*\(\s*\d+\s*(thông số|chỉ tiêu)\s*\)\s*$", "", ft)
         dropped = any(x.startswith(("BỎ dòng", "THÊM dòng")) for x in report)   # bộ chỉ tiêu khác form (vd 140604) -> ghi đủ
         full = bool(ct_full)                                   # CONFIG ct_day_du: ghi đủ từng thông số (AGENTS 8C; 132930, 08/12/2026)
-        set_text(mine, ft if ft and ft != "………" and not dropped and not full else chi_tieu_text(order))
+        kept = [{"name": fn_} for bn_, fn_, _l in LAST_MAP]     # bỏ dòng -> liệt kê theo tên các dòng form còn lại
+        set_text(mine, ft if ft and ft != "………" and not dropped and not full else chi_tieu_text(kept or order))
     # QUY TẮC FORM GỐC (10/12/2026): không sửa chữ của form — bỏ sửa lỗi gõ (feacal, auresus…), đảo dòng VIMCERTS,
     # bỏ "..." trong Ghi chú; QA hạ các lỗi đó thành [Form Text]
     for tr in ntbl.findall(qn("w:tr"))[1:]:                    # tô vàng sẵn của form trên dòng đã điền -> bỏ
@@ -738,6 +739,15 @@ def apply_forms(cfg, docs, forms, yctn_of=None):
                 print("    -", x.split(": ", 1)[1])
             continue
         maps[n] = list(LAST_MAP)
+        try:                                                   # form đã dùng -> QA [Form Mismatch] so đúng form này
+            import json as _j
+            ck = os.path.join(os.path.dirname(os.path.dirname(f)), "ThucHien", "_checkpoint", "form_goc.json")
+            os.makedirs(os.path.dirname(ck), exist_ok=True)
+            m_ = _j.load(open(ck, encoding="utf-8")) if os.path.exists(ck) else {}
+            m_[os.path.basename(f)] = os.path.abspath(fp)
+            _j.dump(m_, open(ck, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        except Exception:
+            pass
         ghts = cfg.get("form_ghi_chu_them") or {}
         them = ghts.get(n, ghts.get(str(n)))
         if them:

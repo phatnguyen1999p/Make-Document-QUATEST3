@@ -1,0 +1,141 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D151452 — Công ty TNHH MTV Dịch vụ Khu công nghiệp IDICO — KCN Nhơn Trạch 5 — nước thải tháng 12 (8 mẫu lấy được, 8
+  chứng thư /1 – /8: N1 – N6, N8, N10). CHƯA CÓ KQTN (YCTN MTTN26024030 dự kiến trả 26/12/2026) -> bản khung, kết quả và
+  phương pháp phòng thí nghiệm "………" tô vàng.
+
+  Nguồn (chép từ Z `0.VIMCERTS078\Q326D151452 - IDICO Nhơn Trạch 5 - Nước Thải tháng 12` về Input\151452, chỉ đọc):
+    - `0. BBLM.pdf` (3 trang + trắng; Nguyễn Hoàng Việt): ngày 09/12/2026, PYC Q326D151452 ngày 25/11/2026, 9h00 – 12h30;
+      "Lấy mẫu, giám định chất lượng nước thải theo QCVN 40:2011/BTNMT"; địa điểm "Khu công nghiệp Nhơn Trạch 5, phường Nhơn
+      Trạch, thành phố Đồng Nai"; Hach DR300 + Hanna HI 98190; QTGĐ 3030.2025, N2.TC.N.06; chỉ định anh Bùi Thanh Hải – quản
+      đốc nhà máy; 08 vị trí: N1 11h30 pH 7,19 / 32,9, clo dư 0,05; N2 11h45 7,02 / 33,1, clo dư 0,19; N3 9h55 7,35 / 32,9;
+      N4 10h40 6,59 / 30,5; N5 11h10, N6 9h15, N8 10h25, N10 9h35 chỉ lấy mẫu. Trang 3: N7, N9 không có nước; N11, N12 khách
+      hàng yêu cầu không thực hiện. Kiểm tra pH 4,03 / 6,99 Đạt.
+    - `0. PYC-Q326D151452.N2.1.pdf` (MTTN26024030 .01 – .13, nhận 02/12, dự kiến trả 26/12/2026): chỉ tiêu từng mẫu (lấy từ đây).
+    - Ảnh `Q326D151452 - Photo\Nn\0. Nn - Vị trí lấy mẫu.jpg`.
+    - Khuôn (không có form GĐV trong thư mục hồ sơ): chứng thư IDICO Nhơn Trạch 5 tháng 11 Q326D139925 (`_form_139925`) và tháng
+      10 Q326D135228 (`_form_135228`, cho N1, N2 có PCBs, hóa chất BVTV, phóng xạ — form tháng 11 không có).
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. Số chứng thư /1 – /8 liên tục theo thứ tự BBLM (AGENTS 13, 09/12/2026), không theo số mẫu như tháng 11.
+    2. Khuôn: N1, N2 <- 135228 /1, /2; N3 <- 139925 /3; N4 <- 139925 /3 (form /4 của cả tháng 10, 11 không có Độ màu mà PYC N4
+       có); N5 <- 139925 /5; N6 (Hyosung Vina Industrial Machinery) <- 139925 /7; N8 (Systeel Vina, mẫu mới) <- 139925 /1 (tập
+       con); N10 (Oto Vina) <- 139925 /9. Dòng form không có trong PYC bị xóa, STT đánh lại (QUY TẮC FORM GỐC 10/12/2026).
+    3. Clo dư N1 (0,05 -> "< 0,1"), N2 (0,19) không có trong form và PYC -> chỉ ghi ở BCKQ.
+    4. Ngày gửi mẫu = ngày lấy mẫu 09/12/2026 (chưa có biên bản gửi mẫu). MST 3602478261 (đối chiếu 09/12/2026 ở 151462).
+
+  Chạy:  python lam.py 151452 [--pdf] [--only 1,3]
+cau_hinh:
+  code6: '151452'
+  loai: nuoc thai
+  kind: nt
+  client_vn: Công ty TNHH MTV Dịch vụ Khu công nghiệp IDICO
+  address_vn: Số 48, khu phố 1, phường Long Hưng, Thành phố Đồng Nai
+  reg_date: 25/11/2026
+  dates: [09/12/2026]
+  time_bckq: Ngày 09/12/2026 từ 09:00 đến 12:30
+  site_vn: Khu công nghiệp Nhơn Trạch 5, phường Nhơn Trạch, Thành phố Đồng Nai
+  scope_vn: Lấy mẫu và giám định chất lượng nước thải
+  procedure: QUATEST 3 3030:2025, N2.TC.N.06
+  equip: [hanna_hi98190, hach_dr300]
+  executor: Việt
+  witness_vn: anh Bùi Thanh Hải – quản đốc nhà máy
+  send_date: 09/12/2026
+  req_date: kqtn
+  field_devices:
+    pH: Hanna HI 98190
+    Nhiệt độ: Hanna HI 98190
+    Clo dư: Hach DR300
+  bckq_notes: ['- Mẫu N7 (Nước thải Công ty Cổ phần Kim loại Bolster) và N9 (Nước thải Công ty TNHH Dệt kim Junzu Việt Nam): tại
+      thời điểm lấy mẫu không có nước; mẫu N11, N12 (Công ty TNHH HS Hyosung Việt Nam — Xưởng Tire Cord, Xưởng Steel Cord): khách
+      hàng yêu cầu không thực hiện (theo BBLM).']
+  samples:
+  - $pyc_sample:
+      code6: '151452'
+      key: N1
+      pyc: !in '0. PYC-Q326D151452.N2.1.pdf'
+      time: '11:30'
+      vi_tri: Nước thải đầu vào Nhà máy xử lý nước thải Khu công nghiệp Nhơn Trạch 5
+      field: {pH: '7,19', Nhiệt độ: '32,9', Clo dư: '< 0,1'}
+      tbkq: [Nhiệt độ, pH]
+      equip: [hanna_hi98190, hach_dr300]
+      photo: !in 'Q326D151452 - Photo/N1/0. N1- Vị trí lấy mẫu.jpg'
+  - $pyc_sample:
+      code6: '151452'
+      key: N2
+      pyc: !in '0. PYC-Q326D151452.N2.1.pdf'
+      time: '11:45'
+      vi_tri: Nước thải đầu ra Nhà máy xử lý nước thải Khu công nghiệp Nhơn Trạch 5
+      field: {pH: '7,02', Nhiệt độ: '33,1', Clo dư: '0,19'}
+      tbkq: [Nhiệt độ, pH]
+      equip: [hanna_hi98190, hach_dr300]
+      photo: !in 'Q326D151452 - Photo/N2/0. N2 - Vị trí lấy mẫu.jpg'
+  - $pyc_sample:
+      code6: '151452'
+      key: N3
+      pyc: !in '0. PYC-Q326D151452.N2.1.pdf'
+      time: '09:55'
+      vi_tri: Nước thải Công ty TNHH Da thuộc TaiYu
+      field: {pH: '7,35', Nhiệt độ: '32,9'}
+      tbkq: [pH]
+      equip: [hanna_hi98190]
+      photo: !in 'Q326D151452 - Photo/N3/0. N3 - Vị trí lấy mẫu.jpg'
+  - $pyc_sample:
+      code6: '151452'
+      key: N4
+      pyc: !in '0. PYC-Q326D151452.N2.1.pdf'
+      time: '10:40'
+      vi_tri: Nước thải Công ty Cổ phần Dệt Renze
+      field: {pH: '6,59', Nhiệt độ: '30,5'}
+      tbkq: [pH]
+      equip: [hanna_hi98190]
+      photo: !in 'Q326D151452 - Photo/N4/0. N4 Vị trí lấy mẫu.jpg'
+  - $pyc_sample:
+      code6: '151452'
+      key: N5
+      pyc: !in '0. PYC-Q326D151452.N2.1.pdf'
+      time: '11:10'
+      vi_tri: Nước thải Công ty TNHH Hyosung Đồng Nai (D2)
+      field: {}
+      tbkq: []
+      equip: []
+      photo: !in 'Q326D151452 - Photo/N5/0. N5 - Vị trí lấy mẫu.jpg'
+  - $pyc_sample:
+      code6: '151452'
+      key: N6
+      pyc: !in '0. PYC-Q326D151452.N2.1.pdf'
+      time: '09:15'
+      vi_tri: Nước thải Công ty TNHH Hyosung Vina Industrial Machinery
+      field: {}
+      tbkq: []
+      equip: []
+      photo: !in 'Q326D151452 - Photo/N6/0. N6 - Vị trí lấy mẫu.jpg'
+  - $pyc_sample:
+      code6: '151452'
+      key: N8
+      pyc: !in '0. PYC-Q326D151452.N2.1.pdf'
+      time: '10:25'
+      vi_tri: Nước thải Công ty Cổ phần Systeel Vina
+      field: {}
+      tbkq: []
+      equip: []
+      photo: !in 'Q326D151452 - Photo/N8/0. N8 - Vị trí lấy mẫu.jpg'
+  - $pyc_sample:
+      code6: '151452'
+      key: N10
+      pyc: !in '0. PYC-Q326D151452.N2.1.pdf'
+      time: '09:35'
+      vi_tri: Nước thải Công ty TNHH Oto Vina
+      field: {}
+      tbkq: []
+      equip: []
+      photo: !in 'Q326D151452 - Photo/N10/0. N10 - Vị trí lấy mẫu.jpg'
+  form_ketqua:                # khuôn tháng trước (fill_form_ketqua.run_with_form; QUY TẮC FORM GỐC AGENTS 13)
+    1: !in '_form_135228/TBKQ - viet - 1 - nuoc thai - Q326D135228.docx'
+    2: !in '_form_135228/TBKQ - viet - 2 - nuoc thai - Q326D135228.docx'
+    3: !in '_form_139925/TBKQ - viet - 3 - nuoc thai - Q326D139925.docx'
+    4: !in '_form_139925/TBKQ - viet - 3 - nuoc thai - Q326D139925.docx'
+    5: !in '_form_139925/TBKQ - viet - 5 - nuoc thai - Q326D139925.docx'
+    6: !in '_form_139925/TBKQ - viet - 7 - nuoc thai - Q326D139925.docx'
+    7: !in '_form_139925/TBKQ - viet - 1 - nuoc thai - Q326D139925.docx'
+    8: !in '_form_139925/TBKQ - viet - 9 - nuoc thai - Q326D139925.docx'

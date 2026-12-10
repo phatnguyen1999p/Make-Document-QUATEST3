@@ -1079,7 +1079,7 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
                     ftags = set()
                 finally:
                     _FORM_REF = False
-                issues, soft = _fg.soften(issues, fpath, ftags)
+                issues, soft = _fg.soften(issues, fpath, ftags, docx_path)
                 warnings.extend(soft)
             issues.extend(fe)
         except Exception as e:

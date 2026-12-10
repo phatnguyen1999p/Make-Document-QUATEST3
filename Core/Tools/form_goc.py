@@ -359,13 +359,35 @@ def compare(docx_path, form_path):
             if f_["unit"] and r["unit"] and f_["unit"] != r["unit"]:
                 kind = " (cách viết)" if loose(f_["unit"]) == loose(r["unit"]) else ""
                 diff_unit.append(f"{r['name']}: '{r['unit']}' ≠ form '{f_['unit']}'{kind}")
-        shape = lambda sig: tuple((sp, vm is not None) for sp, vm in sig)   # gộp hay không (restart/continue đổi khi xóa dòng)
-        if na:
-            for r in ra:
-                f_ = bmap.get(loose(r["name"])) if r["name"] else None
-                if f_ is not None and shape(r["sig"]) != shape(f_["sig"]):
+        def _gids(rows):                                   # nhóm ô gộp dọc theo từng cột
+            cur, out = {}, []
+            for k, r in enumerate(rows):
+                g = []
+                for c, (sp, vm) in enumerate(r["sig"]):
+                    if vm == "continue" and c in cur:
+                        g.append(cur[c])
+                    else:
+                        cur[c] = (k, c); g.append((k, c))
+                out.append(g)
+            return out
+        if na:                                             # ô gộp xét trên các dòng form được giữ lại (xóa dòng -> nhóm nhỏ lại)
+            from collections import Counter
+            ga, gb = _gids(ra), _gids(rb)
+            pairs = []
+            for k, r in enumerate(ra):
+                j = next((j for j, f_ in enumerate(rb) if f_["name"] and loose(f_["name"]) == loose(r["name"])), None) \
+                    if r["name"] else None
+                if j is not None:
+                    pairs.append((k, j))
+            ca = Counter(g for k, _ in pairs for g in ga[k])
+            cb = Counter(g for _, j in pairs for g in gb[j])
+            for k, j in pairs:
+                sa = tuple((sp, ca[g] > 1) for (sp, _), g in zip(ra[k]["sig"], ga[k]))
+                sb = tuple((sp, cb[g] > 1) for (sp, _), g in zip(rb[j]["sig"], gb[j]))
+                if sa != sb:
                     diff_sig += 1
         else:
+            shape = lambda sig: tuple((sp, vm is not None) for sp, vm in sig)
             for r, f_ in zip(ra, rb):
                 if shape(r["sig"]) != shape(f_["sig"]):
                     diff_sig += 1
@@ -430,7 +452,17 @@ def check_docx(docx_path):
             return [], [f"[Form Check Skipped] BCKQ: {type(e).__name__}: {e}"], None
     if "tbkq" not in b or "tem" in b:
         return [], [], None
-    form = pick_form(docx_path, forms_for_docx(docx_path))
+    form = None
+    try:                                                       # form bộ dựng đã dùng (fill_form_ketqua.apply_forms)
+        import json
+        ck = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(docx_path))), "ThucHien", "_checkpoint",
+                          "form_goc.json")
+        if os.path.exists(ck):
+            form = json.load(open(ck, encoding="utf-8")).get(os.path.basename(docx_path))
+            form = form if form and os.path.exists(form) else None
+    except Exception:
+        form = None
+    form = form or pick_form(docx_path, forms_for_docx(docx_path))
     if not form:
         return [], [], None
     e, w = compare(docx_path, form)
@@ -470,14 +502,33 @@ def raw_texts(form_path):
 QUOTE_RE = re.compile(r"['\"“‘]([^'\"”’]{4,})['\"”’]")
 
 
-def soften(issues, form_path, form_issue_tags=None):
+def _ct_text(path):
+    """Chữ ô 'Chỉ tiêu thử nghiệm' (bảng vị trí 9.1) — None nếu không có."""
+    try:
+        from docx import Document
+        for t in Document(path).tables[1:4]:
+            hdr = [c.text.strip() for c in t.rows[0].cells]
+            for k, h in enumerate(hdr):
+                if h.startswith("Chỉ tiêu thử nghiệm") and len(t.rows) > 1:
+                    x = re.sub(r"\s+", " ", t.rows[1].cells[k].text).strip()
+                    return re.sub(r"\s*\(\s*\d+\s*(thông số|chỉ tiêu)\s*\)\s*$", "", x)   # đuôi "(24 thông số)"
+    except Exception:
+        return None
+    return None
+
+
+def soften(issues, form_path, form_issue_tags=None, docx_path=None):
     """Lỗi QA khác mà chữ trích dẫn nằm nguyên trong form, hoặc cùng loại lỗi có sẵn ở chính form -> cảnh báo [Form Text]."""
     if not form_path:
         return issues, []
     texts = form_texts(form_path)
     blob = "\n".join(texts)
     keep, soft = [], []
+    ct_same = bool(docx_path) and _ct_text(docx_path) is not None and _ct_text(docx_path) == _ct_text(form_path)
     for i in issues:
+        if i.startswith("[Scope Mismatch]") and ct_same:          # ô Chỉ tiêu thử nghiệm giữ nguyên chữ của form
+            soft.append("[Form Text] " + i)
+            continue
         if i.startswith(("[Form Mismatch]", "[Form Limit Lost]", "[Yellow Highlight]")):
             keep.append(i)
             continue
