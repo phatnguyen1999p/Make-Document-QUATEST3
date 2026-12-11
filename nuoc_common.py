@@ -1205,15 +1205,23 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
             end = "." if i_ == len(refs) - 1 else ";"
             b.para(f"- {name_}: xem tại hồ sơ {code}/{n_}{end}").alignment = WD_ALIGN_PARAGRAPH.LEFT
     else:
-        done_ref = set()
+        # Mẫu liên tục cùng phiếu, cùng ngày gộp 1 dòng "NU1 đến NU22 … .01 đến .22" (AGENTS mục 7, 11/12/2026)
+        from Core.Tools.kqtn_ref import kqtn_ref_lines
+        done_ref, run = set(), []
+
+        def flush():
+            for line in kqtn_ref_lines(run):
+                b.para(line).alignment = WD_ALIGN_PARAGRAPH.LEFT
+            run.clear()
         for s, kq in zip(samples, kqs):
             if s.get("bckq_ref"):                   # mẫu không gửi PTN (vd đo ồn 138167): một dòng viện dẫn riêng
+                flush()
                 if s["bckq_ref"] not in done_ref:
                     done_ref.add(s["bckq_ref"])
                     b.para(s["bckq_ref"]).alignment = WD_ALIGN_PARAGRAPH.LEFT
                 continue
-            so = f"{kq['so_phieu']} ngày {kq['ngay']}" if kq else PLACEHOLDER
-            b.para(f"- KQTN mẫu {s['ky_hieu']}: xem tại phiếu KQTN số {so};").alignment = WD_ALIGN_PARAGRAPH.LEFT
+            run.append((s["ky_hieu"], kq["so_phieu"] if kq else None, (kq or {}).get("ngay")))
+        flush()
     for q in qc:
         qn_ = re.sub(r"^(?i:mẫu)\s+", "", q['ten_mau'].split('-')[-1].strip())   # "Mẫu QC" -> "QC"
         b.para(f"- KQTN mẫu {qn_} (mẫu kiểm soát chất lượng): xem tại phiếu KQTN "
