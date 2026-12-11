@@ -1,6 +1,6 @@
 # lamkq-marketplace — plugin Claude Code cho dự án "Làm KQ"
 
-Plugin chỉ đóng gói **hành vi của Claude** (skill, hook). Code dự án (`Core/`, template, `HieuChuan/`, `CongCu/`) vẫn phải có sẵn trên từng PC — chép cả thư mục `Làm KQ` (hoặc clone kho git khi xong việc V9).
+Plugin chỉ đóng gói **hành vi của Claude** (skill, hook). Code dự án (`Core/`, template, `HieuChuan/`, `CongCu/`) vẫn phải có sẵn trên từng PC — clone kho git `phatnguyen1999p/Make-Document-QUATEST3` (mỗi máy tự tải bản mới đầu phiên và mỗi giờ — AGENTS mục 12).
 
 ## Có gì
 

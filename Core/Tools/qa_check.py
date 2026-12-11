@@ -695,7 +695,8 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
                                 ab = find_abbrev(val)
                                 if ab:
                                     issues.append(f"[Abbreviation] Table 0 '{label[:30]}' còn viết tắt {ab}: '{val[:80]}'")
-                            if re.search(r"(Địa điểm|Inspection address)", label) and location_missing_org(val, is_en_doc):
+                            if (re.search(r"(Địa điểm|Inspection address)", label) and val.strip(" :.…") != ""   # ô chờ '………' -> [PENDING]
+                                    and location_missing_org(val, is_en_doc)):
                                 issues.append(f"[Location Short] Table 0 '{label[:30]}' không nêu tên đơn vị: '{val[:80]}'"
                                               " -> ghi đủ như BBLM mục 5 (Địa điểm thực hiện), không rút gọn")
                     except ImportError:
