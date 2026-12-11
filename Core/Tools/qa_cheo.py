@@ -1446,8 +1446,8 @@ def scope_rows(path):
         for c in cells:
             for x in re.split(r",\s*|;\s*|\n", c):
                 x = x.strip(" .;")
-                if x:
-                    got[fold(x)] = x
+                if x:                               # cùng chuẩn tên với bảng kết quả ("màu sắc" = "độ màu")
+                    got[fold(short_name(x))] = x
         miss = [want[k] for k in want if k not in got and not any(k.startswith(g_) or g_.startswith(k) for g_ in got)]
         extra = [got[k] for k in got if k not in want and not any(k.startswith(w) or w.startswith(k) for w in want)]
         if miss or extra:

@@ -452,7 +452,12 @@ def apply_form(path, form_path, alias=None):
         trpr = tr.find(qn("w:trPr"))
         if trpr is None:
             trpr = OxmlElement("w:trPr"); tr.insert(0, trpr)
-        if trpr.find(qn("w:cantSplit")) is None:
+        tall = max((len(tc.findall(qn("w:p"))) for tc in tr.findall(qn("w:tc"))), default=1) >= 8
+        cs = trpr.find(qn("w:cantSplit"))
+        if tall:                    # dòng danh sách dài (PCBs, BVTV…): cho ngắt trang, tránh trống ≥ 20 % (AGENTS mục 3)
+            if cs is not None:
+                trpr.remove(cs)
+        elif cs is None:
             trpr.append(OxmlElement("w:cantSplit"))
     for tr in ntbl.findall(qn("w:tr"))[-3:]:
         _kn(tr)

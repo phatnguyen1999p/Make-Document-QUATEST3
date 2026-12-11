@@ -1215,9 +1215,15 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
             for line in kqtn_ref_lines(run):
                 b.para(line).alignment = WD_ALIGN_PARAGRAPH.LEFT
             run.clear()
-        for s, kq in zip(samples, kqs):
+        for s, kq in zip(samples, kqs or [None] * len(samples)):   # chưa có KQTN: vẫn ghi dòng "………"
             if s.get("bckq_ref"):                   # mẫu không gửi PTN (vd đo ồn 138167): một dòng viện dẫn riêng
                 flush()
+                if s["bckq_ref"] not in done_ref:
+                    done_ref.add(s["bckq_ref"])
+                    b.para(s["bckq_ref"]).alignment = WD_ALIGN_PARAGRAPH.LEFT
+                continue
+            run.append((s["ky_hieu"], kq["so_phieu"] if kq else None, (kq or {}).get("ngay")))
+        flush()
     for q in qc:
         qn_ = re.sub(r"^(?i:mẫu)\s+", "", q['ten_mau'].split('-')[-1].strip())   # "Mẫu QC" -> "QC"
         b.para(f"- KQTN mẫu {qn_} (mẫu kiểm soát chất lượng): xem tại phiếu KQTN "
