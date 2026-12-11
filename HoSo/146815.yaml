@@ -1,0 +1,61 @@
+bo_dung: phongsach
+mo_ta: |
+  Q326D146815 — Công ty Cổ phần Mỹ phẩm Sài Gòn — phòng sạch ISO 8, chỉ đo nồng độ hạt bụi, 1 chứng thư (mã trần),
+  Việt - Anh. Chuyển từ build_146815.py (12/12/2026, bộ dựng phongsach — script cũ giữ lại).
+
+  Nguồn (Input\146815, chép từ Z "Q326D146815 - Mỹ phẩm Sài Gòn - PS" — chỉ đọc):
+    - 0. BBLM.pdf (1 trang) ngày 17/11/2026: PYC Q326D146815 ngày 16/11/2026; Công Ty Cổ Phần Mỹ Phẩm Sài Gòn, 930 Nguyễn
+      Thị Định, Khu công nghiệp Cát Lái (cụm II), phường Cát Lái; "Đo nồng độ hạt bụi trong khu vực phòng sạch";
+      9h15 – 9h50; TSI 9350; N2.TC.PS.01; 3 khu – 15 vị trí; ghi tay "nhà máy đang hoạt động"; người thực hiện
+      Nguyễn Hoàng Việt.
+    - 0. Ghi chép.pdf (4 trang): Khu làm khô chai thủy tinh zero 1333, 1–6 = 1334–1339; Khu để chai thủy tinh zero 1322,
+      1–6 = 1323–1328; Airlock zero 1329, 1–3 = 1330–1332. Trang 4 trắng (tự bỏ).
+    - 0. Phiếu kiểm soát.pdf (10 trang): PKSCV, PYC (MST 0300767984, Việt – Anh), báo giá QONV26017679 (diện tích, ISO 8).
+    - 0. KQ bui - Q326D146815.xlsx (6ChannelFixed, Σ, # / m³) + .pdf: AeroTrak 9350, file 1322 – 1339 ngày 17/11/2026.
+    - 0. Layout.png: sơ đồ người dùng vẽ -> dùng nguyên, không chú thích (AGENTS 8C). 0. Photo: 7 ảnh (không có Use).
+
+  Quyết định của người dùng (18/11/2026): tên khu 2 "Khu để chai sạch" (báo giá, mặt bằng); PYC 16/11/2026; trạng thái
+    "Hoạt động"; giờ đo theo BBLM 09:15 – 09:50; đồng ý diện tích theo báo giá, tên EN theo MST, tên khu EN do AI dịch.
+    01/12/2026: sơ đồ EN chữ tiếng Anh, sơ đồ VN thêm chữ "Airlock" -> người dùng thay ảnh thẳng trong 2 TBKQ trên Z
+    (`0. Layout - vn.png`, `0. Layout - en.png` không có trong thư mục hồ sơ Z) — dựng lại thì phải thay ảnh tương tự
+    (khai `so_do: {anh: {vn: …, en: …}}`).
+
+  Suy luận của AI: Edoc Ghi Chep ghép thêm phiếu in "0. KQ bui - Q326D146815.pdf" (script cũ ghi `6ChannelFixed.pdf`,
+    trên Z không có tên này).
+
+  Chạy: python lam.py 146815 [--pdf]
+cau_hinh:
+  code: Q326D146815
+  reg_date: 16/11/2026
+  sample_date: 17/11/2026
+  start: '09:15'
+  end: '09:50'
+  client:
+    name_vn: Công ty Cổ phần Mỹ phẩm Sài Gòn
+    name_en: Saigon Cosmetics Corporation
+    address_vn: 930 Nguyễn Thị Định, Khu công nghiệp Cát Lái (cụm II), phường Cát Lái, Thành phố Hồ Chí Minh
+    address_en: 930 Nguyen Thi Dinh Street, Cat Lai Industrial Park (Cluster II), Cat Lai Ward, Ho Chi Minh City
+  executor: Việt
+  scope_vn: Đo nồng độ hạt bụi trong khu vực phòng sạch
+  scope_en: Measurement of particle concentration in cleanroom area
+  equipments: [aerotrak_9350]
+  trang_thai: {vn: Hoạt động, en: In operation}
+  phong:
+    - {vn: Khu làm khô chai thủy tinh, en: Glass bottle drying area, area: '10,78', cap: ISO 8}
+    - {vn: Khu để chai sạch, en: Clean bottle storage area, area: '16,67', cap: ISO 8}
+    - {vn: Airlock, en: Airlock, area: '5,40', cap: ISO 8}
+  anh: {thu_muc: 0. Photo}
+  so_do: {anh: 0. Layout.png}
+  results_data: {layout_cols: 1, layout_width_cm: 12.0}
+  bui:
+    file: 0. KQ bui - Q326D146815.xlsx
+    trang_so_do: '2'
+    nhom:
+      - {phong: Khu làm khô chai thủy tinh, zero: 1333, files: 1334-1339}
+      - {phong: Khu để chai sạch, zero: 1322, files: 1323-1328}
+      - {phong: Airlock, zero: 1329, files: 1330-1332}
+  edoc:
+    BBLM: [[0. BBLM.pdf, null]]
+    Ghi Chep: [[0. Ghi chép.pdf, null], [0. KQ bui - Q326D146815.pdf, null]]
+    Khac: [[0. Phiếu kiểm soát.pdf, null]]
+  bckq: {nhan: {bui: Nồng độ hạt bụi}}

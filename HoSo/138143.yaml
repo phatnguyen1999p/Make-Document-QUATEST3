@@ -1,0 +1,145 @@
+bo_dung: phongsach
+mo_ta: |
+  Q326D138143 — Công ty TNHH Cường Thịnh Medical — phòng sạch "Phòng hậu phẫu" tầng 4, Bệnh viện Hoàn Mỹ Sài Gòn
+  (29/10/2026), 1 chứng thư (mã trần). Chuyển từ build_138143.py (12/12/2026, bộ dựng phongsach — script cũ giữ lại).
+
+  Nguồn: Input/138143/20261104124713226.pdf (26 trang: PKSCV 1, PYC 3–6, báo giá 7–9, BBLM 11–12, đề cương 13–18,
+    mặt bằng đánh dấu vị trí 19, ghi chép 21–25, giấy tính ACH 26; trang 2, 10, 20 trắng); 6ChannelFixed.xlsx
+    (AeroTrak 9350, Σ hạt/m³; file 1148 zero, 1149–1153 đo); Data Do Luu Luong/*.csv (testo 420, ghi chú 1-1 … 3-3 =
+    HEPA 1..3, từng phần miệng cấp); Auto_0178 (Rion NL-53, LAeq = 50,3 dBA); Photos-1-00/Use (5 ảnh).
+    Mức quy định: đề cương KH (scan tr. 13–18, bảng phòng hậu phẫu): 20 - 24 °C; 40 - 60 %RH; chênh áp 3 - 7 Pa;
+    ồn ≤ 50 dBA; ACH ≥ 20; ISO 8.
+
+  Quyết định của người dùng (04 – 05/11/2026):
+    - Thể tích phòng = 26 m² x 2,5 m = 65 m³; ACH tính lại (giấy ghi "ACH: 20").
+    - Vị trí bụi 1..5 = file 1149..1153 theo thứ tự giờ đo.
+    - Nhiệt độ / độ ẩm hiệu chính theo giấy Testo 625 – máy 3 (nội suy) — nay tắt theo AP_HIEU_CHINH (AGENTS 8B).
+    - Chênh áp "Phòng hậu phẫu → Hành lang", = TB 3 lần đọc. Lệch nguồn giữ theo BBLM (ngày 29/10/2026, TSI 8375).
+    - Độ ồn KHÔNG đánh giá: KH xác nhận lúc đo xung quanh có nguồn ồn khác -> TBKQ chỉ trả số, mức "-", ghi chú;
+      BCKQ "Chỉ tiêu không đánh giá"; Excel mức / đánh giá "-".
+    - PYC bổ sung 28/10/2026 tên liên danh: CHỈ TBKQ ghi tên liên danh; BCKQ, Excel giữ tên BBLM + ghi chú (05/11/2026).
+    - Lấp trang: sơ đồ 15,8 cm, hàng nhiệt ẩm / chênh áp 454 twips (05/11/2026).
+
+  Suy luận của AI: không còn.
+
+  Chạy: python lam.py 138143 [--pdf]
+cau_hinh:
+  code: Q326D138143
+  reg_date: 29/10/2026
+  sample_date: 29/10/2026
+  start: '14:00'
+  end: '15:30'
+  client:
+    name_vn: Công ty TNHH Cường Thịnh Medical
+    name_en: Cuong Thinh Medical Company Limited
+    address_vn: Số 22/2G, đường Xuân Thới Sơn 20C, xã Xuân Thới Sơn, Thành phố Hồ Chí Minh
+    address_en: No. 22/2G, Xuan Thoi Son 20C street, Xuan Thoi Son commune, Ho Chi Minh City
+  client_tbkq:
+    name_vn: Công ty TNHH Cường Thịnh Medical (liên danh Quang Tùng – Cường Thịnh Medical)
+    name_en: Cuong Thinh Medical Company Limited (Quang Tung – Cuong Thinh Medical Joint Venture)
+    address_vn: Số 22/2G, đường Xuân Thới Sơn 20C, xã Xuân Thới Sơn, Thành phố Hồ Chí Minh
+    address_en: No. 22/2G, Xuan Thoi Son 20C street, Xuan Thoi Son commune, Ho Chi Minh City
+  location_vn: Bệnh viện Hoàn Mỹ Sài Gòn, 60-60A Phan Xích Long, phường Cầu Kiệu, Thành phố Hồ Chí Minh
+  location_en: Hoan My Sai Gon Hospital, 60-60A Phan Xich Long street, Cau Kieu ward, Ho Chi Minh City
+  executor: Phát
+  standards_vn: "ISO 14644-1:2015;\nMức quy định đối với nhiệt độ, độ ẩm, chênh lệch áp suất và số lần trao đổi khí được cung cấp trong “Đề cương kiểm định hệ khí sạch - Đối với: Bệnh viện Hoàn Mỹ Sài Gòn – Giai đoạn 3”"
+  standards_en: "ISO 14644-1:2015;\nSpecified limits for temperature, humidity, pressure differential and air changes per hour provided in “Clean air system inspection outline – For: Hoan My Sai Gon Hospital – Phase 3”"
+  muc_nguon:
+    vn: "“Đề cương kiểm định hệ khí sạch - Đối với: Bệnh viện Hoàn Mỹ Sài Gòn – Giai đoạn 3”"
+    en: "“Clean air system inspection outline – For: Hoan My Sai Gon Hospital – Phase 3”"
+  equipments: [aerotrak_9350, testo_625, tsi_8375, rion_nl53, testo_420]
+  trang_thai: {vn: Trạng thái nghỉ, en: At rest}
+  phong:
+    - vn: Phòng hậu phẫu
+      en: Post-Anesthesia Care Unit (PACU)
+      area: '26'
+      cap: ISO 8
+      chi_tieu_vn: ['Nồng độ hạt bụi: 05 vị trí;', 'Nhiệt độ - độ ẩm: 01 vị trí;', 'Chênh lệch áp suất: 01 vị trí;',
+                    'Độ ồn: 01 vị trí;', 'Lưu lượng gió qua lọc HEPA: 03 vị trí.']
+      chi_tieu_en: ['Particle concentration: 05 points;', 'Temperature - Humidity: 01 point;',
+                    'Pressure differential: 01 point;', 'Noise level: 01 point;',
+                    'Airflow rate through HEPA filter: 03 points.']
+  anh:
+    thu_muc: Photos-1-00/Use
+    files:
+      - [20261029_143626.jpg, Đo nồng độ hạt bụi, Airborne particle counting]
+      - [20261029_144843.jpg, Đo nhiệt độ, độ ẩm, Temperature and humidity measurement]
+      - [20261029_145229.jpg, Đo độ ồn, Noise level measurement]
+      - [20261029_150836.jpg, Đo lưu lượng khí cấp qua lọc HEPA, Airflow rate measurement through HEPA filter]
+      - [20261029_153617.jpg, Đo chênh lệch áp suất, Pressure differential measurement]
+  so_do:
+    drawio:
+      thu_muc: TBKQ/_diagrams
+      mat_bang: {pdf: 20261104124713226.pdf, trang: 19, dpi: 600, clip: [72, 455, 180, 615], xoay: -90}
+      tay:   # số viết tay (bút xanh) trên mặt bằng đã xoay -> xóa nét, thay ký hiệu draw.io
+        - [[1020, 377, 1085, 469], '1', dust]
+        - [[720, 389, 788, 478], '2', dust]
+        - [[489, 356, 560, 451], '3', dust]
+        - [[180, 284, 251, 376], '4', dust]
+        - [[504, 497, 581, 568], '5', dust]
+        - [[984, 260, 1040, 328], HEPA 1, hepa]
+        - [[684, 260, 752, 310], HEPA 2, hepa]
+        - [[462, 260, 494, 301], HEPA 3, hepa]
+      ky_hieu:
+        - {shape: ellipse, stroke: '#E60000', stroke_width: 5, w: 28, h: 28}
+        - {shape: ellipse, stroke: '#F0D200', stroke_width: 5, w: 46, h: 26}
+        - {shape: rect, stroke: '#1428AA', stroke_width: 5, w: 46, h: 22}
+        - {shape: arrow, color: '#006E28', stroke_width: 5, w: 42, dir: down}
+        - {shape: rect, fill: '#828282', stroke: '#000000', stroke_width: 2, w: 34, h: 34}
+      chu_giai:
+        vn: [Vị trí đo nồng độ hạt bụi (1 - 5), Vị trí đo nhiệt độ, độ ẩm, Vị trí đo độ ồn,
+             Vị trí đo chênh lệch áp suất, Miệng cấp khí qua lọc HEPA (HEPA 1 - 3)]
+        en: [Particle concentration measuring point (1 - 5), Temperature and humidity measuring point,
+             Noise level measuring point, Pressure differential measuring point,
+             Supply air through HEPA filter (HEPA 1 - 3)]
+      cot: {vn: 2, en: 1}
+  bui:
+    file: 6ChannelFixed.xlsx
+    trang_so_do: '2'
+    nhom:
+      - {phong: Phòng hậu phẫu, zero: 1148, files: [1149, 1150, 1151, 1152, 1153]}
+  nhiet_am:
+    muc_t: 20 - 24
+    muc_rh: 40 - 60
+    dong:
+      - {phong: Phòng hậu phẫu, vi_tri: 1, t: [21.9, 21.8, 21.6], rh: [61.9, 62.3, 62.0]}
+    cal:
+      t: [MT33-3, nhiệt độ, Testo 625 – máy 3, °C,
+          [[15.2, 15.00, 0.2], [20.0, 20.00, 0.0], [24.9, 25.00, -0.1], [29.8, 30.00, -0.2], [39.7, 40.00, -0.3]]]
+      rh: [MT33-3, độ ẩm, Testo 625 – máy 3, '%RH',
+           [[36.1, 30.0, 6.1], [45.8, 40.0, 5.8], [54.5, 50.0, 4.5], [64.8, 60.0, 4.8], [74.3, 70.0, 4.3],
+            [84.0, 80.0, 4.0]]]
+  do_on:
+    muc: ≤ 50
+    dong:
+      - {phong: Phòng hậu phẫu, vi_tri: 1, rnd: Auto_0178/Auto_Leq/NL_0001_OCT_Leq_0178_0001.rnd}
+    khong_danh_gia:
+      vn: Tại thời điểm thực hiện, khu vực xung quanh có các hoạt động tạo nguồn ồn khác.
+      en: At the time of measurement, there were other noise-generating activities around the area.
+      bckq: khách hàng xác nhận tại thời điểm thực hiện, khu vực xung quanh có các hoạt động tạo nguồn ồn khác.
+  chenh_ap:
+    cal: [MT31, Chênh áp / áp suất, TSI 8375, Pa]
+    dong:
+      - {a: Phòng hậu phẫu, b: Hành lang, b_en: Corridor, sign: PA1, doc: [3.416, 3.352, 3.330], muc: 3 - 7}
+  luu_luong:
+    csv: Data Do Luu Luong
+    so_file: 7
+    phong: Phòng hậu phẫu
+    dien_tich: 26.0
+    cao: 2.5
+    muc_ach: 20
+    trang_so_do: '2'
+  lap_trang:
+    hang: 454
+    cot_chenh_ap: {Area 1: [2212, 303, 790, 848, 847], '*': [1300, 303, 1150, 1100, 1147]}
+    anh_cx: {4680000: 5688000, 1728000: 1800000}
+  edoc:
+    BBLM: [[20261104124713226.pdf, [11, 12]]]
+    Ghi Chep: [[20261104124713226.pdf, [21, 22, 23, 24, 25, 26]]]
+  bckq:
+    can_cu: "ISO 14644-1:2015 (cấp sạch ISO 8);\nMức quy định nhiệt độ, độ ẩm, chênh áp, số lần trao đổi khí trong “Đề cương kiểm định hệ khí sạch - Đối với: Bệnh viện Hoàn Mỹ Sài Gòn – Giai đoạn 3” do Công ty TNHH Cường Thịnh Medical cung cấp."
+  tbkq_sau: [bia_danh_sach, ghi_chu_so_vi_tri_bui, muc_trong_tai_lieu, danh_gia_nhiet_am, do_on_khong_danh_gia,
+             dam_khong_dat, lap_trang, giu_tieu_de_bang, giu_duoi_bang, bo_doan_trong_muc, bo_doan_trong_cuoi,
+             tong_trang_phu_luc, chi_so_tren_ghi_chu, to_vang_ca_run, ghi_chu_11pt]
+  bckq_sau: [ghi_chu_so_vi_tri_bui, do_on_khong_danh_gia, kh_bo_sung_pyc, giu_tieu_de_bang, giu_doan_dan,
+             to_vang_ca_run]

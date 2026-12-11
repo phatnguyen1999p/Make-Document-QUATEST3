@@ -10,6 +10,8 @@ Thêm loại hồ sơ: viết hàm ``run(cau_hinh: dict, pdf: bool, only: set | 
 ``khinen_tong_dau`` (khí nén chỉ lấy mẫu tổng dầu — ``build_khinen_tong_dau``).
 Đợt 2 (02/12/2026): ``tu`` (BSC, tủ cấy / LAF, tủ hút — ``Core/Engines/tu.py``).
 Đợt 3 (02/12/2026): ``khinen`` (khí nén đầy đủ: hạt, điểm sương, tổng dầu, vi sinh — ``Core/Engines/khinen.py``).
+Đợt 5 (12/12/2026): ``phongsach`` (phòng sạch: bụi AeroTrak, nhiệt ẩm, ồn, chênh áp, lưu lượng / ACH —
+``Core/Engines/phongsach.py``).
 """
 from __future__ import annotations
 
@@ -70,11 +72,17 @@ def _khinen(cfg, pdf=False, only=None, **_):
     return run(cfg, pdf=pdf, only=only)
 
 
+def _phongsach(cfg, pdf=False, only=None, **_):
+    from .phongsach import run
+    return run(cfg, pdf=pdf, only=only)
+
+
 ENGINES = {
     "nuoc": _nuoc,
     "khinen_tong_dau": _khinen_tong_dau,
     "tu": _tu,
     "khinen": _khinen,
+    "phongsach": _phongsach,
 }
 
 
