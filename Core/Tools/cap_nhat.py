@@ -143,10 +143,51 @@ def kiem_tra() -> bool:
     return pulled
 
 
+def tom_tat(fetch: bool = True) -> int:
+    """Bảng ngắn đầu phiên (người dùng yêu cầu 11/12/2026): máy, nhánh, phiên bản AGENTS, commit chưa push, main trên
+    git có mới hơn bản máy không → "CẦN PULL TRƯỚC KHI LÀM". Trả 1 khi cần pull / chưa đẩy, 0 khi ổn."""
+    import socket
+    if _git("rev-parse", "--is-inside-work-tree")[0] != 0:
+        print("[Phiên bản] Không phải repo git.")
+        return 1
+    net = "đã tải thông tin origin"
+    if fetch:
+        code, _, err = _git("fetch", "--quiet", "origin", timeout=40)
+        if code != 0:
+            net = f"KHÔNG tải được thông tin origin ({err[:80] or 'lỗi mạng'}) — số liệu dưới có thể cũ"
+    branch = _git("rev-parse", "--abbrev-ref", "HEAD")[1]
+    try:
+        with open(os.path.join(ROOT, "AGENTS.md"), encoding="utf-8") as f:
+            local = _agents_version(f.read(4000))
+    except OSError:
+        local = (None, "?")
+    remote = _agents_version(_git("show", f"{MAIN}:AGENTS.md")[1][:4000])
+    unpushed = _git("rev-list", "--count", "HEAD", "--not", "--remotes=origin")[1]
+    unpushed = int(unpushed) if unpushed.isdigit() else -1
+    behind = _git("rev-list", "--count", "--no-merges", f"HEAD..{MAIN}")[1]
+    behind = int(behind) if behind.isdigit() else -1
+    dirty = len([l for l in _git("status", "--porcelain", "--untracked-files=no")[1].splitlines() if l.strip()])
+    print("[Phiên bản] ---- kiểm tra đầu phiên ----")
+    print(f"  Máy            : {os.environ.get('COMPUTERNAME') or socket.gethostname()}")
+    print(f"  Nhánh          : {branch} ({net})")
+    print(f"  AGENTS.md      : máy {local[1] or '?'} / main {remote[1] or '?'}")
+    print(f"  Chưa push      : {unpushed if unpushed >= 0 else '?'} commit" + (f"; {dirty} file đã theo dõi đang sửa" if dirty else ""))
+    print(f"  main mới hơn   : {behind if behind >= 0 else '?'} commit main chưa có trên máy")
+    need = behind > 0 or (local[0] and remote[0] and remote[0] > local[0])
+    if need:
+        print(f"[CẢNH BÁO] [Phiên bản] CẦN PULL TRƯỚC KHI LÀM: main có {behind} commit (AGENTS main {remote[1]}) "
+              "mà máy chưa có — commit / đẩy phần đang sửa rồi `git pull` (hoặc merge main), báo người dùng.")
+    if unpushed > 0:
+        print(f"[CẢNH BÁO] [Phiên bản] {unpushed} commit chưa push — máy khác chưa thấy; đẩy lên khi xong việc.")
+    return 1 if need or unpushed > 0 else 0
+
+
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     args = sys.argv[1:]
+    if args[:1] == ["--tom-tat"]:
+        sys.exit(tom_tat())
     if args[:1] == ["--neu-qua"]:
         try:
             phut = float(os.environ.get("LAMKQ_CAP_NHAT_PHUT") or (args[1] if len(args) > 1 else 60))

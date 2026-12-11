@@ -1072,6 +1072,19 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
     except Exception as e:
         warnings.append(f"[Cross Check Skipped] {type(e).__name__}: {e}")
 
+    # So với bản đã ban hành (đợt trước / cùng khách / form GĐV) — chỉ trình bày (AGENTS mục 4, người dùng 11/12/2026)
+    if not is_tem:
+        try:
+            try:
+                from . import so_ban_hanh as _sbh
+            except ImportError:
+                from Core.Tools import so_ban_hanh as _sbh
+            si, sw = _sbh.qa_issues(docx_path)
+            issues.extend(si)
+            warnings.extend(sw)
+        except Exception as e:
+            warnings.append(f"[So Ban Hanh Skipped] {type(e).__name__}: {e}")
+
     # Sơ đồ draw.io sửa sau khi dựng DOCX -> DOCX đang chứa sơ đồ cũ (AGENTS 8C)
     if not is_tem:
         warnings.extend(check_layout_stale(docx_path))

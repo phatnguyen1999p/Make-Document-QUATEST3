@@ -974,6 +974,11 @@ def main(argv=None) -> int:
             sys.path.insert(0, ROOT)
             from Core.Tools.cap_nhat import kiem_tra
         pulled = kiem_tra()
+        try:                                   # bảng ngắn: máy, nhánh, AGENTS, chưa push, cần pull (11/12/2026)
+            from Core.Tools.cap_nhat import tom_tat
+            tom_tat(fetch=False)
+        except Exception as e:  # noqa: BLE001
+            print(f"[Phiên bản] bỏ qua bảng tóm tắt ({type(e).__name__}: {e})")
         if a.cmd == "cap-nhat":
             return 0
         if pulled:  # code vừa đổi → chạy phần còn lại bằng bản mới

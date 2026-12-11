@@ -413,6 +413,21 @@ def cmd_copy(code: str, z_override: str | None, write: bool) -> int:
     z = z_folder(code, z_override)
     if not z:
         return 2
+    try:                                   # so với bản đã ban hành: còn LỖI không lý do -> không chép (AGENTS mục 4)
+        try:
+            from . import so_ban_hanh as _sbh
+        except ImportError:
+            from Core.Tools import so_ban_hanh as _sbh
+        stop, msgs = _sbh.gate(code)
+    except Exception as e:  # noqa: BLE001
+        stop, msgs = False, [f"[so-ban-hanh] bỏ qua — {type(e).__name__}: {e}"]
+    for m in msgs:
+        print(m)
+    if stop:
+        print(f"{code}: {'KHÔNG chép' if write else 'sẽ KHÔNG chép'} — khác bản đã ban hành không có lý do (liệt kê ở trên)")
+        if write:
+            _after_copy(code, 0, 1, [])
+        return 1
     blocked = fix_z_names(z, write)
     copied = 0
     done: list[str] = []
