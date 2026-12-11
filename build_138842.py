@@ -48,6 +48,8 @@ Suy luận của AI (cần người dùng xác nhận)
 - (10/12/2026) H2SO4 = < 4 µg ÷ 6 L = < 0,67 mg/m³ (≤ 2, đạt, 2 chữ số có nghĩa như mtld_calc). HCl CHƯA điền:
   blank 444 µg cao hơn cả 2 mẫu (387, 268) -> không trừ blank: 65 / 45 mg/m³ (vượt 7,5); trừ blank: âm (không phát
   hiện) -> chờ người dùng chốt `HCL_CACH`.
+- (11/12/2026, người dùng) "mẫu 3 là mẫu blank có giá trị cao hơn mẫu lấy, do đó biên luận để trả kết quả là không phát
+  hiện" -> HCl 2 mẫu = KPH (đạt), Ghi chú bảng HCl "KPH: Không phát hiện.", biện luận ghi ở sheet "Hoi khi doc".
 - Ô tô vàng = còn thiếu số liệu (bụi, HCl, H2SO4 chờ KQTN, TXNN) hoặc AI đọc chữ viết tay chưa chắc.
 
 Chạy
@@ -131,8 +133,14 @@ H2SO4_LOQ_UG = 4
 # Mẫu blank HCl 444 µg > mẫu 387 / 268 µg -> CHƯA điền HCl, chờ người dùng chốt (10/12/2026):
 #   None = để "………" tô vàng; "khong_tru" = µg/mẫu ÷ thể tích như mtld_calc (65 / 45 mg/m³ > 7,5 -> không đạt);
 #   "tru_blank" = (mẫu − blank) ÷ thể tích (âm -> không phát hiện, cần HCL_LOQ_UG để ghi "< LOQ").
-HCL_CACH = None
+# Người dùng chốt 11/12/2026: "mẫu 3 là mẫu blank có giá trị cao hơn mẫu lấy, do đó biên luận để trả kết quả là
+# không phát hiện" -> trừ blank; KQTN không ghi LOQ cho HCl ("-") -> ghi "KPH" (không phát hiện), đạt.
+HCL_CACH = "tru_blank"
 HCL_LOQ_UG = None
+HCL_KPH = "KPH"
+HCL_BIEN_LUAN = ("Biện luận HCl: mẫu blank (HCl 03, phiếu MTTN26022985.03) 444 µg/mẫu cao hơn mẫu lấy tại Phòng "
+                 "Composition (387 µg/mẫu, .01) và Phòng Analysis (268 µg/mẫu, .02) -> hiệu số mẫu − blank âm, "
+                 "HCl trong không khí không phát hiện (KPH); KQTN không ghi giới hạn phát hiện / định lượng cho HCl.")
 
 
 def sig2(x: float) -> str:
@@ -156,7 +164,7 @@ def hkd_value(ug, blank_ug, lim, loq_ug):
     elif HCL_CACH == "tru_blank" and not isinstance(blank_ug, str):
         net = ug - blank_ug
         if net <= 0:
-            return (f"< {sig2(loq_ug / HKD_V_L)}", False) if loq_ug else (DOTS, False)
+            return (f"< {sig2(loq_ug / HKD_V_L)}", False) if loq_ug else (HCL_KPH, False)
         c = net / HKD_V_L
     else:
         return DOTS, False
@@ -553,6 +561,14 @@ def build_tbkq():
              f"Tổng số mẫu hơi H2SO4: {n2(len(HKD))} mẫu\n"
              f"Tổng số mẫu hơi H2SO4 vượt giới hạn cho phép: {tot('h2so4')[1]} mẫu",
              hl=DOTS in tot("hcl") + tot("h2so4"))
+    if cnt["hcl"]["ok"] and HCL_CACH == "tru_blank" and HCL_LOQ_UG is None:   # có ô "KPH" -> giải nghĩa ở Ghi chú
+        note = next(r for r in t12.rows if r.cells[0].text.strip().startswith("Ghi chú"))
+        p_last = note.cells[0].paragraphs[-1]._p
+        p_new = copy.deepcopy(p_last); p_last.addnext(p_new)
+        runs = p_new.findall(qn("w:r"))
+        for r_ in runs[1:]:
+            p_new.remove(r_)
+        runs[0].find(qn("w:t")).text = "KPH: Không phát hiện."
     remove_between(body, T[13]._tbl, T[31]._tbl)
     drop_empty_sections(body)
     for key in ("hcl", "h2so4"):
@@ -853,6 +869,8 @@ def build_xlsx():
             wh.append([k, room, loc, s, 0.2, 30, f"=E{r}*F{r}", KQTN_HKD + suf, ug, txt])
     suf, hcl_b, h2_b = HKD_BLANK_KQ
     wh.append([k + 1, "", "", HKD_BLANK, "", "", "", KQTN_HKD + suf, f"HCl {hcl_b}; H2SO4 {h2_b}", "-"])
+    if HCL_CACH == "tru_blank":
+        wh.append([HCL_BIEN_LUAN])
     for row in wh.iter_rows(min_row=2):
         if row[9].value == DOTS:
             row[9].fill = yl
