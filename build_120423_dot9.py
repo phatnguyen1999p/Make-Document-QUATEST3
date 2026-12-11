@@ -23,6 +23,13 @@ Nguồn (Input/120423/Dot9, chép từ Z "…\\Q326D120423 - Đợt 9 - 231126" 
   - photo/ — 9 ảnh.
   - Chưa có KQTN vi sinh.
 
+Quyết định GĐV Nguyễn Xuân Nam (11/12/2026) — quy tắc riêng hồ sơ 120423:
+  - Vi sinh: mỗi khu một bảng theo form đợt 6, có dòng Trung bình; kết luận khu theo trung bình (anh Nam chốt 11/12);
+    làm tròn thông thường (.5 lên); "< LOD" tính 0; dòng từng vị trí vẫn ghi Đạt / Không đạt riêng.
+  - Đợt 7, 8 bản sửa lưu tên ".R" (TBKQ, phiếu TinhToanPhongSach có bảng "Kết quả trung bình theo khu vực",
+    BCKQ đợt 8); bản cũ không ".R" giữ nguyên. Khuôn vi sinh TAG chung của Core KHÔNG có dòng Trung bình —
+    dựng lại đợt nào cũng phải thay bảng vi sinh theo form đợt 6 (công cụ đã dùng: vs_trungbinh.py, phieu_tb.py).
+
 Suy luận của AI (cần người dùng xác nhận):
   (1) Cấp sạch ISO 8, vi sinh GMP Grade D ≤ 200 CFU/m³ như đợt 7, 8 (bảng khối lượng để trống; máy đặt zone
       "120423-ISO8").

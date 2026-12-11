@@ -23,6 +23,13 @@ Nguồn (Input/120423, chép từ Z "…\\Q326D120423-Nhật Khang - Tâm Anh - 
   - Photos-1-001 (5)/Use/*.jpg: 4 ảnh người dùng chọn.
   - Layout/Mặt bằng Màng Hepa - Nội trú C2, C3.pdf (chép từ thư mục hồ sơ trên Z), trang 2 = tầng 6 Nội trú C2.
 
+Quyết định GĐV Nguyễn Xuân Nam (11/12/2026) — quy tắc riêng hồ sơ 120423:
+  - Vi sinh: mỗi khu một bảng theo form đợt 6, có dòng Trung bình; kết luận khu theo trung bình (anh Nam chốt 11/12);
+    làm tròn thông thường (.5 lên); "< LOD" tính 0; dòng từng vị trí vẫn ghi Đạt / Không đạt riêng.
+  - Đợt 7, 8 bản sửa lưu tên ".R" (TBKQ, phiếu TinhToanPhongSach có bảng "Kết quả trung bình theo khu vực",
+    BCKQ đợt 8); bản cũ không ".R" giữ nguyên. Khuôn vi sinh TAG chung của Core KHÔNG có dòng Trung bình —
+    dựng lại đợt nào cũng phải thay bảng vi sinh theo form đợt 6 (công cụ đã dùng: vs_trungbinh.py, phieu_tb.py).
+
 Quyết định của người dùng (10/11/2026):
   - "Cấp sạch toàn khu vực là ISO Class 8, và GMP Grade D cho vi sinh"; tham khảo các đợt 4, 5, 6.
   - "Giữ như hiện tại": đồng ý cả 6 điểm suy luận dưới đây (10/11/2026).

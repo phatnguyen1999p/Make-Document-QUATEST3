@@ -24,7 +24,10 @@ mo_ta: |
       Form `3.  TBKQ - viet - 1 - NUOC THAI  .docx` (Acecook, 9 thông số QCVN 40 cột B) KHÔNG đủ bộ Phụ lục I -> không dùng.
     - Không có PYC khách hàng / YCTN / MST trong thư mục -> chưa đối chiếu MST, chưa có số MTTN, ngày hẹn trả.
 
-  Quyết định của người dùng: (chưa có)
+  Quyết định của người dùng:
+    - 10/12/2026: ảnh vị trí lấy mẫu dùng ảnh GĐV đặt trên Z (NT - USE.jpg, NSH n - USE.jpg) -> chỉ chép 4 TBKQ có ảnh lên Z.
+    - 10/12/2026: "phiếu MTTN26023052 chỉ là mẫu QC, không phải KQTN, không được ghi vào BCKQ. BCKQ trên Z giữ nguyên" ->
+      khi có KQTN thật (NT, NSH1–NSH3) mới dựng lại BCKQ (kèm ảnh, sửa trang 2 trống 26 %); lúc đó không ghi phiếu QC như KQTN.
 
   Suy luận của AI (cần người dùng xác nhận):
     1. Nước thải: BBLM không ghi quy chuẩn / cột / hệ số -> không đánh giá, bảng 5 cột, Căn cứ "-" (như 139923, 139925).
@@ -98,6 +101,7 @@ cau_hinh:
       Nhiệt độ: '30,9'
       Clo dư: '1,73'
     hl_field: true
+    photo: !in 'Photo/NT - USE.jpg'     # ảnh do NV nhà máy chụp, GĐV đặt trên Z 10/12/2026
     photo_note: Khách hàng yêu cầu không chụp hình vị trí lấy mẫu (theo quy định của Công ty, không được chụp hình trong
       nhà máy).
   - &nsh
@@ -107,6 +111,7 @@ cau_hinh:
     procedure: QUATEST 3 3030:2025, N2.TC.N.01
     ky_hieu: 137824-NSH1
     kqtn_key: NSH1
+    photo: !in 'Photo/NSH 1 - USE.jpg'
     time: ………
     vi_tri: Vòi đầu nguồn nước vào
     photo_note: Khách hàng yêu cầu không chụp hình vị trí lấy mẫu (theo quy định của Công ty, không được chụp hình trong
@@ -119,6 +124,7 @@ cau_hinh:
   - <<: *nsh
     ky_hieu: 137824-NSH2
     kqtn_key: NSH2
+    photo: !in 'Photo/NSH 2 - USE.jpg'
     vi_tri: Bể chứa nước sạch
     field:
       pH: '7,63'
@@ -128,6 +134,7 @@ cau_hinh:
   - <<: *nsh
     ky_hieu: 137824-NSH3
     kqtn_key: NSH3
+    photo: !in 'Photo/NSH 3 - USE.jpg'
     vi_tri: Vòi nước nhà ăn công nhân
     field:
       pH: '7,96'

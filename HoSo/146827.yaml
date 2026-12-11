@@ -45,10 +45,13 @@ mo_ta: |
 
   Suy luận của AI (cần người dùng xác nhận):
     - Giờ thực hiện theo BBLM 09:30 – 11:50; inflow ghi TSI 8380 (mặc định, phiếu in sẵn "TSI 8375").
-    - Phiếu VSTN26031964 trên Z là bản CHƯA KÝ SỐ (ô chữ ký trống, không in ngày phiếu) -> ngày KQTN, ngày nhận KQTN,
-      "KQTN có trễ hạn" để "………" tô vàng chờ bản ký số / người dùng cho ngày (09/12/2026).
+    - (09/12/2026) Phiếu VSTN26031964 bản CHƯA KÝ SỐ -> ngày KQTN để "………" chờ bản ký số. 10/12/2026: bản KÝ SỐ
+      về (Z TBKQ/Edoc 10/12 06:51, chép Input/146827/KQTN; bản chưa ký -> KQTN/chua_ky_so), kết quả như cũ, ngày
+      phiếu in 09/12/2026 -> ngày KQTN = ngày nhận KQTN = 09/12/2026 (như 134792: nhận = ngày phiếu); 09/12 trước
+      ngày yêu cầu cấp 11/12 -> không trễ hạn.
     - Ngày gửi mẫu = ngày nhận mẫu trên phiếu 03/12/2026 (không có biên bản gửi mẫu trong scan — AGENTS mục 13).
     - Ngày yêu cầu cấp KQTN 11/12/2026 = ngày lấy mẫu + 8 (PYC 16/11/2026 để trống "Ngày dự kiến trả kết quả").
+      -> Người dùng 10/12/2026: "Ngày yêu cầu cấp KQTN đang ghi 11/12/2026, đúng phải là 09/12/2026" (sửa mọi chỗ).
 
   Chạy:  python lam.py 146827            (DOCX + XLSX, không PDF)
          python lam.py 146827 --pdf      (thêm PDF qua Word/Excel COM + UpChungThu, chỉ Windows)
@@ -81,15 +84,15 @@ cau_hinh:
   to_vang: true
   bckq:
     tham_chieu_them: ['- Kết quả thử khả năng lọc vô trùng của tủ (tổng số vi sinh vật hiếu khí tại VT1 - VT6): xem tại phiếu
-        Kết quả thử nghiệm số VSTN26031964.01 - .06 ngày ………', + KQ được biểu thị < 1 CFU/đĩa → không phát hiện vi
+        Kết quả thử nghiệm số VSTN26031964.01 - .06 ngày 09/12/2026', + KQ được biểu thị < 1 CFU/đĩa → không phát hiện vi
         sinh vật mục tiêu trên đĩa lấy mẫu., '+ KQTN của mẫu Blank (phiếu số VSTN26031964.07): < 1 CFU/đĩa → môi trường lấy
         mẫu đảm bảo kết quả.']
     khoi_kqtn:
       so: VSTN26031964.01 - .07
-      ngay: null                  # phiếu chưa ký số, không in ngày -> "………" (09/12/2026)
+      ngay: 09/12/2026            # ngày in trên phiếu ký số (10/12/2026)
       gui: 03/12/2026
-      yc: 11/12/2026
-      nhan: null
+      yc: 09/12/2026              # người dùng 10/12/2026: "đúng phải là 09/12/2026"
+      nhan: 09/12/2026
   tu:
   - loai: bsc
     anh: Photo/USE

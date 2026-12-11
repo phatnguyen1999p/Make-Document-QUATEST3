@@ -19,6 +19,7 @@ mo_ta: |
   dưới tên giếng là giờ lấy mẫu; DW11 gạch cả hàng = không lấy mẫu; pH, TDS đọc đúng -> bỏ tô vàng, RIÊNG GK8 (DW9) TDS 284
   hay 2,84 -> giữ tô vàng. Ảnh vị trí: chờ GĐV bổ sung khi có KQTN. Thứ tự chứng thư theo BBLM.
   Đọc lại 11/12: G1 (DW16) TDS là 56,4 (bản trước gõ 54,4) -> sửa, tô vàng cho Minh soát.
+  11/12/2026 chiều (Minh): G1 TDS 56,4 đúng -> bỏ tô vàng; GK8 TDS giữ tô vàng; ngày gửi mẫu = ngày BBLM 02/12/2026.
 
   Suy luận của AI (cần người dùng xác nhận):
     1. Mẫu PYC Nn = giếng DWn của BBLM; chứng thư /1 – /16 theo thứ tự DW1 – DW17 bỏ DW11 (khuôn 063261 đánh số khác).
@@ -308,7 +309,6 @@ cau_hinh:
     photo_note: chưa có ảnh vị trí lấy mẫu.
     chi_tieu: pH, tổng chất rắn hòa tan, tổng Coliform, Escherichia coli, nitrate, nitrite, amoni, chỉ số permanganat, độ cứng, arsenic, chloride, fluoride, sulfate, cadmi, cyanide, thủy ngân, chì, tổng chromi, đồng, kẽm, nickel, mangan, sắt, seleni, phenol
     field: {pH: '5,60', TDS: '56,4'}
-    highlight: ['56,4']
     params: *p
     limits: *l
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất

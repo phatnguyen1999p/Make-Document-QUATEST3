@@ -1,0 +1,99 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D145213 — Công ty TNHH DID Electronics Việt Nam — nước thải (1 mẫu NT, 1 chứng thư).
+  CHƯA CÓ KQTN -> bản chờ số liệu, kết quả phòng thí nghiệm "………" tô vàng.
+
+  Nguồn (chép từ Z `0.VIMCERTS078\Q326D145213 - DID Electronics VN - Nước Thải` về Input\145213\0, chỉ đọc):
+    - `0. BBLM.pdf` (2 trang, scan): BBLM Q326D145213 ngày 10/12/2026, PYC Q326D145213 ngày 12/11/2026; "Lấy mẫu, giám định chất
+      lượng nước thải"; địa điểm "Công ty TNHH DID ELECTRONICS Việt Nam - Lô 45, Đường số 2, Khu chế xuất Linh Trung 2, Phường Tam
+      Bình, Thành phố Hồ Chí Minh"; 10h10 – 10h30; Máy đo pH Hanna HI 98190, USA; QTGĐ 3030.2025, N2.TC.N.06; chỉ định: chị Nguyễn
+      Thị Kim Thoa – Nhân viên văn phòng; vị trí "Hố ga nước thải cuối – trước khi đấu nối vào hệ thống nước thải của KCX Linh
+      Trung"; ký hiệu mẫu viết "151452 – N1" rồi gạch bỏ; đo nhanh pH 7,14, t° 31,0, clo dư "X" (không đo); người thực hiện Việt.
+    - `0. Ghi chép.pdf` (1 trang): 10h10 – 10h30; lấy mẫu 10h10 – 10h25, trời nắng, nước có màu đục; ký hiệu mẫu để trống;
+      bảo quản lạnh, H₂SO₄; QC trắng vận chuyển.
+    - `0. Phiếu kiểm soát.pdf` (10 trang): PKSCV, PYC giám định Q326D145213 ngày 12/11/2026 (MST 0302485600, chứng thư Tiếng
+      Việt, mục 2 "Giám định chất lượng nước thải theo báo giá QONV26015616"), báo giá, trang trắng.
+    - `PYC-Q326D145213.N2.1.pdf` (MTTN26025236, nhận 10/12/2026, dự kiến trả 23/12/2026): mẫu "145213 - NT" 6 chỉ tiêu (amoni,
+      nitơ tổng, TSS, COD, BOD₅, tổng P); mẫu QC (BOD₅).
+    - Ảnh `0. photo\0. VỊ TRÍ LẤY MẪU .jpg`.
+    - MST 0302485600 — tax_helper 10/12/2026: EXACT_MATCH, "Công ty TNHH DID Electronics Việt Nam", địa chỉ Lô 45, Đường số 2,
+      Khu chế xuất Linh Trung 2, phường Tam Bình, Thành phố Hồ Chí Minh, đang hoạt động.
+    - KHUÔN (không có form GĐV trong thư mục hồ sơ): chứng thư đã ban hành gần nhất cùng khách, cùng loại —
+      `Z:\…\2024\0.0.Vimcert\012N2.24.ĐG.V078 - DID ELECTRONICS\012 - TBKQ\012 - tbkq - nước thải.doc` (số
+      012/N2.24/ĐG.V078/3, ngày 26/12/2024; chép về Input\145213\_khuon_2024): 7 chỉ tiêu pH, BOD₅, COD, TSS, amoni, tổng nitơ,
+      tổng phốt pho; mức "(a) Mức quy định về nước thải tiếp nhận của KCX-CN Linh Trung 2 (hiệu lực từ ngày 01/01/2022) do đại
+      diện công ty cung cấp"; có Đánh giá. Mức đối chiếu với văn bản Sepzone - Linh Trung `Tieu chuan tiep nhan Nuoc thai KCX
+      Linh Trung 2 nam 2022.pdf` (cùng thư mục 2024): pH 5 - 9, BOD₅ 500, COD 800, TSS 300, amoni 10, nitơ tổng 60, phốt pho 6.
+
+  Quyết định của người dùng (10/12/2026): "Tìm form GĐV trong thư mục hồ sơ. Không có thì dùng chứng thư đã ban hành gần nhất
+  cùng khách và cùng loại làm khuôn, và ghi rõ đã lấy khuôn nào"; chưa có KQTN -> bản chờ số liệu.
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. Khuôn 2024 (form cũ) chỉ lấy nội dung: thứ tự chỉ tiêu, mức KH, có Đánh giá; trình bày theo form chứng thư hiện hành.
+    2. Mức KCX Linh Trung 2 (2022) lấy từ hồ sơ 2024 -> tô vàng (AGENTS mục 1: thông tin chỉ có ở hồ sơ năm cũ).
+    3. Ký hiệu mẫu NT theo PYC thử nghiệm ("145213 - NT") — BBLM gạch bỏ, ghi chép để trống.
+    4. (11/12/2026, trả lời của Minh) Nhiệt độ 31,0 °C ghi vào TBKQ: hàng thêm theo khuôn 135228 (Nhiệt độ | °C | Đo tại hiện
+       trường), đặt trước pH như bảng tiêu chuẩn KCX - CN Linh Trung 2; mức ≤ 45 °C theo bảng tiêu chuẩn 2022 (STT 1).
+    5. Ngày gửi mẫu = ngày lấy mẫu theo BBLM 10/12/2026 (quy tắc 11/12/2026); yêu cầu cấp KQTN 23/12/2026.
+    6. Mức tiếp nhận KCX Linh Trung 2 và ký hiệu mẫu "NT": giữ, tô vàng, chờ GĐV (Minh 11/12/2026).
+
+  Chạy:  python lam.py 145213 [--pdf]
+cau_hinh:
+  code6: '145213'
+  loai: nuoc thai
+  kind: nt
+  client_vn: Công ty TNHH DID Electronics Việt Nam
+  address_vn: Lô 45, Đường số 2, Khu chế xuất Linh Trung 2, phường Tam Bình, Thành phố Hồ Chí Minh
+  reg_date: 12/11/2026
+  dates: [10/12/2026]
+  time_bckq: Ngày 10/12/2026 từ 10:10 đến 10:30
+  site_vn: Công ty TNHH DID Electronics Việt Nam - Lô 45, Đường số 2, Khu chế xuất Linh Trung 2, phường Tam Bình, Thành phố Hồ Chí Minh
+  scope_vn: Lấy mẫu và giám định chất lượng nước thải
+  procedure: QUATEST 3 3030:2025, N2.TC.N.06
+  equip: [hanna_hi98190]
+  executor: Việt
+  witness_vn: chị Nguyễn Thị Kim Thoa – Nhân viên văn phòng
+  req_date: 23/12/2026
+  send_date: 10/12/2026
+  highlight: [145213-NT]
+  edoc:
+    BBLM: [[!in '0/0. BBLM.pdf', null]]
+    Ghi Chep: [[!in '0/0. Ghi chép.pdf', null]]
+    Khac: [[!in '0/0. Phiếu kiểm soát.pdf', null], [!in '0/PYC-Q326D145213.N2.1.pdf', null]]
+  field_devices:
+    pH: Hanna HI 98190
+    Nhiệt độ: Hanna HI 98190
+  bckq_notes: ['- Clo dư không đo (theo BBLM).']
+  samples:
+  - ky_hieu: 145213-NT
+    kqtn_key: NT
+    time: 10:10 – 10:25
+    vi_tri: Hố ga nước thải cuối – trước khi đấu nối vào hệ thống nước thải của Khu chế xuất Linh Trung 2
+    params:
+    - [Nhiệt độ, °C, Đo tại hiện trường]
+    - [pH, '-', Đo tại hiện trường]
+    - [Nhu cầu oxy sinh hóa sau 5 ngày (BOD₅), mg/L, 'TCVN 6001-1:2021']
+    - [Nhu cầu oxy hóa học (COD), mg/L, 'SMEWW 5220D:2023']
+    - [Hàm lượng tổng chất rắn lơ lửng (TSS), mg/L, 'SMEWW 2540D:2023']
+    - [Hàm lượng amoni (NH₄⁺ tính theo N), mg/L, 'TCVN 5988:1995']
+    - [Hàm lượng nitơ tổng, mg/L, 'TCVN 6638:2000']
+    - [Tổng phospho (P), mg/L, US EPA 200.7]
+    limits:
+      Nhiệt độ: ≤ 45
+      pH: 5 - 9
+      Nhu cầu oxy sinh hóa sau 5 ngày (BOD₅): ≤ 500
+      Nhu cầu oxy hóa học (COD): ≤ 800
+      Hàm lượng tổng chất rắn lơ lửng (TSS): ≤ 300
+      Hàm lượng amoni (NH₄⁺ tính theo N): ≤ 10
+      Hàm lượng nitơ tổng: ≤ 60
+      Tổng phospho (P): ≤ 6
+    hl_limits: true
+    standard_vn: Mức quy định về nước thải tiếp nhận của Khu chế xuất - Khu công nghiệp Linh Trung 2 (hiệu lực từ ngày 01/01/2022) do đại diện Công ty TNHH DID Electronics Việt Nam cung cấp
+    limit_head: Mức quy định ^(1)
+    limit_note: Mức quy định về nước thải tiếp nhận của Khu chế xuất - Khu công nghiệp Linh Trung 2 (hiệu lực từ ngày 01/01/2022) do đại diện Công ty TNHH DID Electronics Việt Nam cung cấp.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên với mức quy định tương ứng:'
+    field:
+      pH: 7,14
+      Nhiệt độ: 31,0
+    field_tbkq: [Nhiệt độ, pH]
+    photo: !in '0/0. photo/0. VỊ TRÍ LẤY MẪU .jpg'

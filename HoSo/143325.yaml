@@ -1,34 +1,34 @@
 bo_dung: nuoc
 mo_ta: |
-  Q326D143325 — Công ty Cổ phần Môi trường Phú Xuân — nước dưới đất tháng 11 (QCVN 09:2023/BTNMT), 18 giếng, 18 chứng thư.
-  BẢN KHUNG: CHƯA CÓ BBLM ĐÃ KÝ, CHƯA CÓ KQTN -> ngày / giờ lấy mẫu, pH, nhiệt độ, người chứng kiến, người thực hiện, ảnh,
-  phương pháp và kết quả phòng thí nghiệm để "………" tô vàng (AGENTS mục 13).
+  Q326D143325 — Công ty Cổ phần Môi trường Phú Xuân — nước dưới đất tháng 11 (QCVN 09:2023/BTNMT), ĐỢT 1 (20/11/2026):
+  16 giếng, 16 chứng thư /1 – /16 (đợt 2 — Vĩnh Tân 3, 9, Định An — chưa có KQTN, chưa dựng).
 
   Nguồn (chép từ Z `0.VIMCERTS078\Q326D143325 - Phú Xuân - nước ngầm tháng 11\Q326D143325 - Vĩnh Tân đợt 1` về Input\143325,
   chỉ đọc):
-    - `0. Phiếu YCTN-Q326D143325.N2.1.pdf` (MTTN26022147, nhận 14/11/2026, dự kiến trả 07/12/2026): 21 mẫu = .01 – .15
-      VT5-1 … VT7-8, .16 – .18 QC, .19 VT6-5, .20 PQL-1, .21 PQL-2; mỗi mẫu 11 chỉ tiêu: chỉ số permanganat, Coliforms,
-      amoni, As, Cl⁻, Mn, nitrat, nitrit, Fe, TDS, độ cứng.
-    - BBLM soạn sẵn (Word, chưa ngày giờ, chưa số đo, chưa ký): `143325 - BBLM Vĩnh Tân 5 / 6 / 7.docx`,
-      `143325 - BBLM Phạm Quốc Liêm.docx` — PYC Q326D143325 ngày 10/11/2026; địa chỉ "Số 113/37/44, đường 30/4, khu phố Vinh
-      Sơn, phường Phú Lợi, Thành phố Hồ Chí Minh"; "Lấy mẫu, giám định chất lượng nước dưới đất theo QCVN 09:2023/BTNMT";
-      Mettler Seven2Go S2; QTGĐ 3030.2025, N2.TC.N.05; địa điểm và tên giếng từng trại.
-    - Khung chứng thư người dùng hồ sơ trước cùng khách `3. TBKQ - 1 - 1 - Q326D128082.docx` (đợt 10/2026): cách trình bày,
-      đơn vị, mức QCVN 09:2023/BTNMT (28 thông số; hồ sơ này chỉ 11 thông số theo YCTN).
-    - `0. Phiếu yêu cầu KH + Báo giá.pdf` (scan).
-    - Thư mục Z "Vĩnh Tân đợt 2" có BBLM Vĩnh Tân 3 (VT3-1 … 3) không có trong YCTN và BBLM Vĩnh Tân 6 chỉ 4 giếng -> không
-      dùng.
+    - BBLM scan (ngày 20/11/2026): `0. BBLM 143325 - VT5.pdf` (12h10 – 12h40, anh Hồ Văn Hậu – Phó Giám đốc Trại, GĐ Nguyễn
+      Hoàng Việt), `- VT6.pdf` (13h00 – 13h30, Nguyễn Thành Công – phó trại, GĐ Hoàng Minh; ký hiệu VT6 viết đè; 2 giếng HKD Lê
+      Thị Bích Thủy gạch "không lấy mẫu" — hết nước), `- Vĩnh Tân 7.pdf` (13h00 – 15h30, anh Thạch Phương, GĐ Hồ Nguyễn Huy),
+      `- PQL.pdf` (15h50 – 16h30, chị Phạm Hoàng Uyên Phương – Quản lý, GĐ Hồ Nguyễn Huy): pH, nhiệt độ, giờ từng giếng.
+    - KQTN MTTN26022147 .01 – .19 (Z `Q326D143325 - TBKQ\Edoc`, 11/12/2026; CHƯA KÝ SỐ, chưa ngày trả): .01 – .03 VT5 (11
+      chỉ tiêu), .04 – .14 VT6-1 … VT7-8 (28 chỉ tiêu), .15 – .17 QC (amoni, As, CN⁻ KPH), .18 PQL-1 (Coliforms, Cd, Pb),
+      .19 PQL-2 (Cd, Pb). Phiếu .02 (VT5-2) As và .07 (VT7-1) Pb in "Error" -> ……… tô vàng.
+    - Form GĐV (bản Minh, chứng thư 128082 tháng 10): `3. TBKQ - 1 - 12.docx` (VT5, 12 dòng), `- 1 - 9.docx` (VT6, 28 dòng),
+      `- 1 - 1.docx` (VT7, 28 dòng), `- 1 - 15.docx` (PQL-1), `- 1 - 16.docx` (PQL-2).
+    - Ảnh `143325 - photo - đợt 1\0. Photo` (VT5-n, VT7-n, PQL-n); VT6 không có ảnh theo ký hiệu mới -> chưa chèn.
 
-  Quyết định của người dùng (18/11/2026): "Dựng khung luôn".
+  Quyết định của người dùng (09/12/2026): dùng form GĐV; số chứng thư /1, /2… theo AGENTS; VT6-2 = Võ Thị Ba giếng 1,
+  VT6-1 = Võ Thị Ba giếng 2, VT6-3 = Võ Thị Thanh Thảo giếng 1 (BBLM sửa tay); mẫu YCTN Lê Thị Bích Thủy (hết nước) bỏ;
+  PQL lấy mẫu 20/11/2026, bộ thông số PQL tô vàng; BBLM > KQTN > form; điểm GĐV trả lời / ảnh -> tô vàng.
+  (11/12/2026) KQTN chưa ký: điền kết quả, ô ngày tô vàng; dòng KQTN trong BCKQ gộp "…01 đến …n".
 
   Suy luận của AI (cần người dùng xác nhận):
-    1. 18 chứng thư theo thứ tự YCTN (bỏ mẫu QC): /1 – /15 = VT5-1 … VT7-8, /16 = VT6-5, /17 = PQL-1, /18 = PQL-2.
-    2. 11 thông số theo YCTN + pH, nhiệt độ đo hiện trường (BBLM); mức QCVN 09:2023/BTNMT theo khung 128082.
-    3. Tên vị trí, địa điểm theo BBLM soạn sẵn (mở rộng viết tắt CN, CP); VT6-3, VT6-4 cùng tên "Lê Thị Bích Thủy" chưa
-       ghi số giếng (tô vàng).
-    4. Nội dung yêu cầu "nước dưới đất" theo BBLM (khung 128082 ghi "nước ngầm").
+    1. Thứ tự chứng thư theo BBLM: /1 – /3 VT5-1..3, /4 VT6-2, /5 VT6-1, /6 VT6-3, /7 – /14 VT7-1..8, /15 PQL-1, /16 PQL-2.
+    2. Chữ tay chưa chắc (tô vàng): pH VT5-3 "5,50" (hay 5,58), pH VT6-3 "7,5" (1 số lẻ); chức vụ anh Thạch Phương.
+    3. VT6, PQL không ghi giờ từng giếng -> ghi khung giờ BBLM.
+    4. VT7-1 BBLM không ghi số giếng -> "Hộ kinh doanh Võ Thị Ba".
+    5. (11/12/2026, Minh) Ngày gửi mẫu = ngày lấy mẫu trên BBLM: cả 4 BBLM (VT5, VT6, Vĩnh Tân 7, PQL) đều ngày 20/11/2026.
 
-  Chạy:  python lam.py 143325 [--pdf] [--only 1,17]
+  Chạy:  python lam.py 143325 ; python fix_143325.py ; rồi xuất PDF (PDFExporter.export_files) — fix_143325 in đậm ô không đạt, tô vàng pH VT6-3, chỉ tiêu PQL.
 cau_hinh:
   code6: '143325'
   loai: nuoc duoi dat
@@ -36,817 +36,631 @@ cau_hinh:
   client_vn: Công ty Cổ phần Môi trường Phú Xuân
   address_vn: Số 113/37/44, đường 30/4, khu phố Vinh Sơn, phường Phú Lợi, Thành phố Hồ Chí Minh
   reg_date: 10/11/2026
-  dates: [………]
-  time_bckq: ………
+  dates: [20/11/2026]
+  time_bckq: Ngày 20/11/2026 từ 12:10 đến 16:30
   site_vn: Trại Vĩnh Tân 5 Chi nhánh Công ty Cổ phần Thực phẩm Vĩnh Tân tại ấp Tân Minh, xã Minh Thạnh, Thành phố Hồ Chí Minh
-  site_bckq: Trại Vĩnh Tân 5 Chi nhánh Công ty Cổ phần Thực phẩm Vĩnh Tân tại ấp Tân Minh, xã Minh Thạnh, Thành phố Hồ Chí
-    Minh; Trại Vĩnh Tân 6 tại ấp Tân Minh, xã Minh Thạnh, Thành phố Hồ Chí Minh; Trại Vĩnh Tân 7 tại ấp Đồng Sơn, xã Minh
-    Thạnh, Thành phố Hồ Chí Minh; Hộ kinh doanh Phạm Quốc Liêm, xã Long Hòa, Thành phố Hồ Chí Minh
+  site_bckq: Trại Vĩnh Tân 5 Chi nhánh Công ty Cổ phần Thực phẩm Vĩnh Tân tại ấp Tân Minh, xã Minh Thạnh, Thành phố Hồ Chí Minh; Trại Vĩnh Tân 6 tại ấp Tân Minh, xã Minh Thạnh, Thành phố Hồ Chí Minh; Trại Vĩnh Tân 7 tại ấp Đồng Sơn, xã Minh Thạnh, Thành phố Hồ Chí Minh; Hộ kinh doanh Phạm Quốc Liêm, xã Long Hòa, Thành phố Hồ Chí Minh
   scope_vn: Lấy mẫu và giám định chất lượng nước dưới đất
   procedure: QUATEST 3 3030:2025, N2.TC.N.05
   equip: [mettler_s2]
-  executor: ………
-  witness_vn: ………
-  req_date: 07/12/2026
-  highlight: [Hộ kinh doanh Lê Thị Bích Thủy]
+  executor: Việt + Minh + Huy
+  witness_vn: anh Hồ Văn Hậu – Phó Giám đốc Trại Vĩnh Tân 5; anh Nguyễn Thành Công – Phó trại Vĩnh Tân 6; anh Thạch Phương (Trại Vĩnh Tân 7); chị Phạm Hoàng Uyên Phương – Quản lý (Hộ kinh doanh Phạm Quốc Liêm)
+  send_date: 20/11/2026
+  req_date: kqtn
+  kqtn_map: {MTTN26022147.01: VT5-1, MTTN26022147.02: VT5-2, MTTN26022147.03: VT5-3, MTTN26022147.04: VT6-1, MTTN26022147.05: VT6-2, MTTN26022147.06: VT6-3, MTTN26022147.07: VT7-1, MTTN26022147.08: VT7-2, MTTN26022147.09: VT7-3, MTTN26022147.10: VT7-4, MTTN26022147.11: VT7-5, MTTN26022147.12: VT7-6, MTTN26022147.13: VT7-7, MTTN26022147.14: VT7-8, MTTN26022147.15: QC, MTTN26022147.16: QC, MTTN26022147.17: QC, MTTN26022147.18: PQL-1, MTTN26022147.19: PQL-2}
+  highlight: ['anh Thạch Phương (Trại Vĩnh Tân 7)', '5,50']
   field_devices:
     pH: Mettler Toledo Seven2Go S2
     Nhiệt độ: Mettler Toledo Seven2Go S2
-  bckq_notes: ['- Bản khung: chưa có BBLM đã ký (ngày, giờ, số đo pH / nhiệt độ, người chứng kiến, người thực hiện) và chưa
-      có KQTN MTTN26022147 (dự kiến trả 07/12/2026).']
+  bckq_notes: ['- Trại Vĩnh Tân 6: 2 giếng Hộ kinh doanh Lê Thị Bích Thủy không lấy mẫu (hết nước, theo BBLM).', '- Phiếu KQTN MTTN26022147 chưa ký số; As mẫu VT5-2 và Pb mẫu VT7-1 phiếu ghi "Error" — chờ phòng thử nghiệm.']
   samples:
   - kind: nt
     ky_hieu: 143325-VT5-1
     kqtn_key: VT5-1
-    time: ………
+    time: '12:10'
     vi_tri: Giếng 1 – Trại Vĩnh Tân 5 Chi nhánh Công ty Cổ phần Thực phẩm Vĩnh Tân
-    site_vn: Trại Vĩnh Tân 5 Chi nhánh Công ty Cổ phần Thực phẩm Vĩnh Tân tại ấp Tân Minh, xã Minh Thạnh, Thành phố Hồ Chí
-      Minh
+    site_vn: Trại Vĩnh Tân 5 Chi nhánh Công ty Cổ phần Thực phẩm Vĩnh Tân tại ấp Tân Minh, xã Minh Thạnh, Thành phố Hồ Chí Minh
     params:
     - [pH, '-', Đo tại hiện trường]
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [Chỉ số permanganat, mg/L, ………]
-    - [Tổng Coliform, MPN/ 100 mL, ………]
-    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
-    - [Asen (As), mg/L, ………]
-    - [Clorua (Cl⁻), mg/L, ………]
-    - [Mangan (Mn), mg/L, ………]
-    - [Nitrat (NO₃⁻ tính theo N), mg/L, ………]
-    - [Nitrit (NO₂⁻ tính theo N), mg/L, ………]
-    - [Sắt (Fe), mg/L, ………]
-    - [Tổng chất rắn hòa tan (TDS), mg/L, ………]
-    - [Độ cứng (tính theo CaCO₃), mg/L, ………]
+    field: {pH: '6,20', Nhiệt độ: '31,3'}
+    photo: !in 'Photo/VT5/0. VT5 - 1/0. VT5 - 1.jpg'
     limits:
       pH: 5,8 - 8,5
-      Chỉ số permanganat: '4'
+      Chỉ số permanganate: '4'
       Tổng Coliform: '3'
       Amoni (NH₄⁺ tính theo N): '1'
-      Asen (As): 0,05
+      Asen (As): '0,05'
       Clorua (Cl⁻): '250'
-      Mangan (Mn): 0,5
+      Mangan (Mn): '0,5'
       Nitrat (NO₃⁻ tính theo N): '15'
       Nitrit (NO₂⁻ tính theo N): '1'
       Sắt (Fe): '5'
       Tổng chất rắn hòa tan (TDS): '1500'
-      Độ cứng (tính theo CaCO₃): '500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
-    chi_tieu: pH, nhiệt độ (đo tại hiện trường), chỉ số permanganat, Coliform, amoni, asen, clorua, mangan, nitrat, nitrit,
-      sắt, tổng chất rắn hòa tan, độ cứng
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
-      09:2023/BTNMT:'
-    field:
-      pH: ………
-      Nhiệt độ: ………
-    photo_note: ………
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
   - kind: nt
     ky_hieu: 143325-VT5-2
     kqtn_key: VT5-2
-    time: ………
+    time: '12:20'
     vi_tri: Giếng 2 – Trại Vĩnh Tân 5 Chi nhánh Công ty Cổ phần Thực phẩm Vĩnh Tân
-    site_vn: Trại Vĩnh Tân 5 Chi nhánh Công ty Cổ phần Thực phẩm Vĩnh Tân tại ấp Tân Minh, xã Minh Thạnh, Thành phố Hồ Chí
-      Minh
+    site_vn: Trại Vĩnh Tân 5 Chi nhánh Công ty Cổ phần Thực phẩm Vĩnh Tân tại ấp Tân Minh, xã Minh Thạnh, Thành phố Hồ Chí Minh
     params:
     - [pH, '-', Đo tại hiện trường]
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [Chỉ số permanganat, mg/L, ………]
-    - [Tổng Coliform, MPN/ 100 mL, ………]
-    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
-    - [Asen (As), mg/L, ………]
-    - [Clorua (Cl⁻), mg/L, ………]
-    - [Mangan (Mn), mg/L, ………]
-    - [Nitrat (NO₃⁻ tính theo N), mg/L, ………]
-    - [Nitrit (NO₂⁻ tính theo N), mg/L, ………]
-    - [Sắt (Fe), mg/L, ………]
-    - [Tổng chất rắn hòa tan (TDS), mg/L, ………]
-    - [Độ cứng (tính theo CaCO₃), mg/L, ………]
+    field: {pH: '4,49', Nhiệt độ: '31,0'}
+    photo: !in 'Photo/VT5/0. VT5 - 2/0. VT5 - 2.jpg'
     limits:
       pH: 5,8 - 8,5
-      Chỉ số permanganat: '4'
+      Chỉ số permanganate: '4'
       Tổng Coliform: '3'
       Amoni (NH₄⁺ tính theo N): '1'
-      Asen (As): 0,05
+      Asen (As): '0,05'
       Clorua (Cl⁻): '250'
-      Mangan (Mn): 0,5
+      Mangan (Mn): '0,5'
       Nitrat (NO₃⁻ tính theo N): '15'
       Nitrit (NO₂⁻ tính theo N): '1'
       Sắt (Fe): '5'
       Tổng chất rắn hòa tan (TDS): '1500'
-      Độ cứng (tính theo CaCO₃): '500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
-    chi_tieu: pH, nhiệt độ (đo tại hiện trường), chỉ số permanganat, Coliform, amoni, asen, clorua, mangan, nitrat, nitrit,
-      sắt, tổng chất rắn hòa tan, độ cứng
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
-      09:2023/BTNMT:'
-    field:
-      pH: ………
-      Nhiệt độ: ………
-    photo_note: ………
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
   - kind: nt
     ky_hieu: 143325-VT5-3
     kqtn_key: VT5-3
-    time: ………
+    time: '12:25'
     vi_tri: Giếng 3 – Trại Vĩnh Tân 5 Chi nhánh Công ty Cổ phần Thực phẩm Vĩnh Tân
-    site_vn: Trại Vĩnh Tân 5 Chi nhánh Công ty Cổ phần Thực phẩm Vĩnh Tân tại ấp Tân Minh, xã Minh Thạnh, Thành phố Hồ Chí
-      Minh
+    site_vn: Trại Vĩnh Tân 5 Chi nhánh Công ty Cổ phần Thực phẩm Vĩnh Tân tại ấp Tân Minh, xã Minh Thạnh, Thành phố Hồ Chí Minh
     params:
     - [pH, '-', Đo tại hiện trường]
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [Chỉ số permanganat, mg/L, ………]
-    - [Tổng Coliform, MPN/ 100 mL, ………]
-    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
-    - [Asen (As), mg/L, ………]
-    - [Clorua (Cl⁻), mg/L, ………]
-    - [Mangan (Mn), mg/L, ………]
-    - [Nitrat (NO₃⁻ tính theo N), mg/L, ………]
-    - [Nitrit (NO₂⁻ tính theo N), mg/L, ………]
-    - [Sắt (Fe), mg/L, ………]
-    - [Tổng chất rắn hòa tan (TDS), mg/L, ………]
-    - [Độ cứng (tính theo CaCO₃), mg/L, ………]
+    field: {pH: '5,50', Nhiệt độ: '30,8'}
+    photo: !in 'Photo/VT5/0. VT5 - 3/0. VT5 - 3.jpg'
     limits:
       pH: 5,8 - 8,5
-      Chỉ số permanganat: '4'
+      Chỉ số permanganate: '4'
       Tổng Coliform: '3'
       Amoni (NH₄⁺ tính theo N): '1'
-      Asen (As): 0,05
+      Asen (As): '0,05'
       Clorua (Cl⁻): '250'
-      Mangan (Mn): 0,5
+      Mangan (Mn): '0,5'
       Nitrat (NO₃⁻ tính theo N): '15'
       Nitrit (NO₂⁻ tính theo N): '1'
       Sắt (Fe): '5'
       Tổng chất rắn hòa tan (TDS): '1500'
-      Độ cứng (tính theo CaCO₃): '500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
-    chi_tieu: pH, nhiệt độ (đo tại hiện trường), chỉ số permanganat, Coliform, amoni, asen, clorua, mangan, nitrat, nitrit,
-      sắt, tổng chất rắn hòa tan, độ cứng
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
-      09:2023/BTNMT:'
-    field:
-      pH: ………
-      Nhiệt độ: ………
-    photo_note: ………
-  - kind: nt
-    ky_hieu: 143325-VT6-1
-    kqtn_key: VT6-1
-    time: ………
-    vi_tri: Trại Vĩnh Tân 6 Hộ kinh doanh Võ Thị Ba – Giếng 1
-    site_vn: Trại Vĩnh Tân 6 tại ấp Tân Minh, xã Minh Thạnh, Thành phố Hồ Chí Minh
-    params:
-    - [pH, '-', Đo tại hiện trường]
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [Chỉ số permanganat, mg/L, ………]
-    - [Tổng Coliform, MPN/ 100 mL, ………]
-    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
-    - [Asen (As), mg/L, ………]
-    - [Clorua (Cl⁻), mg/L, ………]
-    - [Mangan (Mn), mg/L, ………]
-    - [Nitrat (NO₃⁻ tính theo N), mg/L, ………]
-    - [Nitrit (NO₂⁻ tính theo N), mg/L, ………]
-    - [Sắt (Fe), mg/L, ………]
-    - [Tổng chất rắn hòa tan (TDS), mg/L, ………]
-    - [Độ cứng (tính theo CaCO₃), mg/L, ………]
-    limits:
-      pH: 5,8 - 8,5
-      Chỉ số permanganat: '4'
-      Tổng Coliform: '3'
-      Amoni (NH₄⁺ tính theo N): '1'
-      Asen (As): 0,05
-      Clorua (Cl⁻): '250'
-      Mangan (Mn): 0,5
-      Nitrat (NO₃⁻ tính theo N): '15'
-      Nitrit (NO₂⁻ tính theo N): '1'
-      Sắt (Fe): '5'
-      Tổng chất rắn hòa tan (TDS): '1500'
-      Độ cứng (tính theo CaCO₃): '500'
-    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
-    chi_tieu: pH, nhiệt độ (đo tại hiện trường), chỉ số permanganat, Coliform, amoni, asen, clorua, mangan, nitrat, nitrit,
-      sắt, tổng chất rắn hòa tan, độ cứng
-    limit_head: Giá trị giới hạn ^(1)
-    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
-      09:2023/BTNMT:'
-    field:
-      pH: ………
-      Nhiệt độ: ………
-    photo_note: ………
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
   - kind: nt
     ky_hieu: 143325-VT6-2
     kqtn_key: VT6-2
-    time: ………
-    vi_tri: Trại Vĩnh Tân 6 Hộ kinh doanh Võ Thị Ba – Giếng 2
+    time: '13:00 – 13:30'
+    vi_tri: Giếng 1 – Hộ kinh doanh Võ Thị Ba
     site_vn: Trại Vĩnh Tân 6 tại ấp Tân Minh, xã Minh Thạnh, Thành phố Hồ Chí Minh
     params:
     - [pH, '-', Đo tại hiện trường]
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [Chỉ số permanganat, mg/L, ………]
-    - [Tổng Coliform, MPN/ 100 mL, ………]
-    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
-    - [Asen (As), mg/L, ………]
-    - [Clorua (Cl⁻), mg/L, ………]
-    - [Mangan (Mn), mg/L, ………]
-    - [Nitrat (NO₃⁻ tính theo N), mg/L, ………]
-    - [Nitrit (NO₂⁻ tính theo N), mg/L, ………]
-    - [Sắt (Fe), mg/L, ………]
-    - [Tổng chất rắn hòa tan (TDS), mg/L, ………]
-    - [Độ cứng (tính theo CaCO₃), mg/L, ………]
+    field: {pH: '5,23', Nhiệt độ: '30,1'}
+    photo_note: ………
     limits:
       pH: 5,8 - 8,5
-      Chỉ số permanganat: '4'
+      Chỉ số permanganate: '4'
       Tổng Coliform: '3'
       Amoni (NH₄⁺ tính theo N): '1'
-      Asen (As): 0,05
+      Asen (As): '0,05'
       Clorua (Cl⁻): '250'
-      Mangan (Mn): 0,5
+      Mangan (Mn): '0,5'
       Nitrat (NO₃⁻ tính theo N): '15'
       Nitrit (NO₂⁻ tính theo N): '1'
       Sắt (Fe): '5'
       Tổng chất rắn hòa tan (TDS): '1500'
-      Độ cứng (tính theo CaCO₃): '500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Escherichia coli: Không phát hiện
+      Cadmi (Cd): '0,005'
+      Chì (Pb): '0,01'
+      Florua (F⁻): '1'
+      Kẽm (Zn): '3'
+      Niken (Ni): '0,02'
+      Hàm lượng selen (Se): '0,01'
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Thủy ngân (Hg): '0,001'
+      Hàm lượng tổng crom (Cr): '0,05'
+      Xyanua tổng (CN⁻): '0,01'
+      Đồng (Cu): '1'
+      Phenol: '0,001'
+      Hàm lượng benzen: '0,015'
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: '0,75'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
-    chi_tieu: pH, nhiệt độ (đo tại hiện trường), chỉ số permanganat, Coliform, amoni, asen, clorua, mangan, nitrat, nitrit,
-      sắt, tổng chất rắn hòa tan, độ cứng
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
-      09:2023/BTNMT:'
-    field:
-      pH: ………
-      Nhiệt độ: ………
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
+  - kind: nt
+    ky_hieu: 143325-VT6-1
+    kqtn_key: VT6-1
+    time: '13:00 – 13:30'
+    vi_tri: Giếng 2 – Hộ kinh doanh Võ Thị Ba
+    site_vn: Trại Vĩnh Tân 6 tại ấp Tân Minh, xã Minh Thạnh, Thành phố Hồ Chí Minh
+    params:
+    - [pH, '-', Đo tại hiện trường]
+    field: {pH: '5,79', Nhiệt độ: '31,1'}
     photo_note: ………
+    limits:
+      pH: 5,8 - 8,5
+      Chỉ số permanganate: '4'
+      Tổng Coliform: '3'
+      Amoni (NH₄⁺ tính theo N): '1'
+      Asen (As): '0,05'
+      Clorua (Cl⁻): '250'
+      Mangan (Mn): '0,5'
+      Nitrat (NO₃⁻ tính theo N): '15'
+      Nitrit (NO₂⁻ tính theo N): '1'
+      Sắt (Fe): '5'
+      Tổng chất rắn hòa tan (TDS): '1500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Escherichia coli: Không phát hiện
+      Cadmi (Cd): '0,005'
+      Chì (Pb): '0,01'
+      Florua (F⁻): '1'
+      Kẽm (Zn): '3'
+      Niken (Ni): '0,02'
+      Hàm lượng selen (Se): '0,01'
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Thủy ngân (Hg): '0,001'
+      Hàm lượng tổng crom (Cr): '0,05'
+      Xyanua tổng (CN⁻): '0,01'
+      Đồng (Cu): '1'
+      Phenol: '0,001'
+      Hàm lượng benzen: '0,015'
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: '0,75'
+    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
   - kind: nt
     ky_hieu: 143325-VT6-3
     kqtn_key: VT6-3
-    time: ………
-    vi_tri: Trại Vĩnh Tân 6 Hộ kinh doanh Lê Thị Bích Thủy
+    time: '13:00 – 13:30'
+    vi_tri: Giếng 1 – Hộ kinh doanh Võ Thị Thanh Thảo
     site_vn: Trại Vĩnh Tân 6 tại ấp Tân Minh, xã Minh Thạnh, Thành phố Hồ Chí Minh
     params:
     - [pH, '-', Đo tại hiện trường]
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [Chỉ số permanganat, mg/L, ………]
-    - [Tổng Coliform, MPN/ 100 mL, ………]
-    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
-    - [Asen (As), mg/L, ………]
-    - [Clorua (Cl⁻), mg/L, ………]
-    - [Mangan (Mn), mg/L, ………]
-    - [Nitrat (NO₃⁻ tính theo N), mg/L, ………]
-    - [Nitrit (NO₂⁻ tính theo N), mg/L, ………]
-    - [Sắt (Fe), mg/L, ………]
-    - [Tổng chất rắn hòa tan (TDS), mg/L, ………]
-    - [Độ cứng (tính theo CaCO₃), mg/L, ………]
+    field: {pH: '7,5', Nhiệt độ: '31,3'}
+    photo_note: ………
     limits:
       pH: 5,8 - 8,5
-      Chỉ số permanganat: '4'
+      Chỉ số permanganate: '4'
       Tổng Coliform: '3'
       Amoni (NH₄⁺ tính theo N): '1'
-      Asen (As): 0,05
+      Asen (As): '0,05'
       Clorua (Cl⁻): '250'
-      Mangan (Mn): 0,5
+      Mangan (Mn): '0,5'
       Nitrat (NO₃⁻ tính theo N): '15'
       Nitrit (NO₂⁻ tính theo N): '1'
       Sắt (Fe): '5'
       Tổng chất rắn hòa tan (TDS): '1500'
-      Độ cứng (tính theo CaCO₃): '500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Escherichia coli: Không phát hiện
+      Cadmi (Cd): '0,005'
+      Chì (Pb): '0,01'
+      Florua (F⁻): '1'
+      Kẽm (Zn): '3'
+      Niken (Ni): '0,02'
+      Hàm lượng selen (Se): '0,01'
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Thủy ngân (Hg): '0,001'
+      Hàm lượng tổng crom (Cr): '0,05'
+      Xyanua tổng (CN⁻): '0,01'
+      Đồng (Cu): '1'
+      Phenol: '0,001'
+      Hàm lượng benzen: '0,015'
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: '0,75'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
-    chi_tieu: pH, nhiệt độ (đo tại hiện trường), chỉ số permanganat, Coliform, amoni, asen, clorua, mangan, nitrat, nitrit,
-      sắt, tổng chất rắn hòa tan, độ cứng
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
-      09:2023/BTNMT:'
-    field:
-      pH: ………
-      Nhiệt độ: ………
-    photo_note: ………
-  - kind: nt
-    ky_hieu: 143325-VT6-4
-    kqtn_key: VT6-4
-    time: ………
-    vi_tri: Trại Vĩnh Tân 6 Hộ kinh doanh Lê Thị Bích Thủy
-    site_vn: Trại Vĩnh Tân 6 tại ấp Tân Minh, xã Minh Thạnh, Thành phố Hồ Chí Minh
-    params:
-    - [pH, '-', Đo tại hiện trường]
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [Chỉ số permanganat, mg/L, ………]
-    - [Tổng Coliform, MPN/ 100 mL, ………]
-    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
-    - [Asen (As), mg/L, ………]
-    - [Clorua (Cl⁻), mg/L, ………]
-    - [Mangan (Mn), mg/L, ………]
-    - [Nitrat (NO₃⁻ tính theo N), mg/L, ………]
-    - [Nitrit (NO₂⁻ tính theo N), mg/L, ………]
-    - [Sắt (Fe), mg/L, ………]
-    - [Tổng chất rắn hòa tan (TDS), mg/L, ………]
-    - [Độ cứng (tính theo CaCO₃), mg/L, ………]
-    limits:
-      pH: 5,8 - 8,5
-      Chỉ số permanganat: '4'
-      Tổng Coliform: '3'
-      Amoni (NH₄⁺ tính theo N): '1'
-      Asen (As): 0,05
-      Clorua (Cl⁻): '250'
-      Mangan (Mn): 0,5
-      Nitrat (NO₃⁻ tính theo N): '15'
-      Nitrit (NO₂⁻ tính theo N): '1'
-      Sắt (Fe): '5'
-      Tổng chất rắn hòa tan (TDS): '1500'
-      Độ cứng (tính theo CaCO₃): '500'
-    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
-    chi_tieu: pH, nhiệt độ (đo tại hiện trường), chỉ số permanganat, Coliform, amoni, asen, clorua, mangan, nitrat, nitrit,
-      sắt, tổng chất rắn hòa tan, độ cứng
-    limit_head: Giá trị giới hạn ^(1)
-    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
-      09:2023/BTNMT:'
-    field:
-      pH: ………
-      Nhiệt độ: ………
-    photo_note: ………
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
   - kind: nt
     ky_hieu: 143325-VT7-1
     kqtn_key: VT7-1
-    time: ………
-    vi_tri: Trại Vĩnh Tân 7 Hộ kinh doanh Võ Thị Ba
+    time: '14:15'
+    vi_tri: Hộ kinh doanh Võ Thị Ba
     site_vn: Trại Vĩnh Tân 7 tại ấp Đồng Sơn, xã Minh Thạnh, Thành phố Hồ Chí Minh
     params:
     - [pH, '-', Đo tại hiện trường]
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [Chỉ số permanganat, mg/L, ………]
-    - [Tổng Coliform, MPN/ 100 mL, ………]
-    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
-    - [Asen (As), mg/L, ………]
-    - [Clorua (Cl⁻), mg/L, ………]
-    - [Mangan (Mn), mg/L, ………]
-    - [Nitrat (NO₃⁻ tính theo N), mg/L, ………]
-    - [Nitrit (NO₂⁻ tính theo N), mg/L, ………]
-    - [Sắt (Fe), mg/L, ………]
-    - [Tổng chất rắn hòa tan (TDS), mg/L, ………]
-    - [Độ cứng (tính theo CaCO₃), mg/L, ………]
+    field: {pH: '4,14', Nhiệt độ: '31,3'}
+    photo: !in 'Photo/VT7/VT7-1 Vị trí lấy mẫu.jpg'
     limits:
       pH: 5,8 - 8,5
-      Chỉ số permanganat: '4'
+      Chỉ số permanganate: '4'
       Tổng Coliform: '3'
       Amoni (NH₄⁺ tính theo N): '1'
-      Asen (As): 0,05
+      Asen (As): '0,05'
       Clorua (Cl⁻): '250'
-      Mangan (Mn): 0,5
+      Mangan (Mn): '0,5'
       Nitrat (NO₃⁻ tính theo N): '15'
       Nitrit (NO₂⁻ tính theo N): '1'
       Sắt (Fe): '5'
       Tổng chất rắn hòa tan (TDS): '1500'
-      Độ cứng (tính theo CaCO₃): '500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Escherichia coli: Không phát hiện
+      Cadmi (Cd): '0,005'
+      Chì (Pb): '0,01'
+      Florua (F⁻): '1'
+      Kẽm (Zn): '3'
+      Niken (Ni): '0,02'
+      Hàm lượng selen (Se): '0,01'
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Thủy ngân (Hg): '0,001'
+      Hàm lượng tổng crom (Cr): '0,05'
+      Xyanua tổng (CN⁻): '0,01'
+      Đồng (Cu): '1'
+      Phenol: '0,001'
+      Hàm lượng benzen: '0,015'
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: '0,75'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
-    chi_tieu: pH, nhiệt độ (đo tại hiện trường), chỉ số permanganat, Coliform, amoni, asen, clorua, mangan, nitrat, nitrit,
-      sắt, tổng chất rắn hòa tan, độ cứng
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
-      09:2023/BTNMT:'
-    field:
-      pH: ………
-      Nhiệt độ: ………
-    photo_note: ………
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
   - kind: nt
     ky_hieu: 143325-VT7-2
     kqtn_key: VT7-2
-    time: ………
-    vi_tri: Trại Vĩnh Tân 7 Hộ kinh doanh Lê Thị Bích Thủy – Giếng 1
+    time: '13:45'
+    vi_tri: Giếng 1 – Hộ kinh doanh Lê Thị Bích Thủy
     site_vn: Trại Vĩnh Tân 7 tại ấp Đồng Sơn, xã Minh Thạnh, Thành phố Hồ Chí Minh
     params:
     - [pH, '-', Đo tại hiện trường]
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [Chỉ số permanganat, mg/L, ………]
-    - [Tổng Coliform, MPN/ 100 mL, ………]
-    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
-    - [Asen (As), mg/L, ………]
-    - [Clorua (Cl⁻), mg/L, ………]
-    - [Mangan (Mn), mg/L, ………]
-    - [Nitrat (NO₃⁻ tính theo N), mg/L, ………]
-    - [Nitrit (NO₂⁻ tính theo N), mg/L, ………]
-    - [Sắt (Fe), mg/L, ………]
-    - [Tổng chất rắn hòa tan (TDS), mg/L, ………]
-    - [Độ cứng (tính theo CaCO₃), mg/L, ………]
+    field: {pH: '4,90', Nhiệt độ: '31,0'}
+    photo: !in 'Photo/VT7/VT7-2 Vị trí lấy mẫu.jpg'
     limits:
       pH: 5,8 - 8,5
-      Chỉ số permanganat: '4'
+      Chỉ số permanganate: '4'
       Tổng Coliform: '3'
       Amoni (NH₄⁺ tính theo N): '1'
-      Asen (As): 0,05
+      Asen (As): '0,05'
       Clorua (Cl⁻): '250'
-      Mangan (Mn): 0,5
+      Mangan (Mn): '0,5'
       Nitrat (NO₃⁻ tính theo N): '15'
       Nitrit (NO₂⁻ tính theo N): '1'
       Sắt (Fe): '5'
       Tổng chất rắn hòa tan (TDS): '1500'
-      Độ cứng (tính theo CaCO₃): '500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Escherichia coli: Không phát hiện
+      Cadmi (Cd): '0,005'
+      Chì (Pb): '0,01'
+      Florua (F⁻): '1'
+      Kẽm (Zn): '3'
+      Niken (Ni): '0,02'
+      Hàm lượng selen (Se): '0,01'
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Thủy ngân (Hg): '0,001'
+      Hàm lượng tổng crom (Cr): '0,05'
+      Xyanua tổng (CN⁻): '0,01'
+      Đồng (Cu): '1'
+      Phenol: '0,001'
+      Hàm lượng benzen: '0,015'
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: '0,75'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
-    chi_tieu: pH, nhiệt độ (đo tại hiện trường), chỉ số permanganat, Coliform, amoni, asen, clorua, mangan, nitrat, nitrit,
-      sắt, tổng chất rắn hòa tan, độ cứng
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
-      09:2023/BTNMT:'
-    field:
-      pH: ………
-      Nhiệt độ: ………
-    photo_note: ………
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
   - kind: nt
     ky_hieu: 143325-VT7-3
     kqtn_key: VT7-3
-    time: ………
-    vi_tri: Trại Vĩnh Tân 7 Hộ kinh doanh Lê Thị Bích Thủy – Giếng 2
+    time: '13:50'
+    vi_tri: Giếng 2 – Hộ kinh doanh Lê Thị Bích Thủy
     site_vn: Trại Vĩnh Tân 7 tại ấp Đồng Sơn, xã Minh Thạnh, Thành phố Hồ Chí Minh
     params:
     - [pH, '-', Đo tại hiện trường]
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [Chỉ số permanganat, mg/L, ………]
-    - [Tổng Coliform, MPN/ 100 mL, ………]
-    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
-    - [Asen (As), mg/L, ………]
-    - [Clorua (Cl⁻), mg/L, ………]
-    - [Mangan (Mn), mg/L, ………]
-    - [Nitrat (NO₃⁻ tính theo N), mg/L, ………]
-    - [Nitrit (NO₂⁻ tính theo N), mg/L, ………]
-    - [Sắt (Fe), mg/L, ………]
-    - [Tổng chất rắn hòa tan (TDS), mg/L, ………]
-    - [Độ cứng (tính theo CaCO₃), mg/L, ………]
+    field: {pH: '5,07', Nhiệt độ: '31,1'}
+    photo: !in 'Photo/VT7/VT7-3 Vị trí lấy mẫu.jpg'
     limits:
       pH: 5,8 - 8,5
-      Chỉ số permanganat: '4'
+      Chỉ số permanganate: '4'
       Tổng Coliform: '3'
       Amoni (NH₄⁺ tính theo N): '1'
-      Asen (As): 0,05
+      Asen (As): '0,05'
       Clorua (Cl⁻): '250'
-      Mangan (Mn): 0,5
+      Mangan (Mn): '0,5'
       Nitrat (NO₃⁻ tính theo N): '15'
       Nitrit (NO₂⁻ tính theo N): '1'
       Sắt (Fe): '5'
       Tổng chất rắn hòa tan (TDS): '1500'
-      Độ cứng (tính theo CaCO₃): '500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Escherichia coli: Không phát hiện
+      Cadmi (Cd): '0,005'
+      Chì (Pb): '0,01'
+      Florua (F⁻): '1'
+      Kẽm (Zn): '3'
+      Niken (Ni): '0,02'
+      Hàm lượng selen (Se): '0,01'
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Thủy ngân (Hg): '0,001'
+      Hàm lượng tổng crom (Cr): '0,05'
+      Xyanua tổng (CN⁻): '0,01'
+      Đồng (Cu): '1'
+      Phenol: '0,001'
+      Hàm lượng benzen: '0,015'
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: '0,75'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
-    chi_tieu: pH, nhiệt độ (đo tại hiện trường), chỉ số permanganat, Coliform, amoni, asen, clorua, mangan, nitrat, nitrit,
-      sắt, tổng chất rắn hòa tan, độ cứng
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
-      09:2023/BTNMT:'
-    field:
-      pH: ………
-      Nhiệt độ: ………
-    photo_note: ………
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
   - kind: nt
     ky_hieu: 143325-VT7-4
     kqtn_key: VT7-4
-    time: ………
-    vi_tri: Trại Vĩnh Tân 7 Hộ kinh doanh Lê Thị Bích Thủy – Giếng 3
+    time: '14:00'
+    vi_tri: Giếng 3 – Hộ kinh doanh Lê Thị Bích Thủy
     site_vn: Trại Vĩnh Tân 7 tại ấp Đồng Sơn, xã Minh Thạnh, Thành phố Hồ Chí Minh
     params:
     - [pH, '-', Đo tại hiện trường]
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [Chỉ số permanganat, mg/L, ………]
-    - [Tổng Coliform, MPN/ 100 mL, ………]
-    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
-    - [Asen (As), mg/L, ………]
-    - [Clorua (Cl⁻), mg/L, ………]
-    - [Mangan (Mn), mg/L, ………]
-    - [Nitrat (NO₃⁻ tính theo N), mg/L, ………]
-    - [Nitrit (NO₂⁻ tính theo N), mg/L, ………]
-    - [Sắt (Fe), mg/L, ………]
-    - [Tổng chất rắn hòa tan (TDS), mg/L, ………]
-    - [Độ cứng (tính theo CaCO₃), mg/L, ………]
+    field: {pH: '4,44', Nhiệt độ: '31,4'}
+    photo: !in 'Photo/VT7/VT7-4 Vị trí lấy mẫu.jpg'
     limits:
       pH: 5,8 - 8,5
-      Chỉ số permanganat: '4'
+      Chỉ số permanganate: '4'
       Tổng Coliform: '3'
       Amoni (NH₄⁺ tính theo N): '1'
-      Asen (As): 0,05
+      Asen (As): '0,05'
       Clorua (Cl⁻): '250'
-      Mangan (Mn): 0,5
+      Mangan (Mn): '0,5'
       Nitrat (NO₃⁻ tính theo N): '15'
       Nitrit (NO₂⁻ tính theo N): '1'
       Sắt (Fe): '5'
       Tổng chất rắn hòa tan (TDS): '1500'
-      Độ cứng (tính theo CaCO₃): '500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Escherichia coli: Không phát hiện
+      Cadmi (Cd): '0,005'
+      Chì (Pb): '0,01'
+      Florua (F⁻): '1'
+      Kẽm (Zn): '3'
+      Niken (Ni): '0,02'
+      Hàm lượng selen (Se): '0,01'
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Thủy ngân (Hg): '0,001'
+      Hàm lượng tổng crom (Cr): '0,05'
+      Xyanua tổng (CN⁻): '0,01'
+      Đồng (Cu): '1'
+      Phenol: '0,001'
+      Hàm lượng benzen: '0,015'
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: '0,75'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
-    chi_tieu: pH, nhiệt độ (đo tại hiện trường), chỉ số permanganat, Coliform, amoni, asen, clorua, mangan, nitrat, nitrit,
-      sắt, tổng chất rắn hòa tan, độ cứng
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
-      09:2023/BTNMT:'
-    field:
-      pH: ………
-      Nhiệt độ: ………
-    photo_note: ………
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
   - kind: nt
     ky_hieu: 143325-VT7-5
     kqtn_key: VT7-5
-    time: ………
-    vi_tri: Trại Vĩnh Tân 7 Hộ kinh doanh Lê Thị Bích Thủy – Giếng 4
+    time: '14:05'
+    vi_tri: Giếng 4 – Hộ kinh doanh Lê Thị Bích Thủy
     site_vn: Trại Vĩnh Tân 7 tại ấp Đồng Sơn, xã Minh Thạnh, Thành phố Hồ Chí Minh
     params:
     - [pH, '-', Đo tại hiện trường]
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [Chỉ số permanganat, mg/L, ………]
-    - [Tổng Coliform, MPN/ 100 mL, ………]
-    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
-    - [Asen (As), mg/L, ………]
-    - [Clorua (Cl⁻), mg/L, ………]
-    - [Mangan (Mn), mg/L, ………]
-    - [Nitrat (NO₃⁻ tính theo N), mg/L, ………]
-    - [Nitrit (NO₂⁻ tính theo N), mg/L, ………]
-    - [Sắt (Fe), mg/L, ………]
-    - [Tổng chất rắn hòa tan (TDS), mg/L, ………]
-    - [Độ cứng (tính theo CaCO₃), mg/L, ………]
+    field: {pH: '5,11', Nhiệt độ: '31,0'}
+    photo: !in 'Photo/VT7/VT7-5 Vị trí lấy mẫu.jpg'
     limits:
       pH: 5,8 - 8,5
-      Chỉ số permanganat: '4'
+      Chỉ số permanganate: '4'
       Tổng Coliform: '3'
       Amoni (NH₄⁺ tính theo N): '1'
-      Asen (As): 0,05
+      Asen (As): '0,05'
       Clorua (Cl⁻): '250'
-      Mangan (Mn): 0,5
+      Mangan (Mn): '0,5'
       Nitrat (NO₃⁻ tính theo N): '15'
       Nitrit (NO₂⁻ tính theo N): '1'
       Sắt (Fe): '5'
       Tổng chất rắn hòa tan (TDS): '1500'
-      Độ cứng (tính theo CaCO₃): '500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Escherichia coli: Không phát hiện
+      Cadmi (Cd): '0,005'
+      Chì (Pb): '0,01'
+      Florua (F⁻): '1'
+      Kẽm (Zn): '3'
+      Niken (Ni): '0,02'
+      Hàm lượng selen (Se): '0,01'
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Thủy ngân (Hg): '0,001'
+      Hàm lượng tổng crom (Cr): '0,05'
+      Xyanua tổng (CN⁻): '0,01'
+      Đồng (Cu): '1'
+      Phenol: '0,001'
+      Hàm lượng benzen: '0,015'
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: '0,75'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
-    chi_tieu: pH, nhiệt độ (đo tại hiện trường), chỉ số permanganat, Coliform, amoni, asen, clorua, mangan, nitrat, nitrit,
-      sắt, tổng chất rắn hòa tan, độ cứng
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
-      09:2023/BTNMT:'
-    field:
-      pH: ………
-      Nhiệt độ: ………
-    photo_note: ………
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
   - kind: nt
     ky_hieu: 143325-VT7-6
     kqtn_key: VT7-6
-    time: ………
-    vi_tri: Trại Vĩnh Tân 7 Hộ kinh doanh Võ Thị Thanh Thảo – Giếng 1
+    time: '14:50'
+    vi_tri: Giếng 1 – Hộ kinh doanh Võ Thị Thanh Thảo
     site_vn: Trại Vĩnh Tân 7 tại ấp Đồng Sơn, xã Minh Thạnh, Thành phố Hồ Chí Minh
     params:
     - [pH, '-', Đo tại hiện trường]
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [Chỉ số permanganat, mg/L, ………]
-    - [Tổng Coliform, MPN/ 100 mL, ………]
-    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
-    - [Asen (As), mg/L, ………]
-    - [Clorua (Cl⁻), mg/L, ………]
-    - [Mangan (Mn), mg/L, ………]
-    - [Nitrat (NO₃⁻ tính theo N), mg/L, ………]
-    - [Nitrit (NO₂⁻ tính theo N), mg/L, ………]
-    - [Sắt (Fe), mg/L, ………]
-    - [Tổng chất rắn hòa tan (TDS), mg/L, ………]
-    - [Độ cứng (tính theo CaCO₃), mg/L, ………]
+    field: {pH: '4,99', Nhiệt độ: '30,0'}
+    photo: !in 'Photo/VT7/VT7-6 Vị trí lấy mẫu.jpg'
     limits:
       pH: 5,8 - 8,5
-      Chỉ số permanganat: '4'
+      Chỉ số permanganate: '4'
       Tổng Coliform: '3'
       Amoni (NH₄⁺ tính theo N): '1'
-      Asen (As): 0,05
+      Asen (As): '0,05'
       Clorua (Cl⁻): '250'
-      Mangan (Mn): 0,5
+      Mangan (Mn): '0,5'
       Nitrat (NO₃⁻ tính theo N): '15'
       Nitrit (NO₂⁻ tính theo N): '1'
       Sắt (Fe): '5'
       Tổng chất rắn hòa tan (TDS): '1500'
-      Độ cứng (tính theo CaCO₃): '500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Escherichia coli: Không phát hiện
+      Cadmi (Cd): '0,005'
+      Chì (Pb): '0,01'
+      Florua (F⁻): '1'
+      Kẽm (Zn): '3'
+      Niken (Ni): '0,02'
+      Hàm lượng selen (Se): '0,01'
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Thủy ngân (Hg): '0,001'
+      Hàm lượng tổng crom (Cr): '0,05'
+      Xyanua tổng (CN⁻): '0,01'
+      Đồng (Cu): '1'
+      Phenol: '0,001'
+      Hàm lượng benzen: '0,015'
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: '0,75'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
-    chi_tieu: pH, nhiệt độ (đo tại hiện trường), chỉ số permanganat, Coliform, amoni, asen, clorua, mangan, nitrat, nitrit,
-      sắt, tổng chất rắn hòa tan, độ cứng
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
-      09:2023/BTNMT:'
-    field:
-      pH: ………
-      Nhiệt độ: ………
-    photo_note: ………
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
   - kind: nt
     ky_hieu: 143325-VT7-7
     kqtn_key: VT7-7
-    time: ………
-    vi_tri: Trại Vĩnh Tân 7 Hộ kinh doanh Võ Thị Thanh Thảo – Giếng 2
+    time: '14:40'
+    vi_tri: Giếng 2 – Hộ kinh doanh Võ Thị Thanh Thảo
     site_vn: Trại Vĩnh Tân 7 tại ấp Đồng Sơn, xã Minh Thạnh, Thành phố Hồ Chí Minh
     params:
     - [pH, '-', Đo tại hiện trường]
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [Chỉ số permanganat, mg/L, ………]
-    - [Tổng Coliform, MPN/ 100 mL, ………]
-    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
-    - [Asen (As), mg/L, ………]
-    - [Clorua (Cl⁻), mg/L, ………]
-    - [Mangan (Mn), mg/L, ………]
-    - [Nitrat (NO₃⁻ tính theo N), mg/L, ………]
-    - [Nitrit (NO₂⁻ tính theo N), mg/L, ………]
-    - [Sắt (Fe), mg/L, ………]
-    - [Tổng chất rắn hòa tan (TDS), mg/L, ………]
-    - [Độ cứng (tính theo CaCO₃), mg/L, ………]
+    field: {pH: '5,01', Nhiệt độ: '29,3'}
+    photo: !in 'Photo/VT7/VT7-7 Vị trí lấy mẫu.jpg'
     limits:
       pH: 5,8 - 8,5
-      Chỉ số permanganat: '4'
+      Chỉ số permanganate: '4'
       Tổng Coliform: '3'
       Amoni (NH₄⁺ tính theo N): '1'
-      Asen (As): 0,05
+      Asen (As): '0,05'
       Clorua (Cl⁻): '250'
-      Mangan (Mn): 0,5
+      Mangan (Mn): '0,5'
       Nitrat (NO₃⁻ tính theo N): '15'
       Nitrit (NO₂⁻ tính theo N): '1'
       Sắt (Fe): '5'
       Tổng chất rắn hòa tan (TDS): '1500'
-      Độ cứng (tính theo CaCO₃): '500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Escherichia coli: Không phát hiện
+      Cadmi (Cd): '0,005'
+      Chì (Pb): '0,01'
+      Florua (F⁻): '1'
+      Kẽm (Zn): '3'
+      Niken (Ni): '0,02'
+      Hàm lượng selen (Se): '0,01'
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Thủy ngân (Hg): '0,001'
+      Hàm lượng tổng crom (Cr): '0,05'
+      Xyanua tổng (CN⁻): '0,01'
+      Đồng (Cu): '1'
+      Phenol: '0,001'
+      Hàm lượng benzen: '0,015'
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: '0,75'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
-    chi_tieu: pH, nhiệt độ (đo tại hiện trường), chỉ số permanganat, Coliform, amoni, asen, clorua, mangan, nitrat, nitrit,
-      sắt, tổng chất rắn hòa tan, độ cứng
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
-      09:2023/BTNMT:'
-    field:
-      pH: ………
-      Nhiệt độ: ………
-    photo_note: ………
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
   - kind: nt
     ky_hieu: 143325-VT7-8
     kqtn_key: VT7-8
-    time: ………
-    vi_tri: Trại Vĩnh Tân 7 Hộ kinh doanh Võ Thị Thanh Thảo – Giếng 3
+    time: '14:30'
+    vi_tri: Giếng 3 – Hộ kinh doanh Võ Thị Thanh Thảo
     site_vn: Trại Vĩnh Tân 7 tại ấp Đồng Sơn, xã Minh Thạnh, Thành phố Hồ Chí Minh
     params:
     - [pH, '-', Đo tại hiện trường]
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [Chỉ số permanganat, mg/L, ………]
-    - [Tổng Coliform, MPN/ 100 mL, ………]
-    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
-    - [Asen (As), mg/L, ………]
-    - [Clorua (Cl⁻), mg/L, ………]
-    - [Mangan (Mn), mg/L, ………]
-    - [Nitrat (NO₃⁻ tính theo N), mg/L, ………]
-    - [Nitrit (NO₂⁻ tính theo N), mg/L, ………]
-    - [Sắt (Fe), mg/L, ………]
-    - [Tổng chất rắn hòa tan (TDS), mg/L, ………]
-    - [Độ cứng (tính theo CaCO₃), mg/L, ………]
+    field: {pH: '4,88', Nhiệt độ: '30,1'}
+    photo: !in 'Photo/VT7/VT7-8 Vị trí lấy mẫu.jpg'
     limits:
       pH: 5,8 - 8,5
-      Chỉ số permanganat: '4'
+      Chỉ số permanganate: '4'
       Tổng Coliform: '3'
       Amoni (NH₄⁺ tính theo N): '1'
-      Asen (As): 0,05
+      Asen (As): '0,05'
       Clorua (Cl⁻): '250'
-      Mangan (Mn): 0,5
+      Mangan (Mn): '0,5'
       Nitrat (NO₃⁻ tính theo N): '15'
       Nitrit (NO₂⁻ tính theo N): '1'
       Sắt (Fe): '5'
       Tổng chất rắn hòa tan (TDS): '1500'
-      Độ cứng (tính theo CaCO₃): '500'
+      Độ cứng tổng số (tính theo CaCO₃): '500'
+      Escherichia coli: Không phát hiện
+      Cadmi (Cd): '0,005'
+      Chì (Pb): '0,01'
+      Florua (F⁻): '1'
+      Kẽm (Zn): '3'
+      Niken (Ni): '0,02'
+      Hàm lượng selen (Se): '0,01'
+      Hàm lượng sulfate (SO₄²⁻): '400'
+      Thủy ngân (Hg): '0,001'
+      Hàm lượng tổng crom (Cr): '0,05'
+      Xyanua tổng (CN⁻): '0,01'
+      Đồng (Cu): '1'
+      Phenol: '0,001'
+      Hàm lượng benzen: '0,015'
+      Hàm lượng toluen: '1'
+      Hàm lượng xylen: '0,75'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
-    chi_tieu: pH, nhiệt độ (đo tại hiện trường), chỉ số permanganat, Coliform, amoni, asen, clorua, mangan, nitrat, nitrit,
-      sắt, tổng chất rắn hòa tan, độ cứng
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
-      09:2023/BTNMT:'
-    field:
-      pH: ………
-      Nhiệt độ: ………
-    photo_note: ………
-  - kind: nt
-    ky_hieu: 143325-VT6-5
-    kqtn_key: VT6-5
-    time: ………
-    vi_tri: Trại Vĩnh Tân 6 Hộ kinh doanh Võ Thị Thanh Thảo
-    site_vn: Trại Vĩnh Tân 6 tại ấp Tân Minh, xã Minh Thạnh, Thành phố Hồ Chí Minh
-    params:
-    - [pH, '-', Đo tại hiện trường]
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [Chỉ số permanganat, mg/L, ………]
-    - [Tổng Coliform, MPN/ 100 mL, ………]
-    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
-    - [Asen (As), mg/L, ………]
-    - [Clorua (Cl⁻), mg/L, ………]
-    - [Mangan (Mn), mg/L, ………]
-    - [Nitrat (NO₃⁻ tính theo N), mg/L, ………]
-    - [Nitrit (NO₂⁻ tính theo N), mg/L, ………]
-    - [Sắt (Fe), mg/L, ………]
-    - [Tổng chất rắn hòa tan (TDS), mg/L, ………]
-    - [Độ cứng (tính theo CaCO₃), mg/L, ………]
-    limits:
-      pH: 5,8 - 8,5
-      Chỉ số permanganat: '4'
-      Tổng Coliform: '3'
-      Amoni (NH₄⁺ tính theo N): '1'
-      Asen (As): 0,05
-      Clorua (Cl⁻): '250'
-      Mangan (Mn): 0,5
-      Nitrat (NO₃⁻ tính theo N): '15'
-      Nitrit (NO₂⁻ tính theo N): '1'
-      Sắt (Fe): '5'
-      Tổng chất rắn hòa tan (TDS): '1500'
-      Độ cứng (tính theo CaCO₃): '500'
-    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
-    chi_tieu: pH, nhiệt độ (đo tại hiện trường), chỉ số permanganat, Coliform, amoni, asen, clorua, mangan, nitrat, nitrit,
-      sắt, tổng chất rắn hòa tan, độ cứng
-    limit_head: Giá trị giới hạn ^(1)
-    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
-      09:2023/BTNMT:'
-    field:
-      pH: ………
-      Nhiệt độ: ………
-    photo_note: ………
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
   - kind: nt
     ky_hieu: 143325-PQL-1
     kqtn_key: PQL-1
-    time: ………
-    vi_tri: Hộ kinh doanh Phạm Quốc Liêm – Giếng 1
+    time: '15:50 – 16:30'
+    vi_tri: Giếng 1 – Hộ kinh doanh Phạm Quốc Liêm
     site_vn: Hộ kinh doanh Phạm Quốc Liêm, xã Long Hòa, Thành phố Hồ Chí Minh
     params:
     - [pH, '-', Đo tại hiện trường]
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [Chỉ số permanganat, mg/L, ………]
-    - [Tổng Coliform, MPN/ 100 mL, ………]
-    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
-    - [Asen (As), mg/L, ………]
-    - [Clorua (Cl⁻), mg/L, ………]
-    - [Mangan (Mn), mg/L, ………]
-    - [Nitrat (NO₃⁻ tính theo N), mg/L, ………]
-    - [Nitrit (NO₂⁻ tính theo N), mg/L, ………]
-    - [Sắt (Fe), mg/L, ………]
-    - [Tổng chất rắn hòa tan (TDS), mg/L, ………]
-    - [Độ cứng (tính theo CaCO₃), mg/L, ………]
+    field: {pH: '4,29', Nhiệt độ: '29,9'}
+    photo: !in 'Photo/PQL/PQL-1 Vị trí lấy mẫu.jpg'
     limits:
       pH: 5,8 - 8,5
-      Chỉ số permanganat: '4'
       Tổng Coliform: '3'
-      Amoni (NH₄⁺ tính theo N): '1'
-      Asen (As): 0,05
-      Clorua (Cl⁻): '250'
-      Mangan (Mn): 0,5
-      Nitrat (NO₃⁻ tính theo N): '15'
-      Nitrit (NO₂⁻ tính theo N): '1'
-      Sắt (Fe): '5'
-      Tổng chất rắn hòa tan (TDS): '1500'
-      Độ cứng (tính theo CaCO₃): '500'
+      Cadmi (Cd): '0,005'
+      Chì (Pb): '0,01'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
-    chi_tieu: pH, nhiệt độ (đo tại hiện trường), chỉ số permanganat, Coliform, amoni, asen, clorua, mangan, nitrat, nitrit,
-      sắt, tổng chất rắn hòa tan, độ cứng
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
-      09:2023/BTNMT:'
-    field:
-      pH: ………
-      Nhiệt độ: ………
-    photo_note: ………
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
   - kind: nt
     ky_hieu: 143325-PQL-2
     kqtn_key: PQL-2
-    time: ………
-    vi_tri: Hộ kinh doanh Phạm Quốc Liêm – Giếng 2
+    time: '15:50 – 16:30'
+    vi_tri: Giếng 2 – Hộ kinh doanh Phạm Quốc Liêm
     site_vn: Hộ kinh doanh Phạm Quốc Liêm, xã Long Hòa, Thành phố Hồ Chí Minh
     params:
     - [pH, '-', Đo tại hiện trường]
-    - [Nhiệt độ, °C, Đo tại hiện trường]
-    - [Chỉ số permanganat, mg/L, ………]
-    - [Tổng Coliform, MPN/ 100 mL, ………]
-    - [Amoni (NH₄⁺ tính theo N), mg/L, ………]
-    - [Asen (As), mg/L, ………]
-    - [Clorua (Cl⁻), mg/L, ………]
-    - [Mangan (Mn), mg/L, ………]
-    - [Nitrat (NO₃⁻ tính theo N), mg/L, ………]
-    - [Nitrit (NO₂⁻ tính theo N), mg/L, ………]
-    - [Sắt (Fe), mg/L, ………]
-    - [Tổng chất rắn hòa tan (TDS), mg/L, ………]
-    - [Độ cứng (tính theo CaCO₃), mg/L, ………]
+    field: {pH: '4,21', Nhiệt độ: '28,4'}
+    photo: !in 'Photo/PQL/PQL-2 Vị trí lấy mẫu.jpg'
     limits:
       pH: 5,8 - 8,5
-      Chỉ số permanganat: '4'
       Tổng Coliform: '3'
-      Amoni (NH₄⁺ tính theo N): '1'
-      Asen (As): 0,05
-      Clorua (Cl⁻): '250'
-      Mangan (Mn): 0,5
-      Nitrat (NO₃⁻ tính theo N): '15'
-      Nitrit (NO₂⁻ tính theo N): '1'
-      Sắt (Fe): '5'
-      Tổng chất rắn hòa tan (TDS): '1500'
-      Độ cứng (tính theo CaCO₃): '500'
+      Cadmi (Cd): '0,005'
+      Chì (Pb): '0,01'
     standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
-    chi_tieu: pH, nhiệt độ (đo tại hiện trường), chỉ số permanganat, Coliform, amoni, asen, clorua, mangan, nitrat, nitrit,
-      sắt, tổng chất rắn hòa tan, độ cứng
     limit_head: Giá trị giới hạn ^(1)
     limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN
-      09:2023/BTNMT:'
-    field:
-      pH: ………
-      Nhiệt độ: ………
-    photo_note: ………
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
+  form_alias: {'thuỷ ngân (hg)': 'Hàm lượng thủy ngân (Hg)', 'tổng chất rắn hòa tan (tds)': 'Tổng hàm lượng cặn hòa tan (TDS)'}
+  form_ketqua:
+    1: !in '3. TBKQ - 1 - 12.docx'
+    2: !in '3. TBKQ - 1 - 12.docx'
+    3: !in '3. TBKQ - 1 - 12.docx'
+    4: !in '3. TBKQ - 1 - 9.docx'
+    5: !in '3. TBKQ - 1 - 9.docx'
+    6: !in '3. TBKQ - 1 - 9.docx'
+    7: !in '3. TBKQ - 1 - 1.docx'
+    8: !in '3. TBKQ - 1 - 1.docx'
+    9: !in '3. TBKQ - 1 - 1.docx'
+    10: !in '3. TBKQ - 1 - 1.docx'
+    11: !in '3. TBKQ - 1 - 1.docx'
+    12: !in '3. TBKQ - 1 - 1.docx'
+    13: !in '3. TBKQ - 1 - 1.docx'
+    14: !in '3. TBKQ - 1 - 1.docx'
+    15: !in '3. TBKQ - 1 - 15.docx'
+    16: !in '3. TBKQ - 1 - 16.docx'

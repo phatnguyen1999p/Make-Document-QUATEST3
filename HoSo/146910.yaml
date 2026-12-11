@@ -1,0 +1,163 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D146910 — Công ty TNHH Giấy Lee & Man Việt Nam — nước thải hằng tuần (2 mẫu NT1, NT2; 2 chứng thư /1, /2).
+  CHƯA CÓ KQTN -> bản chờ số liệu, kết quả phòng thí nghiệm "………" tô vàng.
+
+  Nguồn (chép từ Z `0.VIMCERTS078\Q326D146910 - LEEMAN - Nước thải Hằng Tuần` về Input\146910, chỉ đọc):
+    - `0\0. BBLM.pdf` (2 trang, scan): BBLM Q326D146910 ngày 07/12/2026, PYC Q326D146910 ngày 16/11/2026; "Lấy mẫu và phân
+      tích chất lượng nước thải"; địa điểm "Cụm Công nghiệp tập trung Phú Hữu A - giai đoạn 1, Xã Châu Thành, Thành Phố Cần
+      Thơ, Việt Nam"; 10h40 – 11h10; Máy đo pH Hanna HI 98190, Máy đo clo Hach DR300; QUATEST3 3030.2025; N2.TC.N.02;
+      N2.TC.N.06; chỉ định: Anh Võ Duy Phương – Kỹ sư vận hành; NT1 "Trước hồ sinh thái", NT2 "Sau hồ sinh thái" (không
+      niêm phong); đo nhanh 2 lần + cột TB: NT1 10h50 pH 7.77 / 7.78 TB 7.78, t° 34.7 / 34.7 TB 34.7, clo dư 0.1 / 0.1 TB 0.1;
+      NT2 11h00 pH 7.64 / 7.65 TB 7.65, t° 33.5 / 33.5 TB 33.5, clo dư 0.1 / 0.1 TB 0.1; người thực hiện ký: Nguyễn Hoàng Việt.
+    - `0\0. Ghi chép.pdf` (2 trang): ghi chép BM3030.01 ngày 07/12/2026, 10h40 – 11h10; NT1 lấy mẫu 10h45 – 10h55 (105.87002 E,
+      9.944885 N, trời nắng, nước có màu), NT2 11h00 – 11h05 (105.88286 E, 9.942535 N); số đo như cột TB của BBLM; QC trắng
+      vận chuyển BOD5.
+    - `0\0.PYC-Q326D146910.N2.1.pdf` (MTTN26024730, nhận 08/12/2026, dự kiến trả 21/12/2026): NT1, NT2 mỗi mẫu 25 chỉ tiêu;
+      mẫu QC (BOD₅).
+    - `0\0. Phiếu kiểm soát công việc.pdf`, `0\146910 - Biên bản hiện trường.xlsx` (biên bản in sẵn), ảnh `0\0.Photo\0.NT1`,
+      `0.NT2` (dùng "0. Vị trí lấy mẫu NTn.jpg").
+    - Form: `TBKQ\TBKQ - viet - 1/2 - nuoc thai - Q326D142430.docx`, `ThucHien\BCKQ - nuoc thai - Q326D142430.docx` trong thư
+      mục hồ sơ 146910 trên Z (bản khung 17/11/2026 của 142430, dựng từ HoSo/142430.yaml) — cùng 25 chỉ tiêu YCTN +
+      nhiệt độ, pH, clo dư; Căn cứ "-", không đánh giá. Dựng cùng khuôn cấu hình với 142430.
+
+  Quyết định của người dùng (10/12/2026): "Form có sẵn trong thư mục hồ sơ trên Z, phải dùng đúng form đó"; chưa có KQTN ->
+  bản chờ số liệu, ô kết quả và ngày "………" tô vàng; BBLM > KQTN > form.
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. Thời điểm lấy mẫu theo ghi chép (NT1 10:45 – 10:55, NT2 11:00 – 11:05) — BBLM chỉ ghi giờ đo (10h50, 11h00), nằm
+       trong khung lấy mẫu của ghi chép, không mâu thuẫn.
+    2. Số đo hiện trường lấy cột TB do GĐV ghi trên BBLM (không tô vàng — khác 142430 nơi AI tự tính trung bình).
+    3. Thiết bị: Hanna HI 98190 (pH, nhiệt độ) theo BBLM thay Mettler của form 142430; Hach DR300 (clo dư).
+    4. Ngày gửi mẫu = ngày lấy mẫu BBLM 07/12/2026 (quy tắc 11/12/2026); ngày yêu cầu cấp KQTN = ngày dự kiến trả 21/12/2026.
+    5. (11/12/2026, trả lời của Minh) Cột Phương pháp ghi theo form 142430; Căn cứ áp Giấy phép môi trường 557/GPMT-BTNMT
+       như 142430: bảng kết quả, mức, ghi chú (1) QCVN 12 cột A / (2) QCVN 40 cột A lấy từ chứng thư 142430 đã ban hành
+       (Z Q326D142430 - TBKQ, bản 10/12/2026, chép về Input\146910\_form\142430_ban_hanh); có Đánh giá.
+
+  Chạy:  python lam.py 146910 [--pdf] [--only 1,2]
+cau_hinh:
+  code6: '146910'
+  loai: nuoc thai
+  kind: nt
+  client_vn: Công ty TNHH Giấy Lee & Man Việt Nam
+  address_vn: Cụm Công nghiệp tập trung Phú Hữu A - giai đoạn 1, xã Châu Thành, Thành phố Cần Thơ
+  reg_date: 16/11/2026
+  dates: [07/12/2026]
+  time_bckq: Ngày 07/12/2026 từ 10:40 đến 11:10
+  site_vn: Cụm Công nghiệp tập trung Phú Hữu A - giai đoạn 1, xã Châu Thành, Thành phố Cần Thơ
+  scope_vn: Lấy mẫu và giám định chất lượng nước thải
+  procedure: QUATEST 3 3030:2025, N2.TC.N.02, N2.TC.N.06
+  equip: [hanna_hi98190, hach_dr300]
+  executor: Việt
+  witness_vn: anh Võ Duy Phương – Kỹ sư vận hành
+  req_date: 21/12/2026
+  send_date: 07/12/2026
+  form_ketqua:
+    1: !in '_form/142430_ban_hanh/TBKQ - viet - 1 - nuoc thai - Q326D142430.docx'
+    2: !in '_form/142430_ban_hanh/TBKQ - viet - 2 - nuoc thai - Q326D142430.docx'
+  form_method_cho_kqtn: true   # chưa KQTN: cột Phương pháp ghi theo form 142430 (Minh 11/12/2026)
+  edoc:                     # scan nằm trong thư mục con 0\ -> tách tay theo file (AGENTS 8A)
+    BBLM: [[!in '0/0. BBLM.pdf', null]]
+    Ghi Chep: [[!in '0/0. Ghi chép.pdf', null]]
+    Khac: [[!in '0/0. Phiếu kiểm soát công việc.pdf', null], [!in '0/0.PYC-Q326D146910.N2.1.pdf', null]]
+  field_devices:
+    pH: Hanna HI 98190
+    Nhiệt độ: Hanna HI 98190
+    Clo dư: Hach DR300
+  bckq_notes: ['- Số đo hiện trường ghi theo giá trị trung bình (TB) trên BBLM (NT1: pH 7,77 / 7,78, nhiệt độ 34,7 / 34,7 °C,
+      clo dư 0,1 / 0,1 mg/L; NT2: pH 7,64 / 7,65, nhiệt độ 33,5 / 33,5 °C, clo dư 0,1 / 0,1 mg/L).']
+  samples:
+  - $pyc_sample:
+      code6: '146910'
+      key: NT1
+      pyc: !in '0/0.PYC-Q326D146910.N2.1.pdf'
+      time: 10:45 – 10:55
+      vi_tri: Trước hồ sinh thái
+      field:
+        pH: 7,78
+        Nhiệt độ: 34,7
+        Clo dư: 0,1
+      tbkq: [Nhiệt độ, pH, Clo dư]
+      equip: [hanna_hi98190, hach_dr300]
+      photo: !in '0/0.Photo/0.NT1/0. Vị trí lấy mẫu NT1.jpg'
+      ky_hieu: NT1
+      limits:
+        Nhiệt độ: '40'
+        pH: '6 – 9'
+        Clo dư: '1,08'
+        Coliforms: '3 000'
+        Hàm lượng amoni (NH₄⁺ tính theo N): '5,4'
+        Hàm lượng asen (As): '0,054'
+        Hàm lượng cadmi (Cd): '0,054'
+        Hàm lượng chì (Pb): '0,108'
+        Hàm lượng clorua (Cl⁻): '540'
+        Hàm lượng crom III (Cr³⁺): '0,216'
+        Hàm lượng crom VI (Cr⁶⁺): '0,054'
+        Hàm lượng dầu mỡ khoáng (hydrocacbon): '5,4'
+        Hàm lượng florua (F⁻): '5,4'
+        Hàm lượng kẽm (Zn): '3,24'
+        Hàm lượng mangan (Mn): '0,54'
+        Hàm lượng niken (Ni): '0,216'
+        Hàm lượng nitơ tổng: '21,6'
+        Hàm lượng sunfua (S²⁻): '0,216'
+        Hàm lượng sắt (Fe): '1,08'
+        Hàm lượng thủy ngân (Hg): '0,0054'
+        Hàm lượng tổng chất rắn lơ lửng (TSS): '54'
+        Hàm lượng xyanua tổng (CN⁻): '0,0756'
+        Hàm lượng đồng (Cu): '2,16'
+        Nhu cầu oxy hóa học (COD): '81'
+        Nhu cầu oxy sinh hóa sau 5 ngày (BOD₅): '32,4'
+        Tổng phenol/ chỉ số phenol: '0,108'
+        Tổng phospho (P): '4,32'
+        Độ màu: '54'
+      standard_vn: "- Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023;\n- QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy;\n- QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp."
+      limit_head: Giá trị giới hạn cho phép
+      limit_note: Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT cấp ngày 27/12/2023 của Công ty TNHH Giấy Lee&Man, tính theo QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9).
+      intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023:'
+  - $pyc_sample:
+      code6: '146910'
+      key: NT2
+      pyc: !in '0/0.PYC-Q326D146910.N2.1.pdf'
+      time: 11:00 – 11:05
+      vi_tri: Sau hồ sinh thái
+      field:
+        pH: 7,65
+        Nhiệt độ: 33,5
+        Clo dư: 0,1
+      tbkq: [Nhiệt độ, pH, Clo dư]
+      equip: [hanna_hi98190, hach_dr300]
+      photo: !in '0/0.Photo/0.NT2/0. Vị trí lấy mẫu NT2.jpg'
+      ky_hieu: NT2
+      limits:
+        Nhiệt độ: '40'
+        pH: '6 – 9'
+        Clo dư: '1,08'
+        Coliforms: '3 000'
+        Hàm lượng amoni (NH₄⁺ tính theo N): '5,4'
+        Hàm lượng asen (As): '0,054'
+        Hàm lượng cadmi (Cd): '0,054'
+        Hàm lượng chì (Pb): '0,108'
+        Hàm lượng clorua (Cl⁻): '540'
+        Hàm lượng crom III (Cr³⁺): '0,216'
+        Hàm lượng crom VI (Cr⁶⁺): '0,054'
+        Hàm lượng dầu mỡ khoáng (hydrocacbon): '5,4'
+        Hàm lượng florua (F⁻): '5,4'
+        Hàm lượng kẽm (Zn): '3,24'
+        Hàm lượng mangan (Mn): '0,54'
+        Hàm lượng niken (Ni): '0,216'
+        Hàm lượng nitơ tổng: '21,6'
+        Hàm lượng sunfua (S²⁻): '0,216'
+        Hàm lượng sắt (Fe): '1,08'
+        Hàm lượng thủy ngân (Hg): '0,0054'
+        Hàm lượng tổng chất rắn lơ lửng (TSS): '54'
+        Hàm lượng xyanua tổng (CN⁻): '0,0756'
+        Hàm lượng đồng (Cu): '2,16'
+        Nhu cầu oxy hóa học (COD): '81'
+        Nhu cầu oxy sinh hóa sau 5 ngày (BOD₅): '32,4'
+        Tổng phenol/ chỉ số phenol: '0,108'
+        Tổng phospho (P): '4,32'
+        Độ màu: '54'
+      standard_vn: "- Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023;\n- QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy;\n- QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp."
+      limit_head: Giá trị giới hạn cho phép
+      limit_note: Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT cấp ngày 27/12/2023 của Công ty TNHH Giấy Lee&Man, tính theo QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9).
+      intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023:'

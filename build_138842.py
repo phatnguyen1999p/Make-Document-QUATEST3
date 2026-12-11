@@ -21,6 +21,9 @@ Nguồn
 - Bụi: Temtop PMD 371 `Thuc hien/KQ DO/TD3760205014-112320261132/Mass/202611.CSV` (µg/m³, mẫu 1 phút): bản ghi
   23/11/2026 từ 09:37 (bỏ 09:29, 09:30 — kiểm zero đầu loạt) ghép lần lượt với 10 giờ máy ghi trên phiếu (9h37 …
   10h32; lệch tối đa ~2,5 phút ở 10h15 ↔ 10:17:26, 10h26 ↔ 10:28:25). Bụi hô hấp = PM4.0, bụi toàn phần = TSP, ÷ 1000.
+- KQTN `Input/138842/KQTN/KQ-Q326D138842-MTTN26022985.01–.03.pdf` (ký số, Z TBKQ/Edoc 10/12/2026; NIOSH 7903,
+  µg/mẫu): .01 HCl 387, H2SO4 < 4 (LOQ); .02 HCl 268, H2SO4 < 4; .03 MẪU BLANK HCl 444, H2SO4 < 4. Tên mẫu trên
+  phiếu chỉ ghi "KHÔNG KHÍ MÔI TRƯỜNG LAO ĐỘNG" -> ghép theo kí hiệu mẫu 1 / 2 / blank 03 của phiếu ghi chép tr.13–14.
 - Ảnh Ecgonomy: `Photo/<n>. <tên>/` (mỗi người 2 ảnh, dùng ảnh đầu theo tên file).
 - Đối chiếu MST 0318088302 (tax_helper 05/12/2026): EXACT_MATCH, NNT đang hoạt động; tên EN "KAKEN VIETNAM ONE
   MEMBER COMPANY LIMITED"; địa chỉ trùng BBLM.
@@ -42,6 +45,9 @@ Suy luận của AI (cần người dùng xác nhận)
   CO2 ≤ 9000 mg/m³ (ppm × 0,0409 × 44,02); HCl ≤ 7,5, H2SO4 ≤ 2 mg/m³ (STEL, như form 2025).
 - Ecgonomy: số 1–5 ghi tay cạnh khu vực ở tr.1 danh sách vị trí = người lao động 1–5 (1 Physical, 2 Color fastness,
   3 Washing, 4 Composition, 5 Analysis).
+- (10/12/2026) H2SO4 = < 4 µg ÷ 6 L = < 0,67 mg/m³ (≤ 2, đạt, 2 chữ số có nghĩa như mtld_calc). HCl CHƯA điền:
+  blank 444 µg cao hơn cả 2 mẫu (387, 268) -> không trừ blank: 65 / 45 mg/m³ (vượt 7,5); trừ blank: âm (không phát
+  hiện) -> chờ người dùng chốt `HCL_CACH`.
 - Ô tô vàng = còn thiếu số liệu (bụi, HCl, H2SO4 chờ KQTN, TXNN) hoặc AI đọc chữ viết tay chưa chắc.
 
 Chạy
@@ -114,6 +120,47 @@ P = [dict(zip(KEYS, p)) for p in P]
 HKD = [("Phòng Composition", "Khu vực tủ hút", "HCl 01", "H2SO4 01"),
        ("Phòng Analysis", "Khu vực tủ hút", "HCl 02", "H2SO4 02")]
 HKD_BLANK = "HCl 03 (mẫu blank)"
+# KQTN MTTN26022985 (ký số, Z TBKQ/Edoc 10/12/2026; nhận mẫu 23/11, thử nghiệm 23/11 – 09/12/2026; NIOSH 7903,
+# µg/mẫu, mỗi ống cho cả HCl và H2SO4): .01 = mẫu 1 Composition, .02 = mẫu 2 Analysis (kí hiệu mẫu 1, 2 trên phiếu
+# ghi chép tr.13 — HCl /01 + H2SO4 /01 cùng ống), .03 = blank (HCl /03).
+KQTN_HKD = "MTTN26022985"
+HKD_KQ = [(".01", 387, "< 4"), (".02", 268, "< 4")]          # (đuôi phiếu, HCl µg/mẫu, H2SO4 µg/mẫu)
+HKD_BLANK_KQ = (".03", 444, "< 4")
+HKD_V_L = 0.2 * 30                                           # thể tích lấy mẫu (L) = 0,2 L/phút × 30 phút
+H2SO4_LOQ_UG = 4
+# Mẫu blank HCl 444 µg > mẫu 387 / 268 µg -> CHƯA điền HCl, chờ người dùng chốt (10/12/2026):
+#   None = để "………" tô vàng; "khong_tru" = µg/mẫu ÷ thể tích như mtld_calc (65 / 45 mg/m³ > 7,5 -> không đạt);
+#   "tru_blank" = (mẫu − blank) ÷ thể tích (âm -> không phát hiện, cần HCL_LOQ_UG để ghi "< LOQ").
+HCL_CACH = None
+HCL_LOQ_UG = None
+
+
+def sig2(x: float) -> str:
+    """Làm tròn 2 chữ số có nghĩa (như mtld_calc), dấu phẩy thập phân."""
+    from decimal import ROUND_HALF_UP, Decimal
+    if x == 0:
+        return "0"
+    d = Decimal(str(x))
+    q = Decimal(1).scaleb(d.adjusted() - 1)
+    r = d.quantize(q, rounding=ROUND_HALF_UP)
+    s = format(r, "f")
+    return s.replace(".", ",")
+
+
+def hkd_value(ug, blank_ug, lim, loq_ug):
+    """(chuỗi kết quả mg/m³, không đạt?) hoặc (DOTS, False) khi chưa đủ căn cứ."""
+    if isinstance(ug, str):                                   # "< 4" -> dưới LOQ
+        return f"< {sig2(loq_ug / HKD_V_L)}", False
+    if HCL_CACH == "khong_tru":
+        c = ug / HKD_V_L
+    elif HCL_CACH == "tru_blank" and not isinstance(blank_ug, str):
+        net = ug - blank_ug
+        if net <= 0:
+            return (f"< {sig2(loq_ug / HKD_V_L)}", False) if loq_ug else (DOTS, False)
+        c = net / HKD_V_L
+    else:
+        return DOTS, False
+    return sig2(c), c > lim
 
 # Ecgonomy (tr.15, 17, 19, 21 — ngày 23/11/2026)
 # (VT, khu vực (suy luận theo số ghi tay tr.1), tên, tư thế, cao bề mặt cm, mắt–vật cm, góc nhìn đạt, OWAS (lưng, tay, chân, vật, nhóm))
@@ -472,24 +519,45 @@ def build_tbkq():
     anchor = rows[tot_i]._tr
     for r in rows[3:tot_i]:
         r._tr.getparent().remove(r._tr)
-    for i, (room, loc, s1, s2) in enumerate(HKD, 1):
+    def pair(c_ok, c_ng, txt, fail):
+        if txt == DOTS:
+            set_text(c_ok, DOTS, bold=False, hl=True); set_text(c_ng, DOTS, bold=False, hl=True)
+        elif fail:
+            set_text(c_ok, "-", bold=False); set_text(c_ng, txt, bold=True)
+        else:
+            set_text(c_ok, txt, bold=False); set_text(c_ng, "-", bold=False)
+
+    cnt = {"hcl": Counter(), "h2so4": Counter()}
+    for i, ((room, loc, s1, s2), (_, hcl_ug, h2_ug)) in enumerate(zip(HKD, HKD_KQ), 1):
         g = copy.deepcopy(grp_proto); anchor.addprevious(g)
         set_text(unique_cells(docx.table._Row(g, t11))[0], room)
         tr = copy.deepcopy(data_proto); anchor.addprevious(tr)
         cs = unique_cells(docx.table._Row(tr, t11))
         set_text(cs[0], str(i)); set_text(cs[1], f"+ {loc}")
-        for c in cs[2:]:
-            set_text(c, DOTS, bold=False, hl=True)
-    for c in unique_cells(t11.rows[len(t11.rows) - 1])[1:]:
-        set_text(c, DOTS, bold=True, hl=True)
+        for key, ug, blank_ug, lim, loq, (c_ok, c_ng) in (
+                ("hcl", hcl_ug, HKD_BLANK_KQ[1], 7.5, HCL_LOQ_UG, cs[2:4]),
+                ("h2so4", h2_ug, HKD_BLANK_KQ[2], 2, H2SO4_LOQ_UG, cs[4:6])):
+            txt, fail = hkd_value(ug, blank_ug, lim, loq)
+            pair(c_ok, c_ng, txt, fail)
+            cnt[key]["dots" if txt == DOTS else ("ng" if fail else "ok")] += 1
+
+    def tot(key):
+        c = cnt[key]
+        return [DOTS, DOTS] if c["dots"] else [n2(c["ok"]), n2(c["ng"])]
+
+    for c, v in zip(unique_cells(t11.rows[len(t11.rows) - 1])[1:], tot("hcl") + tot("h2so4")):
+        set_text(c, v, bold=True, hl=(v == DOTS))
     set_text(unique_cells(t12.rows[1])[0], f"Tổng số mẫu hơi HCl: {n2(len(HKD))} mẫu")
     set_text(unique_cells(t12.rows[2])[0],
-             f"Tổng số mẫu hơi HCl vượt giới hạn cho phép: {DOTS} mẫu\n"
+             f"Tổng số mẫu hơi HCl vượt giới hạn cho phép: {tot('hcl')[1]} mẫu\n"
              f"Tổng số mẫu hơi H2SO4: {n2(len(HKD))} mẫu\n"
-             f"Tổng số mẫu hơi H2SO4 vượt giới hạn cho phép: {DOTS} mẫu", hl=True)
+             f"Tổng số mẫu hơi H2SO4 vượt giới hạn cho phép: {tot('h2so4')[1]} mẫu",
+             hl=DOTS in tot("hcl") + tot("h2so4"))
     remove_between(body, T[13]._tbl, T[31]._tbl)
     drop_empty_sections(body)
-    stats["hcl"] = stats["h2so4"] = (len(HKD), None, None)
+    for key in ("hcl", "h2so4"):
+        c = cnt[key]
+        stats[key] = (len(HKD), None, None) if c["dots"] else (len(HKD), c["ok"], c["ng"])
 
     # Ecgonomy: OWAS (1 bảng / người, kèm ảnh)
     T = list(d.tables)
@@ -673,7 +741,7 @@ def build_tbkq():
     for r in list(kn.rows)[1:6]:
         cs = unique_cells(r)
         head = cs[0].text.split("\n")[0]
-        set_text(cs[0], f"{head}\n{DOTS} (viết sau khi có đủ kết quả bụi, HCl, H2SO4, yếu tố tiếp xúc nghề nghiệp)", hl=True)
+        set_text(cs[0], f"{head}\n{DOTS} (viết sau khi có đủ kết quả HCl, yếu tố tiếp xúc nghề nghiệp)", hl=True)
     # người ký (Nguyễn Xuân Nam / Trần Quốc Dũng) và ghi chú (a) "40 giờ/tuần": người dùng chốt giữ như form 05/12/2026
 
     for h in ("Tiếng ồn chung", "BỤI CÁC LOẠI", "Bụi không chứa Silic", "HƠI KHÍ ĐỘC", "Ánh sáng",
@@ -774,19 +842,23 @@ def build_xlsx():
 
     wh = wb.create_sheet("Hoi khi doc")
     wh.append(["STT", "Khu vực", "Vị trí", "Mẫu", "Q (L/phút)", "Thời gian (phút)", "Thể tích (L)",
-               "Số phiếu KQTN", "Kết quả (mg/m3)"])
+               "Số phiếu KQTN", "KQTN (µg/mẫu)", "Kết quả (mg/m3)"])
     k = 0
-    for room, loc, s1, s2 in HKD:
-        for s in (s1, s2):
+    for (room, loc, s1, s2), (suf, hcl_ug, h2_ug) in zip(HKD, HKD_KQ):
+        for s, ug, blank_ug, lim, loq in ((s1, hcl_ug, HKD_BLANK_KQ[1], 7.5, HCL_LOQ_UG),
+                                          (s2, h2_ug, HKD_BLANK_KQ[2], 2, H2SO4_LOQ_UG)):
             k += 1
             r = wh.max_row + 1
-            wh.append([k, room, loc, s, 0.2, 30, f"=E{r}*F{r}", DOTS, DOTS])
-    wh.append([k + 1, "", "", HKD_BLANK, "", "", "", DOTS, DOTS])
+            txt, _ = hkd_value(ug, blank_ug, lim, loq)
+            wh.append([k, room, loc, s, 0.2, 30, f"=E{r}*F{r}", KQTN_HKD + suf, ug, txt])
+    suf, hcl_b, h2_b = HKD_BLANK_KQ
+    wh.append([k + 1, "", "", HKD_BLANK, "", "", "", KQTN_HKD + suf, f"HCl {hcl_b}; H2SO4 {h2_b}", "-"])
     for row in wh.iter_rows(min_row=2):
-        row[7].fill = yl; row[8].fill = yl
+        if row[9].value == DOTS:
+            row[9].fill = yl
     for c in wh[1]:
         c.font = Font(bold=True)
-    for col, w in zip("ABCDEFGHI", [5, 20, 16, 18, 9, 10, 10, 16, 14]):
+    for col, w in zip("ABCDEFGHIJ", [5, 20, 16, 18, 9, 10, 10, 18, 18, 14]):
         wh.column_dimensions[col].width = w
 
     we = wb.create_sheet("Ecgonomy")

@@ -29,6 +29,13 @@ Nguồn (Input/120423/Dot8, chép từ Z "…\\Q326D120423-Nhật Khang - Tâm A
     ICU Ngoại 64,9 m²; P. VIP 3 (cạnh ICU Lây) 12,8; P. Đệm (ICU Lây) 7,3; Sảnh / hành lang ICU 38,0 (ước tính);
     Phòng mổ 10 33,0 (ước tính); Phòng mổ (tầng hầm) 35,0 — ICU ISO 8, 2 phòng mổ ISO 7.
 
+Quyết định GĐV Nguyễn Xuân Nam (11/12/2026) — quy tắc riêng hồ sơ 120423:
+  - Vi sinh: mỗi khu một bảng theo form đợt 6, có dòng Trung bình; kết luận khu theo trung bình (anh Nam chốt 11/12);
+    làm tròn thông thường (.5 lên); "< LOD" tính 0; dòng từng vị trí vẫn ghi Đạt / Không đạt riêng.
+  - Đợt 7, 8 bản sửa lưu tên ".R" (TBKQ, phiếu TinhToanPhongSach có bảng "Kết quả trung bình theo khu vực",
+    BCKQ đợt 8); bản cũ không ".R" giữ nguyên. Khuôn vi sinh TAG chung của Core KHÔNG có dòng Trung bình —
+    dựng lại đợt nào cũng phải thay bảng vi sinh theo form đợt 6 (công cụ đã dùng: vs_trungbinh.py, phieu_tb.py).
+
 Quyết định của người dùng (17/11/2026):
   - 2 phòng mổ đánh giá theo "ISO 8" (bảng khối lượng ghi ISO 7 — theo ISO 7 thì bụi không đạt); vi sinh 2 phòng mổ
     "GMP Grade D ≤ 200" -> toàn bộ hồ sơ ISO 8, GMP Grade D như đợt 7.

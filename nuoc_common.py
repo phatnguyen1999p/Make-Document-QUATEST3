@@ -135,6 +135,8 @@ def kqtn_rows(kq):
         v, lq = _kv(r)
         v = re.sub(r"\s*⁽[ᵃ-ᶻa-z]⁾$", "", v)         # '<1⁽ᶜ⁾' (KQTN: '< 1 CFU' = không phát hiện) -> '< 1'
         v = re.sub(r"^<\s*(?=\d)", "< ", v)
+        if v.strip().lower() == "error":            # phiếu KQTN in "Error" (chưa có số) -> chờ, tô vàng (143325, 11/12/2026)
+            v = PLACEHOLDER
         rows.append(dict(name=r.name, unit=unit_fmt(r.unit), method=r.method, result=v, loq=lq, vim=bool(r.marks),
                          group=False))
         i += 1
@@ -1297,8 +1299,9 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
         so = ", ".join(parts)
     else:
         kq_date = send = so = PLACEHOLDER
-    if got and cfg.get("send_date"):                # ngày trên BIÊN BẢN GỬI MẪU (AGENTS mục 13, người dùng chốt 18/11/2026); không có biên bản mới lấy ngày nhận mẫu KQTN
-        send = cfg["send_date"]
+    samp = cfg.get("send_date") or (cfg.get("dates") or [None])[0]
+    if samp:                                        # ngày gửi mẫu LUÔN = ngày lấy mẫu theo BBLM (AGENTS mục 13, người dùng chốt 11/12/2026)
+        send = samp
     # ngày yêu cầu cấp KQTN = ngày KQTN (người dùng 26–27/11/2026, kể cả khi PYC thử nghiệm có ngày dự kiến)
     # "kqtn" mà chưa có phiếu (bản khung) -> để trống, tô vàng (người dùng 09/12/2026, 151462) — trước in nguyên chữ "kqtn"
     rd = cfg.get("req_date")

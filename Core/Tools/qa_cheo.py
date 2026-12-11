@@ -1438,8 +1438,12 @@ def scope_rows(path):
             from nuoc_common import short_name
         except Exception:
             short_name = lambda x: x
+        _sn = short_name
+        short_name = lambda x, _f=_sn: _f(re.sub(r"(?i)u(ỷ)", "ủy", x).replace("Ủy", "Ủy"))   # "Thuỷ" = "Thủy" (143325)
         want = {}
         for r in res:
+            if r["name"] == r["unit"] == r["result"]:   # dòng tiêu đề nhóm ("Thông số cơ bản" — form 128082, 143325)
+                continue
             n = r["name"].split("\n")[0]
             want[fold(short_name(n))] = short_name(n)
         got = {}

@@ -19,8 +19,8 @@ Nguồn (chép từ Z `Q326D149070 - Unity Architect - Nuoc uong` về Input\149
   - Ảnh `0. vi tri\NU1.jpg` … `NU6.jpg`.
   - MST 0311800947 (người dùng cung cấp 09/12/2026). tax_helper 09/12/2026: tên VN EXACT_MATCH, tên quốc tế "UNITY
     ARCHITECTS JOINT STOCK COMPANY" (= tên EN đang dùng), NNT đang hoạt động; ĐỊA CHỈ ĐKKD theo MST "Số 6 Đường số 13,
-    Phường Tân Hưng, TP Hồ Chí Minh" KHÁC PYC / BBLM "145/38C Nguyễn Thiện Thuật, phường Bàn Cờ" -> giữ địa chỉ PYC / BBLM
-    như bản đã giao GĐV, chờ người dùng quyết (AGENTS mục 0, 15).
+    Phường Tân Hưng, TP Hồ Chí Minh" KHÁC PYC / BBLM "145/38C Nguyễn Thiện Thuật, phường Bàn Cờ" -> người dùng 09/12/2026:
+    giữ địa chỉ PYC / BBLM, tô vàng ô địa chỉ để GĐV chốt (AGENTS mục 0, 15).
 
 Quyết định của người dùng: 01/12/2026 "chạy hồ sơ … mỗi hồ sơ đều có form sẵn, chạy hồ sơ cập nhật form cho từng hồ sơ".
   09/12/2026 (KQTN MTTN26023161 về, ngày 08/12/2026): "có form sẵn trong thư mục không ? nếu có thì xem dựa vào đó, còn
@@ -32,6 +32,8 @@ Quyết định của người dùng: 01/12/2026 "chạy hồ sơ … mỗi hồ
   điểm ghi "lầu 5 và lầu 7" theo BBLM; giữ tên EN hiện tại "Unity Architects Joint Stock Company" (trùng tên quốc tế theo
   MST). Quy tắc chung 09/12/2026: BBLM > KQTN > form; ngày yêu cầu cấp KQTN = ngày trả kết quả trên KQTN (08/12/2026;
   phiếu chưa ký số thì để trống, tô vàng), không để trễ hạn.
+  09/12/2026 (địa chỉ ĐKKD theo MST khác PYC / BBLM): "Giữ địa chỉ theo PYC/BBLM, tô vàng ô địa chỉ để GĐV chốt" ->
+  `highlight` / `highlight_en` = địa chỉ (TBKQ VN, EN, BCKQ); final-check ra [CHO_SO_LIEU] cho tới khi GĐV chốt.
 
 Suy luận của AI (cần người dùng xác nhận):
   1. Địa điểm: "GSK VN" -> "GSK Việt Nam" (không viết tắt — AGENTS mục 15), thêm "tòa nhà", "số" (giữ như bản đã giao).
@@ -74,6 +76,8 @@ RENAME = [("escherichia", "Escherichia coli"), ("coliform", "Coliform tổng s�
           ("(mo)", "Molybden (Mo)"), ("(ni)", "Nickel (Ni)"), ("(no₃", "Nitrat (NO₃⁻)"), ("(no3", "Nitrat (NO₃⁻)"),
           ("(no₂", "Nitrit (NO₂⁻)"), ("(no2", "Nitrit (NO₂⁻)"), ("(se)", "Selen (Se)")]
 HCM = "Thành phố Hồ Chí Minh"
+ADDR = f"145/38C Nguyễn Thiện Thuật, phường Bàn Cờ, {HCM}"                 # theo PYC / BBLM (người dùng 09/12/2026)
+ADDR_EN = "145/38C Nguyen Thien Thuat street, Ban Co ward, Ho Chi Minh City"
 SITE = f"Văn phòng Công ty GSK Việt Nam, lầu 5 và lầu 7, tòa nhà Metropolitan, số 235 Đồng Khởi, phường Sài Gòn, {HCM}"
 SITE_EN = ("Office of GSK Vietnam Company, 5th and 7th floor, Metropolitan building, No. 235 Dong Khoi street, "
            "Sai Gon ward, Ho Chi Minh City")
@@ -108,8 +112,9 @@ CONFIG = dict(
     code6="149070", loai="nuoc uong", kind="nu", word="chỉ tiêu",
     en=True, names_en=NAMES_EN,
     client_vn="Công ty Cổ phần Unity Architects", client_en="Unity Architects Joint Stock Company",
-    address_vn=f"145/38C Nguyễn Thiện Thuật, phường Bàn Cờ, {HCM}",
-    address_en="145/38C Nguyen Thien Thuat street, Ban Co ward, Ho Chi Minh City",
+    address_vn=ADDR, address_en=ADDR_EN,
+    # địa chỉ PYC / BBLM khác địa chỉ ĐKKD theo MST -> tô vàng để GĐV chốt (người dùng 09/12/2026)
+    highlight=[ADDR], highlight_en=[ADDR_EN],
     reg_date="19/11/2026", dates=["26/11/2026"], time_bckq="Ngày 26/11/2026 từ 13:30 đến 14:30",
     site_vn=SITE, site_en=SITE_EN,
     scope_vn="Lấy mẫu và giám định chất lượng nước uống", scope_en="Sampling and quality inspection of drinking water",

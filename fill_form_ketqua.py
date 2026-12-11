@@ -262,7 +262,43 @@ def fails_limit(val, lim):
     return not lt and x > nums[0]
 
 
-def apply_form(path, form_path, alias=None):
+def _donor_row(b, donors, data, ncol):
+    """Hàng của chỉ tiêu ``b`` lấy từ form bổ sung (cùng số cột) + hàng đích để chèn sau (theo thứ tự form bổ sung)."""
+    for dp in donors:
+        try:
+            dt = result_table(docx.Document(dp))._tbl
+        except Exception:
+            continue
+        drows = [tr for tr in dt.findall(qn("w:tr"))[1:] if len(tr.findall(qn("w:tc"))) == ncol]
+        names = [_nfc(txt(tr.findall(qn("w:tc"))[1])).strip().split("\n")[0] for tr in drows]
+        hit = next((k for k, nm in enumerate(names) if find_built(nm, [b], set()) == 0), None)
+        if hit is None:
+            continue
+        new = copy.deepcopy(drows[hit])
+        tcs = new.findall(qn("w:tc"))
+        for tc in tcs:
+            pr = tc.find(qn("w:tcPr"))
+            for e in (pr.findall(qn("w:vMerge")) if pr is not None else []):
+                pr.remove(e)
+        vals = [(c[1], c[2]) for c in b["comps"]] if b["comps"] else b["vals"]
+        set_text(tcs[4], "\n".join(v for v, _ in vals) if len(vals) > 1 else (vals[0][0] if vals else "………"))
+        if b["method"] and not b["method"].strip().startswith("……"):
+            set_text(tcs[3], b["method"])
+        here = [_nfc(txt(tr.findall(qn("w:tc"))[1])).strip().split("\n")[0] for tr in data]
+        after = None
+        for prev in reversed(names[:hit]):                    # hàng đứng trước nó trong form bổ sung mà form đích có
+            j = next((k for k, nm in enumerate(here) if core(nm) == core(prev) or norm(nm) == norm(prev)), None)
+            if j is not None:
+                after = data[j]
+                while after.getnext() is not None and after.getnext().tag == qn("w:tr") and \
+                        _vm(after.getnext().findall(qn("w:tc"))[0]) == "continue":
+                    after = after.getnext()                    # hàng con gộp dọc của nhóm
+                break
+        return new, after
+    return None
+
+
+def apply_form(path, form_path, alias=None, keep_method=False, donors=None):
     """Thay bảng kết quả + bảng Ghi chú của TBKQ `path` bằng bản của form, điền theo bản dựng. Trả (report)."""
     d = docx.Document(path)
     rt = result_table(d)._tbl
@@ -314,7 +350,8 @@ def apply_form(path, form_path, alias=None):
         b = built[i]
         order.append({"name": b["name"]})
         meth_cells.append(tcs[3])
-        want.append(None if b["method"].startswith(("Đo tại", "Cảm quan")) and txt(tcs[3]).strip().startswith(("Đo tại", "Cảm quan")) else b["method"])
+        pend = keep_method and b["method"].strip().startswith("……")   # chưa KQTN: giữ phương pháp của form (146910, 11/12/2026)
+        want.append(None if pend or b["method"].startswith(("Đo tại", "Cảm quan")) and txt(tcs[3]).strip().startswith(("Đo tại", "Cảm quan")) else b["method"])
         ugr = "µg" in b["unit"] and "mg" in txt(tcs[2]).lower()
         cell_ps = [p for p in tcs[4].findall(qn("w:p")) if txt(p).strip() or len(tcs[4].findall(qn("w:p"))) == 1]
         fcomps = []
@@ -350,10 +387,22 @@ def apply_form(path, form_path, alias=None):
                     p.getparent().remove(p)
         for h in list(tcs[4].iter(qn("w:highlight"))):
             h.getparent().remove(h)
-    # KQTN có, form không có -> thêm dòng cuối, tô vàng
+    # KQTN có, form không có -> lấy hàng từ form khác cùng hồ sơ / khách có chỉ tiêu đó (``form_bo_sung``), đặt theo thứ tự
+    # form đó, đánh lại STT, không tô vàng (AGENTS mục 13, người dùng chốt 11/12/2026); không form nào có -> thêm cuối, tô vàng
     data = [tr for tr in ntbl.findall(qn("w:tr"))[1:] if len(tr.findall(qn("w:tc"))) >= 5]
+    added_from_donor = False
     for i, b in enumerate(built):
         if i in used or not data:
+            continue
+        got = _donor_row(b, donors or [], data, len(data[0].findall(qn("w:tc"))))
+        if got is not None:
+            new, after = got
+            (after if after is not None else data[-1]).addnext(new)
+            data = [tr for tr in ntbl.findall(qn("w:tr"))[1:] if len(tr.findall(qn("w:tc"))) >= 5]
+            used.add(i)
+            order.append({"name": b["name"]})
+            added_from_donor = True
+            report.append(f"THÊM hàng theo form bổ sung (không tô vàng): {b['name']}")
             continue
         new = copy.deepcopy(data[-1])
         tcs = new.findall(qn("w:tc"))
@@ -376,6 +425,13 @@ def apply_form(path, form_path, alias=None):
         order.append({"name": b["name"]})
         report.append(f"THÊM dòng (KQTN có, form không có, tô vàng): {b['name']}")
     _fix_methods(meth_cells, want, report)
+    if added_from_donor:                                       # đánh lại STT (ô STT là số)
+        k = 0
+        for tr in ntbl.findall(qn("w:tr"))[1:]:
+            tcs = tr.findall(qn("w:tc"))
+            if len(tcs) >= 5 and re.fullmatch(r"\d+", txt(tcs[0]).strip()):
+                k += 1
+                set_text(tcs[0], str(k))
     # Đánh giá theo mức của form (cột cuối) — chỉ khi bảng có cột mức
     fails = []
     hdr = [txt(tc).strip().lower() for tc in ntbl.findall(qn("w:tr"))[0].findall(qn("w:tc"))]
@@ -544,7 +600,8 @@ def run_with_form(cfg, forms, pdf=False, only=None):
         fp = forms(n) if callable(forms) else forms.get(n, forms.get("*"))
         if not fp:
             continue
-        rep = apply_form(f, fp, cfg.get("form_alias"))
+        rep = apply_form(f, fp, cfg.get("form_alias"), keep_method=cfg.get("form_method_cho_kqtn", False),
+                         donors=(lambda d_: d_.get(n, d_.get("*")) if isinstance(d_, dict) else d_)(cfg.get("form_bo_sung") or []))
         if cfg.get("highlight"):                    # form bỏ tô vàng dòng đã điền -> tô lại chỗ chờ người dùng soát (11/12/2026)
             from docx import Document as _D
             from nuoc_common import highlight_text
