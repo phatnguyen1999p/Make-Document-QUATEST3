@@ -2,7 +2,7 @@
 
 Học từ hồ sơ mẫu 16/11/2026 (113750, 114119, 116644; 100302, 106141, 106222, 106227, 107520, 108037, 109764, 110364, 110370). Quy tắc chính thức: `AGENTS.md` mục 2, 3, 8C ("Nước uống / NSH", "Nước thải / …"), 14. Bản đầy đủ (chỉ có trên máy N2-PHAT, thư mục dữ liệu không lên git): `Nước\00 - Form ket qua nuoc (AI hoc).md`, `Nước\Nước Thải, Bùn Thải\00 - Form nuoc thai bun thai (AI hoc).md`.
 
-**Chưa có handler Core.** Mẫu code: `build_nuoc_mau.py` (4 hồ sơ ảo Q326D999911–999914) — bìa qua `CleanroomHandler`, phụ lục dựng lại; BCKQ qua `BCKQBuilder`, thay mục 4.5 / 4.6 / Đánh giá / Gửi mẫu. Hồ sơ thật (từ 02/12/2026): **không** chép thành `build_<6 số>.py` — sinh khung `python lam.py <6 số> --moi --tu <6 số mẫu cùng khách / loại> --ghi` (`HoSo/<6 số>.yaml`, `bo_dung: nuoc`; ô riêng của hồ sơ thành `………`), điền theo BBLM / PYC / KQTN, soát khung (suy luận), chạy `python lam.py <6 số>` (AGENTS mục 10).
+**Bộ dựng chung `nuoc`** (`nuoc_common.run`, AGENTS mục 10). Mẫu code gốc: `build_nuoc_mau.py` (4 hồ sơ ảo Q326D999911–999914) — bìa qua `CleanroomHandler`, phụ lục dựng lại; BCKQ qua `BCKQBuilder`, thay mục 4.5 / 4.6 / Đánh giá / Gửi mẫu. Hồ sơ thật (từ 02/12/2026): **không** chép thành `build_<6 số>.py` — sinh khung `python lam.py <6 số> --moi --tu <6 số mẫu cùng khách / loại> --ghi` (`HoSo/<6 số>.yaml`, `bo_dung: nuoc`; ô riêng của hồ sơ thành `………`), điền theo BBLM / PYC / KQTN, soát khung (suy luận), chạy `python lam.py <6 số>` (AGENTS mục 10).
 
 ## Loại hồ sơ
 
@@ -20,11 +20,11 @@ Câu công nhận xét theo **quy chuẩn**, không theo thư mục Z: nước `
 
 - `QUATEST 3 3030:2025` có dấu cách (mẫu cũ `QUATEST3` dính liền — không theo).
 - Tên máy theo danh mục: `eq("mettler_s2")`, `eq("hach_dr900")`, `eq("hach_dr300")`, `eq("hanna_hi98192")`, `eq("hanna_hi98190")`.
-- Nước uống / sinh hoạt: **tên chỉ tiêu ghi theo phiếu KQTN** (vd `Hàm lượng asen (As)`, `Enterococci (Streptococci faecal)`).
+- Nước uống / sinh hoạt: **tên chỉ tiêu ghi theo phiếu KQTN** (vd `Hàm lượng asen (As)`, `Enterococci (Streptococci faecal)`) — **chỉ khi không có form làm sẵn**; có form (`3. TBKQ - *.docx`, kể cả thư mục mang mã hồ sơ khác) thì giữ tên / thứ tự / đơn vị / mức của form, chỉ điền Kết quả + Phương pháp (AGENTS mục 13, 8C điểm 0).
 - Luôn có đoạn `Đánh giá:` (có dấu hai chấm, cả bùn thải) khi có mức.
-- Clo dư đo hiện trường đọc dưới 0,1 mg/L → `< 0,1`.
+- Clo dư đo hiện trường đọc dưới 0,1 mg/L → `< 0,1` (tiền lệ 139920, 16/11/2026; câu trả lời mới khác tiền lệ → nhắc lại tiền lệ, hỏi giữ hay đổi — AGENTS mục 13 "Tiền lệ ưu tiên", 151453).
 - Thời gian giám định `Từ ngày dd/mm/yyyy`.
-- Header chứng thư nước **BYT**: `Số: <số> - Ngày: dd/mm/yyyy` (có dấu hai chấm — ngoại lệ AGENTS mục 2).
+- Header chứng thư: từ 02/12/2026 theo form mới BM201.06 như mọi TBKQ — chỉ `Số: <số chứng thư>`, **không ghi ngày** (AGENTS mục 2). Dạng `Số: <số> - Ngày: dd/mm/yyyy` (có dấu hai chấm) chỉ còn ở luồng form cũ (`LAMKQ_HEADER_NGAY=1`).
 - Nước thải / nước dưới đất: luôn `mg/L`, dùng chữ **"thông số"**.
 - Hồ sơ có 2 ảnh (mẫu niêm phong + vị trí lấy mẫu): giữ 2 ảnh trên dưới như mẫu cũ.
 

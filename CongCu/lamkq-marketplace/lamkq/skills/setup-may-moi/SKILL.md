@@ -60,6 +60,8 @@ Từ 20/11/2026 context + khóa hồ sơ nằm trên Z (thư mục ẩn `Claude 
 
 **Máy còn `Context/`, `ContextLuuTru/` từ git cũ** (trước khi pull bản bỏ 2 thư mục này khỏi git): chép 2 thư mục ra ngoài (`robocopy Context ..\Context-cu\Context /E`, tương tự `ContextLuuTru`), `git stash --include-untracked` nếu có thay đổi, `git pull`, rồi `python Core/Tools/context.py nhap-z --tu ..\Context-cu` (chạy thử) → thêm `--ghi`. Xung đột vào `…\Claude - Work\_xung_dot\<máy>\` → gộp tay với bản trên Z.
 
+Data hồ sơ (YAML / script / OCR) có bản gốc trên Z (`Claude - Work\data\`, AGENTS mục 17): máy mới không cần chép `HoSo/` hay OCR của máy khác — `lam.py` tự kéo về; hồ sơ đang làm dở trên máy cũ: `python Core/Tools/zdata.py kiem <6 số>`, `CHỈ REPO` thì `zdata.py day <6 số> --ghi`. Log chạy chung: `python Core/Tools/runlog.py xem`.
+
 Còn lại: sổ `ai_files.json` vẫn nằm trong `Input\<6 số>\ThucHien\_checkpoint\` của máy đã dựng → máy khác mở lại hồ sơ thấy file trên Z là `[Z EDITED]` (an toàn: không ghi đè, hỏi người dùng).
 
 ## 8. Báo cáo cuối
