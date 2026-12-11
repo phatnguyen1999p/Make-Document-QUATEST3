@@ -41,6 +41,8 @@ mo_ta: |
     - "5 đúng 140 và 876,4" -> UVC vị trí 1 = 140, lux hàng 2 ô 4 = 876,4. "sử dụng LQC - M15" -> mã thiết bị LQC-M15.
     - Địa chỉ Table 0 mục 1: "Theo mã số thuế" -> 53A đường Lê Văn Duyệt, phường Trấn Biên, Thành phố Đồng Nai
       (Địa điểm giám định vẫn theo BBLM).
+    - 09/12/2026: "địa chỉ giám định lại sai, Thành phố Đồng Nai chứ không phải Tỉnh Đồng Nai, sửa lại hết"
+      -> Địa điểm giám định ghi "xã An Phước, Thành phố Đồng Nai" / "An Phuoc commune, Dong Nai City".
     - Ngôn ngữ: "Giữ VN + EN" -> dựng cả TBKQ VN và EN (không có PYC).
 
     - "hồ sơ 153857 chỉ tiêu UV dải C đặt ngưỡng 40uW/cm2", "ngưỡng này do khách hàng yêu cầu" -> UVC ≥ 40 µW/cm²,
@@ -64,8 +66,8 @@ cau_hinh:
     name_en: Ajinomoto Vietnam Co., Ltd
     address_vn: 53A đường Lê Văn Duyệt, phường Trấn Biên, Thành phố Đồng Nai
     address_en: 53A Le Van Duyet street, Tran Bien ward, Dong Nai City
-  location_vn: Nhà máy Ajinomoto Long Thành - đường số 9, Khu công nghiệp Long Thành, xã An Phước, tỉnh Đồng Nai
-  location_en: Ajinomoto Long Thanh Factory - Road No. 9, Long Thanh Industrial Park, An Phuoc commune, Dong Nai province
+  location_vn: Nhà máy Ajinomoto Long Thành - đường số 9, Khu công nghiệp Long Thành, xã An Phước, Thành phố Đồng Nai
+  location_en: Ajinomoto Long Thanh Factory - Road No. 9, Long Thanh Industrial Park, An Phuoc commune, Dong Nai City
   executor: Phát
   edoc:
     BBLM:
