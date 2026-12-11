@@ -28,7 +28,8 @@ Nguồn (Input/138949 — chép từ thư mục hồ sơ trên Z 23/11/2026, ch�
   KQTN tổng dầu: MTTN26021111 (dầu hơi, 30/11/2026) KPH, HDTN26014393 (dầu hạt, 30/11/2026) KPH -> tổng dầu < 0,01
       mg/m³ Class 1. Chưa có KQTN khí nitơ (DKTN26006360).
 
-Quyết định của người dùng: 30/11/2026 điền dầu hơi; 01/12/2026 "có KQTN rồi" -> điền dầu hạt HDTN26014393.
+Quyết định của người dùng: 05/12/2026 khí nitơ /2: giữ dòng "Hàm lượng tạp chất khác" (KQTN DKTN26006360), "bỏ tô vàng".
+  30/11/2026 điền dầu hơi; 01/12/2026 "có KQTN rồi" -> điền dầu hạt HDTN26014393.
   01/12/2026: phiếu tổng dầu /3 từ file Excel tính tổng dầu (form 110632, `tongdau_phieu.py`); trạng thái hệ thống khí
   nén "Đang hoạt động", nhà xưởng "Đang vận hành" (/2 "Đang hoạt động" bỏ tô vàng); "tạm thời để trống sơ đồ hệ thống
   khí nén".
@@ -81,7 +82,8 @@ CODE, CODE6 = "Q326D138949", "138949"
 REG_DATE = "30/10/2026"            # BBLM mục 1
 SAMPLE_DATE = "12/11/2026"         # BBLM, ghi chép
 START, END = "08:15", "15:00"      # BBLM mục 6
-CERT_DATE = "30/11/2026"           # KQTN muộn nhất hiện có: MTTN26021111 (30/11) = ngày dựng (dầu hạt, khí nitơ chưa có)
+from Core.Models.dossier import issue_date
+CERT_DATE = issue_date()           # ngày ban hành = ngày dựng (AGENTS mục 2, 01/12/2026)
 HOI = {"so": "MTTN26021111", "phieu": "MTTN26021111.01", "ngay": "30/11/2026"}   # .01 KN KPH (< 5 µg), .02 Blank KPH
 HAT = {"so": "HDTN26014393", "ngay": "30/11/2026"}   # dầu hạt KPH (LOD 0,01 mg) — KQTN 30/11/2026 (người dùng 01/12/2026)
 INPUT_DIR = os.path.join(WORKSPACE, "Input", CODE6)
@@ -97,6 +99,10 @@ PHIEU_VS = f"Kết quả tính toán số {CODE}/4 ngày 20/11/2026"
 KQTN = {"dau_hat": ("HDTN26014393", "16/11/2026"), "dau_hoi": ("MTTN26021111", "16/11/2026"),
         "vi_sinh": ("VSTN26028994", "16/11/2026"), "nito": ("DKTN26006360", "13/11/2026")}
 VS = {"so": "VSTN26028994", "ngay": "20/11/2026", "nhan_mau": "13/11/2026"}
+# KQTN khí nitơ DKTN26006360 ngày 19/11/2026 (lên Z 04/12/2026; nhận mẫu 05/11 = ngày PYC, trước ngày lấy mẫu 12/11):
+# N2 98,45 %, O2 1,55 %, hydrocacbon dễ bay hơi < 50 ppmv (LOQ), tạp chất khác KPH (LOD 0,005 % v/v)
+NITO = {"so": "DKTN26006360", "ngay": "19/11/2026", "n2": ("98,45", "98.45"), "o2": ("1,55", "1.55"),
+        "hc": "< 50", "tap": ("< 0,005", "< 0.005"), "thuc_te": "98,45"}   # thực tế = 98,45 x (1 - 12,6e-6) = 98,4488
 
 CLIENT = ClientInfo(
     name_vn="Chi nhánh Công ty TNHH Olam Việt Nam tại Phú Yên",                            # BBLM (giữ TNHH)
@@ -333,16 +339,16 @@ def _add_micro(doc, is_en):
         for i, (vn, en) in enumerate(MICRO):
             rows.append([p["sym"] if i == 0 else None, en if is_en else vn, MICRO_VAL[1] if is_en else MICRO_VAL[0]])
     header = ["Location" if is_en else "Vị trí thực hiện", "Parameter" if is_en else "Chỉ tiêu",
-              ("Colony-forming units in compressed air, CFU/m³ " if is_en else "Số khuẩn lạc trong khí nén, CFU/m³ ", "(1)")]
+              ("Colony-forming units, CFU/m³ " if is_en else "Số khuẩn lạc trong khí nén, CFU/m³ ", "(1)")]
     notes = [("●", _accred(is_en)),
-             ("(1) …", "Result converted to reference conditions of absolute pressure of 1 bar and temperature of 20 °C "
-                       "according to ISO 8573-7:2003." if is_en else
+             ("(1) …", "Result converted to 1 bar absolute and 20 °C according to ISO 8573-7:2003." if is_en else
                        "Kết quả quy về điều kiện áp suất tuyệt đối 1 bar, nhiệt độ 20 °C theo ISO 8573-7:2003."),
              ("●", "The result is expressed as “No indication” when no target organism is detected in the sampled "
                    "compressed air." if is_en else
                    "Kết quả được biểu thị “Không có chỉ thị” khi không phát hiện vi sinh vật mục tiêu trong khí nén được lấy mẫu.")]
     _clone_section(doc, is_en, "Microbial contamination" if is_en else "Nhiễm bẩn vi sinh vật",
-                   header, rows, notes, (0.18, 0.34, 0.48))
+                   header, rows, notes, (0.14, 0.40, 0.46) if is_en else (0.18, 0.34, 0.48))
+    # EN: tiêu đề cột / ghi chú rút gọn + cột chỉ tiêu rộng hơn để cùng số dòng với VN, VN = EN số trang (AGENTS mục 9)
 
 
 def _add_gas(doc, is_en):
@@ -406,6 +412,10 @@ def build_tbkq(d, is_en: bool) -> str:
     _keep_headings_with_tables(doc)
     _keep_short_tables(doc)
     _superscript_note_marks(doc)
+    from docx.shared import Cm
+    for shp in doc.inline_shapes:     # ảnh vị trí lấy mẫu thu gọn 7,5 cm (người dùng 05/12/2026; AGENTS mục 3 tối đa 8 cm)
+        if shp.width > Cm(8):
+            shp.height, shp.width = int(shp.height * Cm(7.5) / shp.width), Cm(7.5)
     _highlight_placeholders(doc)
     _highlight_text(doc, UNSURE)
     style_note_tables(doc)
@@ -484,6 +494,10 @@ def build_bckq(d) -> str:
         if p.text.strip().startswith(("Báo cáo của GĐV", "Gửi mẫu thử nghiệm", "- Hình ảnh", "- Sơ đồ",
                                       "Kết quả đo đạc", "Hàm lượng tổng dầu", "Nồng độ hạt bụi")):
             p.paragraph_format.keep_with_next = True
+    from docx.shared import Cm
+    for shp in doc.inline_shapes:                  # ảnh hiện trường tối đa 8 cm (AGENTS mục 3, 01/12/2026)
+        if shp.width > Cm(8):
+            shp.height, shp.width = int(shp.height * Cm(7.5) / shp.width), Cm(7.5)
     _highlight_placeholders(doc)
     _highlight_text(doc, UNSURE)
     doc.save(out)
@@ -588,6 +602,88 @@ def _set_cells(doc, mapping):
                 x.text = ""
 
 
+def _n2_add_tap(doc, is_en):
+    """KQTN có 'Hàm lượng tạp chất khác' (7.2.3) mà form 110632 không có -> thêm dòng sau Hàm lượng oxy
+    (người dùng 05/12/2026: "Giữ, bỏ tô vàng")."""
+    for t in doc.tables:
+        for r in t.rows:
+            if r.cells[0].text.strip() in ("Hàm lượng oxy", "Oxygen content"):
+                new = copy.deepcopy(r._tr)
+                r._tr.addnext(new)
+                from docx.table import _Row
+                nr = _Row(new, t)
+                vals = ["Other impurities content" if is_en else "Hàm lượng tạp chất khác", None, None,
+                        NITO["tap"][1 if is_en else 0]]
+                seen = []
+                for c in nr.cells:
+                    if c._tc in seen:
+                        continue
+                    seen.append(c._tc)
+                    v = vals[len(seen) - 1] if len(seen) <= len(vals) else None
+                    if v is None:
+                        continue
+                    ts = list(c._tc.iter(qn("w:t")))
+                    ts[0].text = v
+                    for x in ts[1:]:
+                        x.text = ""
+                return
+    print("[WARNING] form /2 không có dòng Hàm lượng oxy — chưa thêm tạp chất khác")
+
+
+def _n2_loq_note(doc, is_en):
+    """'< 50(2)' -> ⁽²⁾ chỉ số trên; thêm ghi chú ⁽²⁾ giới hạn định lượng sau dòng (1) của bảng Ghi chú."""
+    from docx.text.run import Run
+    for p_el in doc.element.body.iter(qn("w:p")):
+        if _ptext(p_el).strip() == f"{NITO['hc']}(2)":
+            r_el = next(r for r in p_el.iter(qn("w:r")) if r.find(qn("w:t")) is not None and r.find(qn("w:t")).text)
+            sup = copy.deepcopy(r_el)
+            r_el.addnext(sup)
+            Run(r_el, None).text = NITO["hc"] + " "
+            Run(sup, None).text = "(2)"
+            Run(sup, None).font.superscript = True
+    for t in doc.tables:
+        rows = [r for r in t.rows if r.cells[0].text.strip().startswith("(1)")]
+        if not rows:
+            continue
+        new = copy.deepcopy(rows[0]._tr)
+        rows[0]._tr.addnext(new)
+        from docx.table import _Row
+        nr = _Row(new, t)
+        cs = list(dict.fromkeys(c._tc for c in nr.cells))
+        for tc, v in zip(cs, ["(2)", "Limit of quantitation of the test method." if is_en
+                              else "Giới hạn định lượng của phương pháp thử."]):
+            ts = list(tc.iter(qn("w:t")))
+            ts[0].text = v
+            for x in ts[1:]:
+                x.text = ""
+        return
+    print("[WARNING] form /2 không thấy dòng ghi chú (1) — chưa thêm ghi chú LOQ")
+
+
+def _n2_sign_gap(doc):
+    """Form 110632 chỉ chừa 1 dòng trống trước tên người ký -> khoảng ký 3 cm (AGENTS mục 3; người dùng 05/12/2026
+    "chừa khoảng trắng rộng lên"): bỏ dòng trống ngay trước tên, tên space_before = 3 cm, chiều cao hàng atLeast."""
+    from docx.shared import Cm
+    from docx.enum.table import WD_ROW_HEIGHT_RULE
+    for r in doc.tables[0].rows:
+        if not any(k in r.cells[0].text for k in ("GIÁM ĐỊNH VIÊN", "INSPECTOR")):
+            continue
+        if r.height is not None:
+            r.height_rule = WD_ROW_HEIGHT_RULE.AT_LEAST
+        for tc in dict.fromkeys(c._tc for c in r.cells):
+            from docx.table import _Cell
+            ps = _Cell(tc, None).paragraphs
+            filled = [i for i, q in enumerate(ps) if q.text.strip()]
+            if len(filled) < 2:
+                continue
+            name = ps[filled[-1]]
+            i = filled[-1] - 1
+            while i >= 0 and not ps[i].text.strip():
+                ps[i]._p.getparent().remove(ps[i]._p)
+                i -= 1
+            name.paragraph_format.space_before = Cm(3)
+
+
 def _swap_photo(doc):
     """Ảnh vị trí của form (hồ sơ cũ) -> ảnh N.jpg đợt này, giữ khung ảnh của form."""
     blips = list(doc.element.body.iter("{http://schemas.openxmlformats.org/drawingml/2006/main}blip"))
@@ -631,8 +727,16 @@ def _n2_tbkq(is_en):
             ("Đang hoạt động", "Đang hoạt động", False),      # người dùng 01/12/2026: đang hoạt động
         ]
     _apply_all(doc, pairs)
-    _set_cells(doc, {"N1": N2_SYM, "99,84": PLACEHOLDER, "0,15": PLACEHOLDER, "0.15": PLACEHOLDER,
-                     "< 10": PLACEHOLDER, "64": N2_WATER[1] if is_en else N2_WATER[0]})
+    k = 1 if is_en else 0
+    _set_cells(doc, {"N1": N2_SYM, "99,84": NITO["n2"][k], "0,15": NITO["o2"][k], "0.15": NITO["o2"][k],
+                     "< 10": f"{NITO['hc']}(2)", "64": N2_WATER[1] if is_en else N2_WATER[0]})
+    _n2_add_tap(doc, is_en)
+    _n2_loq_note(doc, is_en)
+    for p_el in doc.element.body.iter(qn("w:p")):         # form EN tô vàng sẵn ô kết quả cũ -> bỏ
+        if _ptext(p_el).strip() in (NITO["n2"][k], NITO["o2"][k], f"{NITO['hc']} (2)", NITO["tap"][k],
+                                    "Hàm lượng tạp chất khác", "Other impurities content"):
+            for hl in list(p_el.iter(qn("w:highlight"))):
+                hl.getparent().remove(hl)
     _swap_photo(doc)
     from fill_141200 import _fix_format          # 13pt, lặp tiêu đề, Ghi chú sát bảng, đường kết thúc chuẩn
     for sz in list(doc.element.body.iter(qn("w:sz"))) + list(doc.element.body.iter(qn("w:szCs"))):
@@ -641,6 +745,9 @@ def _n2_tbkq(is_en):
     _fix_format(doc)
     _fix_cover_lists(doc)
     _highlight_placeholders(doc)
+    from Core.Styling.elements import new_form_headers
+    new_form_headers(doc)      # form BM201.06: header chỉ "Số" (AGENTS mục 2)
+    _n2_sign_gap(doc)
     style_note_tables(doc)     # tên EN khách hàng: người dùng 01/12/2026 "Bỏ tô vàng"
     doc.save(dst)
     print(f"[build_138949] TBKQ /2 {'EN' if is_en else 'VN'} -> {dst}")
@@ -664,15 +771,15 @@ def _n2_bckq():
         ("Bộ lấy mẫu vi sinh Pinocchio Super II Petri, Italy", pv.name_vn),
         ("Máy đo nhiệt độ điểm sương CS Instrument DP510 và đầu đo áp suất CS 16, Germany", pdw.name_vn),
         ("Đường ống khí nitơ tại khu vực máy hút chân không Multivac", N2_NAME[0]),
-        ("Xem tại phiếu KQTN số DKTN26005291 ngày 28/09/2026", f"Xem tại phiếu KQTN số {dk}{PLACEHOLDER} ngày {PLACEHOLDER}"),
+        ("Xem tại phiếu KQTN số DKTN26005291 ngày 28/09/2026", f"Xem tại phiếu KQTN số {dk} ngày {NITO['ngay']}"),
         ("theo phiếu DKTN26005291", f"theo phiếu {dk}"),
         ("0,0064 (64 ppm)", f"0,00126 ({N2_WATER[0]} ppm)"),
         ("Xem tại phiếu VSTN26023510", f"Xem tại phiếu {VS['so']}"),
-        ("a. Phiếu KQTN số DKTN26005291 ngày 28/09/2026", f"a. Phiếu KQTN số {dk}{PLACEHOLDER} ngày {PLACEHOLDER}"),
+        ("a. Phiếu KQTN số DKTN26005291 ngày 28/09/2026", f"a. Phiếu KQTN số {dk} ngày {NITO['ngay']}"),
         ("b. Phiếu KQTN số VSTN26023510 ngày 01/10/2026", f"b. Phiếu KQTN số {VS['so']} ngày {VS['ngay']}"),
         ("thực tế: 06/10/2026", f"thực tế: {TODAY}"),
     ])
-    _set_cells(doc, {"N1": N2_SYM, "99,85": PLACEHOLDER, "~ 99,84": PLACEHOLDER})
+    _set_cells(doc, {"N1": N2_SYM, "99,85": NITO["n2"][0], "~ 99,84": f"~ {NITO['thuc_te']}"})
     form_addr = "Lô E1, E2, E3, E4, khu công nghiệp Hòa Hiệp, phường Hòa Hiệp, tỉnh Đắk Lắk"
     _replace_once(doc, form_addr, CLIENT.address_vn)       # mục 2 Địa chỉ
     _replace_once(doc, form_addr, LOCATION_VN)             # mục 4.1 Địa điểm (BBLM mục 5, ghi đủ đơn vị)
@@ -683,9 +790,11 @@ def _n2_bckq():
         if t.rows and t.rows[0].cells[0].text.strip().startswith("Vị trí"):
             add_tbl_header(t.rows[0])
     # mục a (khí nitơ, chưa có KQTN) rồi mục b (vi sinh): mỗi chuỗi ngày thay lần lượt
-    _replace_once(doc, ": 16/09/2026", f": {PLACEHOLDER}")
-    _replace_once(doc, ": 30/09/2026", f": {KQTN['nito'][1]}")
-    _replace_once(doc, ": 30/09/2026", f": {PLACEHOLDER}")
+    # ngày gửi mẫu theo BBLM (như dầu /1 — nhận mẫu trên KQTN 05/11 là ngày PYC, trước ngày lấy mẫu); ngày yêu cầu cấp
+    # = ngày KQTN (người dùng 26–27/11/2026)
+    _replace_once(doc, ": 16/09/2026", f": {SAMPLE_DATE}")
+    _replace_once(doc, ": 30/09/2026", f": {NITO['ngay']}")
+    _replace_once(doc, ": 30/09/2026", f": {NITO['ngay']}")
     _replace_once(doc, ": 24/09/2026", f": {VS['nhan_mau']}")
     _replace_once(doc, ": 02/10/2026", f": {KQTN['vi_sinh'][1]}")
     _replace_once(doc, ": 02/10/2026", f": {VS['ngay']}")
