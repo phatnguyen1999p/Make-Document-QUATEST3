@@ -15,7 +15,7 @@ tục; cách ghi dưới giới hạn ("< 5", KPH); số chứng thư (sót mã 
 
 Kết quả mỗi khác biệt:
   LỖI      — không có lý do → final-check báo lỗi, `ai_files chep` CHẶN chép Z hồ sơ đó;
-  HỢP LỆ   — có lý do: YCTN (bỏ dòng, đánh lại STT), quy tắc / tiền lệ (AGENTS 8C lỗi chính tả form, AGENTS 13 KPH →
+  HỢP LỆ   — có lý do: YCTN (bỏ dòng, đánh lại STT), quy tắc / tiền lệ (AGENTS 8C mg/l → mg/L, AGENTS 13 KPH →
              "< LOD", thêm hàng tô vàng / theo form khác), hoặc người dùng chấp nhận trong context:
              `[so-ban-hanh] chấp nhận: <chuỗi có trong dòng khác biệt>`;
   CẢNH BÁO — chỉ ghi báo cáo (ô gộp, độ rộng cột, ghi chú thiếu, mức khác — chuyên môn).
@@ -46,9 +46,10 @@ FEAT_VER = 6
 LOI, HOP_LE, CANH_BAO = "LỖI", "HỢP LỆ", "CẢNH BÁO"
 SKIP_DIRS = {"_checkpoint", "_optimized", "pdf", "edoc", "photo", "photos", "0.photo", "kqtn", "claude - work",
              "layout", "_diagrams", "data"}
-# Chữ "lỗi gõ" của form. Có bản chuẩn (form / chứng thư đã ban hành) thì FORM QUYẾT ĐỊNH — sửa chính tả tên chỉ tiêu,
-# tiêu đề là LỖI (người dùng 10/12/2026, 148162: giữ "feacal" theo form; AGENTS 8C điểm 0 — điểm 3 chỉ áp khi không có
-# form). Riêng đơn vị mg/l → mg/L là quy tắc (AGENTS 8C nước thải điểm 2) → hợp lệ.
+# Chữ "lỗi gõ" của form. Sửa chính tả so với form (feacal → faecal…) CHỈ CẢNH BÁO, không chặn chép Z: hai tiền lệ
+# ngược nhau — AGENTS 8C điểm 3 (16/11/2026: sửa theo KQTN) ↔ người dùng 10/12/2026, 148162 (giữ chữ form) — chờ Minh
+# chốt (E55, người dùng 11/12/2026: "chưa viết test, chờ Minh chốt"). Riêng mg/l → mg/L là quy tắc (AGENTS 8C nước
+# thải điểm 2) → hợp lệ.
 TYPOS = [("feacal", "faecal"), ("auresus", "aureus"), ("SWEWW", "SMEWW"), ("QCVN 6-1:2010", "QCVN 06-1:2010"),
          ("8231 B", "8321 B"), ("mg/l", "mg/L")]
 RULE_FIXES = [("mg/l", "mg/L")]
@@ -563,8 +564,8 @@ def compare(fa: dict, fb: dict, code: str, base_code: str | None = None, pool: s
                     and len(a["header"]) == len(b["header"]):
                 out.append((HOP_LE, f"{lab}: tiêu đề cột đổi mg/l → mg/L (AGENTS 8C nước thải điểm 2)"))
             elif all(typo_equal(x, y) for x, y in zip(a["header"], b["header"])) and len(a["header"]) == len(b["header"]):
-                out.append((LOI, f"{lab}: tiêu đề cột sửa chính tả của form — giữ nguyên chữ form "
-                                 "(người dùng 10/12/2026, 148162)"))
+                out.append((CANH_BAO, f"{lab}: tiêu đề cột sửa chính tả của form — chờ Minh chốt giữ chữ form hay "
+                                      "sửa (E55)"))
             else:
                 diff = [f"'{x}' ≠ '{y}'" for x, y in zip(a["header"], b["header"]) if x != y][:3]
                 if len(a["header"]) != len(b["header"]):
@@ -608,8 +609,8 @@ def _compare_rows(lab, a, b, pool: set) -> list[tuple[str, str]]:
             tk = next((x for x in bmap if typo_equal(d["name"], bmap[x]["name"])
                        or loose(d["name"].replace("faecal", "feacal")) == x), None)
             if tk:
-                out.append((LOI, f"{lab}: tên chỉ tiêu sửa chính tả của form '{bmap[tk]['name']}' → '{d['name']}' — "
-                                 "giữ nguyên chữ form (người dùng 10/12/2026, 148162; AGENTS 8C điểm 0)"))
+                out.append((CANH_BAO, f"{lab}: tên chỉ tiêu sửa chính tả của form '{bmap[tk]['name']}' → "
+                                      f"'{d['name']}' — chờ Minh chốt giữ chữ form hay sửa (E55)"))
                 bd, k = bmap[tk], tk
                 anames.append(k)
                 continue

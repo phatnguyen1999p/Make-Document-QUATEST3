@@ -1,6 +1,7 @@
 """Test hồi quy so_ban_hanh — mỗi lỗi trong sổ lỗi (LoiDaSua.md) phải bị bắt.
 
-E55 (148162 feacal → faecal): form quyết định (người dùng 10/12/2026) — sửa chính tả tên chỉ tiêu của form là LỖI.
+E55 (148162 feacal → faecal): CHƯA có test — chờ Minh chốt mâu thuẫn tiền lệ (AGENTS 8C điểm 3 ↔ 148162, 10/12/2026);
+so_ban_hanh chỉ CẢNH BÁO khi sửa chính tả so với form.
 Chạy: python -m unittest tests.test_so_ban_hanh -v
 """
 import os
@@ -79,14 +80,6 @@ class Base(unittest.TestCase):
 
 
 class TestRegression(Base):
-    def test_E55_sua_chinh_ta_form_feacal(self):
-        h = ("H", ["STT", "Chỉ tiêu", "Đơn vị", "Phương pháp", "Kết quả", "Mức tối đa"])
-        base = [[h, ["1", "Coliforms", "CFU/250 mL", "TCVN 6187-1:2019", "< 1", "Không phát hiện"],
-                 ["2", "Streptococci feacal", "CFU/250 mL", "TCVN 6189-2:2009", "< 1", "Không phát hiện"]]]
-        ai = [[h, ["1", "Coliforms", "CFU/250 mL", "TCVN 6187-1:2019", "< 1", "Không phát hiện"],
-               ["2", "Streptococci faecal", "CFU/250 mL", "TCVN 6189-2:2009", "< 1", "Không phát hiện"]]]
-        e = self.errs(self.run_cmp(ai, base))
-        self.assertTrue(any("chính tả" in x and "feacal" in x for x in e), e)
     def test_E56_mat_hang_tieu_de_lap(self):
         base = [[H_STT] + ROWS[:2] + [("H", H_STT[1])] + ROWS[2:]]
         ai = [[H_STT] + ROWS]
