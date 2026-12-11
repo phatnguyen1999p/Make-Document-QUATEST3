@@ -100,6 +100,16 @@ class TestRegression(Base):
         e = self.errs(self.run_cmp(ai, base))
         self.assertTrue(any("trung bình" in x for x in e), e)
 
+    def test_E57_E68_khuon_vi_sinh_chung(self):
+        # 120423 đợt 7: bảng dựng theo khuôn vi sinh chung (tiêu đề khác hẳn form đợt 6) vẫn phải được ghép và báo
+        h = ("H", ["Vị trí lấy mẫu", "Tổng số vi sinh vật hiếu khí, CFU/m³", "Giới hạn , CFU/m³", "Kết luận"])
+        base = [[h, ["VT1", "< 10", "≤ 200", "Đạt"], ["Trung bình", "< 10", "≤ 200", "Đạt"]]]
+        ai = [[("H", ["Khu vực lấy mẫu", "Vị trí lấy mẫu", "Số khuẩn lạc trong không khí, CFU/m3"]),
+               ["Khu A", "VT1", "< 10"], ["Giới hạn", "", "≤ 200"]]]
+        e = self.errs(self.run_cmp(ai, base))
+        self.assertTrue(any("trung bình" in x for x in e), e)
+        self.assertTrue(any("Kết luận" in x for x in e), e)
+
     def test_E58_cot_khac_form(self):
         h_ai = ("H", ["Stt", "Thông số", "Đơn vị", "Phương pháp", "Kết quả"])
         ai = [[h_ai] + [r[:5] for r in ROWS]]

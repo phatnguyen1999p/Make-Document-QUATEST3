@@ -42,7 +42,7 @@ if WS not in sys.path:
 
 CODE_RE = re.compile(r"Q3\d{2}[A-D](\d{6})(?!\d)")
 CACHE = os.path.join(WS, ".git", "lamkq_so_ban_hanh_cache.json")
-FEAT_VER = 4
+FEAT_VER = 6
 LOI, HOP_LE, CANH_BAO = "LỖI", "HỢP LỆ", "CẢNH BÁO"
 SKIP_DIRS = {"_checkpoint", "_optimized", "pdf", "edoc", "photo", "photos", "0.photo", "kqtn", "claude - work",
              "layout", "_diagrams", "data"}
@@ -83,9 +83,29 @@ def clean(s: str) -> str:
     return nfc(_MARK.sub(" ", nfc(s)))
 
 
+_GREEK = {"α": "alpha", "β": "beta", "ꞵ": "beta", "γ": "gamma", "Α": "alpha", "Β": "beta"}
+
+
 def loose(s: str) -> str:
-    """So "cùng chữ": bỏ dấu câu, chỉ số trên / dưới, hoa thường."""
-    return re.sub(r"[^0-9a-z]+", "", fold(unicodedata.normalize("NFKC", clean(s))))
+    """So "cùng chữ": bỏ dấu câu, chỉ số trên / dưới, hoa thường; giữ α / β (phóng xạ α ≠ β)."""
+    s = clean(s)
+    for g, w in _GREEK.items():
+        s = s.replace(g, f" {w} ")
+    return re.sub(r"[^0-9a-z]+", "", fold(unicodedata.normalize("NFKC", s)))
+
+
+_TONE = [("uỷ", "ủy"), ("oà", "òa"), ("oá", "óa"), ("oả", "ỏa"), ("oã", "õa"), ("oạ", "ọa"), ("uý", "úy"), ("uỳ", "ùy"),
+         ("uỵ", "ụy"), ("uỹ", "ũy"), ("hoá", "hóa")]
+
+
+def style_equal(a: str, b: str) -> bool:
+    """Chỉ khác cách viết: chỉ số dưới / trên (BrO₃⁻ ↔ BrO3-), vị trí dấu thanh (thuỷ ↔ thủy), hoa thường."""
+    def n(x):
+        x = unicodedata.normalize("NFKC", clean(x)).replace("−", "-").lower()
+        for u, v in _TONE:
+            x = x.replace(u, v)
+        return re.sub(r"\s+", "", x)
+    return n(a) == n(b)
 
 
 def typo_equal(a: str, b: str) -> bool:
@@ -101,8 +121,18 @@ def _qn(tag):
     return qn(tag)
 
 
+_SYM = {"F06D": "µ", "F0B3": "≥", "F0A3": "≤", "F0B1": "±", "F0B0": "°", "F061": "α", "F062": "β"}
+
+
 def _text(el) -> str:
-    return "".join(t.text or "" for t in el.iter(_qn("w:t")))
+    """Chữ của phần tử, gồm ký tự w:sym (µ, ≥… của font Symbol — thiếu thì 'µm' thành 'm')."""
+    out = []
+    for x in el.iter(_qn("w:t"), _qn("w:sym")):
+        if x.tag == _qn("w:sym"):
+            out.append(_SYM.get((x.get(_qn("w:char")) or "").upper(), ""))
+        else:
+            out.append(x.text or "")
+    return "".join(out)
 
 
 def _cell_text(tc) -> str:
@@ -154,7 +184,7 @@ def _table_feat(tbl) -> dict | None:
     if tbl.find(".//" + _qn("w:drawing")) is not None and sum(len(fold(c)) for r in rows for c in r["cells"]) < 200:
         return None                                       # bảng ảnh / sơ đồ
     first = fold(rows[0]["cells"][0]) if rows[0]["cells"] else ""
-    if first.startswith(("ghi chu", "note")):
+    if first.startswith(("- ", "ghi chu", "note")):
         return None
     alltext = fold(" ".join(c for r in rows for c in r["cells"]))
     if "don vi yeu cau" in alltext or "giay yeu cau" in alltext or "applicant" in alltext:
@@ -182,9 +212,12 @@ def _table_feat(tbl) -> dict | None:
     h0 = [fold(c) for c in head[0]["cells"]]
     # bảng không có cột STT mà có cột tên chỉ tiêu (vd form nước uống Jabil: Vị trí | Tên chỉ tiêu | Đơn vị …)
     name_col = 1 if stt else next((i for i, h in enumerate(h0) if re.search(r"chi tieu|thong so|parameter", h)), None)
-    unit_col = 2 if stt else next((i for i, h in enumerate(h0) if h.startswith(("don vi", "unit"))), None)
+    unit_col = next((i for i, h in enumerate(h0) if h.startswith(("don vi", "unit"))), None)
+    if stt and unit_col != 2:
+        unit_col = None                                   # bảng tủ: STT | Chỉ tiêu | Kết quả đo (không có cột đơn vị)
     named = stt or (name_col is not None and unit_col is not None)
     specials, data, results = [], [], []
+    prev_lim = None
     for r in rows[nlead:]:
         if r["hdr"] or _sig(r["cells"]) in hsig:
             continue
@@ -193,17 +226,21 @@ def _table_feat(tbl) -> dict | None:
             specials.append(sp)
             continue
         cells = r["cells"]
+        lim = None
+        if lim_col is not None and lim_col < len(cells):
+            lim = clean(cells[lim_col])
+            if not lim and r["vm"][lim_col] == "continue":
+                lim = prev_lim                            # ô mức gộp dọc: lấy chữ của ô đầu nhóm
+            prev_lim = lim
         if stt and len(cells) >= 3 and re.fullmatch(r"\d+", nfc(cells[0])):
             data.append({"stt": int(nfc(cells[0])), "name": clean(cells[1].split("\n")[0]) if cells[1] else "",
-                         "unit": clean(cells[2]) if len(cells) > 2 else "",
-                         "limit": clean(cells[lim_col]) if lim_col is not None and lim_col < len(cells)
-                         and lim_col >= 3 else None,
+                         "unit": clean(cells[2]) if unit_col == 2 else "",
+                         "limit": lim if lim_col is not None and lim_col >= 3 else None,
                          "hl": r["hl"]})
         elif not stt and named and len(cells) == len(h0) and max(name_col, unit_col) < len(cells) \
                 and nfc(cells[name_col]):
             data.append({"stt": None, "name": clean(cells[name_col].split("\n")[0]), "unit": clean(cells[unit_col]),
-                         "limit": clean(cells[lim_col]) if lim_col is not None and lim_col < len(cells)
-                         and lim_col > unit_col else None,
+                         "limit": lim if lim_col is not None and lim_col > unit_col else None,
                          "hl": r["hl"]})
         if res_col is not None and res_col < len(cells):
             results.append(nfc(cells[res_col]))
@@ -429,6 +466,15 @@ def candidates(code: str, exclude: set[str]) -> list[tuple[int, str, str]]:
     return out
 
 
+_KINDS = ["tu cay", "bsc", "fumehood", "laf", "nuoc uong", "nuoc thai", "sinh hoat", "nuoc mat", "duoi dat", "khi nen",
+          "phong sach", "vi sinh"]
+
+
+def _file_kind(path: str) -> str | None:
+    n = fold(os.path.basename(path))
+    return next((k for k in _KINDS if k in n), None)
+
+
 def similarity(a: dict, b: dict) -> float:
     na, nb = set(a["names"]), set(b["names"])
     if na or nb:
@@ -447,6 +493,9 @@ def pick_base(path: str, code: str, cands, forced: str | None = None):
         for p_, p, why in cands:
             if p_ != prio or os.path.abspath(p) == os.path.abspath(path):
                 continue
+            ka, kb = _file_kind(path), _file_kind(p)
+            if ka and kb and ka != kb:
+                continue                                  # khác loại đối tượng (BSC ↔ tủ cấy, nước uống ↔ nước thải)
             try:
                 s = similarity(fa, features(p))
             except Exception:  # noqa: BLE001
@@ -473,6 +522,23 @@ def _pair(ta: list[dict], tb: list[dict]):
             if s > bs:
                 best, bs = j, s
         if best is not None and bs >= 0.6:
+            used.add(best)
+            pairs.append((a, tb[best]))
+    # lượt 2: bảng dựng theo khuôn khác bản chuẩn (vd 120423 đợt 7 dùng khuôn vi sinh chung) — ghép theo từ khóa tiêu đề
+    paired = {id(x) for x, _ in pairs}
+    for a in ta:
+        if id(a) in paired:
+            continue
+        wa = set(re.findall(r"[a-z]{3,}", fold(" ".join(a["header"]))))
+        best, bs = None, 0.0
+        for j, b in enumerate(tb):
+            if j in used:
+                continue
+            wb = set(re.findall(r"[a-z]{3,}", fold(" ".join(b["header"]))))
+            s = len(wa & wb) / max(1, len(wa | wb))
+            if s > bs:
+                best, bs = j, s
+        if best is not None and bs >= 0.25:
             used.add(best)
             pairs.append((a, tb[best]))
     return pairs
@@ -557,7 +623,9 @@ def _compare_rows(lab, a, b, pool: set) -> list[tuple[str, str]]:
                 out.append((LOI, f"{lab}: tên chỉ tiêu '{d['name']}' không có trong bản chuẩn (đổi tên / thêm hàng không lý do)"))
             continue
         anames.append(k)
-        if d["name"] != bd["name"] and not typo_equal(d["name"], bd["name"]):
+        if d["name"] != bd["name"] and style_equal(d["name"], bd["name"]):
+            out.append((CANH_BAO, f"{lab}: tên chỉ tiêu khác cách viết ký hiệu: '{d['name']}' / '{bd['name']}'"))
+        elif d["name"] != bd["name"] and not typo_equal(d["name"], bd["name"]):
             out.append((LOI, f"{lab}: tên chỉ tiêu khác nguyên văn: '{d['name']}' ≠ '{bd['name']}'"))
         if loose(d["unit"]) != loose(bd["unit"]):
             out.append((LOI, f"{lab}: '{bd['name']}' đơn vị '{d['unit']}' ≠ bản chuẩn '{bd['unit']}'"))
