@@ -54,7 +54,7 @@ TODAY = datetime.date.today().strftime("%d/%m/%Y")
 # Tên gọn cho cột "Chỉ tiêu thử nghiệm" (bảng 9.1) — khóa: chuỗi con trong tên chỉ tiêu KQTN (chữ thường)
 SHORT = [
     ("permanganat", "chỉ số permanganat"),         # trước "mangan" ("permanganat" chứa "mangan" -> Mn sai, 21/11/2026)
-    ("clo dư tự do", "clo dư tự do"), ("độ mặn", "độ mặn"), ("độ đục", "độ đục"), ("nitrat", "nitrat"),
+    ("clo dư tự do", "clo dư tự do"), ("độ mặn", "độ mặn"), ("độ đục", "độ đục"), ("nitrat", "nitrat"), ("nitrit", "nitrit"),
     ("phosphat", "phosphat"), ("động thực vật", "dầu mỡ động thực vật"),
     ("cadimi", "Cd"), ("crom (vi)", "Cr⁶⁺"), ("crom (iii)", "Cr³⁺"),
     ("nhiệt độ", "nhiệt độ"), ("ph", "pH"), ("độ màu", "độ màu"), ("màu sắc", "độ màu"), ("bod", "BOD₅"), ("cod", "COD"),

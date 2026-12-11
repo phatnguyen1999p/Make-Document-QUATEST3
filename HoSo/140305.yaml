@@ -1,0 +1,340 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D140305 — Công ty Cổ phần Công nghiệp Minh Hưng - Sikico — nước dưới đất (QCVN 09:2023/BTNMT), 16 giếng, 16 chứng
+  thư /1 – /16. CHƯA CÓ KQTN -> bản khung, "………" tô vàng.
+
+  Nguồn (chép từ Z `0.VIMCERTS078\Q326D140305 - minh hung sikico - nuoc ngam` về Input\140305, chỉ đọc):
+    - `Q326D140305 - BBLM.pdf` (3 trang + 1 trang trắng, scan 10/12/2026): ngày 02/12/2026, 09:35 – 12:00; PYC Q326D140305
+      ngày 03/11/2026; "Lấy mẫu, giám định chất lượng nước dưới đất theo QCVN 09:2023/BTNMT"; địa chỉ "Lô HT1, đường N6, Khu
+      công nghiệp Minh Hưng – Sikico, phường Tân Khai, thành phố Đồng Nai"; Mettler Seven2Go S2 + "Máy đo TDS Hatch HQ2200";
+      QTGĐ 3030.2025, N2.TC.N.05; 17 dòng DW1 – DW17 (in sẵn "DW n" bị gạch, ghi tay mã giếng GK9, GK5 …), DW11 gạch bỏ
+      (không lấy mẫu); giờ, pH, TDS ghi tay; đại diện khách ký "Trần Quốc An"; GĐV ký (đọc "Toàn").
+    - `PYC-Q326D140305.N2.1.pdf` (MTTN26023636, nhận 30/11/2026, dự kiến trả 16/12/2026): N1 – N17 + QC, 25 chỉ tiêu / mẫu.
+    - `chi tieu thu nghiem.docx`, `Q326D140305 - ghi chep.docx` (khung chưa điền, còn số 063261).
+    - KHÔNG có form GĐV, không có ảnh -> khuôn = chứng thư đã ban hành cùng khách, cùng loại Q326D063261 (06/2026,
+      `63261 - TBKQ - 1.docx`, Input\140305\khuon_063261): tên / đơn vị / thứ tự / mức QCVN 09:2023 theo khuôn; bỏ 7 dòng không
+      có trong PYC (Aldrin, Lindane, Dieldrin, tổng DDT, Heptachlor, phóng xạ α, β).
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. Mẫu PYC Nn = giếng DWn của BBLM; chứng thư /1 – /16 theo thứ tự DW1 – DW17 bỏ DW11 (khuôn 063261 đánh số khác).
+    2. pH, TDS: theo khuôn ghi "Đo tại hiện trường" với số BBLM (PYC có cả pH TCVN 6492, TDS SMEWW 2540C phòng thí nghiệm).
+    3. Toàn bộ số đo hiện trường đọc chữ tay -> tô vàng (TDS DW1 18,59, DW6 24,5, DW8 71,2, DW9 284, DW14 19,07 chưa chắc).
+    4. Người thực hiện "Toàn" theo chữ ký BBLM; người chứng kiến "anh Trần Quốc An" (không ghi chức vụ) — tô vàng.
+    5. Ô "Chỉ tiêu thử nghiệm" viết theo khuôn 063261, đúng thứ tự 25 dòng bảng kết quả.
+    6. Địa chỉ theo BBLM (khuôn ghi thêm "khu phố Đồng Nơ 5"); chưa đối chiếu MST.
+    7. Chưa có ảnh vị trí -> ghi chú, hỏi GĐV.
+
+  Chạy:  python lam.py 140305 [--pdf] [--only 1,3]
+cau_hinh:
+  code6: '140305'
+  loai: nuoc duoi dat
+  kind: nt
+  client_vn: Công ty Cổ phần Công nghiệp Minh Hưng - Sikico
+  address_vn: Lô HT1, đường N6, Khu công nghiệp Minh Hưng – Sikico, phường Tân Khai, Thành phố Đồng Nai
+  reg_date: 03/11/2026
+  dates: [02/12/2026]
+  time_bckq: Ngày 02/12/2026 từ 09:35 đến 12:00
+  site_vn: Khu công nghiệp Minh Hưng – Sikico, phường Tân Khai, Thành phố Đồng Nai
+  scope_vn: Lấy mẫu và giám định chất lượng nước dưới đất
+  procedure: QUATEST 3 3030:2025, N2.TC.N.05
+  equip: [mettler_s2, hach_hq2200]
+  executor: Toàn
+  witness_vn: anh Trần Quốc An
+  send_date: 02/12/2026
+  req_date: ………
+  highlight: [anh Trần Quốc An]
+  field_devices:
+    pH: Mettler Toledo Seven2Go S2
+    TDS: Hach HQ2200
+  bckq_notes: ['- Giếng DW11: không lấy mẫu (gạch bỏ trên BBLM).']
+  samples:
+  - kind: nt
+    ky_hieu: 140305-N1
+    kqtn_key: N1
+    time: '11:38'
+    vi_tri: 'Giếng nước ngầm - mã số: GK9 (DW1)'
+    photo_note: chưa có ảnh vị trí lấy mẫu.
+    hl_field: true
+    chi_tieu: pH, tổng chất rắn hòa tan, tổng Coliform, Escherichia coli, nitrate, nitrite, amoni, chỉ số permanganat, độ cứng, arsenic, chloride, fluoride, sulfate, cadmi, cyanide, thủy ngân, chì, tổng chromi, đồng, kẽm, nickel, mangan, sắt, seleni, phenol
+    field: {pH: '4,36', TDS: '18,59'}
+    params: &p
+    - ['pH', '-', 'Đo tại hiện trường']
+    - ['Tổng chất rắn hòa tan (TDS)', 'mg/L', 'Đo tại hiện trường']
+    - ['Tổng Coliform', 'CFU/ 100 mL', '………']
+    - ['Escherichia coli', 'CFU/ 100 mL', '………']
+    - ['Nitrate (NO₃⁻ tính theo Nitơ)', 'mg/L', '………']
+    - ['Nitrite (NO₂⁻ tính theo Nitơ)', 'mg/L', '………']
+    - ['Amoni (NH₄⁺ tính theo Nitơ)', 'mg/L', '………']
+    - ['Chỉ số permanganat', 'mg/L', '………']
+    - ['Độ cứng (tính theo CaCO₃)', 'mg/L', '………']
+    - ['Arsenic (As)', 'mg/L', '………']
+    - ['Chloride (Cl⁻)', 'mg/L', '………']
+    - ['Fluoride (F⁻)', 'mg/L', '………']
+    - ['Sulfate (SO₄²⁻)', 'mg/L', '………']
+    - ['Cadmi (Cd)', 'mg/L', '………']
+    - ['Cyanide (CN⁻)', 'mg/L', '………']
+    - ['Thủy ngân (Hg)', 'mg/L', '………']
+    - ['Chì (Pb)', 'mg/L', '………']
+    - ['Tổng Chromi (Cr)', 'mg/L', '………']
+    - ['Đồng (Cu)', 'mg/L', '………']
+    - ['Kẽm (Zn)', 'mg/L', '………']
+    - ['Nickel (Ni)', 'mg/L', '………']
+    - ['Mangan (Mn)', 'mg/L', '………']
+    - ['Sắt (Fe)', 'mg/L', '………']
+    - ['Seleni (Se)', 'mg/L', '………']
+    - ['Phenol (C₆H₅OH)', 'mg/L', '………']
+    limits: &l
+      'pH': '5,8 – 8,5'
+      'Tổng chất rắn hòa tan (TDS)': '1500'
+      'Tổng Coliform': '3'
+      'Escherichia coli': 'Không phát hiện'
+      'Nitrate (NO₃⁻ tính theo Nitơ)': '15'
+      'Nitrite (NO₂⁻ tính theo Nitơ)': '1'
+      'Amoni (NH₄⁺ tính theo Nitơ)': '1'
+      'Chỉ số permanganat': '4'
+      'Độ cứng (tính theo CaCO₃)': '500'
+      'Arsenic (As)': '0,05'
+      'Chloride (Cl⁻)': '250'
+      'Fluoride (F⁻)': '1'
+      'Sulfate (SO₄²⁻)': '400'
+      'Cadmi (Cd)': '0,005'
+      'Cyanide (CN⁻)': '0,01'
+      'Thủy ngân (Hg)': '0,001'
+      'Chì (Pb)': '0,01'
+      'Tổng Chromi (Cr)': '0,05'
+      'Đồng (Cu)': '1'
+      'Kẽm (Zn)': '3'
+      'Nickel (Ni)': '0,02'
+      'Mangan (Mn)': '0,5'
+      'Sắt (Fe)': '5'
+      'Seleni (Se)': '0,01'
+      'Phenol (C₆H₅OH)': '0,001'
+    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
+  - kind: nt
+    ky_hieu: 140305-N2
+    kqtn_key: N2
+    time: '11:30'
+    vi_tri: 'Giếng nước ngầm - mã số: GK5 (DW2)'
+    photo_note: chưa có ảnh vị trí lấy mẫu.
+    hl_field: true
+    chi_tieu: pH, tổng chất rắn hòa tan, tổng Coliform, Escherichia coli, nitrate, nitrite, amoni, chỉ số permanganat, độ cứng, arsenic, chloride, fluoride, sulfate, cadmi, cyanide, thủy ngân, chì, tổng chromi, đồng, kẽm, nickel, mangan, sắt, seleni, phenol
+    field: {pH: '5,88', TDS: '55,5'}
+    params: *p
+    limits: *l
+    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
+  - kind: nt
+    ky_hieu: 140305-N3
+    kqtn_key: N3
+    time: '11:25'
+    vi_tri: 'Giếng nước ngầm - mã số: GK4 (DW3)'
+    photo_note: chưa có ảnh vị trí lấy mẫu.
+    hl_field: true
+    chi_tieu: pH, tổng chất rắn hòa tan, tổng Coliform, Escherichia coli, nitrate, nitrite, amoni, chỉ số permanganat, độ cứng, arsenic, chloride, fluoride, sulfate, cadmi, cyanide, thủy ngân, chì, tổng chromi, đồng, kẽm, nickel, mangan, sắt, seleni, phenol
+    field: {pH: '4,47', TDS: '17,84'}
+    params: *p
+    limits: *l
+    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
+  - kind: nt
+    ky_hieu: 140305-N4
+    kqtn_key: N4
+    time: '11:15'
+    vi_tri: 'Giếng nước ngầm - mã số: GK3 (DW4)'
+    photo_note: chưa có ảnh vị trí lấy mẫu.
+    hl_field: true
+    chi_tieu: pH, tổng chất rắn hòa tan, tổng Coliform, Escherichia coli, nitrate, nitrite, amoni, chỉ số permanganat, độ cứng, arsenic, chloride, fluoride, sulfate, cadmi, cyanide, thủy ngân, chì, tổng chromi, đồng, kẽm, nickel, mangan, sắt, seleni, phenol
+    field: {pH: '4,29', TDS: '26,3'}
+    params: *p
+    limits: *l
+    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
+  - kind: nt
+    ky_hieu: 140305-N5
+    kqtn_key: N5
+    time: '11:07'
+    vi_tri: 'Giếng nước ngầm - mã số: G7 (DW5)'
+    photo_note: chưa có ảnh vị trí lấy mẫu.
+    hl_field: true
+    chi_tieu: pH, tổng chất rắn hòa tan, tổng Coliform, Escherichia coli, nitrate, nitrite, amoni, chỉ số permanganat, độ cứng, arsenic, chloride, fluoride, sulfate, cadmi, cyanide, thủy ngân, chì, tổng chromi, đồng, kẽm, nickel, mangan, sắt, seleni, phenol
+    field: {pH: '4,32', TDS: '21,5'}
+    params: *p
+    limits: *l
+    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
+  - kind: nt
+    ky_hieu: 140305-N6
+    kqtn_key: N6
+    time: '11:00'
+    vi_tri: 'Giếng nước ngầm - mã số: G8 (DW6)'
+    photo_note: chưa có ảnh vị trí lấy mẫu.
+    hl_field: true
+    chi_tieu: pH, tổng chất rắn hòa tan, tổng Coliform, Escherichia coli, nitrate, nitrite, amoni, chỉ số permanganat, độ cứng, arsenic, chloride, fluoride, sulfate, cadmi, cyanide, thủy ngân, chì, tổng chromi, đồng, kẽm, nickel, mangan, sắt, seleni, phenol
+    field: {pH: '4,38', TDS: '24,5'}
+    params: *p
+    limits: *l
+    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
+  - kind: nt
+    ky_hieu: 140305-N7
+    kqtn_key: N7
+    time: '10:55'
+    vi_tri: 'Giếng nước ngầm - mã số: GK1 (DW7)'
+    photo_note: chưa có ảnh vị trí lấy mẫu.
+    hl_field: true
+    chi_tieu: pH, tổng chất rắn hòa tan, tổng Coliform, Escherichia coli, nitrate, nitrite, amoni, chỉ số permanganat, độ cứng, arsenic, chloride, fluoride, sulfate, cadmi, cyanide, thủy ngân, chì, tổng chromi, đồng, kẽm, nickel, mangan, sắt, seleni, phenol
+    field: {pH: '4,36', TDS: '24,3'}
+    params: *p
+    limits: *l
+    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
+  - kind: nt
+    ky_hieu: 140305-N8
+    kqtn_key: N8
+    time: '10:45'
+    vi_tri: 'Giếng nước ngầm - mã số: GK2 (DW8)'
+    photo_note: chưa có ảnh vị trí lấy mẫu.
+    hl_field: true
+    chi_tieu: pH, tổng chất rắn hòa tan, tổng Coliform, Escherichia coli, nitrate, nitrite, amoni, chỉ số permanganat, độ cứng, arsenic, chloride, fluoride, sulfate, cadmi, cyanide, thủy ngân, chì, tổng chromi, đồng, kẽm, nickel, mangan, sắt, seleni, phenol
+    field: {pH: '4,31', TDS: '71,2'}
+    params: *p
+    limits: *l
+    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
+  - kind: nt
+    ky_hieu: 140305-N9
+    kqtn_key: N9
+    time: '09:40'
+    vi_tri: 'Giếng nước ngầm - mã số: GK8 (DW9)'
+    photo_note: chưa có ảnh vị trí lấy mẫu.
+    hl_field: true
+    chi_tieu: pH, tổng chất rắn hòa tan, tổng Coliform, Escherichia coli, nitrate, nitrite, amoni, chỉ số permanganat, độ cứng, arsenic, chloride, fluoride, sulfate, cadmi, cyanide, thủy ngân, chì, tổng chromi, đồng, kẽm, nickel, mangan, sắt, seleni, phenol
+    field: {pH: '7,18', TDS: '284'}
+    params: *p
+    limits: *l
+    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
+  - kind: nt
+    ky_hieu: 140305-N10
+    kqtn_key: N10
+    time: '09:50'
+    vi_tri: 'Giếng nước ngầm - mã số: GK7 (DW10)'
+    photo_note: chưa có ảnh vị trí lấy mẫu.
+    hl_field: true
+    chi_tieu: pH, tổng chất rắn hòa tan, tổng Coliform, Escherichia coli, nitrate, nitrite, amoni, chỉ số permanganat, độ cứng, arsenic, chloride, fluoride, sulfate, cadmi, cyanide, thủy ngân, chì, tổng chromi, đồng, kẽm, nickel, mangan, sắt, seleni, phenol
+    field: {pH: '4,59', TDS: '42,2'}
+    params: *p
+    limits: *l
+    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
+  - kind: nt
+    ky_hieu: 140305-N12
+    kqtn_key: N12
+    time: '09:58'
+    vi_tri: 'Giếng nước ngầm - mã số: G5 (DW12)'
+    photo_note: chưa có ảnh vị trí lấy mẫu.
+    hl_field: true
+    chi_tieu: pH, tổng chất rắn hòa tan, tổng Coliform, Escherichia coli, nitrate, nitrite, amoni, chỉ số permanganat, độ cứng, arsenic, chloride, fluoride, sulfate, cadmi, cyanide, thủy ngân, chì, tổng chromi, đồng, kẽm, nickel, mangan, sắt, seleni, phenol
+    field: {pH: '4,39', TDS: '42,1'}
+    params: *p
+    limits: *l
+    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
+  - kind: nt
+    ky_hieu: 140305-N13
+    kqtn_key: N13
+    time: '10:05'
+    vi_tri: 'Giếng nước ngầm - mã số: G4 (DW13)'
+    photo_note: chưa có ảnh vị trí lấy mẫu.
+    hl_field: true
+    chi_tieu: pH, tổng chất rắn hòa tan, tổng Coliform, Escherichia coli, nitrate, nitrite, amoni, chỉ số permanganat, độ cứng, arsenic, chloride, fluoride, sulfate, cadmi, cyanide, thủy ngân, chì, tổng chromi, đồng, kẽm, nickel, mangan, sắt, seleni, phenol
+    field: {pH: '4,19', TDS: '59,4'}
+    params: *p
+    limits: *l
+    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
+  - kind: nt
+    ky_hieu: 140305-N14
+    kqtn_key: N14
+    time: '10:35'
+    vi_tri: 'Giếng nước ngầm - mã số: G3 (DW14)'
+    photo_note: chưa có ảnh vị trí lấy mẫu.
+    hl_field: true
+    chi_tieu: pH, tổng chất rắn hòa tan, tổng Coliform, Escherichia coli, nitrate, nitrite, amoni, chỉ số permanganat, độ cứng, arsenic, chloride, fluoride, sulfate, cadmi, cyanide, thủy ngân, chì, tổng chromi, đồng, kẽm, nickel, mangan, sắt, seleni, phenol
+    field: {pH: '4,36', TDS: '19,07'}
+    params: *p
+    limits: *l
+    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
+  - kind: nt
+    ky_hieu: 140305-N15
+    kqtn_key: N15
+    time: '10:13'
+    vi_tri: 'Giếng nước ngầm - mã số: G6 (DW15)'
+    photo_note: chưa có ảnh vị trí lấy mẫu.
+    hl_field: true
+    chi_tieu: pH, tổng chất rắn hòa tan, tổng Coliform, Escherichia coli, nitrate, nitrite, amoni, chỉ số permanganat, độ cứng, arsenic, chloride, fluoride, sulfate, cadmi, cyanide, thủy ngân, chì, tổng chromi, đồng, kẽm, nickel, mangan, sắt, seleni, phenol
+    field: {pH: '4,04', TDS: '49,4'}
+    params: *p
+    limits: *l
+    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
+  - kind: nt
+    ky_hieu: 140305-N16
+    kqtn_key: N16
+    time: '10:25'
+    vi_tri: 'Giếng nước ngầm - mã số: G1 (DW16)'
+    photo_note: chưa có ảnh vị trí lấy mẫu.
+    hl_field: true
+    chi_tieu: pH, tổng chất rắn hòa tan, tổng Coliform, Escherichia coli, nitrate, nitrite, amoni, chỉ số permanganat, độ cứng, arsenic, chloride, fluoride, sulfate, cadmi, cyanide, thủy ngân, chì, tổng chromi, đồng, kẽm, nickel, mangan, sắt, seleni, phenol
+    field: {pH: '5,60', TDS: '54,4'}
+    params: *p
+    limits: *l
+    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
+  - kind: nt
+    ky_hieu: 140305-N17
+    kqtn_key: N17
+    time: '11:45'
+    vi_tri: 'Giếng nước ngầm - mã số: GK10 (DW17)'
+    photo_note: chưa có ảnh vị trí lấy mẫu.
+    hl_field: true
+    chi_tieu: pH, tổng chất rắn hòa tan, tổng Coliform, Escherichia coli, nitrate, nitrite, amoni, chỉ số permanganat, độ cứng, arsenic, chloride, fluoride, sulfate, cadmi, cyanide, thủy ngân, chì, tổng chromi, đồng, kẽm, nickel, mangan, sắt, seleni, phenol
+    field: {pH: '5,29', TDS: '23,8'}
+    params: *p
+    limits: *l
+    standard_vn: QCVN 09:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước dưới đất
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa nêu tại QCVN 09:2023/BTNMT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước dưới đất nêu trên với mức quy định tương ứng nêu tại QCVN 09:2023/BTNMT:'
