@@ -545,6 +545,12 @@ def run_with_form(cfg, forms, pdf=False, only=None):
         if not fp:
             continue
         rep = apply_form(f, fp, cfg.get("form_alias"))
+        if cfg.get("highlight"):                    # form bỏ tô vàng dòng đã điền -> tô lại chỗ chờ người dùng soát (11/12/2026)
+            from docx import Document as _D
+            from nuoc_common import highlight_text
+            d_ = _D(f)
+            highlight_text(d_, list(cfg["highlight"]))
+            d_.save(f)
         print(f"[form] {os.path.basename(f)} <- {os.path.basename(fp)}")
         for x in rep:
             print("    -", x)
