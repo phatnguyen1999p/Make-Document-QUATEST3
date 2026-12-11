@@ -2,7 +2,7 @@
 
 Học từ hồ sơ mẫu 16/11/2026 (113750, 114119, 116644; 100302, 106141, 106222, 106227, 107520, 108037, 109764, 110364, 110370). Quy tắc chính thức: `AGENTS.md` mục 2, 3, 8C ("Nước uống / NSH", "Nước thải / …"), 14. Bản đầy đủ (chỉ có trên máy N2-PHAT, thư mục dữ liệu không lên git): `Nước\00 - Form ket qua nuoc (AI hoc).md`, `Nước\Nước Thải, Bùn Thải\00 - Form nuoc thai bun thai (AI hoc).md`.
 
-**Chưa có handler Core.** Mẫu code: `build_nuoc_mau.py` (4 hồ sơ ảo Q326D999911–999914) — bìa qua `CleanroomHandler`, phụ lục dựng lại; BCKQ qua `BCKQBuilder`, thay mục 4.5 / 4.6 / Đánh giá / Gửi mẫu. Hồ sơ thật (từ 02/12/2026): **không** chép thành `build_<6 số>.py` — tạo `HoSo/<6 số>.yaml` (`bo_dung: nuoc`, chép từ hồ sơ gần nhất cùng loại trong `HoSo/`), đổi số liệu theo BBLM / KQTN, chạy `python lam.py <6 số>` (AGENTS mục 10).
+**Chưa có handler Core.** Mẫu code: `build_nuoc_mau.py` (4 hồ sơ ảo Q326D999911–999914) — bìa qua `CleanroomHandler`, phụ lục dựng lại; BCKQ qua `BCKQBuilder`, thay mục 4.5 / 4.6 / Đánh giá / Gửi mẫu. Hồ sơ thật (từ 02/12/2026): **không** chép thành `build_<6 số>.py` — sinh khung `python lam.py <6 số> --moi --tu <6 số mẫu cùng khách / loại> --ghi` (`HoSo/<6 số>.yaml`, `bo_dung: nuoc`; ô riêng của hồ sơ thành `………`), điền theo BBLM / PYC / KQTN, soát khung (suy luận), chạy `python lam.py <6 số>` (AGENTS mục 10).
 
 ## Loại hồ sơ
 

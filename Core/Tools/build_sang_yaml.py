@@ -54,6 +54,38 @@ class GlobHit:
     def __init__(self, pattern):
         self.pattern = pattern
 
+    def __lt__(self, other):              # sorted(glob(...)) trong script
+        return self.pattern < other.pattern
+
+
+class DraftN:
+    def __init__(self, path, opts=None):
+        self.path, self.opts = path, dict(opts or {})
+
+
+class NamesEn:
+    def __init__(self, args):
+        self.args = dict(args)
+
+
+SAMPLE_KEY = "__sample__"
+
+
+class _Lamkq:
+    """Hàm dùng trong mã nguồn đã ``--sua`` (``_LAMKQ.draft_names(FORM, ten_sua=FIX)``…) — tên các thẻ YAML mới."""
+
+    @staticmethod
+    def draft_names(path, **opts):
+        return DraftN(path, opts)
+
+    @staticmethod
+    def names_en(vn, en, **opts):
+        return NamesEn(dict(vn=vn, en=en, **opts))
+
+    @staticmethod
+    def sample(ho_so, i=0, **opts):
+        return {SAMPLE_KEY: dict(ho_so=ho_so, i=i, **opts)}
+
 
 NSH_KEY, PYC_KEY = "__nsh_base__", "__pyc_sample__"
 
@@ -74,6 +106,15 @@ class StubResolver:
 
     def draft_methods(self, path, opts=None):
         return ("$dm", path, dict(opts or {}))
+
+    def draft_names(self, path, opts=None):
+        return DraftN(path, opts)
+
+    def names_en(self, args):
+        return NamesEn(args)
+
+    def sample(self, args):
+        return {SAMPLE_KEY: dict(args)}
 
     def nsh_base(self, draft):
         return {NSH_KEY: draft}
@@ -112,6 +153,7 @@ def import_build(path, sua=None):
                 raise Problem(f"--sua: không thấy {a[:60]!r}")
             src = src.replace(a, b)
         mod.__file__ = path
+        mod.__dict__["_LAMKQ"] = _Lamkq
         exec(compile(src, path, "exec"), mod.__dict__)  # noqa: S102 — script hồ sơ trong repo
     else:
         spec.loader.exec_module(mod)
@@ -139,7 +181,9 @@ def _fake_params(path, with_limit=False):
     t = os.path.basename(path)
     rows = [("pH", "-", "Đo tại hiện trường"), ("Nhiệt độ", "°C", "Đo tại hiện trường"),
             (f"TDS {t}", "mg/L", f"PP1 {t}"), (f"Coliforms tổng số {t}", "CFU/100 mL", f"PP2 {t}"),
-            ("Clo dư tự do", "mg/L", "Đo tại hiện trường"), (f"Mùi {t}", "-", "Cảm quan")]
+            ("Clo dư tự do", "mg/L", "Đo tại hiện trường"), (f"Mùi {t}", "-", "Cảm quan"),
+            (f"Streptococci feacal (NO3-) {t}", "CFU/250 mL", f"PP3 {t}"),   # lỗi gõ của form -> thử ten_sua
+            (f"Hoạt độ phóng xạ alpha {t}", "Bq/L", f"PP4 {t}")]
     if with_limit:
         rows = [r + (f"Trong khoảng (6 - 8,5) {t}",) for r in rows]
     return rows
@@ -147,7 +191,10 @@ def _fake_params(path, with_limit=False):
 
 def install_fakes():
     import nuoc_common as N
+    import form_names_en as FE
     N.params_from_draft = _fake_params
+    FE.params_from_draft = _fake_params
+    FE.names_en_from_forms = lambda vn, en: {r[0]: f"EN {r[0]} {os.path.basename(en)} " for r in _fake_params(vn)}
     N.pyc_index = lambda path: (FakePyc(), {"path": path})
     glob_mod.glob = lambda pattern, *a, **k: [pattern.replace("*", "§")]
 
@@ -200,6 +247,14 @@ def to_yaml_tree(x, code6, where="cau_hinh"):
         m = {"path": _path_tag(x.path, code6)}
         m.update(to_yaml_tree(x.opts, code6, f"{where}.opts"))
         return HY.Tagged("!draft_limits", m, flow=not x.opts)
+    if isinstance(x, DraftN):
+        m = {"path": _path_tag(x.path, code6)}
+        m.update(to_yaml_tree(x.opts, code6, f"{where}.opts"))
+        return HY.Tagged("!draft_names", m, flow=not x.opts)
+    if isinstance(x, NamesEn):
+        m = {k: _path_tag(v, code6) if k in ("vn", "en") else to_yaml_tree(v, code6, f"{where}.{k}")
+             for k, v in x.args.items()}
+        return HY.Tagged("!names_en", m)
     if isinstance(x, GlobHit):
         t = _path_tag(x.pattern, code6)
         if not (isinstance(t, HY.Tagged) and t.tag == "!in"):
@@ -210,11 +265,13 @@ def to_yaml_tree(x, code6, where="cau_hinh"):
     if isinstance(x, dict):
         out = {}
         if NSH_KEY in x:
-            out["$nsh_base"] = _path_tag(x[NSH_KEY], code6)
+            out["$nsh_base"] = to_yaml_tree(x[NSH_KEY], code6, f"{where}.$nsh_base")
         if PYC_KEY in x:
             out["$pyc_sample"] = to_yaml_tree(x[PYC_KEY], code6, f"{where}.$pyc_sample")
+        if SAMPLE_KEY in x:
+            out["$sample"] = to_yaml_tree(x[SAMPLE_KEY], code6, f"{where}.$sample")
         for k, v in x.items():
-            if k in (NSH_KEY, PYC_KEY):
+            if k in (NSH_KEY, PYC_KEY, SAMPLE_KEY):
                 continue
             if not isinstance(k, str):
                 raise Problem(f"{where}: khóa không phải chữ: {k!r}")
@@ -241,6 +298,10 @@ def norm(x):
         return ("$dl", os.path.normcase(os.path.normpath(x.path)), norm(x.opts))
     if isinstance(x, GlobHit):
         return ("$glob", os.path.normcase(os.path.normpath(x.pattern)))
+    if isinstance(x, DraftN):
+        return ("$dn", os.path.normcase(os.path.normpath(x.path)), norm(x.opts))
+    if isinstance(x, NamesEn):
+        return ("$en", norm(x.args))
     if isinstance(x, PycIdx):
         return norm(x.path)
     if isinstance(x, dict):
@@ -331,6 +392,9 @@ def main():
     ap.add_argument("files", nargs="+")
     ap.add_argument("--ghi", action="store_true")
     ap.add_argument("--ten", help="tên file HoSo (không đuôi), vd '139329 - nuoc' — chỉ khi chuyển 1 file")
+    ap.add_argument("--sua", help="file JSON [[chuỗi cũ, chuỗi mới], …] sửa mã nguồn trước khi chuyển (chỉ 1 file): "
+                                   "biến phép biến đổi dữ liệu đọc từ khung thành tùy chọn thẻ (ten_sua, bo_ten, "
+                                   "_LAMKQ.draft_names / names_en / sample)")
     ap.add_argument("--kiem", action="store_true",
                     help="so script gốc với HoSo/*.yaml đã ghi, trên cùng dữ liệu giả (khung TBKQ, PYC, ảnh)")
     a = ap.parse_args()
@@ -344,7 +408,12 @@ def main():
             if a.kiem:
                 out, d = verify(f, a.ten if len(a.files) == 1 else None)
             else:
-                out, d = convert(f, a.ten if len(a.files) == 1 else None, a.ghi)
+                sua = None
+                if a.sua and len(a.files) == 1:
+                    import json
+                    with open(a.sua, encoding="utf-8") as fh:
+                        sua = [tuple(x) for x in json.load(fh)]
+                out, d = convert(f, a.ten if len(a.files) == 1 else None, a.ghi, sua)
         except Problem as e:
             print(f"[KHÔNG CHUYỂN] {f}: {e}")
             bad += 1

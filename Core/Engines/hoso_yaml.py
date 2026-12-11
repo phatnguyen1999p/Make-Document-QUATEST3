@@ -22,12 +22,24 @@ Thẻ YAML (đường dẫn viết tương đối, chạy được trên mọi m
     !draft_limits <file>    -> nuoc_common.limits_from_draft(file) (cùng cách ghi đường dẫn)
     !draft_methods <file>   -> {tên chỉ tiêu: phương pháp} theo khung (vd áp phương pháp của chứng thư tháng trước —
                                139584); tùy chọn ``chuan_amp: true`` viết " & " quanh dấu &
+    !draft_names <file>     -> [tên chỉ tiêu] theo thứ tự khung (khóa ``order`` — thứ tự chung mọi chứng thư)
+    !names_en {vn: <file>, en: <file>}
+                            -> {tên VN: tên EN} ghép theo dòng khung VN / EN (``form_names_en``)
     tùy chọn trong mapping: !draft_params {…, method_sub: {chuỗi con tên: phương pháp}};
                             !draft_limits {…, replace: [[cũ, mới]], ghi_de: {tên: mức}}
+                            !draft_params / !draft_limits / !draft_names {…, ten_sua: [[cũ, mới]]} — sửa chữ trong tên
+                              chỉ tiêu (lỗi gõ của form, vd feacal -> faecal; NO3- -> NO₃⁻); làm trước method_sub
+                            !draft_params / !draft_names {…, bo_ten: [chuỗi con]} — bỏ chỉ tiêu có tên chứa chuỗi đó
+                            !names_en {…, ten_sua: [[cũ, mới]] (cả tên VN lẫn EN), en_sua: [[cũ, mới]] (chỉ EN, bỏ
+                              khoảng trắng hai đầu)}
 
 Khóa ``$…`` trong một mapping = sinh dữ liệu gốc rồi các khóa còn lại ghi đè lên (như ``dict(gốc, **còn_lại)``):
 
-    $nsh_base: null | <file khung>     -> nuoc_common.nsh_base(file)
+    $nsh_base: null | <file khung> | {path: <file>, method_sub: {chuỗi con tên: phương pháp}}
+                                       -> nuoc_common.nsh_base(file)
+    $sample: {ho_so: <6 số>, i: 0, phan: null, bo_ten: [chuỗi con]}
+                                       -> bản sao mẫu thứ i của hồ sơ khác đã có HoSo (dùng lại khung chỉ tiêu / mức,
+                                          vd 145046 lấy mẫu nước uống của 139854); bo_ten bỏ chỉ tiêu khỏi params
     $pyc_sample: {code6, key, pyc: <file PYC>, time, vi_tri, field, tbkq, equip, photo, …}
                                        -> nuoc_common.pyc_sample(code6, key, pyc_index(pyc)[0], …);
                                           bo: [tiền tố tên] bỏ chỉ tiêu PYC của mẫu đó (vd [coliform])
@@ -50,8 +62,9 @@ HOSO_DIR = os.path.join(WORKSPACE, "HoSo")
 class RealResolver:
     def draft_params(self, path, with_limit=False, opts=None):
         """``method_sub: {chuỗi con tên: phương pháp}`` — đổi phương pháp của chỉ tiêu có tên chứa chuỗi con."""
-        from nuoc_common import params_from_draft
-        rows = params_from_draft(path, with_limit=with_limit)
+        import nuoc_common
+        rows = nuoc_common.params_from_draft(path, with_limit=with_limit)
+        rows = _rows_opts(rows, opts)
         sub = (opts or {}).get("method_sub") or {}
         if sub:
             rows = [r[:2] + (next((v for k, v in sub.items() if k in r[0]), r[2]),) + tuple(r[3:]) for r in rows]
@@ -59,8 +72,8 @@ class RealResolver:
 
     def draft_limits(self, path, opts=None):
         """``replace: [[cũ, mới], …]`` thay chữ trong mức; ``ghi_de: {tên: mức}`` thêm / ghi đè mức."""
-        from nuoc_common import limits_from_draft
-        lim = limits_from_draft(path)
+        import nuoc_common
+        lim = {_fix(n, (opts or {}).get("ten_sua")): v for n, v in nuoc_common.limits_from_draft(path).items()}
         for a, b in (opts or {}).get("replace") or []:
             lim = {n: v.replace(a, b) for n, v in lim.items()}
         return dict(lim, **((opts or {}).get("ghi_de") or {}))
@@ -70,9 +83,38 @@ class RealResolver:
         amp = (opts or {}).get("chuan_amp")
         return {r[0]: (re.sub(r"\s*&\s*", " & ", r[2]) if amp else r[2]) for r in params_from_draft(path)}
 
+    def draft_names(self, path, opts=None):
+        import nuoc_common
+        return [r[0] for r in _rows_opts(nuoc_common.params_from_draft(path), opts)]
+
+    def names_en(self, args):
+        import form_names_en
+        a = dict(args)
+        ten, en = a.get("ten_sua"), a.get("en_sua")
+        out = {}
+        for k, v in form_names_en.names_en_from_forms(a["vn"], a["en"]).items():
+            v = _fix(v, ten)
+            out[_fix(k, ten)] = _fix(v, en).strip() if en else v
+        return out
+
     def nsh_base(self, draft):
-        from nuoc_common import nsh_base
-        return nsh_base(draft)
+        import nuoc_common
+        sub = {}
+        if isinstance(draft, dict):
+            draft, sub = draft.get("path"), draft.get("method_sub") or {}
+        base = nuoc_common.nsh_base(draft)
+        if sub:
+            base["params"] = [r[:2] + (next((v for k, v in sub.items() if k in r[0]), r[2]),) + tuple(r[3:])
+                              for r in base["params"]]
+        return base
+
+    def sample(self, args):
+        a = dict(args)
+        s = sample(str(a["ho_so"]), int(a.get("i") or 0), a.get("phan"))
+        bo = a.get("bo_ten") or []
+        if bo:
+            s["params"] = [p for p in s["params"] if not any(b in p[0] for b in bo)]
+        return s
 
     def pyc_sample(self, args):
         from nuoc_common import pyc_sample, pyc_index
@@ -86,6 +128,23 @@ class RealResolver:
     def glob1(self, pattern):
         f = sorted(_glob.glob(pattern, recursive=True))   # "**" = mọi thư mục con (138952 ảnh theo giếng)
         return f[0] if f else None
+
+
+def _fix(name, pairs):
+    for a, b in pairs or []:
+        name = name.replace(a, b)
+    return name
+
+
+def _rows_opts(rows, opts):
+    """``ten_sua`` (sửa chữ trong tên) rồi ``bo_ten`` (bỏ dòng có tên chứa chuỗi con)."""
+    opts = opts or {}
+    ten, bo = opts.get("ten_sua"), opts.get("bo_ten") or []
+    if ten:
+        rows = [(_fix(r[0], ten),) + tuple(r[1:]) for r in rows]
+    if bo:
+        rows = [r for r in rows if not any(b in r[0] for b in bo)]
+    return rows
 
 
 class _Loader(yaml.SafeLoader):
@@ -135,6 +194,19 @@ def _make_loader(code6: str, resolver):
         p, _wl, opts = _path(loader, node)
         return resolver.draft_methods(p, opts)
 
+    def c_draft_names(loader, node):
+        p, _wl, opts = _path(loader, node)
+        return resolver.draft_names(p, opts)
+
+    def c_names_en(loader, node):
+        m = loader.construct_mapping(node, deep=True)
+        for k in ("vn", "en"):
+            if not os.path.isabs(m[k]):
+                m[k] = os.path.join(inp, *m[k].replace("\\", "/").split("/"))
+        return resolver.names_en(m)
+
+    L.add_constructor("!draft_names", c_draft_names)
+    L.add_constructor("!names_en", c_names_en)
     L.add_constructor("!in", c_in)
     L.add_constructor("!ws", c_ws)
     L.add_constructor("!glob1", c_glob1)
@@ -153,6 +225,9 @@ def _expand(obj, resolver):
     obj = {k: _expand(v, resolver) for k, v in obj.items()}
     if "$nsh_base" in obj:
         base = resolver.nsh_base(obj.pop("$nsh_base"))
+        return dict(base, **obj)
+    if "$sample" in obj:
+        base = resolver.sample(obj.pop("$sample"))
         return dict(base, **obj)
     if "$pyc_sample" in obj:
         base = resolver.pyc_sample(obj.pop("$pyc_sample"))
@@ -205,8 +280,9 @@ def sample(code6: str, i: int = 0, phan: str | None = None) -> dict:
 
 def find(code6: str, phan: str | None = None) -> list:
     """File HoSo của một hồ sơ: ``<6 số>.yaml`` hoặc ``<6 số> - <phần>.yaml`` (hồ sơ nhiều loại, vd 139329)."""
-    fs = sorted(_glob.glob(os.path.join(HOSO_DIR, f"{code6}.yaml")) +
-                _glob.glob(os.path.join(HOSO_DIR, f"{code6} - *.yaml")))
+    names = os.listdir(HOSO_DIR) if os.path.isdir(HOSO_DIR) else []   # không dùng glob (công cụ kiểm thay glob giả)
+    fs = sorted(os.path.join(HOSO_DIR, n) for n in names
+                if n == f"{code6}.yaml" or (n.startswith(f"{code6} - ") and n.endswith(".yaml")))
     if phan:
         fs = [f for f in fs if os.path.basename(f)[:-5].split(" - ", 1)[-1].lower() == phan.lower()]
     return fs

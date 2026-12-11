@@ -10,6 +10,7 @@ thay cho việc viết ``build_<6 số>.py`` riêng (người dùng yêu cầu 0
     python lam.py 132488 --bckq-rieng    # hồ sơ nhiều tủ: BCKQ từng tủ (bộ dựng tủ)
     python lam.py 139329 tu --khac-phuc  # thêm chứng thư thay thế /n/R (bộ dựng tủ, khóa khac_phuc)
     python lam.py --ds                   # liệt kê các file HoSo và bộ dựng
+    python lam.py 152100 --moi --tu 152054 [--ghi]   # khung HoSo mới từ hồ sơ cùng loại (Core/Engines/hoso_moi.py)
 
 Không chép chứng thư lên Z (chép theo AGENTS mục 0: ``python Core/Tools/ai_files.py chep <6 số> --ghi``).
 Data hồ sơ (YAML, script) lấy bản gốc trên Z và ghi bản mới về Z; mỗi lần chạy ghi một dòng log chung
@@ -54,6 +55,10 @@ def main():
     ap.add_argument("--khac-phuc", action="store_true", help="dựng thêm chứng thư thay thế /n/R (khóa khac_phuc)")
     ap.add_argument("--bckq", action="store_true", help="chỉ dựng BCKQ (= --only 999), không đụng TBKQ")
     ap.add_argument("--dung-lai", action="store_true", help="dựng đè cả hồ sơ có khóa chot_ban_z (bản Z người dùng sửa)")
+    ap.add_argument("--moi", action="store_true", help="sinh khung HoSo/<6 số>.yaml từ hồ sơ mẫu cùng loại (--tu)")
+    ap.add_argument("--tu", help="6 số hồ sơ mẫu cho --moi")
+    ap.add_argument("--tu-phan", help="phần của hồ sơ mẫu (HoSo/<mẫu> - <phần>.yaml)")
+    ap.add_argument("--ghi", action="store_true", help="--moi: ghi file (không có thì chỉ in khung)")
     a = ap.parse_args()
 
     if a.ds or not a.code6:
@@ -63,6 +68,19 @@ def main():
         print(f"Bộ dựng: {', '.join(ENGINES)}")
         return
     code6 = a.code6[-6:]
+    if a.moi:
+        if not a.tu:
+            die("[LỖI] --moi cần --tu <6 số hồ sơ mẫu cùng loại> (xem python lam.py --ds)")
+        if zdata.enabled():                    # hồ sơ có thể đã được máy khác tạo trên Z (AGENTS mục 17)
+            try:
+                zdata.pull(code6, write=True, all_states=False)
+            except zdata.ZUnavailable as e:
+                die(f"[LỖI] {e} — không kiểm được data trên Z, không sinh khung (chạy không Z: $env:LAMKQ_ZDATA = \"0\")")
+        from Core.Engines import hoso_moi
+        hoso_moi.run(code6, a.tu[-6:], a.tu_phan, a.phan, ghi=a.ghi)
+        if a.ghi:
+            runlog.ghi(code6, f"lam.py --moi --tu {a.tu}", "sinh khung HoSo (chưa dựng)", chep_z=False)
+        return
     viec = "lam.py dựng" + (" + PDF" if a.pdf else "") + (f" ({a.phan})" if a.phan else "")
     # Data hồ sơ: bản gốc trên Z (AGENTS mục 17) — kéo file máy này chưa có; bản máy này ≠ bản Z thì DỪNG
     if zdata.enabled():
