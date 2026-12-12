@@ -84,6 +84,13 @@ class TestPhongSach(unittest.TestCase):
         self.assertEqual(ps.R._vs_value({"cfu": 2}, 0.2), 10)
         self.assertEqual(ps.R._vs_value({"kq": "< 5", "cfu": 3}, 0.2), "< 5")
         self.assertEqual(ps.R._vs_value({}, 0.2), "………")
+        # Feller (bảng Conversion Buck 380 lỗ) trước khi chia thể tích — 131671
+        self.assertEqual(ps.R._vs_value({"cfu": 2}, 0.1, 380), 20)
+        self.assertEqual(ps.R._vs_value({"cfu": "< 1"}, 0.1, 380), "< 10")
+
+    def test_buck_feller(self):
+        self.assertEqual([ps.buck_feller(r, 380) for r in (1, 2, 5)], [1, 2, 5])
+        self.assertEqual(ps.buck_feller(100, 380), 116)
 
     def test_lasair_limits(self):
         lim = [ps.ISO_BANG1[5][ps.LASAIR_COT[k]] for k in (0, 2, 4, 5, 6, 7)]
@@ -95,11 +102,58 @@ class TestPhongSach(unittest.TestCase):
         self.assertFalse(ps.is_gmp("ISO 8"))
 
     def test_yaml_samples_load(self):
-        for code in ("127215", "132809", "138143", "146815"):
+        for code in ("127215", "131671", "132809", "138143", "146815"):
             d = load(os.path.join(HOSO_DIR, f"{code}.yaml"))
             self.assertEqual(d["bo_dung"], "phongsach")
-            for name in d["cau_hinh"].get("tbkq_sau") or []:
+            for name in (d["cau_hinh"].get("tbkq_sau") or []) + (d["cau_hinh"].get("bckq_sau") or []):
                 self.assertIn(name, ps.OPS)
+
+
+class TestViSinh(unittest.TestCase):
+    """Bộ dựng vi sinh không khí / bề mặt (Core/Engines/vi_sinh.py)."""
+
+    def _v(self, **over):
+        from Core.Engines import vi_sinh as vs
+        cfg = {"code": "Q326D999901", "_input": "x", "client": {"name_vn": "Công ty A", "name_en": "A Company"},
+               "phong": {"P": ["Phòng P", "Room P"]},
+               "khong_khi": {"luu_luong_lpm": 100, "phut": 2, "feller_lo": 380,
+                             "muc": {"chap_nhan": 400, "don_vi": "CFU/m³"},
+                             "dong": [["K1", 1, "P", "Vị trí 1", "Location 1", 2],
+                                      ["K2", 2, "P", "Vị trí 2", "Location 2", "< 1"]]},
+               "be_mat": {"dong": [["BM1", 3, "P", "Vách", "Wall", "4,0 × 10⁰"]]}}
+        cfg.update(over)
+        return vs, vs.V(cfg)
+
+    def test_registered(self):
+        self.assertIn("vi_sinh", ENGINES)
+
+    def test_values(self):
+        vs, v = self._v()
+        self.assertEqual(v.kinds, ["air", "bm"])
+        self.assertEqual(v.results("air"), ["10", "< 5"])
+        self.assertEqual(v.results("bm"), ["4,0 × 10⁰"])
+        self.assertEqual(v.value("bm", "4,0 × 10⁰", True), "4.0 × 10⁰")
+        self.assertTrue(v.all_ok("air"))
+        self.assertEqual(vs.num("2,0 × 10²"), 200.0)
+        self.assertEqual(vs.num("< 5"), 0.0)
+
+    def test_pending_and_fail(self):
+        _vs, v = self._v()
+        v.rows["air"][1] = ("K2", 2, "P", "Vị trí 2", "Location 2", None)
+        self.assertIsNone(v.all_ok("air"))
+        v.rows["air"][1] = ("K2", 2, "P", "Vị trí 2", "Location 2", 100)
+        self.assertFalse(v.all_ok("air"))          # 100 CFU/đĩa -> > 400 CFU/m³
+
+    def test_assessment_customer_source(self):
+        _vs, v = self._v()
+        t = v.assessment_text("air", False)
+        self.assertIn("K1 – K2", t)
+        self.assertIn("do đại diện Công ty A cung cấp", t)
+
+    def test_yaml_sample(self):
+        d = load(os.path.join(HOSO_DIR, "143038.yaml"))
+        self.assertEqual(d["bo_dung"], "vi_sinh")
+        self.assertEqual(len(d["cau_hinh"]["khong_khi"]["dong"]), 9)
 
 
 if __name__ == "__main__":

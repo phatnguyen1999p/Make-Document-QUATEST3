@@ -6,8 +6,10 @@ nhiệt độ - độ ẩm, độ ồn, chênh áp, lưu lượng HEPA + ACH. M�
 ``HoSo/138143.yaml`` (đủ 5 chỉ tiêu, sơ đồ draw.io, độ ồn không đánh giá, PYC bổ sung đổi tên).
 Đợt 6 (12/12/2026): Lasair III 110 (6 / 3 kênh, nhiều trạng thái — 132809), cấp sạch GMP A–D theo WHO TRS 961
 kèm vi sinh không khí Buck (127215), nhiều ngày đo (``dot``), bỏ phần mức khi KH không cung cấp.
-Chưa gồm (vẫn script riêng): vi sinh mức KH / bề mặt (131671, 143038), buồng LAF tự dựng TBKQ (125256), ICU nhiều đợt
-(120423), quét rò rỉ HEPA (067460), bảng tự dựng (098696).
+Đợt 7 (12/12/2026): GMP theo căn cứ khác WHO (TT 14/2012 — 131671), hiệu chỉnh Feller vi sinh, BCKQ bảng vi sinh.
+Vi sinh không khí / bề mặt khuôn K Pack: bộ dựng ``vi_sinh`` (143038).
+Chưa gồm (vẫn script riêng): buồng LAF tự dựng TBKQ (125256), ICU nhiều đợt (120423), quét rò rỉ HEPA (067460),
+bảng tự dựng (098696).
 
     python lam.py <6 số> [--pdf]
 
@@ -37,8 +39,10 @@ Chưa gồm (vẫn script riêng): vi sinh mức KH / bề mặt (131671, 143038
           gioi_han: [...] (mặc định theo cấp ISO / GMP), khong_gioi_han: "- (3)",
           ghi_chu_khong_gioi_han: {vn, en}}
     gmp: {basis_vn, basis_en, gioi_han: {C: [352000, 2900]}}   # cấp phòng A–D = GMP (WHO TRS 961, trạng thái nghỉ)
-    vi_sinh: {luu_luong_lpm, phut, kqtn: {so, ngay}, blank: {mau, kq}, muc: {C: 100}, trang_so_do,
-              dong: [{phong, vi_tri: VS1, mau: 5, cfu: 0 | kq: "< 5"}]}   # Buck, tổng số VSV hiếu khí
+    vi_sinh: {luu_luong_lpm, phut, kqtn: {so, ngay, ngay_gui_mau, ngay_yc, ngay_nhan}, blank: {mau, kq}, muc: {C: 100},
+              trang_so_do, feller_lo: 380 (hiệu chỉnh theo bảng Conversion Buck B30120), bckq_bang: true (BCKQ bảng
+              viện dẫn vi sinh + khối "Gửi mẫu thử nghiệm" — 131671),
+              dong: [{phong, vi_tri: VS1, mau: 5, cfu: 0 | "< 1" | kq: "< 5"}]}   # Buck, tổng số VSV hiếu khí
     nhiet_am: {dong: [{phong, vi_tri, t: [..], rh: [..]}], muc_t, muc_rh,
                cal: {t: [MT, đại lượng, thiết bị, đơn vị, [[chỉ thị, chuẩn, sai số], ..]], rh: [...]}}
     do_on: {dong: [{phong, vi_tri, rnd: <file .rnd Rion> | doc: [..]}], muc: "≤ 65",
@@ -48,7 +52,8 @@ Chưa gồm (vẫn script riêng): vi sinh mức KH / bề mặt (131671, 143038
     muc_nguon: {vn, en}                              # mức lấy trong tài liệu KH (đề cương …) — câu Đánh giá
     lap_trang: {hang: 454, cot_chenh_ap: {"Area 1": [..], "*": [..]}, anh_cx: {cũ: mới}}   # bước lap_trang
     edoc: {BBLM: [[file, [trang]]], Ghi Chep: [...], Khac: [...]}   # scan_splitter.write_edoc
-    bckq: {can_cu: "…" | {cấp: "…"}, nhan: {bui: "Nồng độ hạt bụi"}}
+    bckq: {can_cu: "…" | {cấp: "…"}, nhan: {bui: "Nồng độ hạt bụi", vi_sinh: "…"}, noi: ", ", ngoac: false}
+    thay_tbkq / thay_bckq: [[chữ cũ, chữ mới], ...]   # bước `thay_chu` (sửa tay của người dùng trên Z)
     tbkq_sau: [bước, ...]   # mặc định TBKQ_SAU — thứ tự chạy hậu xử lý TBKQ (bảng OPS dưới)
     bckq_sau: [bước, ...]   # mặc định BCKQ_SAU
 
@@ -79,6 +84,7 @@ GMP_VS = {"B": 10, "C": 100, "D": 200}                                          
 STATES = {"nghi": ("trạng thái nghỉ", "at-rest state", "Nghỉ"),
           "hd": ("trạng thái hoạt động", "operational state", "Hoạt động")}
 VS_NAME = "Vi sinh vật trong không khí (tổng số vi sinh vật hiếu khí)"
+VS_LINE_BCKQ = "- Kết quả lấy mẫu vi sinh vật trong không khí:"
 TBKQ_SAU = ["bia_danh_sach", "bo_3_kenh", "hang_khu_vuc_560", "giu_tieu_de_bang", "giu_khoi_ket_qua",
             "giu_nhom_phong", "ghi_chu_11pt", "tong_trang_phu_luc", "to_vang"]
 BCKQ_SAU = ["giu_tieu_de_bang", "giu_doan_dan", "to_vang"]
@@ -151,6 +157,15 @@ def r0(x):
     return int(Decimal(str(x)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
 
 
+def buck_feller(r: int, holes: int) -> int:
+    """Số khuẩn lạc sau hiệu chỉnh theo bảng Conversion Buck B30120 (Feller, N lỗ) — như form người dùng:
+    Pr = ROUND(N × Σ 1/(N - i + 1), 0), tổng cộng dồn làm tròn 6 số lẻ."""
+    acc = 0.0
+    for i in range(1, r + 1):
+        acc = round(acc + 1 / (holes - i + 1), 6)
+    return round(acc * holes)
+
+
 def is_gmp(cap) -> bool:
     return str(cap).strip() in GMP_NGHI
 
@@ -185,7 +200,8 @@ class R:
             muc = {**GMP_VS, **(vs.get("muc") or {})}
             for row in vs["dong"]:
                 cap = str(self.rooms[row["phong"]]["cap"])
-                self.vs.append({**row, "cap": cap, "lim": muc.get(cap), "val": self._vs_value(row, vol)})
+                self.vs.append({**row, "cap": cap, "lim": muc.get(cap),
+                                "val": self._vs_value(row, vol, vs.get("feller_lo"))})
             self.vs_caps = list(dict.fromkeys(x["cap"] for x in self.vs))
         na = cfg.get("nhiet_am")
         self.na = []
@@ -280,16 +296,18 @@ class R:
 
     # --- vi sinh ---
     @staticmethod
-    def _vs_value(row, vol):
+    def _vs_value(row, vol, feller=None):
+        """CFU/đĩa theo KQTN -> CFU/m³; KPH (0 / '< 1') -> '< LOD' theo thể tích; feller = số lỗ đầu Buck (hiệu chỉnh
+        theo bảng Conversion trước khi chia thể tích — 131671)."""
         from Core.Builders.tag_context import PLACEHOLDER
         if row.get("kq") not in (None, ""):
             return row["kq"]
         cfu = row.get("cfu")
         if cfu is None:
             return PLACEHOLDER
-        if cfu == 0:
+        if isinstance(cfu, str) or cfu == 0:
             return f"< {round(1 / vol)}"
-        return round(cfu / vol)
+        return round((buck_feller(cfu, feller) if feller else cfu) / vol)
 
     def vs_ok(self, cap):
         from Core.Builders.tag_context import PLACEHOLDER, within
@@ -360,6 +378,10 @@ def layouts(cfg) -> dict:
     s = cfg.get("so_do") or {}
     if "anh" in s:
         a = s["anh"]
+        if isinstance(a, list):          # nhiều sơ đồ có chú thích: [{anh, vn, en}, ...]
+            items = [{"path": _inp(cfg, x["anh"]), "caption_vn": x.get("vn", ""), "caption_en": x.get("en", "")}
+                     for x in a]
+            return {"vn": items, "en": items}
         paths = {"vn": a, "en": a} if isinstance(a, str) else a
         return {lg: [{"path": _inp(cfg, p), "caption_vn": "", "caption_en": ""}] for lg, p in paths.items()}
     if "drawio" not in s:
@@ -599,6 +621,26 @@ def op_giu_tieu_de_bang(doc, c):
                     _keep(p_el)
 
 
+def _keep_front(p_el):
+    """keepNext đặt lại ở đầu pPr (bỏ keepNext đã có) — cách của 131671."""
+    pPr = p_el.get_or_add_pPr()
+    for x in pPr.findall(_qn("w:keepNext")):
+        pPr.remove(x)
+    pPr.insert(0, _el("w:keepNext"))
+
+
+def op_giu_tieu_de_bang_dau(doc, c):
+    """Như giu_tieu_de_bang nhưng keepNext luôn đặt lại ở đầu pPr (131671)."""
+    for el in doc.element.body.iterchildren(_qn("w:tbl")):
+        prev = el.getprevious()
+        if prev is not None and prev.tag == _qn("w:p") and _ptext(prev).strip():
+            _keep_front(prev)
+            rows = el.findall(_qn("w:tr"))
+            for tr in rows[:min(5, len(rows) - 1)]:
+                for p_el in tr.iter(_qn("w:p")):
+                    _keep_front(p_el)
+
+
 def op_giu_khoi_ket_qua(doc, c):
     """Bảng kết quả ngắn + bảng Ghi chú + 'Đánh giá:' + câu kết luận cùng trang; câu kết luận chỉ keepLines."""
     def kn(el, on=True):
@@ -829,7 +871,7 @@ def op_to_vang_ca_run(doc, c):
 def op_giu_doan_dan(doc, c):
     """BCKQ: 'Hình ảnh', 'Sơ đồ', 'Báo cáo của GĐV' đi liền phần sau."""
     for p in doc.paragraphs:
-        if p.text.strip().startswith(("Hình ảnh", "Sơ đồ", "Báo cáo của GĐV")):
+        if p.text.strip().startswith(("Hình ảnh", "Sơ đồ", "Báo cáo của GĐV", "Gửi mẫu thử nghiệm")):
             p.paragraph_format.keep_with_next = True
 
 
@@ -1571,6 +1613,326 @@ def op_giu_tieu_de_bang_ngan(doc, c):
                     _keep(p_el)
 
 
+# --- kiểu 131671: GMP theo TT 14/2012/TT-BYT, chữ "tiểu phân" (bản người dùng sửa trên Z 10/11/2026) ---
+def _set_paragraph_text(p_el, text: str):
+    """Ghi lại chữ của đoạn: giữ định dạng run đầu, bỏ chữ các run sau."""
+    ts = [t for r in p_el.findall(_qn("w:r")) for t in r.findall(_qn("w:t"))]
+    if not ts:
+        return
+    ts[0].text = text
+    ts[0].set(_qn("xml:space"), "preserve")
+    for t in ts[1:]:
+        t.text = ""
+
+
+def _replace_doc(doc, old, new):
+    """Thay mọi lần xuất hiện trong từng đoạn (chữ mới chứa chữ cũ -> chỉ thay 1 lần; tối đa 10 lần / đoạn)."""
+    for p in doc.element.body.iter(_qn("w:p")):
+        guard = 0
+        while old in _ptext(p) and _replace_in_paragraph(p, old, new) and guard < 10:
+            guard += 1
+            if old in new:
+                break
+
+
+def op_thay_chu(doc, c):
+    """Thay chữ theo danh sách `thay_tbkq` / `thay_bckq` ([[cũ, mới], ...]; TBKQ EN: `thay_tbkq_en`)."""
+    key = "thay_bckq" if c.bckq else ("thay_tbkq_en" if c.is_en else "thay_tbkq")
+    for old, new in c.cfg.get(key) or []:
+        _replace_doc(doc, old, new)
+
+
+def op_gop_dong_khu_vuc(doc, c):
+    """'Khu vực thực hiện theo sự chỉ định của …:' + đoạn '“Phòng …”' -> 1 dòng."""
+    body = doc.element.body
+    for p in list(body.iterchildren(_qn("w:p"))):
+        t = _ptext(p).strip()
+        if not t.startswith(("Khu vực thực hiện theo sự chỉ định", "The performance location was indicated")):
+            continue
+        nxt = p.getnext()
+        if nxt is None or nxt.tag != _qn("w:p") or not _ptext(nxt).strip().startswith("“"):
+            continue
+        runs = [r for r in nxt.findall(_qn("w:r")) if r.find(_qn("w:t")) is not None]
+        if runs:
+            sp = copy.deepcopy(runs[0])
+            for x in sp.findall(_qn("w:t")):
+                sp.remove(x)
+            tt = _el("w:t")
+            tt.text = " "
+            tt.set(_qn("xml:space"), "preserve")
+            sp.append(tt)
+            p.append(sp)
+            for r in runs:
+                p.append(r)
+        body.remove(nxt)
+
+
+def op_bo_ngoac_ten_phong(doc, c):
+    """Tên phòng trong ô bảng không ngoặc kép."""
+    names = [x for r in c.cfg["phong"] for x in (r["vn"], r["en"])]
+    for tbl in doc.element.body.iter(_qn("w:tbl")):
+        for tc in tbl.iter(_qn("w:tc")):
+            for p in tc.iter(_qn("w:p")):
+                for name in names:
+                    _replace_in_paragraph(p, f"“{name}”", name)
+
+
+def op_khu_vuc_gmp_dat_lai(doc, c):
+    """Bảng khu vực: ô cấp 'ISO D' / 'D' -> 'GMP Grade D' (ghi lại cả đoạn); hàng ép cao -> 560."""
+    caps = _gmp_caps(c)
+    for t in doc.tables:
+        hdr = " ".join(x.text for x in t.rows[0].cells)
+        if not ("Cấp sạch" in hdr or "Class" in hdr):
+            continue
+        for row in t.rows[1:]:
+            for cell in row.cells:
+                for p in cell.paragraphs:
+                    for g in caps:
+                        if p.text.strip() in (f"ISO {g}", g):
+                            _set_paragraph_text(p._p, f"GMP Grade {g}")
+            for h in row._tr.iter(_qn("w:trHeight")):
+                if int(h.get(_qn("w:val"), "0")) > 760:
+                    h.set(_qn("w:val"), "560")
+
+
+def op_bang_tieu_phan(doc, c):
+    """Bảng bụi GMP theo `gmp.basis_*`: bỏ cột d ≥ 1 µm, dòng giới hạn và tiêu đề cột chữ 'tiểu phân' (VN)."""
+    is_en, basis = c.is_en, _basis(c)
+    g = _gmp_caps(c)[0]
+    for t in doc.tables:
+        last = t._tbl.findall(_qn("w:tr"))[-1]
+        txt = _ptext(last)
+        if "ISO 14644-1:2015" not in txt or not re.search(r"(ISO Class|cấp ISO) \w", txt):
+            continue
+        lim_txt = (f"Maximum permissible particle count (particles/m3) for GMP Grade {g} cleanroom (at rest) specified "
+                   f"in {basis}" if is_en else
+                   f"Số lượng tiểu phân tối đa cho phép (tiểu phân/m3) trong khu vực sạch GMP Grade {g} (trạng thái "
+                   f"nghỉ) quy định tại {basis}")
+        _set_paragraph_text(next(iter(last.iter(_qn("w:p")))), lim_txt)
+        _drop_grid_column(t._tbl, 3)
+        if not is_en:
+            for tr in t._tbl.findall(_qn("w:tr"))[:2]:
+                for p in tr.iter(_qn("w:p")):
+                    _replace_in_paragraph(p, "Nồng độ hạt bụi trong không khí, hạt/m3",
+                                          "Số lượng tiểu phân có trong 1 m3 không khí, tiểu phân/m3")
+                    _replace_in_paragraph(p, "Kích thước hạt bụi", "Kích thước tiểu phân")
+        for tr in t._tbl.findall(_qn("w:tr"))[:2]:
+            for p in tr.iter(_qn("w:p")):
+                _replace_in_paragraph(p, "d ≥ 5 ", "d ≥ 5.0 " if is_en else "d ≥ 5,0 ")
+        return
+    print("[Warning] phongsach: không thấy bảng bụi (bang_tieu_phan)")
+
+
+def op_chu_tieu_phan(doc, c):
+    """Tiêu đề mục, câu đánh giá bụi theo GMP `gmp.basis_*`, chữ 'tiểu phân' (VN); EN gọi 'location'."""
+    basis = _basis(c)
+    if c.is_en:
+        _replace_doc(doc, " (3 particle sizes)", "")
+        _replace_doc(doc, "Determination result of microbial contamination level",
+                     "Determination result of airborne microbial contamination")
+        for g in _gmp_caps(c):
+            _replace_doc(doc, f"with the specified limit for ISO Class {g} cleanroom according to ISO 14644-1:2015",
+                         f"with the specified limit for GMP Grade {g} cleanroom (at rest) according to {basis}")
+        _replace_doc(doc, "The cleanroom specifications provided by",
+                     "The cleanroom specifications provided by the representative of")
+        for old, new in (("number of monitoring point", "number of monitoring locations"),
+                         ("measurement points determined", "measurement locations determined"),
+                         ("Measurement point", "Measurement location"), ("Sampling point", "Sampling location"),
+                         ("See measuring points", "See measurement locations"),
+                         ("See sampling points", "See sampling locations")):
+            _replace_doc(doc, old, new)
+    else:
+        _replace_doc(doc, "Kết quả đo nồng độ hạt bụi (3 kênh hạt)", "Kết quả đo nồng độ tiểu phân")
+        _replace_doc(doc, "Kết quả xác định mức độ nhiễm bẩn vi sinh vật",
+                     "Kết quả xác định độ nhiễm bẩn vi sinh vật trong không khí")
+        _replace_doc(doc, "Kết quả đo nồng độ hạt bụi trong không khí tại",
+                     "Kết quả đo nồng độ tiểu phân trong không khí tại")
+        for g in _gmp_caps(c):
+            _replace_doc(doc, f"với mức quy định đối với khu vực cấp sạch ISO {g} theo ISO 14644-1:2015",
+                         f"với mức quy định đối với khu vực sạch GMP Grade {g} (trạng thái nghỉ) nêu tại {basis}")
+        _replace_doc(doc, "Thông số kỹ thuật phòng sạch do Công ty", "Thông số kỹ thuật phòng sạch do đại diện Công ty")
+
+
+def op_vi_sinh_tieu_phan(doc, c):
+    """Bảng vi sinh (1 cấp GMP): dòng mức theo `gmp.basis_*`, tiêu đề 'Khu vực lấy mẫu' 1 dòng, thêm Đánh giá."""
+    from Core.Builders.tag_context import verdict
+    from Core.Styling.paragraphs import set_assessment_paragraph
+    from docx.text.paragraph import Paragraph
+    is_en, basis = c.is_en, _basis(c)
+    cap = c.R.vs_caps[0]
+    vs_tbl = next((t for t in doc.tables
+                   if any(k in t.rows[-1].cells[0].text for k in ("WHO TRS 961", "microbial contamination", "vi sinh"))
+                   and "Ghi chú" not in t.rows[0].cells[0].text and "Note" not in t.rows[0].cells[0].text), None)
+    if vs_tbl is None:
+        print("[Warning] phongsach: không thấy bảng vi sinh trong TBKQ")
+        return
+    lim_txt = (f"Microbial limit for GMP Grade {cap} cleanroom specified in {basis}" if is_en else
+               f"Giới hạn vi sinh vật đối với khu vực sạch GMP Grade {cap} nêu tại {basis}")
+    _set_paragraph_text(next(iter(vs_tbl.rows[-1]._tr.iter(_qn("w:p")))), lim_txt)
+    if not is_en:
+        ps = vs_tbl.rows[0].cells[0].paragraphs
+        if len(ps) == 2 and ps[0].text.strip() == "Khu vực" and ps[1].text.strip() == "lấy mẫu":
+            _set_paragraph_text(ps[0]._p, "Khu vực lấy mẫu")
+            ps[1]._p.getparent().remove(ps[1]._p)
+    _keep_table_together(vs_tbl)
+    _superscript_header_marks(vs_tbl)
+    note_el = vs_tbl._tbl.getnext()
+    while note_el is not None and note_el.tag != _qn("w:tbl"):
+        note_el = note_el.getnext()
+    paras = list(doc.paragraphs)
+    head = next(p for p in paras if p.text.strip() in ("Đánh giá:", "Assessment:"))
+    sent = paras[paras.index(head) + 1]
+    new_head, new_sent = copy.deepcopy(head._p), copy.deepcopy(sent._p)
+    note_el.addnext(new_head)
+    new_head.addnext(new_sent)
+    chain = [vs_tbl._tbl.findall(_qn("w:tr"))[-1]]
+    gap = vs_tbl._tbl.getnext()
+    while gap is not None and gap is not note_el:
+        chain.append(gap)
+        gap = gap.getnext()
+    for el in chain + [note_el, new_head]:
+        for p_el in el.iter(_qn("w:p")):
+            _keep(p_el)
+    names = list(dict.fromkeys(x["phong"] for x in c.R.vs if x["cap"] == cap))
+    rooms = ", ".join(f"“{(c.R.rooms[n]['en'] if is_en else n)}”" for n in names)
+    kl = verdict(c.R.vs_ok(cap), is_en)
+    if is_en:
+        txt = (f"The analysis result of total aerobic microbial count in the air of {rooms} {kl} with the "
+               f"specified limit for GMP Grade {cap} cleanroom according to {basis}.")
+    else:
+        txt = (f"Kết quả xác định tổng số vi sinh vật hiếu khí trong không khí tại {rooms} {kl} với mức quy định "
+               f"đối với khu vực sạch GMP Grade {cap} nêu tại {basis}.")
+    set_assessment_paragraph(Paragraph(new_sent, head._parent), txt, font_size=13, keep_next=False)
+
+
+def op_to_vang_ca_run_header(doc, c):
+    """Tô vàng cả run chứa '………' (thân văn bản, header / footer) — cách của 131671."""
+    from Core.Builders.tag_context import PLACEHOLDER
+    roots = [doc.element.body]
+    for sec in doc.sections:
+        roots += [sec.header._element, sec.footer._element, sec.first_page_header._element]
+    for root in roots:
+        for r in list(root.iter(_qn("w:r"))):
+            t = r.find(_qn("w:t"))
+            if t is None or PLACEHOLDER not in (t.text or "") or len(r.findall(_qn("w:t"))) != 1:
+                continue
+            rpr = r.find(_qn("w:rPr"))
+            if rpr is None:
+                rpr = _el("w:rPr")
+                r.insert(0, rpr)
+            if rpr.find(_qn("w:highlight")) is None:
+                h = _el("w:highlight")
+                h.set(_qn("w:val"), "yellow")
+                rpr.append(h)
+
+
+def _bckq_cell(cell, text, size=13, align="center"):
+    from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.shared import Pt
+    from Core.Builders.tag_context import PLACEHOLDER
+    for p in list(cell.paragraphs)[1:]:
+        p._p.getparent().remove(p._p)
+    p0 = cell.paragraphs[0]
+    for r in list(p0.runs):
+        r._r.getparent().remove(r._r)
+    for i, line in enumerate(text.split("\n")):
+        p = p0 if i == 0 else cell.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER if align == "center" else WD_ALIGN_PARAGRAPH.LEFT
+        pf = p.paragraph_format
+        pf.space_before, pf.space_after, pf.line_spacing = Pt(1), Pt(1), 1.0
+        run = p.add_run(line)
+        run.font.size = Pt(size)
+        run.font.name = "Times New Roman"
+        if PLACEHOLDER in line:
+            run.font.highlight_color = 7
+    cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+
+
+def op_bang_vien_dan_vi_sinh(doc, c):
+    """BCKQ: bảng viện dẫn vi sinh ngay sau dòng '- Kết quả lấy mẫu vi sinh vật trong không khí:'
+    (Vị trí lấy mẫu | Ký hiệu mẫu | KQTN | KQTT) — một hàng mỗi phòng + hàng blank."""
+    from Core.Builders.tag_context import PLACEHOLDER
+    from Core.Styling.styles import set_cell_shading
+    from Core.Styling.tables import format_table_structure, add_tbl_header
+    vs = c.cfg["vi_sinh"]
+    kq = vs.get("kqtn") or {}
+    kqtn, ngay = kq.get("so") or PLACEHOLDER, kq.get("ngay") or PLACEHOLDER
+    blank = vs.get("blank") or {}
+    rooms = list(dict.fromkeys(x["phong"] for x in c.R.vs))
+    anchor = next(p for p in doc.element.body.iter(_qn("w:p")) if _ptext(p).strip() == VS_LINE_BCKQ)
+    _keep(anchor)
+    n = len(rooms) + (1 if blank else 0)
+    t = doc.add_table(rows=1 + n, cols=4)
+    anchor.addnext(t._tbl)
+    format_table_structure(t, row_height=440)
+    for mar in list(t._tbl.iter(_qn("w:tcMar"))):
+        mar.getparent().remove(mar)
+    widths = [24, 14, 30, 32]
+    for gc, w in zip(t._tbl.tblGrid.findall(_qn("w:gridCol")), widths):
+        gc.set(_qn("w:w"), str(round(9355 * w / 100)))
+    for row in t.rows:
+        for tc, w in zip(row._tr.findall(_qn("w:tc")), widths):
+            tcPr = tc.get_or_add_tcPr()
+            old = tcPr.find(_qn("w:tcW"))
+            if old is not None:
+                tcPr.remove(old)
+            tcW = _el("w:tcW")
+            tcW.set(_qn("w:w"), str(round(50 * w)))
+            tcW.set(_qn("w:type"), "pct")
+            tcPr.insert(0, tcW)
+    add_tbl_header(t.rows[0])
+    for j, h in enumerate(["Vị trí lấy mẫu", "Ký hiệu mẫu", "KQTN (CFU/ đĩa)", "KQTT (CFU/ m3)"]):
+        _bckq_cell(t.rows[0].cells[j], h)
+        set_cell_shading(t.rows[0].cells[j], "D9D9D9")
+    for i, room in enumerate(rooms, 1):
+        ms = sorted(x["mau"] for x in c.R.vs if x["phong"] == room)
+        _bckq_cell(t.rows[i].cells[0], room)
+        _bckq_cell(t.rows[i].cells[1], f"{ms[0]} → {ms[-1]}" if len(ms) > 1 else str(ms[0]))
+        _bckq_cell(t.rows[i].cells[3], f"Xem tại phiếu Tính toán vi sinh không khí số {so(c.cfg, 'Vi sinh')} "
+                                       f"ngày {ngay}")
+    if blank:
+        _bckq_cell(t.rows[n].cells[0], "Blank")
+        _bckq_cell(t.rows[n].cells[1], str(blank["mau"]))
+        _bckq_cell(t.rows[n].cells[3], "-")
+    m = t.rows[1].cells[2].merge(t.rows[n].cells[2]) if n > 1 else t.rows[1].cells[2]
+    _bckq_cell(m, f"Xem tại phiếu số {kqtn}\nngày {ngay}")
+    for tr in t._tbl.findall(_qn("w:tr")):
+        trPr = tr.get_or_add_trPr()
+        if trPr.find(_qn("w:cantSplit")) is None:
+            trPr.append(_el("w:cantSplit"))
+    for tr in t._tbl.findall(_qn("w:tr"))[:-1]:
+        for p_el in tr.iter(_qn("w:p")):
+            _keep(p_el)
+
+
+def op_gui_mau_thu_nghiem(doc, c):
+    """BCKQ: khối 'Gửi mẫu thử nghiệm:' (số + ngày KQTN, ngày gửi mẫu, yêu cầu cấp, nhận KQTN, trễ hạn) trước
+    'Báo cáo của GĐV' (AGENTS mục 7, 13)."""
+    from Core.Builders.tag_context import PLACEHOLDER
+    from Core.Tools.kqtn_late import tre_han_text
+    kq = c.cfg["vi_sinh"].get("kqtn") or {}
+    so_, ngay = kq.get("so") or PLACEHOLDER, kq.get("ngay") or PLACEHOLDER
+    gui = kq.get("ngay_gui_mau") or sample_date(c.cfg)
+    yc, nhan = kq.get("ngay_yc") or PLACEHOLDER, kq.get("ngay_nhan") or kq.get("ngay") or PLACEHOLDER
+    body = doc.element.body
+    gdv = next(p for p in body.iterchildren(_qn("w:p")) if _ptext(p).strip().startswith("Báo cáo của GĐV"))
+    proto = next(p for p in body.iterchildren(_qn("w:p")) if _ptext(p).strip().startswith("Ngày kết thúc hồ sơ"))
+    tre = tre_han_text(kq.get("ngay"), gui, kq.get("ngay_yc"), PLACEHOLDER)
+    head = copy.deepcopy(gdv)
+    _set_paragraph_text(head, "Gửi mẫu thử nghiệm:")
+    lines = [head]
+    for txt in (f"Phiếu KQTN số {so_} ngày {ngay}", f"Ngày gửi mẫu: {gui}", f"Ngày yêu cầu cấp KQTN: {yc}",
+                f"Ngày nhận KQTN: {nhan}", f"KQTN có trễ hạn so với yêu cầu của GĐV hay không? {tre}"):
+        el = copy.deepcopy(proto)
+        _set_paragraph_text(el, txt)
+        lines.append(el)
+    for el in lines:
+        gdv.addprevious(el)
+    for el in lines[:-1]:
+        _keep(el)
+
+
 OPS = {k[3:]: v for k, v in globals().items() if k.startswith("op_")}
 
 
@@ -1599,7 +1961,13 @@ def bckq_refs(cfg, R_):
               if len(R_.states) > 1 else "")
         out.append(f"- Kết quả đo nồng độ hạt bụi{st}: xem tại phiếu Tính toán kết quả nồng độ hạt bụi số "
                    f"{so(cfg, 'Bụi')} ngày {sec_date(cfg, 'bui')}.")
-    if R_.vs:
+    if R_.vs and cfg["vi_sinh"].get("bckq_bang"):     # 131671: dòng dẫn + bảng (bước bang_vien_dan_vi_sinh)
+        blank = (cfg["vi_sinh"].get("blank") or {}).get("kq") or PLACEHOLDER
+        out += [VS_LINE_BCKQ,
+                f"+ KQ được biểu thị < 1 CFU/đĩa ~ < {round(1 / R_.vs_vol)} CFU/m³ → không phát hiện vi sinh vật mục "
+                f"tiêu trong thể tích không khí được lấy mẫu.",
+                f"+ KQTN của mẫu Blank: {blank} CFU/ mẫu → môi trường lấy mẫu đảm bảo kết quả."]
+    elif R_.vs:
         vs = cfg["vi_sinh"]
         kq = vs.get("kqtn") or {}
         kqtn, vd = kq.get("so") or PLACEHOLDER, kq.get("ngay") or PLACEHOLDER
@@ -1622,7 +1990,7 @@ def bckq_refs(cfg, R_):
     if R_.ll:
         out.append(f"- Kết quả đo lưu lượng và số lần trao đổi khí: xem tại phiếu Tính toán vận tốc gió và lưu lượng "
                    f"qua lọc HEPA số {so(cfg, 'Lưu lượng')} ngày {sec_date(cfg, 'luu_luong')}.")
-    if R_.vs and (cfg["vi_sinh"].get("blank") or {}):
+    if R_.vs and (cfg["vi_sinh"].get("blank") or {}) and not cfg["vi_sinh"].get("bckq_bang"):
         kq = cfg["vi_sinh"]["blank"].get("kq")
         out.append(f"- KQTN của mẫu Blank: {kq if kq is not None else PLACEHOLDER}.")
     return out
@@ -1653,6 +2021,8 @@ def bckq_assessment(cfg, R_):
     from Core.Builders.tag_context import PLACEHOLDER
     bk = cfg.get("bckq") or {}
     nhan = bk.get("nhan") or {}
+    noi = bk.get("noi", ";\n")
+    vs_name = nhan.get("vi_sinh") or VS_NAME
     OK = R_.ok
     caps = list(dict.fromkeys([g["cap"] for g in (R_.bui or [])] + [x["cap"] for x in R_.vs]
                               or [str(r["cap"]) for r in cfg["phong"]]))
@@ -1687,18 +2057,19 @@ def bckq_assessment(cfg, R_):
         if any(x["cap"] == cap for x in R_.vs):
             vok = R_.vs_ok(cap)
             pending = vok is None
-            items.append((vok, VS_NAME))
+            items.append((vok, vs_name))
         items += [(OK.get(k), t) for k, t in others]
-        dat = [t for ok, t in items if ok is True] + ([f"{VS_NAME}: {PLACEHOLDER}"] if pending else [])
+        dat = [t for ok, t in items if ok is True] + ([f"{vs_name}: {PLACEHOLDER}"] if pending else [])
         khong = [t for ok, t in items if ok is False]
         rooms = [g["room"]["vn"] for g in R_.bui or [] if g["cap"] == cap] + \
                 [x["phong"] for x in R_.vs if x["cap"] == cap] + \
                 [r["vn"] for r in cfg["phong"] if str(r["cap"]) == cap]
         cc = bk.get("can_cu")
         cc = (cc.get(cap) if isinstance(cc, dict) else cc) or _can_cu_auto(cfg, R_, cap, has_other)
-        rows.append({"khu_vuc": "; ".join(f"“{r}”" for r in dict.fromkeys(rooms)),
-                     "dat": ";\n".join(dat) or "Không",
-                     "khong_dat": ";\n".join(khong) or (PLACEHOLDER if pending else "Không"), "can_cu": cc})
+        q = (lambda r: f"“{r}”") if bk.get("ngoac", True) else (lambda r: r)
+        rows.append({"khu_vuc": "; ".join(q(r) for r in dict.fromkeys(rooms)),
+                     "dat": noi.join(dat) or "Không",
+                     "khong_dat": noi.join(khong) or (PLACEHOLDER if pending else "Không"), "can_cu": cc})
     return rows
 
 
@@ -1711,6 +2082,61 @@ def build_bckq(d, cfg, R_):
     out = b.build(ctx=ctx, out_name=f"BCKQ - 1 - phong sach - {cfg['code']}.docx")
     post(out, cfg.get("bckq_sau") or BCKQ_SAU, C(cfg, R_, False, True, d.client))
     return out
+
+
+def _vi_sinh_sheet_feller(book, cfg, R_):
+    """Sheet 'Vi sinh' kiểu 131671: KQTN CFU/đĩa -> hiệu chỉnh theo bảng Conversion Buck B30120 (sheet ẩn, công thức
+    động như form người dùng) -> CFU/m³; mẫu xếp theo ký hiệu, blank đúng số mẫu."""
+    from openpyxl.styles import PatternFill
+    from Core.Builders.tag_context import PLACEHOLDER
+    from Core.Tools.cleanroom_calc import LEFT
+    yellow = PatternFill("solid", fgColor="FFFF00")
+    vs = cfg["vi_sinh"]
+    holes = int(vs["feller_lo"])
+    sheet = "BuckConversion"
+    wv = book.extra_sheet("Vi sinh", so=so(cfg, "Vi sinh"), date=(vs.get("kqtn") or {}).get("ngay") or PLACEHOLDER,
+                          widths=(6, 30, 9, 11, 10, 10, 14, 16, 13, 12, 11),
+                          title="TÍNH TOÁN KẾT QUẢ VI SINH VẬT TRONG KHÔNG KHÍ")
+    hdr = ("STT", "Vị trí lấy mẫu", "Ký hiệu mẫu", "Lưu lượng, L/phút", "Thời gian, phút", "Thể tích, L",
+           "Tổng số VSV hiếu khí theo KQTN, CFU/đĩa", "Sau hiệu chỉnh theo bảng Conversion Buck B30120, CFU/đĩa",
+           "Kết quả, CFU/m³", "Mức quy định, CFU/m³", "Đánh giá")
+    for c_, lbl in enumerate(hdr, 1):
+        book.put(wv, 1, c_, lbl, bold=True)
+    wv.row_dimensions[1].height = 62
+    tbl = f"{sheet}!$A$2:$B${holes + 1}"
+    blank = vs.get("blank") or {}
+    rows = sorted([(x["mau"], x) for x in R_.vs] + ([(blank["mau"], None)] if blank else []), key=lambda t: t[0])
+    for i, (mau, x) in enumerate(rows):
+        r = 2 + i
+        book.put(wv, r, 1, mau)
+        book.put(wv, r, 2, "Mẫu blank" if x is None else f"{x['phong']} - vị trí {x['vi_tri']}", align=LEFT)
+        book.put(wv, r, 3, mau)
+        cfu = blank.get("kq") if x is None else x.get("cfu")
+        cell = book.put(wv, r, 7, cfu)
+        if cfu is None:
+            cell.fill = yellow
+        if x is None:
+            for col in (4, 5, 6, 8, 9, 10, 11):
+                book.put(wv, r, col, "-")
+            continue
+        book.put(wv, r, 4, vs.get("luu_luong_lpm", 100))
+        book.put(wv, r, 5, vs.get("phut", 2))
+        book.put(wv, r, 6, f"=D{r}*E{r}")
+        book.put(wv, r, 8, f'=IF(G{r}="","",IF(OR(G{r}="< 1",G{r}=0),"< 1",VLOOKUP(G{r},{tbl},2,FALSE)))')
+        book.put(wv, r, 9, f'=IF(H{r}="","",IF(H{r}="< 1","< "&ROUND(1000/F{r},0),ROUND(H{r}*1000/F{r},0)))',
+                 fmt="0")
+        lim = x["lim"]
+        book.put(wv, r, 10, f"≤ {lim}")
+        book.put(wv, r, 11, f'=IF(I{r}="","",IF(ISNUMBER(I{r}),IF(I{r}<={lim},"Đạt","Không đạt"),"Đạt"))')
+    wb_ = book.wb.create_sheet(sheet)       # bảng Conversion Buck B30120 (Feller, N lỗ) — sheet ẩn
+    wb_["A1"], wb_["B1"], wb_["C1"], wb_["D1"], wb_["E1"] = \
+        "r (CFU/đĩa)", "Pr (sau hiệu chỉnh)", "Σ 1/(N-i+1)", "N (số lỗ)", holes
+    for k in range(1, holes + 1):
+        r = k + 1
+        wb_[f"A{r}"] = k
+        wb_[f"C{r}"] = "=ROUND(1/$E$1,6)" if k == 1 else f"=ROUND(C{r - 1}+1/($E$1-A{r}+1),6)"
+        wb_[f"B{r}"] = f"=ROUND(C{r}*$E$1,0)"
+    wb_.sheet_state = "hidden"
 
 
 def _vi_sinh_sheet(book, cfg, R_):
@@ -1786,7 +2212,7 @@ def build_excel(cfg, R_):
         else:
             book.dust_aerotrak(groups, so=so(cfg, "Bụi"), date=sec_date(cfg, "bui"), labels=R_.labels)
     if R_.vs:
-        _vi_sinh_sheet(book, cfg, R_)
+        (_vi_sinh_sheet_feller if cfg["vi_sinh"].get("feller_lo") else _vi_sinh_sheet)(book, cfg, R_)
     if R_.na:
         na = cfg["nhiet_am"]
         book.temp_rh([{"room": x["phong"], "loc": x.get("vi_tri", 1), "t": x["t"], "rh": x["rh"],
