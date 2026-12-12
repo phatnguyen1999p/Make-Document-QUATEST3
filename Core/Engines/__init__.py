@@ -11,7 +11,7 @@ Thêm loại hồ sơ: viết hàm ``run(cau_hinh: dict, pdf: bool, only: set | 
 Đợt 2 (02/12/2026): ``tu`` (BSC, tủ cấy / LAF, tủ hút — ``Core/Engines/tu.py``).
 Đợt 3 (02/12/2026): ``khinen`` (khí nén đầy đủ: hạt, điểm sương, tổng dầu, vi sinh — ``Core/Engines/khinen.py``).
 Đợt 5 (12/12/2026): ``phongsach`` (phòng sạch: bụi AeroTrak, nhiệt ẩm, ồn, chênh áp, lưu lượng / ACH —
-``Core/Engines/phongsach.py``).
+``Core/Engines/phongsach.py``); đợt 6: GMP + vi sinh không khí, Lasair, nhiều trạng thái / ngày đo.
 """
 from __future__ import annotations
 

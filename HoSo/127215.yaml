@@ -1,0 +1,115 @@
+bo_dung: phongsach
+mo_ta: |
+  Q326D127215 — Công ty Cổ phần Ánh Sáng Châu Á — phòng sạch "Phòng LAF" cấp GMP C / D (WHO TRS 961), nồng độ hạt bụi
+  (AeroTrak 9350, trạng thái nghỉ) + vi sinh vật trong không khí (Buck), 1 chứng thư (mã trần), Việt - Anh.
+  Chuyển từ build_127215.py (12/12/2026, bộ dựng phongsach — script cũ giữ lại).
+
+  Nguồn (Input\127215, chép từ Z 10/11/2026 — chỉ đọc):
+    - 20261110181415649.pdf (6 trang): tr.1–2 BBLM (BM3030.02); tr.3–5 phiếu ghi chép (BM3030.01); tr.6 trắng.
+      BBLM: PYC Q326D127215 ngày 08/10/2026; ngày 10/11/2026 14h30 – 15h15; "Phòng LAF": bụi 09 vị trí, vi sinh không
+      khí 05 mẫu (1 → 5); quy trình QUATEST 3 3030:2025, N2.TC.PS.01, N2.TC.09; người thực hiện Nguyễn Tiến Phát.
+      Ghi chép: trạng thái nghỉ; zero 963; P4 965, 964; P3 966, 967; P2 968, 969; P1 973, 974; Pass box 971.
+      Vi sinh: P1 -> mẫu 1; P2 -> 2; P3 -> 4; P4 -> 5; Pass box -> 3; blank 6.
+    - 6ChannelFixed.xlsx / .pdf: AeroTrak 9350, file 563 – 574 (hạt/m³, Σ).
+    - Layout.png: sơ đồ người dùng vẽ (bụi 1 – 9, vi sinh VS1 – VS5) -> dùng nguyên, không chú thích.
+    - Photos-1-001 (5)/Use: 2 ảnh người dùng chọn.
+    - KQTN 18/11/2026: KQ-Q326D127215-VSTN26027752.01 … .06 (Edoc trên Z); .0n = ký hiệu mẫu n (.06 = blank).
+
+  Quyết định của người dùng:
+    - 10/11/2026: cấp sạch A/B/C/D là GMP -> "GMP Grade C" / "GMP Grade D" mọi nơi (VN, EN, BCKQ, Excel).
+    - 10/11/2026: chỉ 2 ảnh trong Use; "Giữ như hiện tại" — đồng ý 6 điểm suy luận dưới.
+    - 18/11/2026: ghép phiếu KQTN .0n = mẫu n — "bạn sắp xếp đúng rồi"; KQTN KPH ghi "< 1" (không ghi 0).
+    - 20/11/2026: địa chỉ "338 Nguyễn Trọng Tuyển" (BBLM 336, hồ sơ 2025 388).
+    - 27/11/2026: địa chỉ EN viết thường theo AGENTS mục 14 ("Ghi đè theo quy tắc").
+
+  Suy luận của AI (người dùng đồng ý 10/11/2026):
+    (1) File trên phiếu "963 … 974" = file máy 563 … 574; file 570, 572 không có trên phiếu -> không dùng.
+    (2) Vị trí bụi theo sơ đồ: 1, 2 = P4; 3, 4 = P3; 5, 6 = P2; 7 = Pass box; 8, 9 = P1.
+    (3) Cấp sạch, diện tích, mức theo hồ sơ 2025 (982N2.25DG): P1, P2, Pass box cấp C; P3, P4 cấp D (WHO TRS 961
+        (2011) – Phụ lục 6, trạng thái nghỉ); vi sinh C ≤ 100, D ≤ 200 CFU/m³.
+    (4) VS1 = P4 (mẫu 5), VS2 = P3 (4), VS3 = P2 (2), VS4 = P1 (1), VS5 = Pass box (3); 100 L/phút × 2 phút như 2025.
+    (5) Tên EN "Asia Shine Joint Stock Company" theo TBKQ 2025 (chưa có MST).
+
+  Chạy: python lam.py 127215 [--pdf]
+cau_hinh:
+  code: Q326D127215
+  reg_date: 08/10/2026
+  sample_date: 10/11/2026
+  start: '14:30'
+  end: '15:15'
+  client:
+    name_vn: Công ty Cổ phần Ánh Sáng Châu Á
+    name_en: Asia Shine Joint Stock Company
+    address_vn: 338 Nguyễn Trọng Tuyển, phường Tân Sơn Hòa, Thành phố Hồ Chí Minh
+    address_en: 338 Nguyen Trong Tuyen Street, Tan Son Hoa Ward, Ho Chi Minh City
+  location_vn: Phòng sạch của Công ty Cổ phần Ánh Sáng Châu Á - Khu C, Lô 3D-1, đường số 10, Khu công nghiệp Long Hậu, xã Cần Giuộc, tỉnh Tây Ninh
+  location_en: Cleanroom of Asia Shine Joint Stock Company - Area C, Lot 3D-1, Road No. 10, Long Hau Industrial Park, Can Giuoc commune, Tay Ninh province
+  executor: Phát
+  scope_en: Inspection of cleanroom quality
+  procedure: QUATEST 3 3030:2025, N2.TC.PS.01, N2.TC.09
+  standards_vn: ISO 14644-1:2015; WHO TRS 961 (2011) – Annex 6
+  standards_en: ISO 14644-1:2015; WHO TRS 961 (2011) – Annex 6
+  equipments: [aerotrak_9350, buck_b30120]
+  trang_thai: {vn: Trạng thái nghỉ, en: At rest}
+  phong:
+    - vn: Buồng cân mẫu (P1)
+      en: Sample weighing booth (P1)
+      area: '2,04'
+      cap: C
+      chi_tieu_vn: ["Nồng độ hạt bụi: 02 vị trí (8, 9);", "Vi sinh vật trong không khí: 01 vị trí (VS4)."]
+      chi_tieu_en: ["Particle concentration: 02 points (8, 9);", "Microorganisms: 01 point (VS4)."]
+    - vn: Phòng Air lock nguyên liệu (P2)
+      en: Material air lock room (P2)
+      area: '2,04'
+      cap: C
+      chi_tieu_vn: ["Nồng độ hạt bụi: 02 vị trí (5, 6);", "Vi sinh vật trong không khí: 01 vị trí (VS3)."]
+      chi_tieu_en: ["Particle concentration: 02 points (5, 6);", "Microorganisms: 01 point (VS3)."]
+    - vn: Pass box
+      en: Pass box
+      area: '1,00'
+      cap: C
+      chi_tieu_vn: ["Nồng độ hạt bụi: 01 vị trí (7);", "Vi sinh vật trong không khí: 01 vị trí (VS5)."]
+      chi_tieu_en: ["Particle concentration: 01 point (7);", "Microorganisms: 01 point (VS5)."]
+    - vn: Phòng Air lock 1 (P3)
+      en: Air lock room 1 (P3)
+      area: '2,04'
+      cap: D
+      chi_tieu_vn: ["Nồng độ hạt bụi: 02 vị trí (3, 4);", "Vi sinh vật trong không khí: 01 vị trí (VS2)."]
+      chi_tieu_en: ["Particle concentration: 02 points (3, 4);", "Microorganisms: 01 point (VS2)."]
+    - vn: Phòng thay đồ (P4)
+      en: Changing room (P4)
+      area: '2,04'
+      cap: D
+      chi_tieu_vn: ["Nồng độ hạt bụi: 02 vị trí (1, 2);", "Vi sinh vật trong không khí: 01 vị trí (VS1)."]
+      chi_tieu_en: ["Particle concentration: 02 points (1, 2);", "Microorganisms: 01 point (VS1)."]
+  anh: {thu_muc: Photos-1-001 (5)/Use}
+  so_do: {anh: Layout.png}
+  bui:
+    file: 6ChannelFixed.xlsx
+    trang_so_do: '2'
+    nhom:          # bảng kết quả: cấp D (vị trí 1–4) rồi cấp C (5–9); file zero 563 ghi ở nhóm đầu
+      - {phong: Phòng thay đồ (P4), zero: 563, files: [564, 565], nhan: [1, 2]}
+      - {phong: Phòng Air lock 1 (P3), files: [566, 567], nhan: [3, 4]}
+      - {phong: Phòng Air lock nguyên liệu (P2), files: [568, 569], nhan: [5, 6]}
+      - {phong: Pass box, files: [571], nhan: [7]}
+      - {phong: Buồng cân mẫu (P1), files: [573, 574], nhan: [8, 9]}
+  vi_sinh:
+    luu_luong_lpm: 100
+    phut: 2
+    trang_so_do: '2'
+    kqtn: {so: VSTN26027752.01 - .06, ngay: 18/11/2026}
+    blank: {mau: 6, kq: '< 1'}
+    dong:          # cfu = CFU/đĩa theo KQTN (0 = KPH "< 1")
+      - {phong: Phòng thay đồ (P4), vi_tri: VS1, mau: 5, cfu: 0}
+      - {phong: Phòng Air lock 1 (P3), vi_tri: VS2, mau: 4, cfu: 0}
+      - {phong: Phòng Air lock nguyên liệu (P2), vi_tri: VS3, mau: 2, cfu: 2}
+      - {phong: Buồng cân mẫu (P1), vi_tri: VS4, mau: 1, cfu: 0}
+      - {phong: Pass box, vi_tri: VS5, mau: 3, cfu: 2}
+  edoc:
+    BBLM: [[20261110181415649.pdf, [1, 2]]]
+    Ghi Chep: [[20261110181415649.pdf, [3, 4, 5]]]
+  bckq:
+    nhan: {bui: Nồng độ hạt bụi}
+  tbkq_sau: [bia_danh_sach, gmp_khu_vuc, bo_3_kenh, vi_sinh_lod, gmp_bang_bui, vi_sinh_danh_gia, giu_tieu_de_bang,
+             giu_khoi_ket_qua, ghi_chu_11pt, to_vang]
+  bckq_sau: [gmp_khu_vuc, bo_3_kenh, vi_sinh_lod, giu_tieu_de_bang, giu_doan_dan, to_vang]
