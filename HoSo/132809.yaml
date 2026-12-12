@@ -1,0 +1,133 @@
+bo_dung: phongsach
+mo_ta: |
+  Q326D132809 — Công ty TNHH Gene Solutions Lab — phòng sạch ISO 5 + ISO 7, nồng độ hạt bụi (Lasair III 110, trạng thái
+  nghỉ + hoạt động), nhiệt độ - độ ẩm, độ ồn, chênh áp; 2 lần đi hiện trường; 1 chứng thư (mã trần), Việt - Anh.
+  Chuyển từ build_132809.py (12/12/2026, bộ dựng phongsach — script cũ giữ lại).
+
+  Nguồn (Input\132809 — chỉ đọc):
+    - 20261104165659841.pdf (22 tr.): PKSCV 1–2, PYC 3–6, báo giá 7–9, PO 11–13, BBLM 15–16, mặt bằng có đánh dấu vị trí
+      17, ghi chép 19–21; tr. 10, 14, 18, 22 trắng.
+    - 29/10/2026 09:00–10:30 (BBLM tr. 15–16): nhiệt độ - độ ẩm, độ ồn, chênh áp.
+    - 04/11/2026 14:30–16:30 (BBLM lần 2 "Q326D132809/2", người dùng tự đặt TBKQ/Edoc/132809 - BBLM - 2.pdf — file của
+      người dùng, không ghép / không ghi đè): bụi nghỉ + hoạt động, ISO 5: 5 + 5, ISO 7: 3 + 3.
+    - database_all 0411.csv (Lasair III 110 S/N 137662; Data ID = số thứ tự dòng): zero 1666; ISO 5 nghỉ 1667, 1668, 1672,
+      1674, 1675; hoạt động 1682 – 1684, 1688, 1689; ISO 7 nghỉ 1676 – 1678; hoạt động 1679 – 1681.
+    - 132809 - TinhPhongSach.xlsx (người dùng — chỉ đối chiếu sheet "Bụi 0,1").
+    - Auto_0176, Auto_0177 (Rion NL-53, LAeq 1 phút); Photos-1-001 (4)/Use (4 ảnh).
+    - Giấy hiệu chuẩn: Testo 625 máy 3 = MT33-3, TSI 8375 = MT31 (thư viện HieuChuan/; hiệu chỉnh theo AP_HIEU_CHINH).
+
+  Quyết định của người dùng:
+    - 04/11/2026: mục bụi tách 9.2 -> 9.2.1 trạng thái nghỉ, 9.2.2 hoạt động; hàng dữ liệu không để cao thừa.
+    - 04/11/2026: nhãn chênh áp theo phiếu ghi chép (GĐV vẽ ngược trên mặt bằng): PA1 = ISO 5 -> ISO 7, PA2 = ISO 7 -> đệm.
+    - Khách hàng không cung cấp mức nhiệt độ, độ ẩm, độ ồn, chênh áp -> không ghi dòng mức, không đánh giá (AGENTS 3).
+    - 07/11/2026: ảnh 7,0 cm; 09/11/2026: sơ đồ 11 cm để 9.2.1 lên cùng trang sơ đồ.
+
+  Suy luận của AI: ISO 5 không quy định giới hạn d ≥ 5 µm (ISO 14644-1:2015 Bảng 1) -> ô "- (3)" kèm ghi chú ⁽³⁾.
+
+  Chạy: python lam.py 132809 [--pdf]
+cau_hinh:
+  code: Q326D132809
+  reg_date: 20/10/2026
+  dot:
+    - {ngay: 29/10/2026, start: '09:00', end: '10:30'}
+    - {ngay: 04/11/2026, start: '14:30', end: '16:30'}
+  client:
+    name_vn: Công ty TNHH Gene Solutions Lab
+    name_en: Gene Solutions Lab Limited Liability Company
+    address_vn: Tầng 3, Phòng 301, Tòa nhà WMC, Số 102 A-B-C Cống Quỳnh, phường Bến Thành, Thành phố Hồ Chí Minh
+    address_en: 3rd Floor, Room 301, WMC Building, No. 102 A-B-C Cong Quynh street, Ben Thanh ward, Ho Chi Minh City
+  location_vn: Phòng sạch của Công ty TNHH Gene Solutions Lab - 186-188 Nguyễn Duy Dương, phường Vườn Lài, Thành phố Hồ Chí Minh
+  location_en: Cleanroom of Gene Solutions Lab Limited Liability Company - 186-188 Nguyen Duy Duong street, Vuon Lai ward, Ho Chi Minh City
+  executor: Phát
+  equipments: [lasair_iii_110, testo_625, rion_nl53, tsi_8375]   # phiếu ghi chép tick Lasair III 110
+  trang_thai: {vn: Nghỉ và hoạt động, en: At rest and operational}
+  phong:
+    - vn: Phòng sạch ISO 5
+      en: ISO 5 cleanroom
+      area: '8,67'
+      cap: ISO 5
+      chi_tieu_vn: ["Nồng độ hạt bụi (0,1 – 5,0 µm): 05 vị trí × 02 trạng thái (nghỉ, hoạt động);",
+                    "Nhiệt độ - độ ẩm: 01 vị trí;", "Độ ồn: 01 vị trí;", "Chênh lệch áp suất: 01 vị trí."]
+      chi_tieu_en: ["Particle concentration (0.1 – 5.0 µm): 05 points × 02 states (at rest, operational);",
+                    "Temperature - Humidity: 01 point;", "Noise level: 01 point;", "Pressure differential: 01 point."]
+    - vn: Phòng sạch ISO 7
+      en: ISO 7 cleanroom
+      area: '5,64'
+      cap: ISO 7
+      chi_tieu_vn: ["Nồng độ hạt bụi (0,5 – 5,0 µm): 03 vị trí × 02 trạng thái (nghỉ, hoạt động);",
+                    "Nhiệt độ - độ ẩm: 01 vị trí;", "Độ ồn: 01 vị trí;", "Chênh lệch áp suất: 01 vị trí."]
+      chi_tieu_en: ["Particle concentration (0.5 – 5.0 µm): 03 points × 02 states (at rest, operational);",
+                    "Temperature - Humidity: 01 point;", "Noise level: 01 point;", "Pressure differential: 01 point."]
+  anh:
+    thu_muc: Photos-1-001 (4)/Use
+    files:
+      - [20261104_152623.jpg, Đo nồng độ hạt bụi ở trạng thái nghỉ, Particle concentration measurement at rest]
+      - [20261104_155517.jpg, Đo nồng độ hạt bụi ở trạng thái hoạt động, Particle concentration measurement in operation]
+      - [20261029_100149.jpg, Đo độ ồn, Noise level measurement]
+      - [20261029_100233.jpg, Đo độ ồn, Noise level measurement]
+  so_do:
+    drawio:
+      mat_bang: {pdf: 20261104165659841.pdf, trang: 17, clip: [290, 222, 552, 660], dpi: 300, xoay: -90}
+      nguong_but: [40, 25]          # tường xanh lơ có g ≈ b
+      tay:                          # chữ viết tay của GĐV -> ký hiệu draw.io kéo thả được
+        - [[212, 648, 292, 748], '+1', dust]
+        - [[460, 655, 525, 752], '+2', dust]
+        - [[460, 452, 525, 550], '+3', dust]
+        - [[670, 448, 748, 548], '+4', dust]
+        - [[855, 468, 948, 578], '+5', dust]
+        - [[1502, 782, 1572, 872], '+1', dust]
+        - [[1332, 652, 1418, 728], '+2', dust]
+        - [[1176, 432, 1250, 518], '+3', dust]
+        - [[602, 612, 725, 732], '2', point]
+        - [[1212, 556, 1356, 668], '1', point]
+        - [[1288, 262, 1385, 324], PA2, dp]
+        - [[1052, 382, 1120, 430], PA1, dp]
+      phong_chu:
+        vn: [[530, 1010, PHÒNG SẠCH ISO 5], [1390, 1010, PHÒNG SẠCH ISO 7], [1290, 95, PHÒNG ĐỆM]]
+        en: [[530, 1010, ISO 5 CLEANROOM], [1390, 1010, ISO 7 CLEANROOM], [1290, 95, ANTEROOM]]
+      ky_hieu:
+        - {preset: dust, font_size: 40, text: '+n'}
+        - {shape: ellipse, stroke: '#1428AA', stroke_width: 5, w: 36, h: 36}
+        - {shape: arrow, color: '#1E3CC8', stroke_width: 5, w: 66}
+      chu_giai:
+        vn: ['Vị trí đo nồng độ hạt bụi (ISO 5: 1 - 5; ISO 7: 1 - 3)', 'Vị trí đo nhiệt độ, độ ẩm, độ ồn',
+             'Vị trí đo chênh lệch áp suất (PA1, PA2)']
+        en: ['Particle concentration measuring point (ISO 5: 1 - 5; ISO 7: 1 - 3)',
+             'Temperature, humidity and noise level measuring point', 'Pressure differential measuring point (PA1, PA2)']
+  results_data: {photo_width_cm: 7.0, layout_width_cm: 11.0}
+  bui:
+    may: lasair
+    file: database_all 0411.csv
+    ngay: 04/11/2026
+    trang_so_do: '2'
+    khong_gioi_han: '- (3)'
+    nhom:
+      - {phong: Phòng sạch ISO 5, trang_thai: nghi, zero: 1666, files: [1667, 1668, 1672, 1674, 1675]}
+      - {phong: Phòng sạch ISO 5, trang_thai: hd, files: [1682, 1683, 1684, 1688, 1689]}
+      - {phong: Phòng sạch ISO 7, trang_thai: nghi, files: [1676, 1677, 1678]}
+      - {phong: Phòng sạch ISO 7, trang_thai: hd, files: [1679, 1680, 1681]}
+  nhiet_am:
+    cal:
+      t: [MT33-3, nhiệt độ, Testo 625 – máy 3, °C, [[15.2, 15.00, 0.2], [20.0, 20.00, 0.0], [24.9, 25.00, -0.1], [29.8, 30.00, -0.2], [39.7, 40.00, -0.3]]]
+      rh: [MT33-3, độ ẩm, Testo 625 – máy 3, '%RH', [[36.1, 30.0, 6.1], [45.8, 40.0, 5.8], [54.5, 50.0, 4.5], [64.8, 60.0, 4.8], [74.3, 70.0, 4.3], [84.0, 80.0, 4.0]]]
+    dong:
+      - {phong: Phòng sạch ISO 5, t: [20.5, 20.5, 20.4], rh: [80.1, 79.8, 79.9]}
+      - {phong: Phòng sạch ISO 7, t: [21.1, 21.0, 21.1], rh: [94.3, 94.4, 94.1]}
+  do_on:
+    dong:
+      - {phong: Phòng sạch ISO 5, rnd: Auto_0176/Auto_Leq/NL_0001_OCT_Leq_0176_0001.rnd}
+      - {phong: Phòng sạch ISO 7, rnd: Auto_0177/Auto_Leq/NL_0001_OCT_Leq_0177_0001.rnd}
+  chenh_ap:
+    cal: [MT31, Chênh áp / áp suất, TSI 8375, Pa]
+    dong:
+      - {a: Phòng sạch ISO 5, b: Phòng sạch ISO 7, sign: PA1, doc: [6.22, 6.14, 6.15]}
+      - {a: Phòng sạch ISO 7, b: Phòng đệm, b_en: Anteroom, sign: PA2, doc: [12.8, 12.8, 12.7]}
+  edoc:
+    BBLM: [[20261104165659841.pdf, [15, 16]]]
+    Ghi Chep: [[20261104165659841.pdf, [19, 20, 21, 17]]]
+  bckq:
+    can_cu: {ISO 5: 'ISO 14644-1:2015 (cấp sạch ISO 5).', ISO 7: 'ISO 14644-1:2015 (cấp sạch ISO 7).'}
+  tbkq_sau: [thu_hang_1_dong, bia_danh_sach, bui_theo_trang_thai, bo_muc_khong_muc, ghi_chu_khong_gioi_han,
+             giu_tieu_de_bang_ngan, giu_duoi_bang, bo_doan_trong_sau_bang, bo_doan_trong_cuoi, tong_trang_phu_luc,
+             chi_so_tren_gioi_han, to_vang_ca_run, ghi_chu_11pt]
+  bckq_sau: [giu_tieu_de_bang_ngan, giu_doan_dan, to_vang_ca_run]

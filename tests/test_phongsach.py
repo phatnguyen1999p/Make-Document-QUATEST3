@@ -13,10 +13,27 @@ from Core.Engines.hoso_yaml import load, HOSO_DIR
 
 class _R:
     """R giả: một phòng ISO 8, bụi đạt, nhiệt độ không đạt."""
-    bui = [{"room": {"vn": "P1"}, "cap": "ISO 8", "lim": ps.ISO_3KENH[8], "files": [1], "nhan": [1]}]
+    bui = [{"room": {"vn": "P1"}, "cap": "ISO 8", "lim": ps.ISO_3KENH[8], "files": [1], "nhan": [1], "state": None,
+            "ok": True}]
     na = [{"phong": "P1", "t_avg": 25.3, "rh_avg": 55.0}]
-    on, dp, ll = [], [], None
+    on, dp, ll, vs, states = [], [], None, [], []
     ok = {"dust": True, "t": False, "rh": True}
+    gmp_lim = ps.GMP_NGHI
+    dust_ok = ps.R.dust_ok
+
+
+class _RGmp(_R):
+    """R giả GMP: phòng C có vi sinh 10 CFU/m³ (≤ 100), phòng D chưa có KQTN."""
+    bui = [{"room": {"vn": "P2"}, "cap": "D", "lim": [3520000, None, 29000], "files": [1], "nhan": [1],
+            "state": None, "ok": True},
+           {"room": {"vn": "P1"}, "cap": "C", "lim": [352000, None, 2900], "files": [2], "nhan": [2],
+            "state": None, "ok": False}]
+    na = []
+    vs = [{"phong": "P2", "cap": "D", "lim": 200, "val": "………", "mau": 2, "vi_tri": "VS1"},
+          {"phong": "P1", "cap": "C", "lim": 100, "val": 10, "mau": 1, "vi_tri": "VS2"}]
+    vs_caps = ["D", "C"]
+    vs_ok = ps.R.vs_ok
+    ok = {"dust": False}
 
 
 class TestPhongSach(unittest.TestCase):
@@ -36,7 +53,7 @@ class TestPhongSach(unittest.TestCase):
             self.assertIn(name, ps.OPS)
 
     def test_bckq_assessment_auto(self):
-        cfg = {"phong": [{"vn": "P1"}], "client": {"name_vn": "Công ty A"},
+        cfg = {"phong": [{"vn": "P1", "cap": "ISO 8"}], "client": {"name_vn": "Công ty A"},
                "nhiet_am": {"muc_t": "20 - 24", "muc_rh": "40 - 60"}}
         row = ps.bckq_assessment(cfg, _R())[0]
         self.assertEqual(row["khu_vuc"], "“P1”")
@@ -50,8 +67,35 @@ class TestPhongSach(unittest.TestCase):
         self.assertTrue(refs[0].endswith("số Q326D000001/Bụi ngày 01/12/2026."))
         self.assertIn("Q326D000001/Nhiệt độ, độ ẩm", refs[1])
 
+    def test_gmp_assessment(self):
+        cfg = {"phong": [{"vn": "P1", "cap": "C"}, {"vn": "P2", "cap": "D"}], "client": {"name_vn": "Công ty A"},
+               "bckq": {"nhan": {"bui": "Nồng độ hạt bụi"}}}
+        rows = ps.bckq_assessment(cfg, _RGmp())
+        self.assertEqual([r["khu_vuc"] for r in rows], ["“P2”", "“P1”"])
+        self.assertIn("Vi sinh vật trong không khí (tổng số vi sinh vật hiếu khí): ………", rows[0]["dat"])
+        self.assertEqual(rows[0]["khong_dat"], "………")        # chờ KQTN vi sinh (như build_127215)
+        self.assertEqual(rows[1]["khong_dat"], "Nồng độ hạt bụi")
+        self.assertIn(ps.VS_NAME, rows[1]["dat"])
+        self.assertIn("GMP Grade C, trạng thái nghỉ: d ≥ 0,5 µm ≤ 352 000 hạt/m³; d ≥ 5 µm ≤ 2 900 hạt/m³; "
+                      "vi sinh vật ≤ 100 CFU/m³", rows[1]["can_cu"])
+
+    def test_vi_sinh_value(self):
+        self.assertEqual(ps.R._vs_value({"cfu": 0}, 0.2), "< 5")       # KPH -> < LOD theo thể tích
+        self.assertEqual(ps.R._vs_value({"cfu": 2}, 0.2), 10)
+        self.assertEqual(ps.R._vs_value({"kq": "< 5", "cfu": 3}, 0.2), "< 5")
+        self.assertEqual(ps.R._vs_value({}, 0.2), "………")
+
+    def test_lasair_limits(self):
+        lim = [ps.ISO_BANG1[5][ps.LASAIR_COT[k]] for k in (0, 2, 4, 5, 6, 7)]
+        self.assertEqual(lim, [100000, 23700, 10200, 3520, 832, None])
+        self.assertEqual([ps.ISO_BANG1[7][ps.LASAIR_COT[k]] for k in (5, 6, 7)], [352000, 83200, 2930])
+
+    def test_is_gmp(self):
+        self.assertTrue(ps.is_gmp("C"))
+        self.assertFalse(ps.is_gmp("ISO 8"))
+
     def test_yaml_samples_load(self):
-        for code in ("138143", "146815"):
+        for code in ("127215", "132809", "138143", "146815"):
             d = load(os.path.join(HOSO_DIR, f"{code}.yaml"))
             self.assertEqual(d["bo_dung"], "phongsach")
             for name in d["cau_hinh"].get("tbkq_sau") or []:
