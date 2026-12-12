@@ -54,6 +54,8 @@ def main():
     ap.add_argument("--bckq-rieng", action="store_true", help="hồ sơ nhiều tủ: BCKQ từng tủ (mặc định gộp)")
     ap.add_argument("--khac-phuc", action="store_true", help="dựng thêm chứng thư thay thế /n/R (khóa khac_phuc)")
     ap.add_argument("--bckq", action="store_true", help="chỉ dựng BCKQ (= --only 999), không đụng TBKQ")
+    ap.add_argument("--tao-lai-so-do", action="store_true",
+                    help="bộ dựng vi_sinh: dựng lại sơ đồ .drawio từ tọa độ YAML (bỏ chỉnh tay)")
     ap.add_argument("--dung-lai", action="store_true", help="dựng đè cả hồ sơ có khóa chot_ban_z (bản Z người dùng sửa)")
     ap.add_argument("--moi", action="store_true", help="sinh khung HoSo/<6 số>.yaml từ hồ sơ mẫu cùng loại (--tu)")
     ap.add_argument("--tu", help="6 số hồ sơ mẫu cho --moi")
@@ -103,7 +105,7 @@ def main():
     t0 = time.time()
     try:
         run_file(files[0], pdf=a.pdf, only=only, bckq_rieng=a.bckq_rieng, khac_phuc=a.khac_phuc,
-                 dung_lai=a.dung_lai)
+                 dung_lai=a.dung_lai, **({"tao_lai_so_do": True} if a.tao_lai_so_do else {}))
     except BaseException as e:
         runlog.ghi(code6, viec, f"LỖI {type(e).__name__}: {e}"[:300], files=runlog.files_since(code6, t0),
                    chep_z=False)

@@ -1,0 +1,102 @@
+bo_dung: phongsach
+mo_ta: |
+  Q326D131671 — Công ty Cổ phần P/S — "Phòng đóng gói cấp 1" GMP Grade D theo Phụ lục 2, Thông tư 14/2012/TT-BYT:
+  nồng độ tiểu phân (AeroTrak 9350, trạng thái nghỉ) + vi sinh vật trong không khí (Buck B30120, hiệu chỉnh theo bảng
+  Conversion 380 lỗ), 1 chứng thư (mã trần), Việt - Anh. Chuyển từ build_131671.py (12/12/2026, bộ dựng phongsach —
+  script cũ giữ lại).
+
+  Nguồn (chỉ đọc):
+    - 131671 _ ScanAll.pdf: tr.1–2 BBLM, tr.3–5 phiếu ghi chép (ISO Class 8 in sẵn; mức vi sinh ≤ 200 CFU/m³), tr.6 trắng.
+    - 131671 - Data Do/6ChannelFixed.xlsx (AeroTrak, hạt/m³, Σ): zero 519, vị trí 1–9 = 520–528.
+    - Layout/*.jpg (sơ đồ khách hàng vẽ: 5,2 m x (8,45 - 2,0) m = 33,5 m², cao 2,45 m).
+    - Photo/Use/*.jpg (ảnh người dùng chọn 01/11/2026).
+    - KQTN/KQ-Q326D131671-VSTN26028555.01 … .06.pdf (11/11/2026, nhận mẫu 01/11/2026), tổng số VSV hiếu khí CFU/đĩa:
+      .01 = 2; .02 = < 1; .03 = < 1; .04 = 1; .05 = 1; .06 (blank) = < 1.
+    - _Z_sua_tay_10-11/: bản người dùng sửa tay trên Z 10/11/2026 (TBKQ VN, BCKQ, "Tinh Toan VSKK.xlsx").
+
+  Quyết định của người dùng:
+    - 01/11/2026: diện tích 33,5 m²; ảnh Photo/Use.
+    - 10/11/2026 (sửa tay trên Z): GMP cấp D theo Phụ lục 2 TT 14/2012/TT-BYT (bụi nghỉ d ≥ 0,5 µm 3 520 000,
+      d ≥ 5,0 µm 29 000 tiểu phân/m³; vi sinh ≤ 200 CFU/m³), Căn cứ thêm TT 14 + ISO 14644-1:2015; bảng bụi bỏ cột 1 µm;
+      TBKQ VN chữ "tiểu phân"; tiêu đề vi sinh "Kết quả xác định độ nhiễm bẩn vi sinh vật trong không khí"; tên phòng
+      trong bảng không ngoặc kép; dòng "Khu vực thực hiện …" 1 dòng; Nội dung yêu cầu "Quan trắc chất lượng phòng
+      sạch"; sơ đồ có chú thích; BCKQ bảng viện dẫn vi sinh + khối "Gửi mẫu thử nghiệm", ngày yêu cầu cấp KQTN
+      08/11/2026; vi sinh quy đổi theo bảng Conversion Buck B30120 (380 lỗ, Feller) rồi chia thể tích 0,1 m³.
+    - 12/11/2026: KQTN .01 … .05 = mẫu 1 … 5, .06 = blank; ngày nhận KQTN 11/11/2026, "KQTN có trễ hạn: không"
+      (≤ 10 ngày làm việc); dựng TBKQ EN tương ứng bản VN.
+
+  Suy luận của AI: không còn (đã xác nhận 12/11/2026).
+
+  Chạy: python lam.py 131671 [--pdf]
+cau_hinh:
+  code: Q326D131671
+  reg_date: 16/10/2026
+  sample_date: 01/11/2026
+  start: '08:15'
+  end: '09:30'
+  client:
+    name_vn: Công ty Cổ phần P/S
+    name_en: P/S Joint Stock Company
+    address_vn: 513C đường Nam Hòa, phường Phước Long, Thành phố Hồ Chí Minh
+    address_en: 513C Nam Hoa Street, Phuoc Long Ward, Ho Chi Minh City
+  location_vn: Nhà máy của Công ty Cổ phần P/S, 513C đường Nam Hòa, phường Phước Long, Thành phố Hồ Chí Minh
+  location_en: Factory of P/S Joint Stock Company, 513C Nam Hoa Street, Phuoc Long Ward, Ho Chi Minh City
+  executor: Phát
+  scope_vn: Quan trắc chất lượng phòng sạch
+  scope_en: Cleanroom quality monitoring
+  procedure: QUATEST 3 3030:2025, N2.TC.PS.01, N2.TC.09
+  standards_vn: "Phụ lục 2: Khái niệm và phân loại cấp sạch theo GMP ban hành kèm theo Thông tư số 14/2012/TT-BYT ngày 31/8/2012 của Bộ Y tế\nISO 14644-1:2015"
+  standards_en: "Appendix 2: Concepts and classification of GMP cleanliness grades, issued together with Circular No. 14/2012/TT-BYT dated 31/8/2012 of the Ministry of Health\nISO 14644-1:2015"
+  equipments: [aerotrak_9350, buck_b30120]
+  trang_thai: {vn: Trạng thái nghỉ, en: At rest}
+  gmp:
+    basis_vn: Phụ lục 2 kèm theo Thông tư số 14/2012/TT-BYT ngày 31/08/2012
+    basis_en: Appendix 2 attached to Circular No. 14/2012/TT-BYT dated 31/08/2012
+  phong:
+    - vn: Phòng đóng gói cấp 1
+      en: Primary packaging room
+      area: '33.5'
+      cap: D
+      chi_tieu_vn: ["- Nồng độ tiểu phân: 09 vị trí", "- Độ nhiễm bẩn vi sinh vật: 05 vị trí"]
+      chi_tieu_en: ["- Particle concentration: 09 locations", "- Microbial contamination: 05 locations"]
+  anh:
+    thu_muc: Photo/Use
+    files: [20261101_084517.jpg, 20261101_091001.jpg]
+  so_do:
+    anh:
+      - {anh: Layout/sơ đồ đo bụi.jpg, vn: Sơ đồ vị trí đo tiểu phân, en: Particle measurement location layout}
+      - {anh: Layout/sơ đồ lấy mẫu vi sinh.jpg, vn: Sơ đồ vị trí lấy mẫu vi sinh, en: Microbial sampling location layout}
+  bui:
+    file: 131671 - Data Do/6ChannelFixed.xlsx
+    trang_so_do: '1'
+    nhom:
+      - {phong: Phòng đóng gói cấp 1, zero: 519, files: 520-528}
+  vi_sinh:
+    luu_luong_lpm: 100
+    phut: 1
+    feller_lo: 380
+    bckq_bang: true
+    trang_so_do: '1'
+    kqtn: {so: VSTN26028555, ngay: 11/11/2026, ngay_gui_mau: 01/11/2026, ngay_yc: 08/11/2026, ngay_nhan: 11/11/2026}
+    blank: {mau: 6, kq: '< 1'}
+    dong:
+      - {phong: Phòng đóng gói cấp 1, vi_tri: 1, mau: 1, cfu: 2}
+      - {phong: Phòng đóng gói cấp 1, vi_tri: 2, mau: 2, cfu: '< 1'}
+      - {phong: Phòng đóng gói cấp 1, vi_tri: 3, mau: 3, cfu: '< 1'}
+      - {phong: Phòng đóng gói cấp 1, vi_tri: 4, mau: 4, cfu: 1}
+      - {phong: Phòng đóng gói cấp 1, vi_tri: 5, mau: 5, cfu: 1}
+  edoc:
+    BBLM: [[131671 _ ScanAll.pdf, [1, 2]]]
+    Ghi Chep: [[131671 _ ScanAll.pdf, [3, 4, 5]]]
+  bckq:
+    nhan: {bui: Nồng độ hạt bụi, vi_sinh: độ nhiễm bẩn vi sinh vật}
+    noi: ', '
+    ngoac: false
+    can_cu: {D: Mức quy định đối với khu vực sạch GMP Grade D nêu tại Phụ lục 2 kèm theo Thông tư số 14/2012/TT-BYT ngày 31/08/2012}
+  thay_bckq:
+    - ['- Nồng độ tiểu phân: 09 vị trí', '- Nồng độ hạt bụi: 09 vị trí;']
+    - ['- Độ nhiễm bẩn vi sinh vật: 05 vị trí', '- Độ nhiễm bẩn vi sinh vật: 05 vị trí.']
+  tbkq_sau: [bia_danh_sach, gop_dong_khu_vuc, khu_vuc_gmp_dat_lai, bang_tieu_phan, chu_tieu_phan, vi_sinh_tieu_phan,
+             bo_ngoac_ten_phong, giu_tieu_de_bang_dau, giu_khoi_ket_qua, ghi_chu_11pt, to_vang_ca_run_header]
+  bckq_sau: [gop_dong_khu_vuc, khu_vuc_gmp_dat_lai, bo_ngoac_ten_phong, thay_chu, bang_vien_dan_vi_sinh,
+             gui_mau_thu_nghiem, giu_tieu_de_bang, giu_doan_dan, to_vang_ca_run_header]

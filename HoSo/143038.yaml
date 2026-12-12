@@ -1,0 +1,175 @@
+bo_dung: vi_sinh
+mo_ta: |
+  Hồ sơ Q326D143038 - Công ty Cổ phần Opella Healthcare Việt Nam (17/11/2026) — 1 chứng thư (mã trần), Việt - Anh:
+    Vi sinh không khí 9 vị trí (Buck B30120, 100 L/phút x 2 phút = 200 L, đĩa tổng số) + vi sinh bề mặt 6 vị trí
+    (đĩa tiếp xúc Rodac), blank không khí (đĩa 10), blank bề mặt (đĩa 17); chỉ tiêu: tổng số vi sinh vật hiếu khí.
+    3 phòng pha chế hóa chất DC 10, DC 35, DC 38; nhà xưởng không sản xuất (nghỉ).
+  Chuyển từ build_143038.py sang bộ dựng vi_sinh (12/12/2026 — script cũ giữ lại).
+  Dựng theo khuôn bộ /2 vi sinh của build_135843.py (khuôn TBKQ K Pack Q326D124796, AGENTS 8C) + phần EN theo
+  build_137058.py.
+
+  Nguồn (Input/143038 — chép từ Z "Q326D143038 - Opella Healthcare Việt Nam - vskk - swab" 17/11/2026, chỉ đọc):
+    20261117173611826.pdf — scan hiện trường 6 trang:
+        tr. 1–2 BBLM BM3030.02 ngày 17/11/2026: PYC Q326D143038 ngày 09/11/2026; Đơn vị "Công ty Cổ phần Opella
+            Healthcare Việt Nam", địa chỉ Lô I-8-2, đường D8, Khu công nghệ cao, phường Tăng Nhơn Phú, TP HCM; địa điểm
+            (viết tay) "Nhà máy của Công ty Cổ phần Opella Health Việt Nam - <địa chỉ>"; thực hiện 10:00 – 11:30
+            17/11/2026; thiết bị Buck B30120; quy trình QUATEST 3 3030:2025; N2.TC.09; STT 1 vi sinh không khí
+            "Phòng pha chế hóa chất DC10, DC35, DC38" 09 mẫu, ký hiệu 1 → 9, 10 Blank; STT 2 vi sinh bề mặt 06 mẫu,
+            11 → 16, 17 Blank; chỉ tiêu tổng số vi sinh vật hiếu khí; "Tại thời điểm thực hiện, khu vực nêu trên ở trạng
+            thái nghỉ"; ký hiệu phiếu ghi chép Q326D143038/1; người thực hiện Nguyễn Tiến Phát; đại diện KH Nguyễn Phương Thảo.
+        tr. 3–6 Ghi chép BM3030.01: thời gian 10:00 – 14:30 (khác BBLM); thiết bị Buck + "Dụng cụ lấy mẫu vi sinh bề
+            mặt chuyên dụng"; mỗi phòng: HVAC cấp trên xuống, hồi tường, không sản xuất (nghỉ); APBuck 100 L/p, 2 phút;
+            TS lấy mẫu DC 10: 1, 2, 3; DC 35: 4, 5, 6; DC 38: 7, 8, 9, TS blank 10; bề mặt "Đĩa Rodac" (gạch
+            10 cm x 10 cm ở DC 10): DC 10 đĩa 11, 12 vách trái, vách phải; DC 35 đĩa 13, 14 vách trước, vách sau;
+            DC 38 đĩa 15, 16 (số 15 viết đè, nét giống "10"; sơ đồ ghi 15) vách ngay cửa, vách trước mặt; blank 17;
+            sơ đồ tay vị trí +1 +2 +3 mỗi phòng.
+    Scan/… Scan PYC.pdf — 16 trang (nhiều trang trắng): phiếu kiểm soát công việc; PYC (tên in "CÔNG TY CỔ PHẦN
+        SANOFI VIỆT NAM", mục 15 ngôn ngữ để trống, "Ngày dự kiến trả kết quả" trống); điều kiện chung; báo giá
+        QONV26016777 (27/10/2026: 9 vị trí không khí, 6 vị trí bề mặt, DC 10, DC 35, DC 38); PO E00213784 Opella.
+    Photos-1-001 (7)/Use — 4 ảnh người dùng chọn (1 bề mặt Rodac, 3 không khí Buck).
+    Thuc hien/ — biểu mẫu BM3030.01/.02 in sẵn (file người dùng, không dùng làm nguồn số liệu).
+    TBKQ/Edoc/KQ-Q326D143038-VSTN26030266.01 … .17.pdf (30/11/2026, người dùng đặt trên Z): .01–.09 không khí
+        CFU/đĩa 2, 3, 3, 4, 1, < 1, 4, < 1, 5; .10 blank không khí < 1; .11–.16 bề mặt 4,0 × 10⁰, < 1, < 1, < 1,
+        2,0 × 10⁰, < 1 CFU/đĩa; .17 blank bề mặt < 1.
+    Bảng 2 "Tiêu chuẩn/ Specification" của khách hàng (ảnh người dùng gửi trong chat 03/12/2026): mọi phòng khu
+        thuốc viên, thuốc nước, mỹ phẩm, lấy mẫu và khí cấp vào thiết bị, trạng thái hoạt động và nghỉ (TAMC):
+        không khí bằng máy (air sampler) báo động ≥ 160, chấp nhận ≤ 400 cfu/m³; đặt hộp (settle plate) NA;
+        bề mặt báo động ≥ 50, chấp nhận ≤ 100 cfu/25 cm².
+    Ghi chép tr. 4 (cuối) — sơ đồ tay 3 phòng: DC 38 (trên), TD + DC 35 (dưới DC 38), TD + DC 10 (trái, thấp hơn),
+        lối hẹp giữa DC 10 và TD/DC 35; không khí +1 +2 +3 mỗi phòng; bề mặt mũi tên 11 (vách trái DC 10),
+        12 (vách phải DC 10), 13 (vách dưới DC 35), 14 (vách DC 35 giáp DC 38), 15 (vách DC 38 giáp DC 35),
+        16 (vách trên DC 38) -> vẽ lại vi tính bằng draw.io (build_layout), ký hiệu theo TBKQ K1–K9, BM1–BM6.
+
+  Quyết định của người dùng (17/11/2026):
+    - "ngôn ngữ Việt - Anh nha" -> dựng TBKQ VN + EN.
+  Quyết định của người dùng (01/12/2026): "1. oke 2. oke 3. oke" — ghép KQTN theo thứ tự (.01–.10 không khí 1–10,
+    .11–.17 bề mặt 11–17); ngày gửi mẫu 17/11/2026; giữ K1–K9 / BM1–BM6, giờ kết thúc 11:30 theo BBLM, tên EN
+    "Opella Healthcare Vietnam Joint Stock Company", đĩa số 15.
+  Quyết định của người dùng (03/12/2026): "chạy 143038, bổ sung layout ghi tay cuối ghi chép, vẽ lại vi tính hoá,
+    và bổ sung ngưỡng" (kèm ảnh Bảng 2) -> sơ đồ vị trí lấy mẫu (TBKQ VN/EN, BCKQ) + mức quy định của khách hàng,
+    Đánh giá (TBKQ, BCKQ, phiếu tính toán). Bản dựng lại theo form mới BM201.06 (header không ghi ngày — AGENTS mục 2).
+    Người dùng đã sửa tay TBKQ VN/EN trên Z 03/12 15:53 (header "Ngày 27/11/2026"); hỏi lại -> "Giữ form mới"
+    (03/12/2026): header không ghi ngày, bản Z được thay bằng bản dựng mới.
+    "ghi kết quả CFU/25cm2, bổ sung trong báo cáo là KQTN CFU/đĩa, và đĩa Rodac có diện tích 25cm2" (03/12/2026)
+    -> TBKQ VN/EN bảng bề mặt ghi CFU/25 cm² (bỏ ghi chú ⁽²⁾); BCKQ giữ KQTN CFU/ đĩa + dòng "đĩa Rodac có diện
+    tích tiếp xúc 25 cm²".
+
+    "TD đúng là phòng thay đồ, thực hiện đánh giá với chấp nhận thôi, không cần đánh giá ngưỡng báo động"
+    (03/12/2026) -> sơ đồ "Thay đồ" / "Gowning"; câu Đánh giá (TBKQ, BCKQ) chỉ so giới hạn chấp nhận.
+    "Mức quy định chỉ ghi giới hạn chấp nhận thôi" (03/12/2026) -> dòng mức cuối bảng: ≤ 400 CFU/m³, ≤ 100 CFU/25 cm².
+    "sửa lại câu đánh giá là 'do đại diện Công ty Cổ phần Opella Healthcare Việt Nam cung cấp'" (04/12/2026) -> câu
+    Đánh giá TBKQ VN/EN + BCKQ: "do đại diện <tên KH> cung cấp" / "provided by the representative of <tên EN>".
+    "Đổi luôn cả hai" (04/12/2026) -> ghi chú ⁽¹⁾ dưới bảng và Căn cứ (Table 0 mục 8) cũng ghi tên khách hàng như trên.
+
+  Suy luận của AI (cần người dùng xác nhận):
+    - (Đã chốt 03/12/2026, xem trên) Bề mặt: KQTN CFU/đĩa, 01 đĩa Rodac = 25 cm².
+    - Ký hiệu TBKQ: không khí K1–K9 (BBLM 1–9), bề mặt BM1–BM6 (BBLM 11–16); BCKQ có cột "Ký hiệu mẫu (BBLM)".
+    - Thời gian: BBLM 10:00 – 11:30, ghi chép 10:00 – 14:30 -> BCKQ đang ghi theo BBLM.
+    - Tên KH theo BBLM (Opella; PYC in tên cũ Sanofi — đổi tên hiệu lực 09/11/2026, xem 139329); tên EN
+      "Opella Healthcare Vietnam Joint Stock Company" như 139329. Địa điểm: BBLM viết "Opella Health", ghi chép
+      "Opella Healthcare" -> ghi "Nhà máy của Công ty Cổ phần Opella Healthcare Việt Nam - <địa chỉ>".
+    - Bề mặt lấy bằng đĩa tiếp xúc Rodac: đơn vị kết quả "CFU/ đĩa" như KQTN; thiết bị eq("dia_rodac").
+    - Tên vị trí không khí "Vị trí 1/2/3" theo sơ đồ tay (+1 +2 +3); bề mặt theo chữ trên ghi chép.
+    - Ngày yêu cầu cấp KQTN = ngày KQTN 30/11/2026 (bản 01/12 đã giao; PYC để trống "Ngày dự kiến trả kết quả").
+    - 1 báo cáo -> số chứng thư mã trần (BBLM ghi ký hiệu phiếu ghi chép "Q326D143038/1").
+    - Ảnh: lưới 2 cột, không chú thích (AGENTS mục 3; chú thích nhóm kiểu K Pack chưa được duyệt).
+
+  Chạy:  python lam.py 143038 [--pdf]   (DOCX + XLSX + Edoc + sơ đồ draw.io)
+         python lam.py 143038 --tao-lai-so-do   (dựng lại .drawio từ tọa độ YAML — bỏ chỉnh tay)
+  Sơ đồ: người dùng sửa tab `so_do_vi_tri_vn` trong draw.io (kéo ký hiệu), Ctrl+S, chạy lại script.
+  Không đồng bộ Z trong code (network_dir trống) — chép lên Z bằng Core/Tools/ai_files.py (AGENTS mục 0).
+cau_hinh:
+  code: Q326D143038
+  reg_date: 09/11/2026
+  sample_date: 17/11/2026
+  start: '10:00'
+  end: '11:30'
+  client:
+    name_vn: Công ty Cổ phần Opella Healthcare Việt Nam
+    name_en: Opella Healthcare Vietnam Joint Stock Company
+    address_vn: Lô I-8-2, đường D8, Khu công nghệ cao, phường Tăng Nhơn Phú, Thành phố Hồ Chí Minh
+    address_en: Lot I-8-2, D8 Street, Saigon Hi-Tech Park, Tang Nhon Phu Ward, Ho Chi Minh City
+  executor: Phát
+  procedure: QUATEST 3 3030:2025, N2.TC.09
+  equipments: [buck_b30120, dia_rodac]
+  trang_thai_xuong: {vn: không hoạt động sản xuất., en: Not in operation.}
+  phong:
+    DC 10: [Phòng pha chế hóa chất DC 10, Chemical preparation room DC 10]
+    DC 35: [Phòng pha chế hóa chất DC 35, Chemical preparation room DC 35]
+    DC 38: [Phòng pha chế hóa chất DC 38, Chemical preparation room DC 38]
+  chi_tieu: {vn: Tổng số vi sinh vật hiếu khí, en: Total aerobic plate count}
+  anh:
+    thu_muc: Photos-1-001 (7)/Use
+    files: [20261117_111021.jpg, 20261117_113458.jpg, 20261117_113506.jpg, 20261117_110630.jpg]
+    rong_tbkq: 7.0
+    rong_bckq: 7.0
+  ngay_yc_kqtn: 30/11/2026
+  khong_khi:
+    luu_luong_lpm: 100
+    phut: 2
+    feller_lo: 380
+    kqtn: {so: VSTN26030266.01~.10, ngay: 30/11/2026, ngay_gui_mau: 17/11/2026}
+    blank: {mau: 10, kq: < 1 CFU/ đĩa}
+    muc: {chap_nhan: 400, don_vi: CFU/m³, don_vi_en: CFU/m³}
+    dong:   # [ký hiệu TBKQ, số mẫu BBLM, phòng, vị trí VN, vị trí EN, KQTN CFU/đĩa]
+      - [K1, 1, DC 10, Vị trí 1, Location 1, 2]
+      - [K2, 2, DC 10, Vị trí 2, Location 2, 3]
+      - [K3, 3, DC 10, Vị trí 3, Location 3, 3]
+      - [K4, 4, DC 35, Vị trí 1, Location 1, 4]
+      - [K5, 5, DC 35, Vị trí 2, Location 2, 1]
+      - [K6, 6, DC 35, Vị trí 3, Location 3, '< 1']
+      - [K7, 7, DC 38, Vị trí 1, Location 1, 4]
+      - [K8, 8, DC 38, Vị trí 2, Location 2, '< 1']
+      - [K9, 9, DC 38, Vị trí 3, Location 3, 5]
+  be_mat:
+    kqtn: {so: VSTN26030266.11~.17, ngay: 30/11/2026, ngay_gui_mau: 17/11/2026}
+    blank: {mau: 17, kq: < 1 CFU/ đĩa}
+    muc: {chap_nhan: 100, don_vi: CFU/25 cm², don_vi_en: CFU/25 cm²}
+    don_vi_kqtn: CFU/ đĩa
+    don_vi_tbkq: CFU/25 cm²
+    lod: '1'
+    ghi_chu_bckq: "- KQTN vi sinh bề mặt biểu thị theo CFU/ đĩa; đĩa Rodac có diện tích tiếp xúc 25 cm² → kết quả CFU/ đĩa tương ứng CFU/25 cm² (TBKQ ghi kết quả theo CFU/25 cm²)."
+    dong:   # kết quả ghi như KQTN (AGENTS mục 13)
+      - [BM1, 11, DC 10, Vách trái, Left wall, '4,0 × 10⁰']
+      - [BM2, 12, DC 10, Vách phải, Right wall, '< 1']
+      - [BM3, 13, DC 35, Vách trước, Front wall, '< 1']
+      - [BM4, 14, DC 35, Vách sau, Rear wall, '< 1']
+      - [BM5, 15, DC 38, Vách ngay cửa ra vào, Wall next to the door, '2,0 × 10⁰']
+      - [BM6, 16, DC 38, Vách đối diện cửa ra vào, Wall opposite the door, '< 1']
+  so_do:   # vẽ lại vi tính từ sơ đồ tay trang 4 ghi chép (tỉ lệ theo sơ đồ tay, không theo kích thước thật)
+    thu_muc: TBKQ/_diagrams/vi_tri
+    rong: 2150
+    cao: 1250
+    phong:
+      DC 38: [930, 120, 1770, 435]
+      TD2: [930, 435, 1185, 700]
+      DC 35: [1185, 435, 1770, 700]
+      TD1: [555, 535, 810, 700]
+      DC 10: [414, 700, 825, 1210]
+    duong: [[[825, 700], [930, 700]], [[930, 700], [930, 1210]]]   # lối hẹp giữa DC 10 và TD / DC 35
+    khong_khi: {K1: [540, 790], K2: [650, 930], K3: [765, 1060], K4: [1625, 615], K5: [1290, 560],
+                K6: [1460, 510], K7: [1530, 355], K8: [1080, 270], K9: [1335, 200]}
+    be_mat:    # [điểm trên vách, chỗ đặt nhãn] — mũi tên dẫn từ nhãn vào vách
+      BM1: [[414, 830], [300, 830]]
+      BM2: [[825, 830], [715, 830]]
+      BM3: [[1460, 700], [1460, 775]]
+      BM4: [[1380, 435], [1380, 645]]
+      BM5: [[1200, 435], [1200, 360]]
+      BM6: [[1180, 120], [1180, 52]]
+    chu:
+      vn: [[230, 960, Phòng DC 10], [1975, 570, Phòng DC 35], [1560, 55, Phòng DC 38], [682, 618, Thay đồ], [1057, 568, Thay đồ]]
+      en: [[230, 960, Room DC 10], [1975, 570, Room DC 35], [1560, 55, Room DC 38], [682, 618, Gowning], [1057, 568, Gowning]]
+    chu_giai:
+      vn: [Vị trí lấy mẫu vi sinh vật trong không khí (K1 – K9), Vị trí lấy mẫu vi sinh vật trên bề mặt (BM1 – BM6)]
+      en: [Microbial sampling location in workplace air (K1 – K9), Microbial sampling location on surface (BM1 – BM6)]
+    chu_thich: ['Sơ đồ 1: Vị trí lấy mẫu vi sinh vật', 'Diagram 1: Microbial sampling locations']
+    rong_tbkq_cm: 15.0
+    rong_bckq_cm: 12.5
+  bckq:
+    mo_ta_lay_mau: "- Vi sinh không khí: thiết bị Buck Bio-Culture B30120, lưu lượng 100 lít/phút, thời gian 02 phút/đĩa (200 lít; mỗi vị trí 01 đĩa tổng số); 01 mẫu blank (đĩa 10). Vi sinh bề mặt: đĩa tiếp xúc Rodac, mỗi vị trí 01 đĩa; 01 mẫu blank (đĩa 17)."
+    trang_thai: "- Tại thời điểm thực hiện, các khu vực lấy mẫu ở trạng thái nghỉ (không sản xuất); hệ thống HVAC cấp gió trên xuống, hồi tường."
+    danh_gia_dan: "- Đánh giá: theo mức quy định do đại diện Công ty Cổ phần Opella Healthcare Việt Nam cung cấp (Bảng 2 Tiêu chuẩn — tổng số vi sinh vật hiếu khí, trạng thái hoạt động và nghỉ):"
+  edoc:
+    BBLM: [[20261117173611826.pdf, [1, 2]]]
+    Ghi Chep: [[20261117173611826.pdf, [3, 4, 5, 6]]]
+    Khac: [[Scan/Q326D143038 - Opella Healthcare Việt Nam - Scan PYC.pdf, null]]
