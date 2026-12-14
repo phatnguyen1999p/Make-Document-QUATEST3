@@ -690,10 +690,12 @@ def bckq_kqtn_issues(lines: list[str]) -> list[tuple[str, str]]:
             seq.append(None)
             continue
         m2 = re.fullmatch(r"([A-Z]+\d+)\.(\d+)", m.group(1).strip())
-        seq.append((m2.group(1), int(m2.group(2))) if m2 else None)
+        # Phiếu khác ngày thì phải tách dòng (AGENTS mục 7) — ngày là một phần của khóa so.
+        nd = re.search(r"ngày\s+(\d{1,2}/\d{1,2}/\d{4}|…+)", ln[m.end(1):])
+        seq.append((m2.group(1), int(m2.group(2)), nd.group(1) if nd else None) if m2 else None)
     run = 1
     for x, y in zip(seq, seq[1:]):
-        if x and y and x[0] == y[0] and y[1] == x[1] + 1:
+        if x and y and x[0] == y[0] and y[1] == x[1] + 1 and x[2] == y[2]:
             run += 1
             if run >= 2:
                 return [(LOI, f"BCKQ: dòng KQTN chưa gộp — {x[0]}.{x[1]:02d} và {y[0]}.{y[1]:02d} mỗi mẫu một dòng; "
