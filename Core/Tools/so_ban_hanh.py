@@ -778,6 +778,9 @@ def dossier_files(code: str, on_z: bool = False) -> list[str]:
                 out += [os.path.join(d, f) for f in sorted(os.listdir(d))
                         if (is_vn_tbkq(os.path.join(d, f)) or "bckq" in fold(f)) and f.lower().endswith(".docx")
                         and not f.startswith("~$") and code in f]
+        if not out:                                       # hồ sơ chia đợt (120423 "Đợt n") / thư mục tên lạ
+            out = [p for p in _walk_docx(z, 3)
+                   if code in os.path.basename(p) and (is_vn_tbkq(p) or "bckq" in fold(os.path.basename(p)))]
         return out
     inp = os.path.join(WS, "Input", code)
     out = []
