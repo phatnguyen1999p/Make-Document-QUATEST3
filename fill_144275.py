@@ -258,7 +258,7 @@ def bckq_nsh():
                 else:
                     print(f"[CẢNH BÁO] BCKQ NSH {code}: {len(cs)} ô")
             elif h == "Kí hiệu mẫu" and c0 == "Thiết bị sử dụng":
-                F.hl(row.cells[1]._tc)                   # máy pH Mettler: anh Toàn không đo pH -> tô vàng, báo
+                set_cell(row.cells[1], "-")              # anh Toàn không dùng máy pH: bỏ Mettler (Minh 14/12/2026)
             elif h == "Ký hiệu mẫu" and code == c0:      # Đánh giá: chờ KQTN
                 cs = [c for j, c in enumerate(row.cells) if j == 0 or c._tc is not row.cells[j - 1]._tc]
                 for c in cs[1:]:
