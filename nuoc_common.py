@@ -1123,6 +1123,15 @@ def lim_of(sample, name):
     return "-"
 
 
+def _uniq(names):
+    """Bỏ tên trùng, giữ thứ tự (Đánh giá từng ghi "pH, pH" — 143325, 14/12/2026)."""
+    out = []
+    for n in names:
+        if n not in out:
+            out.append(n)
+    return out
+
+
 def eval_lines_en(rows, sample, names_en):
     """Đánh giá bản EN (câu chữ theo khung người dùng 131229)."""
     if any(PLACEHOLDER in r["result"] for r in rows):
@@ -1136,6 +1145,7 @@ def eval_lines_en(rows, sample, names_en):
             no_eval.append(names_en.get(r["name"], r["name"]))
         elif not v:
             fail.append(names_en.get(r["name"], r["name"]))
+    no_eval, fail = _uniq(no_eval), _uniq(fail)
     lines = []
     if no_eval:
         lines.append(("", "Non-evaluated parameter", ", ".join(no_eval)))
@@ -1154,6 +1164,7 @@ def eval_lines(rows, sample):
             continue
         v = evaluate(r["result"], lim_of(sample, r["name"]))
         (no_eval if v is None else ok if v else fail).append(short_name(r["name"]))
+    no_eval, fail, ok = _uniq(no_eval), _uniq(fail), _uniq(ok)   # "pH, pH" (pH hiện trường + PTN, 143325 14/12/2026)
     lines = []
     if no_eval and sample.get("no_eval_line", True):   # False: mức "-" trong bảng là đủ (người dùng 25/11/2026, 121198)
         lines.append((w, "không đánh giá", ", ".join(no_eval)))
@@ -1351,7 +1362,9 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
                     done_ref.add(s["bckq_ref"])
                     b.para(s["bckq_ref"]).alignment = WD_ALIGN_PARAGRAPH.LEFT
                 continue
-            run.append((s["ky_hieu"], kq["so_phieu"] if kq else None, (kq or {}).get("ngay")))
+            # phiếu chưa ký: không tự điền ngày (ngày suy từ hạn thử nghiệm) — 143325, 14/12/2026
+            run.append((s["ky_hieu"], kq["so_phieu"] if kq else None,
+                        None if (kq or {}).get("chua_ky") else (kq or {}).get("ngay")))
         flush()
     for q in qc:
         qn_ = re.sub(r"^(?i:mẫu)\s+", "", q['ten_mau'].split('-')[-1].strip())   # "Mẫu QC" -> "QC"
