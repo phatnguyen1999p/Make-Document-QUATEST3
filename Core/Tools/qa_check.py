@@ -538,6 +538,9 @@ def _form_chi_tieu(docx_path: str, text: str) -> bool:
 PENDING_TAGS = ("[Placeholder Found]", "[Yellow Highlight]")
 
 
+_FORM_REF = False                              # đang chạy QA trên chính form gốc (form_goc.soften) -> không so form
+
+
 def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = None) -> dict:
     issues = []
     warnings = []
@@ -1104,6 +1107,32 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
                 warnings.extend(pw)
             except Exception as e:
                 warnings.append(f"[Page Fill Skipped] {e}")
+
+    # QUY TẮC FORM GỐC (AGENTS mục 13, người dùng chốt 10/12/2026): TBKQ có form GĐV để sẵn -> bảng kết quả phải giống y
+    # form ([Form Mismatch], [Form Limit Lost] — LỖI, không chép Z); lỗi QA khác trùng chữ / định dạng có sẵn của form
+    # hạ thành cảnh báo [Form Text] (QA không được đè lên chữ nằm trong form) — Core/Tools/form_goc.py
+    global _FORM_REF
+    if not is_tem and not _FORM_REF:
+        try:
+            from Core.Tools import form_goc as _fg
+            fe, fw, fpath = _fg.check_docx(docx_path)
+            warnings.extend(fw)
+            if fpath:
+                _FORM_REF = True
+                try:                                   # cùng loại lỗi có sẵn ở chính form -> không bắt sửa
+                    import contextlib, io as _io
+                    with contextlib.redirect_stdout(_io.StringIO()):
+                        ref = check_single_docx(fpath, code=code)
+                    ftags = {re.match(r"^\[[^\]]+\]", i).group(0) for i in ref.get("issues", []) if i.startswith("[")}
+                except Exception:
+                    ftags = set()
+                finally:
+                    _FORM_REF = False
+                issues, soft = _fg.soften(issues, fpath, ftags, docx_path)
+                warnings.extend(soft)
+            issues.extend(fe)
+        except Exception as e:
+            warnings.append(f"[Form Check Skipped] {type(e).__name__}: {e}")
 
     # Ô chờ KQTN / số liệu (……… tô vàng) không chặn chép Z (người dùng chốt 05/12/2026: "hồ sơ nếu chưa đầy đủ
     # KQTN hoặc số liệu thì vẫn chép lên Z, nhưng highlight vàng các vị trí thiếu số liệu") -> trạng thái CHO_SO_LIEU;

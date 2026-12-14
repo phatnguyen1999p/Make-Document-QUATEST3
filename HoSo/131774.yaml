@@ -1,0 +1,70 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D131774 — Công ty Cổ phần Ngô Han — 1 mẫu nước thải sau xử lý (NT), so sánh QCVN 40:2011/BTNMT cột B, Kq = 1,1,
+  Kf = 1,2; 1 chứng thư mã trần + BCKQ. CÓ KQTN MTTN26019521 (10/11/2026) + mẫu QC MTTN26019522 (02/11/2026).
+
+  Nguồn (chép từ Z `0.VIMCERTS078\Q326D131774 - NGO HAN - NUOC THAI` về Input\131774, chỉ đọc):
+    - `131774 - BBLM.pdf` (23/10/2026, 2 trang): PYC Q326D131774 ngày 16/10/2026; địa chỉ "Tổ 6, Ấp Hiền Đức, Xã Phước
+      Thái, Thành phố Đồng Nai"; địa điểm = địa chỉ mục 3; đo 09:00 – 09:35; quy trình QUATEST3 3030:2025, N2.TC.N.06;
+      01 vị trí "Ống dẫn nước thải sau xử lý", ký hiệu NT; ghi tay "Theo quy định Công ty, không thể hiện hình ảnh tại
+      TBKQ"; trang 2 đo hiện trường NT: pH 6,97; nhiệt độ 29,2 °C; TDS -; clo dư 0,1 mg/L; người thực hiện Phạm Quốc Nghĩa.
+    - `KQTN\KQ-Q326D131774-MTTN26019521.pdf` ("Q326D131774 - NT", 26 thông số); `KQTN\KQ-Q326D131774-MTTN26019522.pdf`
+      (chép từ `131774 - KQTN MTTN26019522.pdf`, "Q326D131774 - QC", TSS KPH).
+    - Bản người dùng tự làm trên Z (sao lưu `Input\131774\_Z_08-12`): `3. TBKQ - Q326D131774.docx` (bảng 29 thông số, mức
+      QCVN 40 × 1,32), `2. BCKQ - Q326D131774.docx` (ngày gửi mẫu 23/10/2026, nhận xét mẫu QC). Bản form đã sửa đơn vị
+      "mg/l" -> "mg/L" (AGENTS 8C): `Input\131774\_form\Q326D131774 - TBKQ (form).docx`.
+    - Thiết bị đo hiện trường theo bản người dùng: Mettler Toledo Seven2Go S2 (pH, nhiệt độ), Hach DR300 (clo dư).
+    - MST: không có trong giấy tờ của hồ sơ -> chưa đối chiếu MST (AGENTS mục 15).
+
+  Quyết định của người dùng: 08/12/2026 "chạy hồ sơ 131774" + chọn "Dựng lại đầy đủ" -> dựng lại theo quy tắc hiện hành
+  (form BM201.06, PDF tên DocHub), giữ nội dung bản người dùng, điền KQTN vào bản TBKQ người dùng (`form_ketqua`).
+  08/12/2026 "Sửa và chép lại": bỏ đuôi "(29 thông số)" ở ô Chỉ tiêu thử nghiệm của bản form (`_form`) — [Chi Tieu Gop].
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. Coliforms ghi "7,9 × 10²" như KQTN (bản tay ghi 790) — AGENTS 13.
+    2. Ô Chỉ tiêu thử nghiệm ghi đủ 29 thông số theo bảng kết quả (bản tay liệt kê 13 thông số, có "crom II").
+    3. Ngày yêu cầu cấp KQTN = ngày KQTN (quy ước người dùng 26/11/2026; bản tay ghi 04/11 và 03/11).
+    4. Thời điểm lấy mẫu: BBLM không ghi riêng -> "-".
+
+  Chạy:  python lam.py 131774 [--pdf]
+cau_hinh:
+  code6: '131774'
+  loai: nuoc thai
+  kind: nt
+  client_vn: Công ty Cổ phần Ngô Han
+  address_vn: Tổ 6, ấp Hiền Đức, xã Phước Thái, Thành phố Đồng Nai
+  reg_date: 16/10/2026
+  dates: [23/10/2026]
+  time_bckq: Ngày 23/10/2026 từ 09:00 đến 09:35
+  site_vn: Nhà máy của Công ty Cổ phần Ngô Han, tổ 6, ấp Hiền Đức, xã Phước Thái, Thành phố Đồng Nai
+  scope_vn: Lấy mẫu và giám định chất lượng nước thải
+  procedure: QUATEST 3 3030:2025, N2.TC.N.06
+  equip: [mettler_s2, hach_dr300]
+  executor: Nghĩa
+  witness_vn: '-'
+  chi_dinh_bckq: đại diện Công ty Cổ phần Ngô Han
+  send_date: 23/10/2026
+  req_date: null                  # = ngày KQTN (người dùng 26/11/2026)
+  qc_note: (Kết quả TSS < 2,0 mg/L phù hợp với bản chất nước khử ion)
+  field_devices:
+    pH: Mettler Toledo Seven2Go S2
+    Nhiệt độ: Mettler Toledo Seven2Go S2
+    Clo dư: Hach DR300
+  bckq_notes: ['- Theo quy định của Công ty, không thể hiện hình ảnh tại TBKQ (BBLM).']
+  form_ketqua:
+    '*': !in '_form/Q326D131774 - TBKQ (form).docx'
+  samples:
+  - ky_hieu: NT
+    kqtn_key: NT
+    time: '-'
+    vi_tri: Ống dẫn nước thải sau xử lý
+    params: !draft_params {path: !in '_form/Q326D131774 - TBKQ (form).docx'}
+    limits: !draft_limits {path: !in '_form/Q326D131774 - TBKQ (form).docx'}
+    standard_vn: QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp
+    limit_head: Giá trị tối đa ^(1)
+    limit_note: Giới hạn tối đa tham chiếu theo QCVN 40:2011/BTNMT, giá trị C - cột B; Kq = 1,1; Kf = 1,2.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên với mức quy định tương ứng tại QCVN 40:2011/BTNMT, cột B (Kq = 1,1; Kf = 1,2):'
+    field:
+      pH: 6,97
+      Nhiệt độ: 29,2
+      Clo dư: 0,1

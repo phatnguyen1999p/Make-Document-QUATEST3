@@ -66,6 +66,7 @@ from docx.text.paragraph import Paragraph  # noqa: E402
 import build_tamanh_mtld_2026 as ta  # noqa: E402
 from fill_138845 import highlight_ph, page_fields, tr_prop, keep_next, PH  # noqa: E402
 from Core.Tools.equipment_names import name as eqn  # noqa: E402
+from Core.Models.dossier import bckq_reporter  # noqa: E402
 
 CODE6 = "140063"
 CODE = "Q326D" + CODE6
@@ -81,7 +82,7 @@ ADDR_VN = ("Lô 123-128-129-130, đường số 6, Khu chế xuất và công ng
 SITE_VN = f"Nhà máy của {NAME_VN} - {ADDR_VN}"
 
 AIR_LOCS = ["Phòng sản xuất phôi – Máy Husky 10",
-            "Khu vực máy DAKKO và Lazer",
+            "Mẫu không khí trong khu vực máy Dakko và Lazer",      # người dùng 09/12/2026
             "Phòng sản xuất nắp – Máy Sacmi 7",
             "Phòng sản xuất phôi – Máy Husky 11",
             "Phòng Camera 01"]
@@ -90,8 +91,8 @@ SWAB_LOCS = ["Bàn tay kỹ thuật viên Husky 3",
              "Băng tải máy Husky 10",
              "Đồng phục công nhân máy Husky 06",
              "Đồng phục công nhân máy Husky 09",
-             "Tay kỹ thuật viên máy in Lazer 01",
-             "Băng tải máy in DAKKO 02",
+             "Tay kĩ thuật viên tại máy InLazer 01",                # người dùng 09/12/2026
+             "Băng tải máy in Dakko 2",                             # người dùng 09/12/2026
              "Bao nilon chứa sản phẩm hoàn thiện máy DAKKO 01",
              "Tay kỹ thuật viên máy Sacmi 2",
              "Băng tải máy Sacmi 5",
@@ -105,12 +106,50 @@ SWAB_LOCS = ["Bàn tay kỹ thuật viên Husky 3",
              "Băng tải máy Camera 01",
              "Bao nilon chứa sản phẩm máy Camera 01"]
 
-# --- KQTN: điền khi có rồi chạy lại ---
-AIR = {}      # {"K1": (TSVSVHK, men, mốc) CFU/m³}
-SWAB = {}     # {"BM1": (TSVSVHK, men, mốc, E. coli) CFU/100 cm²}
-WATER = {}    # {"Tổng số vi sinh vật hiếu khí": (phương pháp, kết quả), ...}
-LOD_AIR = ""  # ngưỡng Ghi chú không khí, vd "10"
-LOD_SWAB = ""
+# --- KQTN (bản ký 09/12/2026, về 10/12/2026): VSTN26030986 .01 NSX, .02–.06 K1–K5, .07 K6 blank;
+#     VSTN26030987 .01–.19 bề mặt 1–19, .20 blank. Không khí: CFU/đĩa -> hiệu chỉnh bảng Conversion Buck B30120
+#     (Feller 380 lỗ, như phiếu 2025) -> / 0,1 m³ (100 L/phút x 1 phút); "< 1" -> "< 10" CFU/m³ (AGENTS mục 13).
+#     Bề mặt: CFU/mẫu (1 que swab 100 cm²) = CFU/100 cm², ghi như KQTN.
+KQTN_AIR, KQTN_SWAB, KQTN_DATE = "VSTN26030986", "VSTN26030987", "09/12/2026"
+AIR_RAW = {"K1": (50, 4, 22), "K2": (28, "< 1", 18), "K3": (2, "< 1", 2), "K4": (18, "< 1", 11),
+           "K5": (43, "< 1", 26)}                  # (TSVSVHK, men, mốc) CFU/đĩa
+AIR_BLANK = ("< 1", "< 1", "< 1")                   # K6 (blank)
+AIR_VOL = 0.1
+BUCK_HOLES = 380
+
+
+def buck(r):
+    """Hiệu chỉnh theo bảng Conversion Buck B30120 (Feller, 380 lỗ) — như build_131671 / phiếu 2025."""
+    if isinstance(r, str):
+        return r
+    s_ = 0.0
+    for i in range(1, r + 1):
+        s_ = round(s_ + 1 / (BUCK_HOLES - i + 1), 6)
+    return round(s_ * BUCK_HOLES)
+
+
+def air_m3(r):
+    c = buck(r)
+    return f"< {round(1 / AIR_VOL)}" if isinstance(c, str) else str(round(c / AIR_VOL))
+
+
+AIR = {k: tuple(air_m3(x) for x in v) for k, v in AIR_RAW.items()}      # {"K1": (TSVSVHK, men, mốc) CFU/m³}
+_N = "< 10"
+SWAB = {f"BM{i}": v for i, v in enumerate([                              # (TSVSVHK, men, mốc, E. coli) CFU/100 cm²
+    ("2,3 x 10³", _N, _N, _N), (_N, _N, _N, _N), (_N, _N, _N, _N), (_N, _N, _N, _N), (_N, _N, _N, _N),
+    ("1,0 x 10²", _N, _N, _N), (_N, _N, _N, _N), (_N, _N, _N, _N), ("7,0 x 10¹", "2,0 x 10¹", _N, _N),
+    ("6,9 x 10²", "4,3 x 10³", _N, _N), (_N, _N, _N, _N), (_N, _N, _N, _N), (_N, _N, _N, _N), (_N, _N, _N, _N),
+    (_N, _N, _N, _N), ("7,0 x 10¹", "3,0 x 10¹", _N, _N), (_N, _N, _N, _N), (_N, _N, _N, _N),
+    ("2,0 x 10¹", _N, _N, _N)], 1)}
+SWAB_BLANK = (_N, _N, _N, _N)                                           # ống 20
+WATER = {"Tổng số vi sinh vật hiếu khí": ("SMEWW 9215B:2023", "< 1"),   # VSTN26030986.01 (NSX)
+         "Tổng số nấm men": ("SMEWW 9610B:2023", "< 1"),
+         "Tổng số nấm mốc": ("SMEWW 9610B:2023", "< 1"),
+         "Escherichia coli": ("ISO 9308-1:2014/Amd 1:2016", "< 1")}
+SEND_DATE = "01/12/2026"   # ngày nhận mẫu trên phiếu KQTN (không có biên bản gửi mẫu trong hồ sơ — AGENTS mục 13)
+RECV_DATE = "10/12/2026"   # KQTN về 10/12/2026
+LOD_AIR = "10"  # ngưỡng Ghi chú không khí (100 L)
+LOD_SWAB = "10"
 
 INPUT_DIR = os.path.join(WORKSPACE, "Input", CODE6)
 FORM1 = os.path.join(INPUT_DIR, "3.  TBKQ - vn - swab + vskk .docx")
@@ -483,26 +522,28 @@ def bckq(dst):
     fill_photos(doc.tables[2], [os.path.join(PHOTO_DIR, f) for f in PHOTOS1 + [PHOTO_NSX]])
     # không khí: K1–K5 + blank (đĩa 6)
     air = doc.tables[3]
+    grp = None
     for tr in air._tbl.findall(W + "tr")[1:]:
         cs = cells(tr, air)
         lab = cs[0].text.strip()
-        if lab.startswith(("Vị trí", "Blank")) or len(cs) < 5:
+        if lab.startswith("Vị trí K"):
+            grp = lab.split()[-1]
             continue
-        blank_grp = False
-        prev = tr.getprevious()
-        while prev is not None:
-            pl = ptxt(prev).strip()
-            if pl.startswith("Vị trí") or pl.startswith("Blank"):
-                blank_grp = pl.startswith("Blank")
-                break
-            prev = prev.getprevious()
-        set_c(cs[2], PH)
-        if blank_grp:
+        if lab.startswith("Blank"):
+            grp = "BLANK"
+            continue
+        if len(cs) < 5:
+            continue
+        j = 0 if "hiếu khí" in lab else 1 if "men" in lab else 2
+        if grp == "BLANK":
+            set_c(cs[2], AIR_BLANK[j])
             set_c(cs[3], "-")
             set_c(cs[4], "-")
         else:
-            set_c(cs[3], PH)
-            set_c(cs[4], PH)
+            raw = AIR_RAW[grp][j]
+            set_c(cs[2], str(raw))
+            set_c(cs[3], str(buck(raw)))
+            set_c(cs[4], AIR[grp][j])
     for c in ta.ucells(air.rows[0]):
         if "0,12" in c.text:
             set_c(c, c.text.replace("0,12", "0,1"), bold=None)
@@ -510,24 +551,29 @@ def bckq(dst):
     sw = doc.tables[4]
     for tr in sw._tbl.findall(W + "tr")[2:]:
         cs = cells(tr, sw)
-        for c in cs[2:]:
-            set_c(c, PH)
+        k = cs[0].text.strip()
+        vals = SWAB_BLANK if k.startswith("Blank") else SWAB[k]
+        for c, v in zip(cs[2:], vals):
+            set_c(c, v)
     for tr in sw._tbl.findall(W + "tr")[:2]:
         tr_prop(tr, "w:tblHeader")
     # đoạn văn
+    sec = ""
     for p_el in list(doc.element.body.iter(W + "p")):
         p = Paragraph(p_el, doc)
         s = nfc(p.text).strip()
+        if s.startswith("4.6."):
+            sec = s[:5]
         if s.startswith("- Lưu lượng lấy mẫu"):
             ta.set_par(p, "- Lưu lượng lấy mẫu: 100 lít/phút")
         elif s.startswith("- Thời gian lấy mẫu"):
             ta.set_par(p, "- Thời gian lấy mẫu: 1 phút")
         elif s.startswith("- Xem KQTN tại phiếu KQTN"):
-            ta.set_par(p, f"- Xem KQTN tại phiếu KQTN {PH};")
+            ta.set_par(p, f"- Xem KQTN tại phiếu KQTN {KQTN_AIR if '4.6.1' in sec else KQTN_SWAB};")
         elif s.startswith("- Kết quả thử nghiệm mẫu Blank – các đĩa"):
-            ta.set_par(p, f"- Kết quả thử nghiệm mẫu Blank – các đĩa ký hiệu số 6: {PH}")
+            ta.set_par(p, "- Kết quả thử nghiệm mẫu Blank – các đĩa ký hiệu số 6: < 1 CFU/ đĩa môi trường lấy mẫu đảm bảo kết quả.")
         elif s.startswith("- Kết quả thử nghiệm mẫu Blank – các ống"):
-            ta.set_par(p, f"- Kết quả thử nghiệm mẫu Blank – các ống ký hiệu số 20: {PH}")
+            ta.set_par(p, "- Kết quả thử nghiệm mẫu Blank – các ống ký hiệu số 20: < 10 CFU/ mẫu môi trường lấy mẫu đảm bảo kết quả.")
         elif s.startswith("- KQTN kết quả được biểu thị < 102"):
             p_el.getparent().remove(p_el)
         elif s.startswith("- KQTN kết quả được biểu thị < 10 CFU"):
@@ -535,20 +581,23 @@ def bckq(dst):
         elif s.startswith("- Theo phương pháp thử nghiệm, KQTN được biểu thị < 1"):
             pass
         elif s.startswith("4.6.3"):
-            ta.set_par(p, f"4.6.3 Kết quả lấy mẫu vi sinh nước rửa tay: xem tại phiếu KQTN số {PH}")
+            ta.set_par(p, f"4.6.3 Kết quả lấy mẫu vi sinh nước rửa tay: xem tại phiếu KQTN số {KQTN_AIR}.01")
         elif re.match(r"^(b\. |c\. )?Phiếu KQTN số", s):
             pre = s.split("Phiếu")[0]
-            ta.set_par(p, f"{pre}Phiếu KQTN số {PH} ngày {PH}")
-        elif s.startswith(("Ngày gửi mẫu", "Ngày yêu cầu cấp KQTN", "Ngày nhận KQTN")):
+            so = {"": f"{KQTN_AIR}.01", "b. ": f"{KQTN_SWAB}.01 – .20", "c. ": f"{KQTN_AIR}.02 – .07"}[pre]
+            ta.set_par(p, f"{pre}Phiếu KQTN số {so} ngày {KQTN_DATE}")
+        elif s.startswith("Ngày gửi mẫu"):
+            ta.set_par(p, f"Ngày gửi mẫu: {SEND_DATE}")
+        elif s.startswith(("Ngày yêu cầu cấp KQTN", "Ngày nhận KQTN")):
             lab = s.split(":")[0]
-            ta.set_par(p, f"{lab}: {PH}")
+            ta.set_par(p, f"{lab}: {KQTN_DATE if lab.startswith('Ngày yêu cầu') else RECV_DATE}")
         elif s.startswith(("Ngày kết thúc hồ sơ thực tế", "Ngày báo cáo")):
             lead = p.text[:len(p.text) - len(p.text.lstrip())]
             lab = s.split(":")[0]
             ta.set_par(p, f"{lead}{lab}: {CERT_DATE}")
         elif s.startswith("Người báo cáo"):
             lead = p.text[:len(p.text) - len(p.text.lstrip())]
-            ta.set_par(p, f"{lead}Người báo cáo: Nghĩa + Minh", bold=False)
+            ta.set_par(p, f"{lead}Người báo cáo: {bckq_reporter('Nghĩa')}", bold=False)
     for tbl in doc.element.body.iter(W + "tbl"):
         for sz in list(tbl.iter(qn("w:sz"))) + list(tbl.iter(qn("w:szCs"))):
             if sz.getparent().tag == qn("w:rPr") and sz.get(qn("w:val")) in ("20", "22", "24", "25"):

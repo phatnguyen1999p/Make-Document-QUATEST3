@@ -27,6 +27,8 @@ Nguồn (chép từ Z `0.VIMCERTS078\Q326D139911 - IDICO Phú Mỹ 2 - Nước t
   - Ảnh `Q326D139911 - Photo\N1 – N12\N<n> - Vị trí lấy mẫu.jpg` (N1 – N5 ở gốc thư mục ảnh).
   - Khung `Q326D135225 - TBKQ\3. TBKQ - 124975.docx`, `2. BCKQ - 124975.docx` (hồ sơ cũ) — chỉ tham khảo.
 
+Quyết định của người dùng (07/12/2026): "chạy hồ sơ" + "Dựng lại hết, đưa chỉnh sửa vào script" — đưa bản Z người dùng sửa
+(/10 sửa 05/12: "Công ty TNHH VSSC Steel Center", pH 7,65 — BBLM đọc "YSSC", 7,85; /11 thêm "TNHH"; "Hố ga nước thải –").
 Quyết định của người dùng (25/11/2026): "chạy hồ sơ … 139911 … có KQTN rồi"; sau lần dựng đầu: "PYC … làm gì có nước
 sinh hoạt, chỉ có nước cấp thôi, N6, N7 trong form có thì so, không có thì thôi" -> N1 – N5 gọi "nước cấp"; form tháng 10
 (135229 /6, /7) không có cột mức -> N6, N7 không so; "ngày đúng là 04/11 nhưng không sửa được vì đó là scan" -> ngày PYC
@@ -111,23 +113,25 @@ SAMPLES = [
     nt(8, "11:40", "Hố ga nước thải - Chi nhánh Công ty TNHH Hyosung Đồng Nai - BIO Bà Rịa - Vũng Tàu", "6,45", "31,8",
        ("mettler_s2", "hach_dr900"), **{"Clo dư": clo("0,22")}),
     nt(9, "10:10", "Hố ga nước thải - Công ty TNHH Sản xuất Thương mại Hong Ming Vũng Tàu", "7,48", "31,2"),
-    nt(10, "10:30", "Hố ga nước thải - Công ty TNHH YSSC Steel Center", "7,85", "31,4"),
-    nt(11, "10:50", "Hố ga nước thải - Công ty Kính nổi Siêu Trắng Phú Mỹ", "7,14", "31,7"),
-    nt(12, "11:10", "Hố ga nước thải - Công ty TNHH Sản xuất Bao bì Hiệp Thành", "7,43", "31,4"),                # tên "Bao bì Hiệp Thành" người dùng xác nhận 25/11
+    nt(10, "10:30", "Hố ga nước thải – Công ty TNHH VSSC Steel Center", "7,65", "31,4"),   # người dùng sửa trên Z 05/12/2026 (BBLM đọc "YSSC", 7,85)
+    nt(11, "10:50", "Hố ga nước thải – Công ty TNHH Kính nổi Siêu Trắng Phú Mỹ", "7,14", "31,7"),   # "TNHH", "–" theo bản Z người dùng
+    nt(12, "11:10", "Hố ga nước thải – Công ty TNHH Sản xuất Bao bì Hiệp Thành", "7,43", "31,4"),                # tên "Bao bì Hiệp Thành" người dùng xác nhận 25/11
 ]
 
 CONFIG = dict(
     code6="139911", loai="nuoc", kind="nt", word="thông số",
     cert_date="27/11/2026", keep_cert_date=True,     # ngày người dùng ghi trên 12 TBKQ và 5 form (02 – 03/12/2026)
     form_alias={"clo dư tự do": "clo dư",
-                "bo (b) (tính chung cho cả borat và axit boric)": "Hàm lượng bor tính chung cho cả borat và axit boric (B)"}, reporter="Huy + Minh + Nam", bckq_site_merge=[5, 8], bckq_rotate=True,
+                "bo (b) (tính chung cho cả borat và axit boric)": "Hàm lượng bor tính chung cho cả borat và axit boric (B)"}, reporter="Huy + Minh + Nam", bckq_site_merge=[5, 8], bckq_rotate=True, bckq_photo_cm=4.5, bckq_photo_cols=3,   # [Page Blank] BCKQ trang 2 (07/12/2026)
+   
     client_vn="Công ty TNHH MTV Dịch vụ Khu công nghiệp IDICO",
     address_vn="Số 48, khu phố 1, phường Long Hưng, Thành phố Đồng Nai",
     reg_date="04/11/2026",                          # người dùng 25/11: ngày PYC đúng 04/11 (BBLM scan ghi sai)
     dates=["11/11/2026"], time_bckq="Ngày 11/11/2026 từ 09:30 đến 12:30",
     site_vn="Khu công nghiệp Phú Mỹ II, phường Tân Phước, Thành phố Hồ Chí Minh",
     scope_vn="Lấy mẫu và giám định chất lượng nước thải",
-    scope_bckq="Lấy mẫu và giám định chất lượng nước cấp, nước thải",
+    scope_bckq="Lấy mẫu và giám định chất lượng nước sinh hoạt, nước thải",   # như BCKQ người dùng trên Z 03/12/2026
+    chi_dinh_bckq="đại diện Công ty TNHH MTV Dịch vụ Khu công nghiệp IDICO",   # như BCKQ người dùng trên Z 03/12/2026
     procedure="QUATEST 3 3030:2025, N2.TC.N.06",
     procedure_bckq="QUATEST 3 3030:2025, N2.TC.N.01, N2.TC.N.06",
     equip=["mettler_s2", "hach_dr900"], executor="Huy + Việt",

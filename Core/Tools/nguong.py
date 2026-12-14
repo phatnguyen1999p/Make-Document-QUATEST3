@@ -608,6 +608,8 @@ def _res_key(s):
     s = re.sub(r"\((?:\d|[a-z]|loq|lod)\)", "", s)
     s = re.sub(r"\s+", "", s)
     s = re.sub(r"(\d)\.0+(?=\D|$)", r"\1", s)
+    if s in ("khongphathien", "notdetected"):
+        s = "kph"                                  # vi sinh định tính KPH (không LOD) ghi "Không phát hiện" (146198, 149426)
     return s
 
 

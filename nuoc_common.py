@@ -309,6 +309,16 @@ def limits_from_draft(path):
 # ---------------------------------------------------------------------------
 # Dossier
 # ---------------------------------------------------------------------------
+def _gdv_override(name):
+    """cfg["gdv"] = "Toàn" -> chữ ký GĐV theo bảng gdv_signer của người đó (không đổi Người thực hiện)."""
+    if not name:
+        return {}
+    from Core.Models.dossier import gdv_signer
+    vn, en = gdv_signer(name)
+    nl = chr(10) * 4
+    return {"sign_gdv_vn": f"GIÁM ĐỊNH VIÊN{nl}{vn}", "sign_gdv_en": f"INSPECTOR{nl}{en}"}
+
+
 def make_dossier(cfg, sample=None, sub_no=None, multi=True):
     sd = (sample or {}).get("date")                 # mẫu lấy ở một ngày riêng (hồ sơ nhiều đợt, vd 138952)
     d0 = sd or cfg["dates"][0]
@@ -331,7 +341,8 @@ def make_dossier(cfg, sample=None, sub_no=None, multi=True):
         standards_vn=(sample or {}).get("standard_vn") or "-", standards_en=(sample or {}).get("standard_en") or (sample or {}).get("standard_vn") or "-",
         client=ClientInfo(name_vn=cfg["client_vn"], name_en=cfg.get("client_en", cfg["client_vn"]),
                           address_vn=cfg["address_vn"], address_en=cfg.get("address_en", cfg["address_vn"])),
-        personnel=PersonnelInfo(executor=cfg["executor"], reporter=cfg.get("reporter", "")),
+        personnel=PersonnelInfo(executor=cfg["executor"], reporter=cfg.get("reporter", ""),
+                                **_gdv_override(cfg.get("gdv"))),   # GĐV người dùng chốt riêng (146198, 07/12/2026)
         equipments=[eq(k) for k in equip], locations=[], photos=[], results_data={},
         input_dir=os.path.join(WORKSPACE, "Input", cfg["code6"]), output_dir="", network_dir="",
     )
@@ -722,6 +733,9 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
     for j, h in enumerate(hdr):
         cell_text(t.rows[0].cells[j], h)
     loq_mark = "(3)" if has_lim2 else "(2)" if has_lim else "(1)"
+    lnotes = sample.get("limit_notes") if has_lim else None   # 1 cột mức, ký hiệu ⁽ⁿ⁾ theo từng dòng (142430, 08/12/2026:
+    if lnotes:                                      # giấy phép môi trường ghi ⁽¹⁾ QCVN 12 / ⁽²⁾ QCVN 40 trong cùng cột)
+        loq_mark = f"({len(lnotes) + 1})"
     for i, r in enumerate(rows, start=1):
         c = t.rows[i].cells
         res = r["result"]
@@ -739,6 +753,9 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
         if is_en:
             vals.update(name=names_en.get(r["name"], r["name"]), method=EN_METHOD.get(r["method"], r["method"]),
                         result=num(res), limit=EN_LIMIT.get(lim, num(lim)) if lim else lim)
+        mk_ = lim_of(dict(limits=sample.get("limit_marks") or {}), r["name"]) if lnotes else "-"
+        if mk_ != "-" and vals["limit"] and vals["limit"] != "-":
+            vals["limit"] = f"{vals['limit']} ^{mk_}"
         if sample.get("members") and sample.get("rows") is None:
             cols = ["name", "unit", "method"] + [f"res{k}" for k in range(len(members))] + (
                 ["limit"] if has_lim and sample.get("member_limit") else [])
@@ -810,10 +827,14 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
     _keep_rows(t._tbl, trs[-2:])
     if follow and sample.get("split_merge_tail", True):  # ô gộp dọc tách ở 2 hàng cuối -> bảng ngắt được; mặc định mọi
         split_merge_at(t._tbl, len(trs) - 2)             # hồ sơ nước (AGENTS mục 3, người dùng 05/12/2026), tắt: False
+    for k in sample.get("split_merge_rows", []):    # tách thêm ô gộp dọc trước hàng STT k (nhóm phương pháp dài giữ cả khối
+        split_merge_at(t._tbl, k)                   # đầu bảng -> nhảy trang, [Page Blank] 144115, 08/12/2026)
     byt = kind in ("nu", "nsh")
     notes = [] if byt else [("●", L("Các thông số được chứng nhận VIMCERTS 078.",
                                      "Parameters are accredited to VIMCERTS 078."))]
-    if has_lim:
+    if lnotes:
+        notes += [(m_, L(vn_, en_ or vn_)) for m_, vn_, *en_l in lnotes for en_ in [(en_l or [None])[0]]]
+    elif has_lim:
         notes.append(("(1)", L(sample["limit_note"], sample.get("limit_note_en", sample["limit_note"]))))
     if has_lim2:
         notes.append(("(2)", sample["limit_note2"]))
@@ -983,6 +1004,12 @@ def _shape_rows(s, rows):
         rows = [r_ for r_ in rows if any(k_ in r_["name"].lower() for k_ in s["keep"])]
     if s.get("drop"):
         rows = [r_ for r_ in rows if not any(k_ in r_["name"].lower() for k_ in s["drop"])]
+    if s.get("kph_text"):                           # "KPH" không LOD (vi sinh định tính) -> chữ của form (149426 như 146198)
+        for r_ in rows:
+            if str(r_.get("result", "")).strip().upper() == "KPH":
+                r_["result"] = s["kph_text"]
+            if r_.get("results"):
+                r_["results"] = [s["kph_text"] if str(v).strip().upper() == "KPH" else v for v in r_["results"]]
     if s.get("order"):                              # thứ tự chỉ tiêu chung cho mọi chứng thư (phiếu KQTN xếp khác nhau)
         pos_ = {nm: i for i, nm in enumerate(s["order"])}
         rows = sorted(rows, key=lambda r: pos_.get(r["name"], pos_.get(r["name"].split("\n")[0], len(pos_))))
@@ -999,6 +1026,23 @@ def lim_of(sample, name):
     for k, v in lims.items():
         if short_name(k) == sn:
             return v
+    # tên KQTN khác tên form (hoa / thường, "Ni" ↔ "Nickel (Ni)", "chỉ số permanganate" ↔ "Permanganat"): ghép như
+    # khi điền form (fill_form_ketqua.find_built). Dựng --bckq không qua apply_forms -> BCKQ từng xếp "không đánh giá"
+    # các thông số form có giới hạn ([Form Limit Lost] 141523 NSH, 14/12/2026)
+    if lims:
+        try:
+            from fill_form_ketqua import find_built, _nfc
+            keys = list(lims)
+            i = find_built(name, [{"name": k, "low": _nfc(k).lower().strip()} for k in keys], set())
+            if i is not None:
+                return lims[keys[i]]
+        except Exception:
+            pass
+        sym = re.fullmatch(r"\s*([A-Z][a-z]?)\s*", name) or re.search(r"\(([A-Z][a-z]?)\)", name)   # "Ni" ↔ "Nickel (Ni)"
+        if sym:
+            hits = [k for k in lims if re.search(rf"\({sym.group(1)}\)", k)]
+            if len(hits) == 1:
+                return lims[hits[0]]
     return "-"
 
 
@@ -1139,7 +1183,7 @@ def build_bckq(cfg, all_rows, kqs, qc):
 
 def _bckq_site_block(cfg, samples, all_rows, b, doc):
     if True:
-        b.para(f"- Vị trí lấy mẫu và chỉ tiêu thử nghiệm được chỉ định bởi {cfg['witness_vn']}, cụ thể như sau:",
+        b.para(f"- Vị trí lấy mẫu và chỉ tiêu thử nghiệm được chỉ định bởi {cfg.get('chi_dinh_bckq') or cfg['witness_vn']}, cụ thể như sau:",
                    keep_next=True)
         t = b.table(1 + len(samples), 4, cfg.get("bckq_site_cols") or [33, 15, 12, 40])
         for j, h in enumerate(["Vị trí thực hiện", "Kí hiệu mẫu", "Thời điểm lấy mẫu", "Chỉ tiêu thử nghiệm"]):
@@ -1157,6 +1201,9 @@ def _bckq_site_block(cfg, samples, all_rows, b, doc):
             cell_text(t.rows[i].cells[0], s["vi_tri"], align="left")
             cell_text(t.rows[i].cells[1], s["ky_hieu"])
             cell_text(t.rows[i].cells[2], s.get("time", "-"))
+            if s.get("hl_time"):                    # giờ AI suy luận (EXIF ảnh…) -> tô vàng cho GĐV soát (E64, 141523)
+                for r_el in t.rows[i].cells[2]._tc.iter(qn("w:r")):
+                    _set_hl(r_el)
             cell_text(t.rows[i].cells[3], ct_, align="left")
         if len(site) != len(samples):
             merge_same_vertical(t, 3, 1)
@@ -1179,12 +1226,15 @@ def _bckq_site_block(cfg, samples, all_rows, b, doc):
         if photos:
             b.para("- Hình ảnh vị trí lấy mẫu:", keep_next=True, space_before=6)
             ncol = 1 if len(photos) == 1 else 2         # 1 ảnh: bảng 1 cột -> ảnh giữa trang (người dùng 19/11/2026)
+            if len(photos) > 1 and cfg.get("bckq_photo_cols") == 3:   # BCKQ gộp nhiều vị trí: lưới 3 cột 4–5 cm (AGENTS mục 3; 139911)
+                ncol = 3
             nrow = (len(photos) + ncol - 1) // ncol
             pt = doc.add_table(rows=nrow, cols=ncol)
             b.emit(pt._tbl)
             set_table_autofit_window(pt)
             for k, ph in enumerate(photos):
-                insert_image_to_cell(pt.rows[k // ncol].cells[k % ncol], ph, width=M.Cm(7.5))
+                insert_image_to_cell(pt.rows[k // ncol].cells[k % ncol], ph,
+                                     width=M.Cm(min(cfg.get("bckq_photo_cm", 7.5), PHOTO_MAX_CM)))   # [Page Blank] 139911
             for r in pt.rows:
                 add_cant_split(r)
         nophoto = [s["ky_hieu"] for s in samples if not s.get("photo") and s.get("photo_note")]
@@ -1230,6 +1280,8 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
         qn_ = re.sub(r"^(?i:mẫu)\s+", "", q['ten_mau'].split('-')[-1].strip())   # "Mẫu QC" -> "QC"
         b.para(f"- KQTN mẫu {qn_} (mẫu kiểm soát chất lượng): xem tại phiếu KQTN "
                f"số {q['so_phieu']} ngày {q['ngay'] or PLACEHOLDER}.").alignment = WD_ALIGN_PARAGRAPH.LEFT
+    if qc and cfg.get("qc_note"):                    # câu nhận xét mẫu QC người dùng ghi (146198, 04/12/2026)
+        b.para(cfg["qc_note"]).alignment = WD_ALIGN_PARAGRAPH.LEFT
     fsamples = ([m for s in samples for m in (s.get("members") or [s])] if cfg.get("bckq_expand_members")
                 else samples)
     fcols = [k for k in ("pH", "Nhiệt độ", "Clo dư", "Clo dư tự do", "TDS", "DO", "Mùi", "Độ dẫn điện")
@@ -1255,14 +1307,17 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
             dev = cfg.get("field_devices", {}).get(k, "-")
             cell_text(t.rows[-1].cells[j], dev, italic=dev != "-")
         trs_ = t._tbl.findall(qn("w:tr"))
-        # bảng dài (> 10 mẫu) được ngắt trang: chỉ giữ liền tiêu đề + 2 dòng đầu, 2 dòng cuối (AGENTS mục 3; 139920)
-        _keep_rows(t._tbl, trs_[:-1] if len(trs_) <= 12 else trs_[:2] + trs_[-3:-1])
+        # bảng > 4 mẫu được ngắt trang: chỉ giữ liền tiêu đề + 2 dòng đầu, 2 dòng cuối (AGENTS mục 3; 139920;
+        # 132930 08/12/2026: 9 mẫu giữ cả khối -> trang 4 BCKQ trống 22% [Page Blank])
+        _keep_rows(t._tbl, trs_[:-1] if len(trs_) <= 6 else trs_[:2] + trs_[-3:-1])
     ev = [(sm, rw) for sm, rw, kq in zip(samples, all_rows, kqs) if kq and sm.get("limits")]
-    if ev and len(ev) == len(samples):              # đủ KQTN + có mức -> Đánh giá theo từng mẫu, khớp TBKQ (AGENTS mục 7)
+    # mẫu không có mức (vd hồ thu gom 141523, người dùng 08/12/2026) không đánh giá, các mẫu còn lại vẫn đánh giá
+    n_lim = sum(1 for sm in samples if sm.get("limits"))
+    if ev and len(ev) == n_lim:                     # đủ KQTN + có mức -> Đánh giá theo từng mẫu, khớp TBKQ (AGENTS mục 7)
         b.para("Đánh giá:", keep_next=True, space_before=6)
         groups = []                                 # cfg bckq_group_eval: gom mẫu cùng kết luận (138952 32 giếng, 02/12/2026)
         for sm, rw in ev:
-            key_ = (sm.get('standard_vn', '').split(' - ')[0] or 'mức quy định', eval_lines(rw, sm))
+            key_ = (sm.get('bckq_std') or sm.get('standard_vn', '').split(' - ')[0] or 'mức quy định', eval_lines(rw, sm))
             hit = next((g for g in groups if g[0] == key_), None) if cfg.get("bckq_group_eval") else None
             if hit:
                 hit[1].append(sm['ky_hieu'])
@@ -1280,6 +1335,8 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
     b.para("Gửi mẫu thử nghiệm:", bold=True, keep_next=True, space_before=6)
     got = [k for k in kqs if k] + list(qc)
     if got:
+        # phiếu gộp (kqtn_gop: "MTTN….01 và MTTN….03") -> tách từng số phiếu
+        got = [dict(k, so_phieu=sp.strip()) for k in got for sp in k["so_phieu"].split(" và ")]
         roots = sorted({k["so_phieu"].split(".")[0] for k in got})
         # phiếu chưa ký số không in ngày (137824 QC MTTN26023052, 09/12/2026) -> chưa biết ngày KQTN muộn nhất: "………"
         undated = [k["so_phieu"] for k in got if not k.get("ngay")]
@@ -1299,9 +1356,12 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
         so = ", ".join(parts)
     else:
         kq_date = send = so = PLACEHOLDER
+    if got and any(k.get("chua_ky") for k in got):  # phiếu "đang xử lý" chưa ký -> ngày KQTN / yêu cầu cấp để trống, tô vàng
+        print("[KQTN] phiếu chưa ký -> ngày KQTN, ngày yêu cầu cấp để '………' tô vàng")   # (người dùng 10/12/2026)
+        kq_date = PLACEHOLDER
     samp = cfg.get("send_date") or (cfg.get("dates") or [None])[0]
-    if samp:                                        # ngày gửi mẫu LUÔN = ngày lấy mẫu theo BBLM (AGENTS mục 13, người dùng chốt 11/12/2026)
-        send = samp
+    if samp:                                        # ngày gửi mẫu LUÔN = ngày lấy mẫu theo BBLM (AGENTS mục 13, người dùng chốt
+        send = samp                                 # 11/12/2026 — thay quy tắc 18/11 "biên bản gửi mẫu / ngày nhận mẫu KQTN")
     # ngày yêu cầu cấp KQTN = ngày KQTN (người dùng 26–27/11/2026, kể cả khi PYC thử nghiệm có ngày dự kiến)
     # "kqtn" mà chưa có phiếu (bản khung) -> để trống, tô vàng (người dùng 09/12/2026, 151462) — trước in nguyên chữ "kqtn"
     rd = cfg.get("req_date")
@@ -1371,6 +1431,18 @@ def find_kqtn(cfg):
                     qc.append(k)
             else:
                 by[tail] = k
+    for key_, parts in (cfg.get("kqtn_gop") or {}).items():   # {mẫu: [phiếu A, phiếu B]} -> 1 chứng thư gộp các phiếu
+        got = [by.pop(p) for p in parts if p in by]        # (141523 NSH nhóm A + B, 02/12/2026; YAML 08/12/2026)
+        if len(got) != len(parts):
+            print(f"[kqtn_gop] {key_}: có {len(got)}/{len(parts)} phiếu {parts} -> chưa gộp")
+            for g in got:
+                by[cfg["kqtn_map"].get(g["so_phieu"], g["so_phieu"])] = g
+            continue
+        m = dict(got[0])
+        m["rows"] = [r for g in got for r in g["rows"]]
+        m["ngay"] = max((g["ngay"] for g in got), key=lambda x: x[6:] + x[3:5] + x[:2])
+        m["so_phieu"] = " và ".join(g["so_phieu"] for g in got)
+        by[key_] = m
     drop = cfg.get("kqtn_drop_groups")              # regex tên dòng nhóm cần bỏ, cấu tử lên 1 cấp (138952: phiếu M có
     if drop:                                        # "Dư lượng thuốc BVTV họ chlor hữu cơ", phiếu N không -> cùng khuôn)
         import copy
@@ -1468,8 +1540,18 @@ def run(cfg, pdf=False, only=None):
         kq = by.get(s["kqtn_key"])
         kqs.append(kq)
         rows = (field_rows(s) + kqtn_rows(kq)) if kq else placeholder_rows(s)
+        if kq and s.get("kq_extra"):                # phiếu KQTN bổ sung đọc tay (vd .S1 E. coli 132930, 08/12/2026):
+            rows += [dict(name=e[0], unit=unit_fmt(e[1]), method=e[2], result=e[3], loq=False, vim=True, group=False)
+                     for e in s["kq_extra"]]        # [[tên, đơn vị, phương pháp, kết quả], …]
         if kq and s.get("methods"):                 # phương pháp theo chứng thư cũ cùng khách (người dùng 25/11/2026, 139584)
             apply_methods(rows, s["methods"], s.get("ky_hieu", ""))
+        if kq and s.get("ket_qua_ghi_de"):          # {tên chỉ tiêu: kết quả} — cách ghi người dùng sửa tay trên Z (vd vi sinh
+            want = {short_name(k): v for k, v in s["ket_qua_ghi_de"].items()}   # "75" thay "7,5 × 10¹", 141523 08/12/2026)
+            for r in rows:
+                v = s["ket_qua_ghi_de"].get(r["name"]) or want.get(short_name(r["name"]))
+                if v is not None and not r.get("group"):
+                    print(f"[ket_qua_ghi_de] {s.get('ky_hieu', '')} {r['name']}: '{r['result']}' -> '{v}'")
+                    r["result"] = str(v)
         rows = _shape_rows(s, rows) if kq else _shape_rows(dict(s, rename=None), rows)
         all_rows.append(rows)
         if kq:
@@ -1477,6 +1559,7 @@ def run(cfg, pdf=False, only=None):
     if not cfg.get("keep_cert_date"):                # ngày ban hành = ngày dựng, kể cả có KQTN (AGENTS mục 2, 01/12/2026)
         from Core.Models import issue_date
         cfg["cert_date"] = issue_date()
+    cert_of = {}                                    # vị trí mẫu -> số chứng thư (form gốc)
     for pos, (s, rows) in enumerate(zip(cfg["samples"], all_rows), start=1):
         # cfg cert_by_key: số chứng thư = số của ký hiệu mẫu (N9 -> /9, bỏ trống số của mẫu không lấy được — người
         # dùng chốt 16/11/2026, 139925 / 140067); số khác thứ tự -> tô vàng
@@ -1485,8 +1568,40 @@ def run(cfg, pdf=False, only=None):
         if only and n not in only:
             continue
         docs.append(build_tbkq(cfg, n if multi else None, s, rows))
+        cert_of[pos - 1] = n if multi else None
         if cfg.get("en") or s.get("en"):           # chứng thư Việt - Anh (PYC mục 15 / người dùng chốt)
             docs.append(build_tbkq(cfg, n if multi else None, s, rows, is_en=True))
+    # QUY TẮC FORM GỐC (AGENTS mục 13, người dùng chốt 10/12/2026): thư mục hồ sơ có form GĐV để sẵn -> điền TBKQ vào
+    # form (giữ tên, thứ tự, số dòng, cột, giới hạn của form; chỉ thay Kết quả / Phương pháp) và BCKQ dùng tên + giới hạn
+    # theo form. cfg["form_goc"]: None = tự tìm (Core/Tools/form_goc.py), False = tắt, {n | '*': form} = chỉ định.
+    fg_cfg = cfg.get("form_goc")
+    if fg_cfg is not False:
+        if fg_cfg is None:
+            from Core.Tools.form_goc import find_forms
+            fg_cfg = find_forms(os.path.join(WORKSPACE, "Input", cfg["code6"]), cfg["code6"])
+        if fg_cfg:
+            from fill_form_ketqua import apply_forms
+            yctn_of = {}                            # bộ chỉ tiêu YCTN (PYC) của từng chứng thư: params / draft / yctn
+            for k_, s_ in enumerate(cfg["samples"]):
+                try:
+                    ps_ = s_.get("yctn") or s_.get("params") or (params_from_draft(s_["draft"]) if s_.get("draft") else None)
+                except Exception:
+                    ps_ = None
+                if ps_:
+                    yctn_of[cert_of.get(k_)] = [x if isinstance(x, str) else x[0] for x in ps_]
+            fmaps = apply_forms(cfg, docs, fg_cfg, yctn_of)
+            for k_, (s_, rows_) in enumerate(zip(cfg["samples"], all_rows)):
+                mp = fmaps.get(cert_of.get(k_, "_"))
+                if not mp or s_.get("members"):
+                    continue
+                s_["rename"] = [(b.lower(), f) for b, f, _l in mp if b] + list(s_.get("rename") or [])
+                s_["order"] = [f for _b, f, _l in mp]
+                lims = dict(s_.get("limits") or {})
+                for _b, f, l_ in mp:
+                    if l_ and re.sub(r"[\s\-–—]", "", l_) and f not in lims:
+                        lims[f] = re.sub(r"\s*[⁽(]\s*\d\s*[⁾)]\s*$", "", l_).strip()
+                s_["limits"] = lims
+                all_rows[k_] = _shape_rows(s_, rows_)
     fs, fr, fk = [], [], []                         # BCKQ liệt kê từng mẫu (bung chứng thư gộp)
     for pos_, (s, rows, kq) in enumerate(zip(cfg["samples"], all_rows, kqs), start=1):
         for m in (s.get("members") or [s]):
@@ -1495,7 +1610,10 @@ def run(cfg, pdf=False, only=None):
                       else dict(m, _cert=m.get("cert_no") or pos_))
             fr.append(rows)
             fk.append(kq[s["members"].index(m)] if isinstance(kq, list) else kq)
-    docs.insert(0, build_bckq(dict(cfg, samples=fs), fr, fk, qc))
+    if not only or 999 in only:                     # --only n: chỉ dựng / xuất đúng chứng thư /n, không đụng BCKQ
+        docs.insert(0, build_bckq(dict(cfg, samples=fs), fr, fk, qc))   # (141523 08/12/2026: --only 37,38 từng dựng
+    else:                                           # lại BCKQ + xuất PDF cả 39 chứng thư); thêm 999 để dựng BCKQ
+        print("[--only] bỏ qua BCKQ (thêm 999 vào --only, hoặc --bckq, để dựng lại BCKQ)")
     if pdf:
         from Core.Exporters.pdf_exporter import PDFExporter
         PDFExporter(make_dossier(cfg, None, None, False)).export_files(docs)

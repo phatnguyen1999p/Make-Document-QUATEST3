@@ -22,6 +22,8 @@ Nguồn (chép từ Z `Q326D148162 - Jabil - nuoc uong - 1.12.2026` về Input\1
   - MST: không có trong giấy tờ -> chưa đối chiếu MST (AGENTS mục 15).
 
 Quyết định của người dùng (02/12/2026): "148162 dựng hồ sơ giúp tôi".
+  10/12/2026: KQTN VSTN26031458 .01 – .22 (bản ký 09/12/2026) về -> điền Kết quả + Phương pháp vào bảng mục 9 của form
+  (ghép theo tên chỉ tiêu), ngày yêu cầu cấp = ngày KQTN (AGENTS mục 13, 09/12/2026); phiếu .12 tên "NU11" -> NU12.
 
 Suy luận của AI (cần người dùng xác nhận) — tô vàng:
   1. Địa chỉ trụ sở / Xưởng B1/B2: BBLM ghi "phường Long Bình", chứng thư 137821 ghi "phường Tăng Nhơn Phú" -> tạm theo
@@ -63,6 +65,8 @@ VS5 = [("Escherichia coli", "CFU/ 250 mL", P), ("Coliform tổng", "CFU/ 250 mL"
        ("Bào tử vi khuẩn kị khí khử sulfit", "CFU/ 50 mL", P)]
 KPH = "Không phát hiện"
 NU_LIM = {n: KPH for n, _u, _m in VS5}
+RENAME_NU = [("coliforms", "Coliform tổng"), ("enterococci", "Streptococci faecal"),     # tên KQTN -> tên form (BCKQ
+             ("bào tử", "Bào tử vi khuẩn kị khí khử sulfit")]                       # lấy mức theo form, 10/12/2026)
 NSH = [("Coliform tổng số", "CFU/ 100 mL", P), ("Escherichia coli", "CFU/ 100 mL", P)]
 
 
@@ -73,7 +77,7 @@ def site_of(n):
 def nu(n, ma, time):
     return dict(kind="nu", cert_no=n, ky_hieu=f"NU{n}", kqtn_key=f"NU{n}", time=time, field={}, equip=[],
                 vi_tri=f"Máy nước uống - mã số: {ma}", site_vn=site_of(n),
-                params=[VS5[3]] if n == 20 else VS5, limits=NU_LIM, chi_tieu=None,
+                params=[VS5[3]] if n == 20 else VS5, limits=NU_LIM, chi_tieu=None, rename=RENAME_NU,
                 procedure="QUATEST 3 3030:2025, N2.TC.N.07",
                 standard_vn=f"{QC06} - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai",
                 limit_head="Giới hạn tối đa ^(1)", word="chỉ tiêu", eval_words=("Chỉ tiêu", "không đạt", "đạt"),
@@ -84,7 +88,7 @@ def nu(n, ma, time):
 
 def nsh(n, vi_tri, time):
     return dict(kind="nsh", cert_no=n, ky_hieu=f"NU{n}", kqtn_key=f"NU{n}", time=time, field={}, equip=[],
-                vi_tri=vi_tri, site_vn=site_of(n), params=NSH, limits={"Coliform tổng số": "< 1", "Escherichia coli": "< 1"},
+                vi_tri=vi_tri, site_vn=site_of(n), params=NSH, rename=[("coliforms", "Coliform tổng số")], limits={"Coliform tổng số": "< 1", "Escherichia coli": "< 1"},
                 chi_tieu=None, procedure="QUATEST 3 3030:2025, N2.TC.N.01",
                 scope_vn="Lấy mẫu và giám định chất lượng nước sinh hoạt",
                 standard_vn=f"{QC01} - Quy chuẩn kỹ thuật quốc gia về chất lượng nước sạch sử dụng cho mục đích sinh hoạt",
@@ -101,7 +105,8 @@ CONFIG = dict(
     scope_bckq="Lấy mẫu và giám định chất lượng nước uống, nước sinh hoạt",
     procedure="QUATEST 3 3030:2025, N2.TC.N.07", procedure_bckq="QUATEST 3 3030:2025, N2.TC.N.01, N2.TC.N.07",
     equip=[], executor="Huy", witness_vn="đại diện Công ty TNHH Jabil Việt Nam",
-    req_date="07/12/2026", send_date="01/12/2026",
+    req_date="kqtn", send_date="01/12/2026",
+    kqtn_map={"VSTN26031458.12": "NU12"},                   # phiếu .12 ghi tên "148162 - NU11" (PYC), BBLM là NU12
     highlight_bckq=["phường Tăng Nhơn Phú"],
     samples=[nu(n, ma, t) for n, ma, t in NU] + [nsh(21, "Vòi nước căn tin B1/B2", "11:35"),
                                                   nsh(22, "Vòi nước căn tin B3", "13:20")],
@@ -160,7 +165,7 @@ def _replace_all(root, pairs, date=None):
                 t.text = ""
 
 
-def fill_form(s, out, cert_date):
+def fill_form(s, out, cert_date, kq=None):
     n = s["cert_no"]
     form = os.path.join(FORMS, "137821 - TBKQ - 1.docx" if n <= 20 else
                         "137821 - TBKQ - 12.docx" if n == 21 else "137821 - TBKQ - 11.docx")
@@ -205,21 +210,63 @@ def fill_form(s, out, cert_date):
         tcs = tr.findall(qn("w:tc"))
         if i == 0:
             _set(tcs[0], s["vi_tri"])
-        if _t(tcs[3]).strip() or i == 0:
-            _set(tcs[3], P, highlight=True)                         # chưa KQTN: phương pháp để trống (AGENTS mục 13)
-        _set(tcs[4], P, highlight=True)
+        hit = _kq_row(kq, _t(tcs[1])) if kq else None
+        if _t(tcs[3]).strip() or i == 0:                            # ô phương pháp có chữ của form (ô gộp dọc: dòng đầu)
+            if hit:
+                _set(tcs[3], hit.method)                            # phương pháp theo KQTN, giữ khung ô của form
+            else:
+                _set(tcs[3], P, highlight=True)                     # chưa KQTN: phương pháp để trống (AGENTS mục 13)
+        if hit:
+            _set(tcs[4], _kq_value(hit))
+        else:
+            _set(tcs[4], P, highlight=True)
+    from Core.Styling.elements import new_form_headers
+    new_form_headers(d)                                             # header chỉ "Số: <số>" (BM201.06, AGENTS mục 2)
+    last = d.element.body.findall(qn("w:p"))[-1]                    # đoạn trống cuối (sau bảng) thu 1pt: /19 (địa chỉ
+    if not _t(last).strip():                                        # Xưởng B3 2 dòng) từng tràn sang trang 2 chỉ vì đoạn này
+        pf = d.paragraphs[-1].paragraph_format
+        from docx.shared import Pt
+        pf.space_before = pf.space_after = Pt(0)
+        pf.line_spacing = Pt(1)
+        for r in d.paragraphs[-1].runs:
+            r.font.size = Pt(1)
+        rpr = last.find(qn("w:pPr"))
+        if rpr is not None and rpr.find(qn("w:rPr")) is not None:
+            for sz in rpr.find(qn("w:rPr")).findall(qn("w:sz")):
+                sz.set(qn("w:val"), "2")
     d.save(out)
+
+
+KQ_KEY = [("escherichia", "escherichia"), ("coliform", "coliform"), ("streptococci", "enterococci"),
+          ("pseudomonas", "pseudomonas"), ("bào tử", "bào tử")]
+
+
+def _kq_row(kq, form_name):
+    """Dòng KQTN ứng với tên chỉ tiêu của form (ghép theo tên, không theo thứ tự — form và phiếu khác thứ tự)."""
+    low = form_name.lower()
+    for f_key, k_key in KQ_KEY:
+        if f_key in low:
+            return next((r for r in kq["rows"] if k_key in r.name.lower()), None)
+    return None
+
+
+def _kq_value(r):
+    v, loq, kph = r.ket_qua()
+    v = re.sub(r"[⁽][^⁾]*[⁾]", "", v).replace("＜", "<").strip()
+    return re.sub(r"^<\s*", "< ", v)
 
 
 def build(pdf=False):
     run(CONFIG, pdf=False)
     from Core.Models import issue_date
+    from nuoc_common import find_kqtn
     cert_date = issue_date()
+    by = find_kqtn(CONFIG)[0]
     outs = []
     for s in CONFIG["samples"]:
         hits = glob.glob(os.path.join(IN, "TBKQ", f"TBKQ - viet - {s['cert_no']} - *{CODE}.docx"))
         for h in hits:
-            fill_form(s, h, cert_date)
+            fill_form(s, h, cert_date, by.get(s["kqtn_key"]))
             outs.append(h)
             print(f"[form] {os.path.basename(h)}")
     if pdf:

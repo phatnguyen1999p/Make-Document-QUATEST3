@@ -1,4 +1,4 @@
-bo_dung: nuoc
+﻿bo_dung: nuoc
 mo_ta: "Q326D141523 — Công ty TNHH Giấy Lee & Man Việt Nam (Cần Thơ) — 41 mẫu: nước uống NU1 – NU34 (mỗi mẫu một chứng thư\n\
   /1 – /34), nước sinh hoạt NSH1A, NSH2A, NSH1B, NSH2B (mỗi mẫu một chứng thư /35 – /38), nước thải NT1 – NT3 (/39 – /41).\
   \ CHƯA CÓ KQTN -> bản khung; chỉ tiêu thử nghiệm để \"………\" tô vàng (người dùng chốt).\n\nNguồn (chép từ Z về Input\\141523,\
@@ -16,7 +16,11 @@ mo_ta: "Q326D141523 — Công ty TNHH Giấy Lee & Man Việt Nam (Cần Thơ) �
   \ làm lại cho Lee & Man.\n  - Chia riêng 4 mẫu nước sinh hoạt, chia riêng 34 mẫu nước uống, 3 mẫu nước thải gộp chung 1\
   \ chứng thư.\n  - 17/11/2026: mỗi mẫu một chứng thư -> nước thải NT1, NT2, NT3 = /39, /40, /41; quy chuẩn \"khoan hãy so\"\
   \ (giữ ………)\n    — đã thay bằng quyết định 18/11/2026 dưới.\n  - Chỉ tiêu nước thải, nước sinh hoạt, nước uống: để trống\
-  \ (tô vàng).\n\nQuyết định của người dùng (18/11/2026): \"so kết quả nước thải theo QCVN 40:2011/BTNMT và QCVN 12:2015/BTNMT,\
+  \ (tô vàng).\n\nQuyết định của người dùng (08/12/2026, tối): ghi chú ⁽¹⁾ ⁽²⁾ nước thải sửa thành theo Giấy phép môi trường số 557/GPMT-BTNMT\n  \ ngày 27/12/2023 (người dùng chọn ngày 27/12/2023).
+  09/12/2026: ghi chú (1) (2) /37, /38 ghi \"… số 557/GPMT-BTNMT cấp ngày 27/12/2023 của Công ty TNHH Giấy Lee&Man, tính theo …\";
+  /39 thêm dòng \"● Giấy phép môi trường số 557/GPMT-BTNMT cấp ngày 27/12/2023 của Công ty TNHH Giấy Lee&Man.\"
+
+Quyết định của người dùng (18/11/2026): \"so kết quả nước thải theo QCVN 40:2011/BTNMT và QCVN 12:2015/BTNMT,\
   \ cột A,\n(Kq=1,2 và Kf=0,9) so cả 2 quy chuẩn. Nước sinh hoạt thì theo QCVN 01-1:2024/BYT. nước uống thì theo QCVN 6-1:2010/BYT\"\
   .\n  - Nước thải: 2 cột mức, Cmax = C × Kq × Kf = C × 1,08 (QCVN 40 mục 2.1.2: nhiệt độ, màu, pH, coliform, α, β lấy\n \
   \   Cmax = C; QCVN 12 mục 2.1.2: nhiệt độ, pH lấy Cmax = C; QCVN 12 COD / độ màu theo cơ sở mới — áp cho mọi cơ sở từ\n\
@@ -87,20 +91,67 @@ cau_hinh:
     MTTN26021837.03: NSH1B
     MTTN26021837.04: NSH2B
     MTTN26021837.05: QC
+    MTTN26021838.01: NT1
+    MTTN26021838.02: NT2
+    MTTN26021838.03: NT3
+    MTTN26021838.04: QC
+  kqtn_gop:                   # gộp phiếu nhóm A + B của từng mẫu NSH vào 1 chứng thư (02/12/2026)
+    NSH1: [NSH1A, NSH1B]
+    NSH2: [NSH2A, NSH2B]
+  form_gioi_han:              # bảng giới hạn khách hàng gửi 08/12/2026 (1 cột; ⁽¹⁾ QCVN 12, ⁽²⁾ QCVN 40); NT3 bỏ giới hạn
+    37: &gh_kh
+      tieu_de: Giá trị giới hạn cho phép
+      gia_tri:
+        Nhiệt độ: ['40', 1]
+        pH: [6 – 9, 1]
+        Độ màu: ['54', 1]
+        Nhu cầu oxy sinh hoá (BOD5) quy về O2: ['32,4', 1]
+        Nhu cầu oxy hóa học (COD) quy về O2: ['81', 1]
+        Tổng chất rắn lơ lửng (TSS): ['54', 1]
+        Asen (As): ['0,054', 2]
+        Thủy ngân (Hg): ['0,0054', 2]
+        Chì (Pb): ['0,108', 2]
+        Cadimi (Cd): ['0,054', 2]
+        Xyanua tổng (CN-): ['0,0756', 2]
+        Crom (VI): ['0,054', 2]
+        Crom (III): ['0,216', 2]
+        Đồng (Cu): ['2,16', 2]
+        Kẽm (Zn): ['3,24', 2]
+        Niken (Ni): ['0,216', 2]
+        Mangan (Mn): ['0,54', 2]
+        Sắt (Fe): ['1,08', 2]
+        Phenol: ['0,108', 2]
+        Dầu mỡ khoáng: ['5,4', 2]
+        Clo dư: ['1,08', 2]
+        Sunfua (S2-): ['0,216', 2]
+        Florua (F-): ['5,4', 2]
+        Clorua (Cl-): ['540', 2]
+        Amoni (NH4+ tính theo Nitơ): ['5,4', 2]
+        Tổng nitơ: ['21,6', 2]
+        Tổng photpho: ['4,32', 2]
+        Coliform: [3 000, 2]
+      ghi_chu:
+      - ['(1)', 'Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT cấp ngày 27/12/2023 của Công ty TNHH Giấy Lee&Man, tính theo QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9).']
+      - ['(2)', 'Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT cấp ngày 27/12/2023 của Công ty TNHH Giấy Lee&Man, tính theo QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9).']
+    38: *gh_kh
+    39: bo
+  form_ghi_chu_them:          # người dùng 09/12/2026: NT3 không giới hạn -> thêm dòng giấy phép sau dòng VIMCERTS
+    39: [['●', 'Giấy phép môi trường số 557/GPMT-BTNMT cấp ngày 27/12/2023 của Công ty TNHH Giấy Lee&Man.']]
   client_vn: Công ty TNHH Giấy Lee & Man Việt Nam
   address_vn: Cụm Công nghiệp tập trung Phú Hữu A - giai đoạn 1, xã Châu Thành, Thành phố Cần Thơ
   reg_date: 05/11/2026
   dates: [12/11/2026]
   time_bckq: Ngày 12/11/2026 từ 09:30 đến 16:30
-  site_vn: Cụm Công nghiệp tập trung Phú Hữu A - giai đoạn 1, xã Châu Thành, Thành phố Cần Thơ
+  send_date: 12/11/2026   # ngày gửi mẫu = ngày BBLM (AGENTS mục 13, người dùng chốt 11/12/2026; trước ghi 11/11 theo ngày nhận mẫu KQTN)
+  site_vn: Nhà máy của Công ty TNHH Giấy Lee & Man Việt Nam, Cụm Công nghiệp tập trung Phú Hữu A - giai đoạn 1, xã Châu Thành, Thành phố Cần Thơ
   scope_vn: Lấy mẫu và giám định chất lượng nước uống
   scope_bckq: Lấy mẫu và giám định chất lượng nước uống, nước sinh hoạt, nước thải
   procedure: QUATEST 3 3030:2025, N2.TC.N.07
   procedure_bckq: QUATEST 3 3030:2025, N2.TC.N.01, N2.TC.N.06, N2.TC.N.07
   equip: [mettler_s2, hanna_hi93703, hach_dr300]
-  executor: Quý
+  executor: Quân           # người dùng sửa tay BCKQ trên Z 11/12/2026 (BBLM /2 ký Nguyễn Minh Quân)
   witness_vn: chị Huỳnh Thị Thoa – Tổ trưởng hóa nghiệm
-  req_date: 20/11/2026
+  req_date: kqtn   # ngày trên phiếu KQTN (người dùng 14/12/2026: KHÔNG lấy ngày dự kiến trên PYC)
   highlight_bckq: [Không xác định]
   field_devices:
     pH: Mettler Toledo Seven2Go S2
@@ -151,7 +202,8 @@ cau_hinh:
     ky_hieu: NU1
     kqtn_key: NU1
     cert_no: 1
-    time: ………
+    time: '10:11'      # giờ chụp ảnh NU1.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-01'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -201,7 +253,8 @@ cau_hinh:
     ky_hieu: NU2
     kqtn_key: NU2
     cert_no: 2
-    time: ………
+    time: '10:11'      # giờ chụp ảnh NU2.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-02'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -251,7 +304,8 @@ cau_hinh:
     ky_hieu: NU3
     kqtn_key: NU3
     cert_no: 3
-    time: ………
+    time: '10:23'      # giờ chụp ảnh NU3.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-03'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -301,7 +355,8 @@ cau_hinh:
     ky_hieu: NU4
     kqtn_key: NU4
     cert_no: 4
-    time: ………
+    time: '12:46'      # giờ chụp ảnh NU4.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-04'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -351,7 +406,8 @@ cau_hinh:
     ky_hieu: NU5
     kqtn_key: NU5
     cert_no: 5
-    time: ………
+    time: '12:20'      # giờ chụp ảnh NU5.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-05'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -401,7 +457,8 @@ cau_hinh:
     ky_hieu: NU6
     kqtn_key: NU6
     cert_no: 6
-    time: ………
+    time: '12:38'      # giờ chụp ảnh NU6.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-06'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -451,7 +508,8 @@ cau_hinh:
     ky_hieu: NU7
     kqtn_key: NU7
     cert_no: 7
-    time: ………
+    time: '12:29'      # giờ chụp ảnh NU7.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-07'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -501,7 +559,8 @@ cau_hinh:
     ky_hieu: NU8
     kqtn_key: NU8
     cert_no: 8
-    time: ………
+    time: '12:53'      # giờ chụp ảnh NU8.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-08'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -551,7 +610,8 @@ cau_hinh:
     ky_hieu: NU9
     kqtn_key: NU9
     cert_no: 9
-    time: ………
+    time: '13:58'      # giờ chụp ảnh NU9.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-09'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -601,7 +661,8 @@ cau_hinh:
     ky_hieu: NU10
     kqtn_key: NU10
     cert_no: 10
-    time: ………
+    time: '15:05'      # giờ chụp ảnh NU10.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-10'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -651,7 +712,8 @@ cau_hinh:
     ky_hieu: NU11
     kqtn_key: NU11
     cert_no: 11
-    time: ………
+    time: '12:10'      # giờ chụp ảnh NU11.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-11'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -701,7 +763,8 @@ cau_hinh:
     ky_hieu: NU12
     kqtn_key: NU12
     cert_no: 12
-    time: ………
+    time: '10:57'      # giờ chụp ảnh NU12.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-12'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -751,7 +814,8 @@ cau_hinh:
     ky_hieu: NU13
     kqtn_key: NU13
     cert_no: 13
-    time: ………
+    time: '10:49'      # giờ chụp ảnh NU13.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-13'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -801,7 +865,8 @@ cau_hinh:
     ky_hieu: NU14
     kqtn_key: NU14
     cert_no: 14
-    time: ………
+    time: '10:32'      # giờ chụp ảnh NU14.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-14'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -851,7 +916,8 @@ cau_hinh:
     ky_hieu: NU15
     kqtn_key: NU15
     cert_no: 15
-    time: ………
+    time: '15:17'      # giờ chụp ảnh NU15.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-15'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -901,7 +967,8 @@ cau_hinh:
     ky_hieu: NU16
     kqtn_key: NU16
     cert_no: 16
-    time: ………
+    time: '15:24'      # giờ chụp ảnh NU16.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-16'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -951,7 +1018,8 @@ cau_hinh:
     ky_hieu: NU17
     kqtn_key: NU17
     cert_no: 17
-    time: ………
+    time: '14:08'      # giờ chụp ảnh NU17.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-17'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -1001,7 +1069,8 @@ cau_hinh:
     ky_hieu: NU18
     kqtn_key: NU18
     cert_no: 18
-    time: ………
+    time: '14:55'      # giờ chụp ảnh NU18.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-18'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -1051,7 +1120,8 @@ cau_hinh:
     ky_hieu: NU19
     kqtn_key: NU19
     cert_no: 19
-    time: ………
+    time: '14:18'      # giờ chụp ảnh NU19.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-19'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -1101,7 +1171,8 @@ cau_hinh:
     ky_hieu: NU20
     kqtn_key: NU20
     cert_no: 20
-    time: ………
+    time: '15:12'      # giờ chụp ảnh NU20.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-20'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -1151,7 +1222,8 @@ cau_hinh:
     ky_hieu: NU21
     kqtn_key: NU21
     cert_no: 21
-    time: ………
+    time: '13:52'      # giờ chụp ảnh NU21.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-21'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -1201,7 +1273,8 @@ cau_hinh:
     ky_hieu: NU22
     kqtn_key: NU22
     cert_no: 22
-    time: ………
+    time: '13:44'      # giờ chụp ảnh NU22.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-22'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -1251,7 +1324,8 @@ cau_hinh:
     ky_hieu: NU23
     kqtn_key: NU23
     cert_no: 23
-    time: ………
+    time: '13:20'      # giờ chụp ảnh NU23.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-23'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -1301,7 +1375,8 @@ cau_hinh:
     ky_hieu: NU24
     kqtn_key: NU24
     cert_no: 24
-    time: ………
+    time: '13:06'      # giờ chụp ảnh NU24.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-24'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -1351,7 +1426,8 @@ cau_hinh:
     ky_hieu: NU25
     kqtn_key: NU25
     cert_no: 25
-    time: ………
+    time: '13:12'      # giờ chụp ảnh NU25.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-25'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -1401,7 +1477,8 @@ cau_hinh:
     ky_hieu: NU26
     kqtn_key: NU26
     cert_no: 26
-    time: ………
+    time: '13:25'      # giờ chụp ảnh NU26.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-26'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -1451,7 +1528,8 @@ cau_hinh:
     ky_hieu: NU27
     kqtn_key: NU27
     cert_no: 27
-    time: ………
+    time: '13:33'      # giờ chụp ảnh NU27.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-27'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -1501,7 +1579,8 @@ cau_hinh:
     ky_hieu: NU28
     kqtn_key: NU28
     cert_no: 28
-    time: ………
+    time: '11:07'      # giờ chụp ảnh NU28.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-28'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -1551,7 +1630,8 @@ cau_hinh:
     ky_hieu: NU29
     kqtn_key: NU29
     cert_no: 29
-    time: ………
+    time: '11:12'      # giờ chụp ảnh NU29.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-29'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -1601,7 +1681,8 @@ cau_hinh:
     ky_hieu: NU30
     kqtn_key: NU30
     cert_no: 30
-    time: ………
+    time: '11:19'      # giờ chụp ảnh NU30.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-30'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -1651,7 +1732,8 @@ cau_hinh:
     ky_hieu: NU31
     kqtn_key: NU31
     cert_no: 31
-    time: ………
+    time: '12:01'      # giờ chụp ảnh NU31.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-31'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -1701,7 +1783,8 @@ cau_hinh:
     ky_hieu: NU32
     kqtn_key: NU32
     cert_no: 32
-    time: ………
+    time: '11:45'      # giờ chụp ảnh NU32.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-32'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -1751,7 +1834,8 @@ cau_hinh:
     ky_hieu: NU33
     kqtn_key: NU33
     cert_no: 33
-    time: ………
+    time: '11:50'      # giờ chụp ảnh NU33.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-33'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -1801,7 +1885,8 @@ cau_hinh:
     ky_hieu: NU34
     kqtn_key: NU34
     cert_no: 34
-    time: ………
+    time: '11:39'      # giờ chụp ảnh NU34.jpg (BBLM /2 không ghi giờ, không có phiếu ghi chép)
+    hl_time: true   # giờ suy luận -> tô vàng (E64)
     vi_tri: 'Máy lọc nước - mã số: VNLM202510-34'
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     params:
@@ -1812,7 +1897,7 @@ cau_hinh:
     cert_date: 26/11/2026
     keep_cert_date: true
   - procedure: QUATEST 3 3030:2025, N2.TC.N.01
-    chi_tieu: ………
+    chi_tieu: null
     standard_vn: QCVN 01-1:2024/BYT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước sạch sử dụng cho mục đích sinh hoạt
     limits: !draft_limits {path: !in '3. TBKQ - 35.docx'}
     limit_head: Ngưỡng giới hạn cho phép ^(1)
@@ -1822,8 +1907,9 @@ cau_hinh:
     ky_hieu: NSH1
     kqtn_key: NSH1
     cert_no: 35
-    time: ………
-    vi_tri: Nước sinh hoạt 1
+    time: '10:15 – 10:30'   # người dùng sửa tay BCKQ trên Z 11/12/2026
+    vi_tri: Điểm nước sinh hoạt 1        # người dùng sửa tay trên Z 02–03/12/2026
+    ket_qua_ghi_de: {Coliforms: '75', Pseudomonas aeruginosa: '5'}   # KQTN 7,5 × 10¹ / 5,0 × 10⁰; bản người dùng trên Z
     scope_vn: Lấy mẫu và giám định chất lượng nước sinh hoạt
     params: !draft_params {path: !in '3. TBKQ - 35.docx'}
     field:
@@ -1838,7 +1924,7 @@ cau_hinh:
     - [bor tính chung, Bo (B) (tính chung cho cả Borat và axit Boric)]
     highlight: [Không xác định]
   - procedure: QUATEST 3 3030:2025, N2.TC.N.01
-    chi_tieu: ………
+    chi_tieu: null
     standard_vn: QCVN 01-1:2024/BYT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước sạch sử dụng cho mục đích sinh hoạt
     limits: !draft_limits {path: !in '3. TBKQ - 35.docx'}
     limit_head: Ngưỡng giới hạn cho phép ^(1)
@@ -1848,8 +1934,9 @@ cau_hinh:
     ky_hieu: NSH2
     kqtn_key: NSH2
     cert_no: 36
-    time: ………
-    vi_tri: Nước sinh hoạt 2
+    time: '10:40 – 10:50'   # người dùng sửa tay BCKQ trên Z 11/12/2026
+    vi_tri: Điểm nước sinh hoạt 2        # người dùng sửa tay trên Z 02–03/12/2026
+    ket_qua_ghi_de: {Coliforms: '2 000', Pseudomonas aeruginosa: '70'}   # KQTN 2,0 × 10³ / 7,0 × 10¹; bản người dùng trên Z
     scope_vn: Lấy mẫu và giám định chất lượng nước sinh hoạt
     params: !draft_params {path: !in '3. TBKQ - 35.docx'}
     field:
@@ -1868,19 +1955,20 @@ cau_hinh:
     kqtn_key: NT1
     cert_no: 37
     time: 10:15 – 10:30
-    vi_tri: Nước thải trước hồ sinh học
+    vi_tri: Điểm nước thải trước hồ sinh học   # người dùng sửa tay trên Z 02/12/2026
     photo: !in '0. vi tri/NT1.jpg'
     field:
       pH: 7,80
       Nhiệt độ: 33,4
       Clo dư: 0,2
-    chi_tieu: ………
+    chi_tieu: null
     standard_vn: |-
-      - QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp;
-      - QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy.
+      - Giá trị giới hạn cho phép do đại diện Công ty TNHH Giấy Lee & Man Việt Nam cung cấp (08/12/2026);
+      - QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy;
+      - QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp.
     limits:
       Nhiệt độ: '40'
-      Độ màu: '50'
+      Độ màu: '54'   # bảng khách hàng
       BOD₅: 32,4
       COD: '81'
       TSS: '54'
@@ -1912,25 +2000,10 @@ cau_hinh:
       Tổng hoạt độ phóng xạ α: 0,1
       Tổng hoạt độ phóng xạ β: '1'
       pH: 6 – 9
-    limits2:
-      Nhiệt độ: '40'
-      BOD₅: 32,4
-      COD: '81'
-      TSS: '54'
-      Độ màu: '54'
-      Halogen hữu cơ dễ bị hấp thụ (AOX): 8,1
-      Dioxin: 16,2
-      pH: 6 – 9
-    limit_head: QCVN 40:2011/BTNMT cột A ^(1)
-    limit_head2: QCVN 12:2015/BTNMT cột A ^(2)
-    limit_note: Giá trị tối đa cho phép Cmax = C × Kq × Kf theo QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9); nhiệt độ,
-      màu, pH, coliform, tổng hoạt độ phóng xạ α, β áp dụng Cmax = C.
-    limit_note2: Giá trị tối đa cho phép Cmax = C × Kq × Kf theo QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9); nhiệt độ,
-      pH áp dụng Cmax = C.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
-      QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
-    intro2: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
-      QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
+    limit_head: Giá trị giới hạn cho phép
+    bckq_std: giá trị giới hạn cho phép do đại diện Công ty TNHH Giấy Lee & Man Việt Nam cung cấp
+    limit_note: Giá trị giới hạn cho phép do đại diện Công ty TNHH Giấy Lee & Man Việt Nam cung cấp.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị giới hạn cho phép do đại diện Công ty TNHH Giấy Lee & Man Việt Nam cung cấp:'
     scope_vn: Lấy mẫu và giám định chất lượng nước thải
     procedure: QUATEST 3 3030:2025, N2.TC.N.06
     params: !draft_params {path: !in '3. TBKQ - 37.docx'}
@@ -1941,19 +2014,20 @@ cau_hinh:
     kqtn_key: NT2
     cert_no: 38
     time: 10:40 – 10:50
-    vi_tri: Nước thải sau hồ sinh học
+    vi_tri: Điểm nước thải sau hồ sinh học   # người dùng sửa tay trên Z 02/12/2026
     photo: !in '0. vi tri/NT2.jpg'
     field:
       pH: 7,84
       Nhiệt độ: 32,3
       Clo dư: 0,1
-    chi_tieu: ………
+    chi_tieu: null
     standard_vn: |-
-      - QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp;
-      - QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy.
+      - Giá trị giới hạn cho phép do đại diện Công ty TNHH Giấy Lee & Man Việt Nam cung cấp (08/12/2026);
+      - QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy;
+      - QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp.
     limits:
       Nhiệt độ: '40'
-      Độ màu: '50'
+      Độ màu: '54'   # bảng khách hàng
       BOD₅: 32,4
       COD: '81'
       TSS: '54'
@@ -1985,25 +2059,10 @@ cau_hinh:
       Tổng hoạt độ phóng xạ α: 0,1
       Tổng hoạt độ phóng xạ β: '1'
       pH: 6 – 9
-    limits2:
-      Nhiệt độ: '40'
-      BOD₅: 32,4
-      COD: '81'
-      TSS: '54'
-      Độ màu: '54'
-      Halogen hữu cơ dễ bị hấp thụ (AOX): 8,1
-      Dioxin: 16,2
-      pH: 6 – 9
-    limit_head: QCVN 40:2011/BTNMT cột A ^(1)
-    limit_head2: QCVN 12:2015/BTNMT cột A ^(2)
-    limit_note: Giá trị tối đa cho phép Cmax = C × Kq × Kf theo QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9); nhiệt độ,
-      màu, pH, coliform, tổng hoạt độ phóng xạ α, β áp dụng Cmax = C.
-    limit_note2: Giá trị tối đa cho phép Cmax = C × Kq × Kf theo QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9); nhiệt độ,
-      pH áp dụng Cmax = C.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
-      QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
-    intro2: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
-      QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
+    limit_head: Giá trị giới hạn cho phép
+    bckq_std: giá trị giới hạn cho phép do đại diện Công ty TNHH Giấy Lee & Man Việt Nam cung cấp
+    limit_note: Giá trị giới hạn cho phép do đại diện Công ty TNHH Giấy Lee & Man Việt Nam cung cấp.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị giới hạn cho phép do đại diện Công ty TNHH Giấy Lee & Man Việt Nam cung cấp:'
     scope_vn: Lấy mẫu và giám định chất lượng nước thải
     procedure: QUATEST 3 3030:2025, N2.TC.N.06
     params: !draft_params {path: !in '3. TBKQ - 37.docx'}
@@ -2014,69 +2073,14 @@ cau_hinh:
     kqtn_key: NT3
     cert_no: 39
     time: 11:00 – 11:15
-    vi_tri: Nước thải hồ thu gom
+    vi_tri: Điểm nước thải tại hồ thu gom   # người dùng sửa tay trên Z 02/12/2026
     photo: !in '0. vi tri/NT3.jpg'
     field:
       pH: 7,30
       Nhiệt độ: 32,3
       Clo dư: Không xác định
-    chi_tieu: ………
-    standard_vn: |-
-      - QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp;
-      - QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy.
-    limits:
-      Nhiệt độ: '40'
-      Độ màu: '50'
-      BOD₅: 32,4
-      COD: '81'
-      TSS: '54'
-      Asen (As): 0,054
-      Thủy ngân (Hg): 0,0054
-      Chì (Pb): 0,108
-      Cadmi (Cd): 0,054
-      Crom VI (Cr⁶⁺): 0,054
-      Crom III (Cr³⁺): 0,216
-      Đồng (Cu): 2,16
-      Kẽm (Zn): 3,24
-      Niken (Ni): 0,216
-      Mangan (Mn): 0,54
-      Sắt (Fe): 1,08
-      Xyanua (CN⁻): 0,0756
-      Tổng phenol: 0,108
-      Dầu mỡ khoáng: 5,4
-      Sunfua (S²⁻): 0,216
-      Florua (F⁻): 5,4
-      Amoni (NH₄⁺ tính theo N): 5,4
-      Tổng nitơ: 21,6
-      Tổng phospho: 4,32
-      Clorua (Cl⁻): '540'
-      Clo dư: 1,08
-      Hóa chất BVTV clo hữu cơ: 0,054
-      Hóa chất BVTV phospho hữu cơ: 0,324
-      Polychlorinated biphenyl (PCB): 0,00324
-      Coliform: '3000'
-      Tổng hoạt độ phóng xạ α: 0,1
-      Tổng hoạt độ phóng xạ β: '1'
-      pH: 6 – 9
-    limits2:
-      Nhiệt độ: '40'
-      BOD₅: 32,4
-      COD: '81'
-      TSS: '54'
-      Độ màu: '54'
-      Halogen hữu cơ dễ bị hấp thụ (AOX): 8,1
-      Dioxin: 16,2
-      pH: 6 – 9
-    limit_head: QCVN 40:2011/BTNMT cột A ^(1)
-    limit_head2: QCVN 12:2015/BTNMT cột A ^(2)
-    limit_note: Giá trị tối đa cho phép Cmax = C × Kq × Kf theo QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9); nhiệt độ,
-      màu, pH, coliform, tổng hoạt độ phóng xạ α, β áp dụng Cmax = C.
-    limit_note2: Giá trị tối đa cho phép Cmax = C × Kq × Kf theo QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9); nhiệt độ,
-      pH áp dụng Cmax = C.
-    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
-      QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
-    intro2: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị tối đa cho phép tương ứng tại
-      QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9):'
+    chi_tieu: null
+    standard_vn: '-'   # hồ thu gom: không so giới hạn (người dùng 08/12/2026)
     scope_vn: Lấy mẫu và giám định chất lượng nước thải
     procedure: QUATEST 3 3030:2025, N2.TC.N.06
     params: !draft_params {path: !in '3. TBKQ - 37.docx'}

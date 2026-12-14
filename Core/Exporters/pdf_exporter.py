@@ -65,6 +65,43 @@ def avoid_label_printer() -> None:
     atexit.register(_restore_default_printer)
 
 
+def excel_avoid_label_printer(excel) -> None:
+    """Excel COM giữ máy in mặc định lúc khởi động (kể cả sau SetDefaultPrinter) -> PDF ra khổ tem 4×6 cm, 15 trang
+    (138947, 150039 — 08/12/2026). Gọi SAU khi mở workbook: đổi ActivePrinter sang máy in thường (ưu tiên máy in
+    thật — khổ A4; "Microsoft Print to PDF" mặc định khổ Letter), chỉ khi đang là máy in tem."""
+    import re
+    try:
+        cur = excel.ActivePrinter or ""
+    except Exception:
+        return
+    is_label = lambda n: re.search(LABEL_PRINTER_PATTERN, n or "", re.IGNORECASE) is not None
+    if not is_label(cur):
+        return
+    try:
+        import winreg
+        k = winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows NT\CurrentVersion\Devices")
+        devs, i = {}, 0
+        while True:
+            try:
+                n, v, _ = winreg.EnumValue(k, i)
+            except OSError:
+                break
+            devs[n], i = v, i + 1
+    except Exception as e:
+        print(f"[PDFExporter] [WARNING] Excel đang dùng máy in tem '{cur}', không đọc được danh sách máy in: {e}")
+        return
+    ok = [n for n in devs if not is_label(n) and "," in devs[n]]
+    real = [n for n in ok if not any(x in n.lower() for x in ("pdf", "onenote", "xps", "fax"))]
+    for name in real + [n for n in ok if n not in real]:
+        try:
+            excel.ActivePrinter = f"{name} on {devs[name].split(',', 1)[1]}"
+            print(f"[PDFExporter] Excel: máy in '{cur}' -> '{excel.ActivePrinter}' (không xuất PDF theo khổ tem)")
+            return
+        except Exception:
+            continue
+    print(f"[PDFExporter] [WARNING] Excel vẫn dùng máy in tem '{cur}' — PDF có thể sai khổ giấy")
+
+
 def _restore_default_printer() -> None:
     orig = _printer_restore.get("original")
     if not orig:
@@ -245,6 +282,7 @@ def convert_xlsx_to_pdf(xlsx_path: str, pdf_path: Optional[str] = None) -> str:
 
     try:
         wb = excel.Workbooks.Open(abs_xlsx, ReadOnly=True)
+        excel_avoid_label_printer(excel)
         try:
             wb.Application.CalculateFull()
         except Exception:
@@ -423,6 +461,7 @@ class PDFExporter:
                 wb = None
                 try:
                     wb = excel.Workbooks.Open(abs_xlsx, ReadOnly=True)
+                    excel_avoid_label_printer(excel)
                     try:
                         wb.Application.CalculateFull()
                     except Exception:

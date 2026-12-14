@@ -1,0 +1,175 @@
+bo_dung: khinen
+mo_ta: |
+  Hồ sơ Q326D138947 - Công ty Cổ phần Thực phẩm Quốc tế Nuti KD (03/11/2026) — khí nén, 1 vị trí KN1, mỗi chỉ tiêu một
+  chứng thư như bản người dùng làm tay (20/11/2026): /1 nồng độ hạt bụi, /2 nhiệt độ điểm sương, /3 tổng dầu,
+  /4 vi sinh khí nén. Phiếu Excel và BCKQ một bản đủ chỉ tiêu (BCKQ số = mã trần).
+
+  Nguồn (Input/138947 — chép từ thư mục hồ sơ trên Z 08/12/2026, chỉ đọc):
+    Q326D138947 - TBKQ/Q326D138947 - edoc/Q326D138947 - BBLM.pdf — BM3030.02 2 trang (scan): ngày 03/11/2026; PYC
+        Q326D138947 ngày 30/10/2026; Công Ty Cổ Phần Thực Phẩm Quốc Tế Nuti KD; địa chỉ = địa điểm "Lô A2-7, Đường số N4,
+        KCN Tây Bắc Củ Chi, Xã Tân An Hội, Thành phố Hồ Chí Minh"; "Lấy mẫu, đo nồng độ hạt bụi, nhiệt độ điểm sương, hàm
+        lượng tổng dầu và độ nhiễm bẩn vi sinh trong khí nén"; 9h15 – 14h00; Pall + ORBO, Lasair III 110 + HPD II, DP 510
+        + CS16, Pinocchio Super II; QUATEST3 3030:2025; N2.TC.KN.01; vị trí 1 (viết tay) "Khí nén tại khu vực máy nén
+        khí sau lọc Parker": bụi 0,1 – 5,0 µm, điểm sương (đo), tổng dầu (dầu hạt, dầu hơi), vi sinh (mẫu 1). Người thực
+        hiện ký "NK Toàn".
+    … edoc/Q326D138947 - 1- tinh toan diem suong.pdf — phiếu người dùng Q326D138947/1 ngày 04/11/2026: DP510 T1
+        2,72 / 2,00 °C, khí 35,37 / 37,02 °C, 7,097 / 7,049 bar, 10h11 / 10h31; quy đổi 7 bar (CS) 2,24 °C. Màn hình
+        DP510: Q326D138947 - thuc hien/…/D261103/BM00006 (10:11), BM00014 (10:31).
+    … edoc/Q326D138947 - 2- tinh toan bui.pdf — phiếu người dùng Q326D138947/2 ngày 04/11/2026: Lasair III Δ, zero
+        10:05 – 10:07 (0), đo 11:22 – 11:57 (1000 L): 30942, 19287, 9163, 12788, 27908, 13629, 4849, 8; nhiệt độ 36,2 °C,
+        T = 1,055 -> 105 622 / 14 383 / 5 117 / 8.
+    … edoc/Q326D138947 - 3 - tinh toan tong dau.pdf — phiếu người dùng /2 (ghi nhầm số) ngày 17/11/2026: dầu hạt 35 L/phút
+        × 240 phút, dầu hơi 1 L/phút × 240 phút; < 10 / < 5 µg -> < 0,01 mg/m³.
+    … edoc/Q326D138947 - 4 - tinh toan vskn.pdf — 218 lỗ, 500 L, tổng số / men / mốc < 1 -> Không có chỉ thị.
+    … edoc/KQ-…-HDTN26014225.pdf (10/11/2026, dầu hạt KPH, LOD 0,01 mg), MTTN26020813.01 (13/11/2026, dầu hơi KPH,
+        LOD 5 µg), .02 (blank KPH), VSTN26028627.01 (VSKN1), .02 (Blank) (11/11/2026): tổng số nấm men, nấm mốc; tổng số
+        VSV hiếu khí < 1 CFU/đĩa. Nhận mẫu dầu ghi 02/11/2026 (trước ngày lấy mẫu), vi sinh 03/11/2026.
+    Q326D138947 - thu nghiem/PYC-…N2.2 / N2.3 / N2.4 — dự kiến trả kết quả 12/11 (VSTN), 11/11 (HDTN), 12/11 (MTTN).
+    … edoc/Q326D138947 - BCKQGD.pdf — BCKQ người dùng (scan, 17/11/2026): ngày gửi mẫu dầu 04/11/2026, vi sinh
+        03/11/2026; ngày yêu cầu cấp 12/11/2026; sơ đồ hệ thống khí nén "-".
+    Q326D138947 - TBKQ/3. TBKQ - 1…4 - vn - Q326D138947.docx — 4 TBKQ VN người dùng làm tay (ngày 20/11/2026, form
+        BM201.05): tên vị trí "Đường ống khí nén sau lọc parker", ký hiệu KN, trạng thái hệ thống / nhà xưởng "Đang hoạt
+        động", vi sinh 3 cột (tổng số VSV hiếu khí, nấm men, nấm mốc).
+    photo/KN.jpg — ảnh vị trí (người dùng chọn).
+    MST 0302901882 (giấy báo giá): EXACT_MATCH; tên quốc tế "NUTI KD INTERNATIONAL FOOD JOINT STOCK COMPANY".
+
+  Quyết định của người dùng (08/12/2026): "Dựng lại theo quy tắc mới" — BCKQ, phiếu Excel, TBKQ theo quy tắc hiện hành,
+    giữ 4 chứng thư theo từng chỉ tiêu, số liệu từ các file người dùng đã làm.
+    08/12/2026: "giữ số phiếu của tôi" — bụi 105 622 / 14 383 (nhiệt độ khí làm tròn 36,2 °C), T2 2,3 °C như bản 20/11.
+    09/12/2026 (trả lời câu hỏi): vi sinh 3 cột như bản người dùng (tổng số VSV hiếu khí | tổng số nấm men | tổng số nấm
+      mốc — vi_sinh.cot); tạm chỉ làm bản VN; ngày theo BBLM (ngày gửi mẫu = ngày BBLM 03/11/2026, không có biên bản gửi
+      mẫu); ngày yêu cầu cấp KQTN = ngày trả kết quả trên từng phiếu KQTN (AGENTS mục 13), không trễ hạn; tên vị trí theo
+      BBLM (AGENTS mục 13: BBLM > form) "Khí nén tại khu vực máy nén khí sau lọc Parker", tô vàng; giữ phiếu tính toán làm
+      tay của người dùng (không chép phiếu TinhToanKhiNen bản code lên Z); PDF cũ trên Z người dùng xóa tay.
+
+  Suy luận của AI (cần người dùng xác nhận):
+    - Chỉ dựng TBKQ tiếng Việt như bản người dùng (không có PYC giám định để xem mục 15).
+    - Ký hiệu KN1 (AGENTS mục 6; bản người dùng ghi KN).
+    - Tên vị trí EN do AI dịch: "Compressed air at the air compressor area after Parker filter" (chỉ dùng cho tem / Excel).
+    - Vi sinh: KQTN ghi gộp "tổng số nấm men, nấm mốc" < 1 -> cột nấm men và cột nấm mốc cùng "Không có chỉ thị".
+    - Điểm sương quy đổi 7 bar: code tính từ số đọc (phiếu người dùng ghi 2,24 °C; TBKQ người dùng ghi T1 2,4 / T2 2,3).
+    - KQTN dầu hơi ngày 13/11/2026 theo phiếu (BCKQ người dùng ghi 17/11/2026); KQTN dầu ghi nhận mẫu 02/11/2026 (trước
+      ngày lấy mẫu) — không dùng, ngày gửi mẫu theo BBLM.
+
+  Chạy:  python lam.py 138947 [--pdf]
+  Không đồng bộ ổ mạng Z: trong code — chép lên Z theo AGENTS mục 0.
+cau_hinh:
+  code: Q326D138947
+  reg_date: 30/10/2026
+  sample_date: 03/11/2026
+  start: 09:15
+  end: '14:00'
+  ngay_yc_kqtn: ………          # không dùng: mỗi phiếu ngay_yc = ngày trả kết quả trên KQTN (09/12/2026)
+  client:
+    name_vn: Công ty Cổ phần Thực phẩm Quốc tế Nuti KD
+    name_en: Nuti KD International Food Joint Stock Company
+    address_vn: Lô A2-7, đường số N4, Khu công nghiệp Tây Bắc Củ Chi, xã Tân An Hội, Thành phố Hồ Chí Minh
+    address_en: Lot A2-7, N4 street, Tay Bac Cu Chi Industrial Park, Tan An Hoi commune, Ho Chi Minh City
+  location_vn: Nhà máy của Công ty Cổ phần Thực phẩm Quốc tế Nuti KD - Lô A2-7, đường số N4, Khu công nghiệp Tây Bắc Củ
+    Chi, xã Tân An Hội, Thành phố Hồ Chí Minh
+  location_en: Factory of Nuti KD International Food Joint Stock Company - Lot A2-7, N4 street, Tay Bac Cu Chi Industrial
+    Park, Tan An Hoi commune, Ho Chi Minh City
+  executor: Toàn
+  edoc: !in 'Q326D138947 - TBKQ/Q326D138947 - edoc/Q326D138947 - BBLM.pdf'
+  anh_toi_uu: !in 'photo/_optimized'
+  diem_suong_toi_uu: !in 'Q326D138947 - thuc hien/Q326D138947 - tinh toan diem suong/_optimized'
+  scope_vn: Giám định chất lượng khí nén
+  scope_en: Compressed air quality inspection
+  he_thong_tbkq: false
+  chi_vn: true
+  vi_sinh:
+    lo: 218
+    lit: 500
+    blank: VSTN26028627.02
+    ngay: 11/11/2026
+    cot: true             # 3 cột như bản người dùng (09/12/2026)
+    chi_tieu:
+    - [Tổng số vi sinh vật hiếu khí, Total aerobic microorganisms, < 1 CFU/đĩa, Không có chỉ thị, No indication]
+    - [Tổng số nấm men, Total yeasts, < 1 CFU/đĩa, Không có chỉ thị, No indication]
+    - [Tổng số nấm mốc, Total molds, < 1 CFU/đĩa, Không có chỉ thị, No indication]
+    blank_bckq: '- KQTN của mẫu Blank (phiếu {blank}): tổng số vi sinh vật hiếu khí, tổng số nấm men, nấm mốc < 1 CFU/đĩa
+      → môi trường lấy mẫu đảm bảo kết quả.'
+  tbkq:
+    ghi_chu_3_thanh_2: true
+    bia_gon: true
+    anh_cm: 7.0
+    to_vang: [Khí nén tại khu vực máy nén khí sau lọc Parker]
+  tach_chi_tieu:
+  - {chi_tieu: particles, thiet_bi: [lasair_iii_110_hpd2]}
+  - {chi_tieu: dewpoint, thiet_bi: [cs_dp510]}
+  - {chi_tieu: oil, thiet_bi: [oil_kit]}
+  - {chi_tieu: vi_sinh, thiet_bi: [sas_pinocchio]}
+  chung_thu:
+  - sym: KN1
+    name_vn: Khí nén tại khu vực máy nén khí sau lọc Parker    # theo BBLM (09/12/2026), tô vàng
+    name_en: Compressed air at the air compressor area after Parker filter
+    anh: !in 'photo/KN.jpg'
+    thiet_bi: [lasair_iii_110_hpd2, cs_dp510, oil_kit, sas_pinocchio]
+    phieu:
+      dewpoint:
+        dewp_start: 2.72
+        dewp_end: 2.0
+        temp_start: 35.37
+        temp_end: 37.02
+        pres_start: 7.097
+        pres_end: 7.049
+        time_start: Lúc 10h11
+        time_end: Lúc 10h31
+      dust:
+        device: Lasair III 110
+        raw_channels: [30942, 19287, 9163, 12788, 27908, 13629, 4849, 8]
+        mode: diff
+        dilution_factor: 1.0
+      oil:
+        flow_aerosol: 35
+        flow_vapor: 1
+        time_aerosol: 240
+        time_vapor: 240
+        kqtn_aerosol: < 10
+        kqtn_vapor: < 5
+        kqtn_no_aerosol: HDTN26014225
+        kqtn_no_vapor: MTTN26020813.01
+    anh_diem_suong:
+    - !in 'Q326D138947 - thuc hien/Q326D138947 - tinh toan diem suong/D261103/BM00006.bmp'
+    - !in 'Q326D138947 - thuc hien/Q326D138947 - tinh toan diem suong/D261103/BM00014.bmp'
+    excel:
+      thoi_diem: truoc      # số đọc lại từ phiếu sau khi chỉnh (giữ số phiếu người dùng)
+      o:
+        C36: =ROUND(E88,1)  # nhiệt độ khí làm tròn 1 số lẻ như phiếu người dùng (36,2 °C) -> bụi 105 622 / 14 383
+        G87: 2.24           # điểm sương quy đổi 7 bar theo phiếu CS người dùng
+        C77: 218
+        C78: 500
+        C81: < 1
+        D81: < 1
+        E81: < 1
+        I77: VSTN26028627.01
+        C15: null
+        D15: null
+        E15: null
+      gach_cheo: ['C61:J68']
+      h2_xuong_dong: true
+      anh_vi_tri_200: true
+    kiem:
+      bui: [105622, 14383, 5117, 8]
+      t2: 2.24
+    he_thong_vn: ['-']
+    hl_nuoc_nguyen: true
+    bui_ghi_de: [105622, 14383, 5117, 8]   # số bụi theo phiếu người dùng (08/12/2026)
+    t2_ghi_de: 2.3          # T2 như bản người dùng ban hành 20/11/2026 (người dùng 08/12/2026: "giữ số phiếu của tôi")
+    kqtn_vi_tri: |-
+      - Dầu hơi: xem tại phiếu MTTN26020813
+      - Dầu hạt: xem tại phiếu HDTN26014225
+    kqtn:
+    - so: MTTN26020813
+      ngay: 13/11/2026
+      ngay_nhan_mau: 03/11/2026
+      ngay_yc: 13/11/2026
+    - so: HDTN26014225
+      ngay: 10/11/2026
+      ngay_nhan_mau: 03/11/2026
+      ngay_yc: 10/11/2026
+    - so: VSTN26028627
+      ngay: 11/11/2026
+      ngay_nhan_mau: 03/11/2026
+      ngay_yc: 11/11/2026
+    vi_sinh: VSTN26028627.01

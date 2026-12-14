@@ -408,6 +408,48 @@ def cmd_record(code: str, with_z: bool, z_override: str | None, write: bool) -> 
         save(code, led)
 
 
+def form_blocked(code: str) -> set:
+    """Số chứng thư (None = mã trần) có TBKQ lệch form gốc ([Form Mismatch] / [Form Limit Lost] — AGENTS mục 13)."""
+    import re as _re
+    bad = set()
+    try:
+        from Core.Tools import form_goc as fg
+    except ImportError:
+        return bad
+    root = input_dir(code)
+    forms = fg.find_forms(root, code)
+    if not forms:
+        return bad
+    for rel in ai_files(code):
+        b = os.path.basename(rel)
+        if not (rel.replace("\\", "/").startswith("TBKQ/") and b.lower().endswith(".docx") and fg.AI_NAME.match(b)):
+            continue
+        e, _w, fm = fg.check_docx(os.path.join(root, rel))     # form bộ dựng đã dùng (checkpoint) hoặc tự chọn
+        if not fm:
+            continue
+        if e:
+            m = _re.search(r" - (\d+) - ", b)
+            bad.add((int(m.group(1)) if m else None, fg._is_en(b)))
+            bad.add(("docx", rel))
+    return bad
+
+
+def _form_bad(rel: str, bad: set) -> bool:
+    import re as _re
+    if not bad:
+        return False
+    if ("docx", rel) in bad:
+        return True
+    b = os.path.basename(rel)
+    m = _re.match(r"^Q3\d{2}[A-D]\d{6}(?:\.(\d{2}))?(-EN|-VE)?\.pdf$", b, _re.I)
+    if m:
+        return (int(m.group(1)) if m.group(1) else None, bool(m.group(2))) in bad
+    m = _re.match(r"^TBKQ - (viet|vn|en) - (?:(\d+) - )?.*\.pdf$", b, _re.I)
+    if m:
+        return (int(m.group(2)) if m.group(2) else None, m.group(1).lower() == "en") in bad
+    return False
+
+
 def cmd_copy(code: str, z_override: str | None, write: bool) -> int:
     led = load(code)
     z = z_folder(code, z_override)
@@ -431,8 +473,14 @@ def cmd_copy(code: str, z_override: str | None, write: bool) -> int:
     blocked = fix_z_names(z, write)
     copied = 0
     done: list[str] = []
+    bad_form = form_blocked(code)
     for rel in ai_files(code):
         src = os.path.join(input_dir(code), rel)
+        if _form_bad(rel, bad_form):
+            blocked += 1
+            print(f"  [Form Mismatch] {rel} — chứng thư lệch form gốc GĐV, không chép Z (AGENTS 13; "
+                  f"python Core/Tools/form_goc.py {code})")
+            continue
         dst = z_path(z, rel)
         ds = sha256(src)
         record(led, rel, src, ds)

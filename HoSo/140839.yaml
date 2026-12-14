@@ -1,0 +1,71 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D140839 — Công ty TNHH Hai Di Lao Viet Nam Holdings – Chi nhánh Thành phố Hồ Chí Minh — 1 mẫu nước uống khách
+  mang đến Trung tâm (mẫu gửi, không lấy mẫu hiện trường), so sánh QCVN 06-1:2010/BYT (21 chỉ tiêu hóa lý + 05 vi sinh),
+  1 chứng thư mã trần + BCKQ. CÓ KQTN MTTN26021169 ngày 16/11/2026.
+
+  Nguồn (chép từ Z `Q326D140839 - Haidilao VN - Nước uống` về Input\140839, chỉ đọc):
+    - `PYC-Q326D140839.N2.1.pdf`: phiếu yêu cầu thử nghiệm MTTN26021169.
+    - `Q326D140839 - TBKQ\4. edoc\KQ-Q326D140839-MTTN26021169.pdf` (16/11/2026, "140839 - Nước uống", nhận mẫu
+      05/11/2026): 26 chỉ tiêu, Cu 0,07, còn lại KPH / < 1.
+    - Bản người dùng tự làm và ban hành trên Z (sao lưu `Input\140839\_Z_08-12`): `Q326D140839 - TBKQ\Q326D140839 -
+      TBKQ.docx` (07/12/2026, form BM201.05), `Q326D140839 - thực hien\Q326D140839 - BCKQDG.docx` (23/11/2026) — đơn vị,
+      địa chỉ, PYC 04/11/2026, tên mẫu "Nước uống", mô tả mẫu, người gửi Huỳnh Tuấn Kiệt, ngày nhận mẫu 04/11/2026, ngày gửi
+      mẫu 05/11/2026, người thực hiện Minh, chỉ tiêu, mức; bảng kết quả theo bản này. Bản form đã sửa lỗi gõ "feacal" ->
+      "faecal", "QCVN 6-1" -> "QCVN 06-1" (AGENTS 8C): `Input\140839\_form\Q326D140839 - TBKQ (form).docx`.
+    - Ảnh mẫu `Q326D140839 - photo\20261105_133024.jpg` (chép về Input\140839\Photo).
+    - MST: không có trong giấy tờ của hồ sơ -> chưa đối chiếu MST (AGENTS mục 15).
+
+  Quyết định của người dùng: 08/12/2026 "chạy hồ sơ … 140839" + chọn "Dựng lại đầy đủ" -> dựng lại theo quy tắc hiện
+  hành (form BM201.06, PDF tên DocHub), giữ nội dung bản người dùng, điền KQTN vào bản TBKQ người dùng (`form_ketqua`).
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. Ngày yêu cầu cấp KQTN = ngày KQTN 16/11/2026 (quy ước người dùng 26/11/2026; bản tay ghi 17/11).
+    2. Địa chỉ giữ "TTTM ICON 68" như bản người dùng (tên tòa nhà); bản tay tô vàng tên đơn vị, địa chỉ — chưa rõ lý do.
+
+  Chạy:  python lam.py 140839 [--pdf]
+cau_hinh:
+  code6: '140839'
+  loai: nuoc uong
+  kind: nu
+  gui_mau: true
+  client_vn: Công ty TNHH Hai Di Lao Viet Nam Holdings – Chi nhánh Thành phố Hồ Chí Minh
+  address_vn: Lô 09,10,11,12 tầng 2, TTTM ICON 68, số 2, đường Hải Triều, phường Sài Gòn, Thành phố Hồ Chí Minh
+  reg_date: 04/11/2026
+  dates: [05/11/2026]
+  time_bckq: Ngày 05/11/2026
+  site_vn: Trung tâm Kỹ thuật Tiêu chuẩn Đo lường Chất lượng 3, 49 Pasteur, phường Sài Gòn, Thành phố Hồ Chí Minh
+  site_bckq: 49 Pasteur, phường Sài Gòn, Thành phố Hồ Chí Minh (mẫu do khách hàng mang trực tiếp đến Trung tâm Kỹ thuật 3)
+  scope_vn: Giám định mẫu nước
+  procedure: QUATEST 3 3030:2025
+  equip: []
+  executor: Minh
+  witness_vn: '-'
+  ngay_nhan_mau: 04/11/2026
+  nguoi_gui: Huỳnh Tuấn Kiệt
+  req_date: null                  # = ngày KQTN (người dùng 26/11/2026)
+  send_date: 05/11/2026           # bản người dùng BCKQ
+  form_ketqua:
+    '*': !in '_form/Q326D140839 - TBKQ (form).docx'
+  samples:
+  - kind: nu
+    gui_mau: true
+    word: chỉ tiêu
+    ky_hieu: 140839 - Nước uống
+    kqtn_key: Nước uống
+    ten_mau: Nước uống
+    mo_ta: Chất lỏng trong suốt, không cặn chứa trong chai nhựa 5 lít
+    chi_tieu: 21 chỉ tiêu hóa lý và 05 chỉ tiêu vi sinh tại phụ lục II và phụ lục III, QCVN 06-1:2010/BYT
+    ct_form: true
+    params: !draft_params {path: !in '_form/Q326D140839 - TBKQ (form).docx'}
+    limits: !draft_limits {path: !in '_form/Q326D140839 - TBKQ (form).docx'}
+    field: {}
+    equip: []
+    photo: !in 'Photo/20261105_133024.jpg'
+    time: '-'
+    vi_tri: Nước uống
+    standard_vn: QCVN 06-1:2010/BYT - Quy chuẩn kỹ thuật quốc gia đối với nước khoáng thiên nhiên và nước uống đóng chai
+    limit_head: Giới hạn tối đa ^(1)
+    limit_note: Mức giới hạn tối đa cho phép quy định tại phụ lục II và phụ lục III của QCVN 06-1:2010/BYT.
+    eval_words: [Chỉ tiêu, không đạt, đạt]
+    intro: 'So sánh kết quả thử nghiệm các chỉ tiêu của mẫu nước nêu trên so với mức quy định tương ứng tại QCVN 06-1:2010/BYT, phụ lục II và phụ lục III:'

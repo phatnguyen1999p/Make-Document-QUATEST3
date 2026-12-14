@@ -1,0 +1,179 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D132930 — Công ty TNHH MTV Khai thác Thủy lợi Miền Nam — nước mặt tháng 10, 9 mẫu (N1 – N9) hệ thống thủy lợi
+  Dầu Tiếng - Phước Hòa, so sánh QCVN 08:2023/BTNMT mức B (N1, N2 bảng 1 + 3; N3 – N6 bảng 2; N7 – N9 bảng 3),
+  9 chứng thư /1 – /9 + BCKQ gộp. CÓ KQTN: MTTN26019597.01 – .02 (09/11/2026, N1, N2) + phiếu bổ sung E. coli
+  .01.S1 – .02.S1 (13/11/2026); MTTN26019599.01 – .07 (03/11/2026, N3 – N9).
+
+  Nguồn (chép từ Z `0.VIMCERTS078\Q326D132930 - Khai thác Thủy Lợi Miền Nam - Nước mặt tháng 10` về Input\132930, chỉ đọc):
+    - `132930 - BBLM.pdf` (21/10/2026, 2 trang): PYC Q326D132930 ngày 16/10/2026; 09:00 – 16:30; Hach HQ2200 (DO) + Mettler
+      Seven2Go S2; QTGĐ 3030.2025, N2.TC.N.04; chỉ định: anh Nguyễn Trung Hiếu – nhân viên; 9 vị trí N1 – N9; đo nhanh
+      pH / nhiệt độ / DO (trang 2); ghi chú: N1, N2 51 chỉ tiêu (40 bảng 1 + 10 bảng 3 trừ TOC + độ đục); N3 – N6 10 chỉ
+      tiêu bảng 2; N7 – N9 11 chỉ tiêu bảng 3; trời nắng, nước tại các vị trí cống chảy mạnh; N5 nước có màu nâu phù sa.
+    - `KQTN\KQ-Q326D132930-MTTN26019597.0x(.S1).pdf`; `KQTN\KQ-Q326D132930-MTTN26019599.0x.pdf` (chép từ
+      `132930 - KQTN MTTN26019599.0x.pdf`). Phiếu .S1 (E. coli < 1,8 MPN/100mL, SMEWW 9221B&F:2023) đọc tay -> `kq_extra`.
+    - Bản người dùng tự làm và ban hành trên Z (sao lưu `Input\132930\_Z_08-12`): `3. TBKQ - 1..9 - Q326D132930.docx`
+      (13/11/2026, form BM201.05), `2. BCKQ - Q326D132930.docx` — bảng kết quả, mức, câu Đánh giá theo các file này. Bản
+      form đã sửa đơn vị "mg/l" -> "mg/L", "Không quy định" -> "-", "cung câp": `Input\132930\_form\`.
+    - Ảnh `Q326D132930 - Photo\0. vi tri\<Nn> - Vị trí lấy mẫu.jpg` (chép về Input\132930\Photo).
+    - MST: không có trong giấy tờ của hồ sơ -> chưa đối chiếu MST (AGENTS mục 15).
+
+  Quyết định của người dùng: 08/12/2026 "chạy hồ sơ … 132930" + chọn "Dựng lại đầy đủ" -> dựng lại theo quy tắc hiện
+  hành (form BM201.06, PDF tên DocHub), giữ nội dung bản người dùng, điền KQTN vào bản TBKQ người dùng (`form_ketqua`).
+  08/12/2026 "Sửa theo QA rồi chép": ô Chỉ tiêu thử nghiệm ghi đủ từng thông số (`ct_day_du`, bỏ chữ gộp của form);
+  Địa điểm giám định thêm "của Công ty TNHH MTV Khai thác Thủy lợi Miền Nam" ([Location Short]).
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. DO mẫu N8: BBLM ghi rõ 5,54 mg/L, bản tay ghi 5,34 -> dùng 5,54 (dữ liệu gốc).
+    2. pH, DO N3 – N9 ghi đủ 2 số lẻ như BBLM (bản tay làm tròn 1 số lẻ: 6,2 / 5,5 …).
+    3. Máy đo DO Hach HQ2200 thêm vào danh mục (`hach_hq2200`, "Thiết bị đo oxy hòa tan Hach HQ2200, USA").
+    4. Ngày yêu cầu cấp KQTN = ngày KQTN (quy ước người dùng 26/11/2026).
+    5. Ghi chú nguồn mức: "do đại diện Công ty TNHH MTV Khai thác Thủy lợi Miền Nam cung cấp" (AGENTS mục 3).
+
+  Chạy:  python lam.py 132930 [--pdf] [--only 1,3]
+cau_hinh:
+  code6: '132930'
+  loai: nuoc mat
+  kind: nt
+  client_vn: Công ty TNHH MTV Khai thác Thủy lợi Miền Nam
+  address_vn: Số 178 Nguyễn Văn Thương, phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh
+  reg_date: 16/10/2026
+  dates: [21/10/2026]
+  time_bckq: Ngày 21/10/2026 từ 09:00 đến 16:30
+  ct_day_du: true
+  site_vn: Hệ thống thủy lợi Dầu Tiếng - Phước Hòa của Công ty TNHH MTV Khai thác Thủy lợi Miền Nam, ấp Phước Minh, xã Lộc Ninh, tỉnh Tây Ninh
+  scope_vn: Lấy mẫu và giám định chất lượng nước mặt
+  procedure: QUATEST 3 3030:2025, N2.TC.N.04
+  equip: [mettler_s2, hach_hq2200]
+  executor: Huy
+  witness_vn: '-'
+  chi_dinh_bckq: đại diện Công ty TNHH MTV Khai thác Thủy lợi Miền Nam
+  send_date: 21/10/2026
+  req_date: null                  # = ngày KQTN (người dùng 26/11/2026)
+  kqtn_drop_groups: chlor hữu cơ  # phiếu gộp lindan, DDT, heptachlor, HCB vào nhóm "chlor hữu cơ"; form tách từng dòng
+  field_devices:
+    pH: Mettler Toledo Seven2Go S2
+    Nhiệt độ: Mettler Toledo Seven2Go S2
+    DO: Hach HQ2200
+  bckq_notes: ['- Hiện trạng: trời nắng, nước tại các vị trí cống chảy mạnh; vị trí N5 nước có màu nâu phù sa (theo BBLM).']
+  form_ketqua:
+    1: !in '_form/3. TBKQ - 1 - Q326D132930 (form).docx'
+    2: !in '_form/3. TBKQ - 2 - Q326D132930 (form).docx'
+    3: !in '_form/3. TBKQ - 3 - Q326D132930 (form).docx'
+    4: !in '_form/3. TBKQ - 4 - Q326D132930 (form).docx'
+    5: !in '_form/3. TBKQ - 5 - Q326D132930 (form).docx'
+    6: !in '_form/3. TBKQ - 6 - Q326D132930 (form).docx'
+    7: !in '_form/3. TBKQ - 7 - Q326D132930 (form).docx'
+    8: !in '_form/3. TBKQ - 8 - Q326D132930 (form).docx'
+    9: !in '_form/3. TBKQ - 9 - Q326D132930 (form).docx'
+  samples:
+  - ky_hieu: N1
+    kqtn_key: N1
+    time: '-'
+    vi_tri: Cống số 1
+    params: !draft_params {path: !in '_form/3. TBKQ - 1 - Q326D132930 (form).docx'}
+    limits: !draft_limits {path: !in '_form/3. TBKQ - 1 - Q326D132930 (form).docx'}
+    standard_vn: QCVN 08:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước mặt
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa cho phép tại QCVN 08:2023/BTNMT, bảng 1 và bảng 3 - mức phân loại B, do đại diện Công ty TNHH MTV Khai thác Thủy lợi Miền Nam cung cấp.
+    intro: 'So sánh kết quả thử nghiệm các thông số (trừ độ đục) của mẫu nước mặt nêu trên với mức quy định tương ứng tại QCVN 08:2023/BTNMT, bảng 1 và bảng 3 - mức phân loại B:'
+    field: {pH: '8,96', Nhiệt độ: '33,2', DO: '7,30'}
+    photo: !in 'Photo/N1 - Vị trí lấy mẫu.jpg'
+    kq_extra: [[Escherichia coli, MPN/100mL, 'SMEWW 9221B&F:2023', '< 1,8']]   # phiếu bổ sung .S1 13/11/2026
+  - ky_hieu: N2
+    kqtn_key: N2
+    time: '-'
+    vi_tri: Vị trí K34 - kênh Đông
+    params: !draft_params {path: !in '_form/3. TBKQ - 2 - Q326D132930 (form).docx'}
+    limits: !draft_limits {path: !in '_form/3. TBKQ - 2 - Q326D132930 (form).docx'}
+    standard_vn: QCVN 08:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước mặt
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa cho phép tại QCVN 08:2023/BTNMT, bảng 1 và bảng 3 - mức phân loại B, do đại diện Công ty TNHH MTV Khai thác Thủy lợi Miền Nam cung cấp.
+    intro: 'So sánh kết quả thử nghiệm các thông số (trừ độ đục) của mẫu nước mặt nêu trên với mức quy định tương ứng tại QCVN 08:2023/BTNMT, bảng 1 và bảng 3 - mức phân loại B:'
+    field: {pH: '7,33', Nhiệt độ: '31,3', DO: '7,47'}
+    photo: !in 'Photo/N2 - Vị trí lấy mẫu.jpg'
+    kq_extra: [[Escherichia coli, MPN/100mL, 'SMEWW 9221B&F:2023', '< 1,8']]   # phiếu bổ sung .S1 13/11/2026
+  - ky_hieu: N3
+    kqtn_key: N3
+    time: '-'
+    vi_tri: Vị trí K18 - kênh Tây
+    params: !draft_params {path: !in '_form/3. TBKQ - 3 - Q326D132930 (form).docx'}
+    limits: !draft_limits {path: !in '_form/3. TBKQ - 3 - Q326D132930 (form).docx'}
+    standard_vn: QCVN 08:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước mặt
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa cho phép tại QCVN 08:2023/BTNMT, bảng 2 - mức phân loại B, do đại diện Công ty TNHH MTV Khai thác Thủy lợi Miền Nam cung cấp.
+    intro: 'So sánh kết quả thử nghiệm các thông số (trừ độ đục) của mẫu nước mặt nêu trên với mức quy định tương ứng tại QCVN 08:2023/BTNMT, bảng 2 - mức phân loại B:'
+    field: {pH: '6,24', Nhiệt độ: '31,8', DO: '5,48'}
+    photo: !in 'Photo/N3 - Vị trí lấy mẫu.jpg'
+  - ky_hieu: N4
+    kqtn_key: N4
+    time: '-'
+    vi_tri: Vị trí K21 - kênh Đông
+    params: !draft_params {path: !in '_form/3. TBKQ - 4 - Q326D132930 (form).docx'}
+    limits: !draft_limits {path: !in '_form/3. TBKQ - 4 - Q326D132930 (form).docx'}
+    standard_vn: QCVN 08:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước mặt
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa cho phép tại QCVN 08:2023/BTNMT, bảng 2 - mức phân loại B, do đại diện Công ty TNHH MTV Khai thác Thủy lợi Miền Nam cung cấp.
+    intro: 'So sánh kết quả thử nghiệm các thông số (trừ độ đục) của mẫu nước mặt nêu trên với mức quy định tương ứng tại QCVN 08:2023/BTNMT, bảng 2 - mức phân loại B:'
+    field: {pH: '6,96', Nhiệt độ: '31,1', DO: '6,98'}
+    photo: !in 'Photo/N4 - Vị trí lấy mẫu.jpg'
+  - ky_hieu: N5
+    kqtn_key: N5
+    time: '-'
+    vi_tri: Vị trí K15 - kênh Phước Hòa
+    params: !draft_params {path: !in '_form/3. TBKQ - 5 - Q326D132930 (form).docx'}
+    limits: !draft_limits {path: !in '_form/3. TBKQ - 5 - Q326D132930 (form).docx'}
+    standard_vn: QCVN 08:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước mặt
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa cho phép tại QCVN 08:2023/BTNMT, bảng 2 - mức phân loại B, do đại diện Công ty TNHH MTV Khai thác Thủy lợi Miền Nam cung cấp.
+    intro: 'So sánh kết quả thử nghiệm các thông số (trừ độ đục) của mẫu nước mặt nêu trên với mức quy định tương ứng tại QCVN 08:2023/BTNMT, bảng 2 - mức phân loại B:'
+    field: {pH: '6,60', Nhiệt độ: '28,7', DO: '6,40'}
+    photo: !in 'Photo/N5 - Vị trí lấy mẫu.jpg'
+  - ky_hieu: N6
+    kqtn_key: N6
+    time: '-'
+    vi_tri: Vị trí K12 - Đức Hòa
+    params: !draft_params {path: !in '_form/3. TBKQ - 6 - Q326D132930 (form).docx'}
+    limits: !draft_limits {path: !in '_form/3. TBKQ - 6 - Q326D132930 (form).docx'}
+    standard_vn: QCVN 08:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước mặt
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa cho phép tại QCVN 08:2023/BTNMT, bảng 2 - mức phân loại B, do đại diện Công ty TNHH MTV Khai thác Thủy lợi Miền Nam cung cấp.
+    intro: 'So sánh kết quả thử nghiệm các thông số (trừ độ đục) của mẫu nước mặt nêu trên với mức quy định tương ứng tại QCVN 08:2023/BTNMT, bảng 2 - mức phân loại B:'
+    field: {pH: '7,61', Nhiệt độ: '31,8', DO: '7,69'}
+    photo: !in 'Photo/N6 - Vị trí lấy mẫu.jpg'
+  - ky_hieu: N7
+    kqtn_key: N7
+    time: '-'
+    vi_tri: Cống số 2
+    params: !draft_params {path: !in '_form/3. TBKQ - 7 - Q326D132930 (form).docx'}
+    limits: !draft_limits {path: !in '_form/3. TBKQ - 7 - Q326D132930 (form).docx'}
+    standard_vn: QCVN 08:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước mặt
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa cho phép tại QCVN 08:2023/BTNMT, bảng 3 - mức phân loại B, do đại diện Công ty TNHH MTV Khai thác Thủy lợi Miền Nam cung cấp.
+    intro: 'So sánh kết quả thử nghiệm các thông số (trừ độ đục) của mẫu nước mặt nêu trên với mức quy định tương ứng tại QCVN 08:2023/BTNMT, bảng 3 - mức phân loại B:'
+    field: {pH: '7,10', Nhiệt độ: '32,4', DO: '6,76'}
+    photo: !in 'Photo/N7 - Vị trí lấy mẫu.jpg'
+  - ky_hieu: N8
+    kqtn_key: N8
+    time: '-'
+    vi_tri: Cống số 3
+    params: !draft_params {path: !in '_form/3. TBKQ - 8 - Q326D132930 (form).docx'}
+    limits: !draft_limits {path: !in '_form/3. TBKQ - 8 - Q326D132930 (form).docx'}
+    standard_vn: QCVN 08:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước mặt
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa cho phép tại QCVN 08:2023/BTNMT, bảng 3 - mức phân loại B, do đại diện Công ty TNHH MTV Khai thác Thủy lợi Miền Nam cung cấp.
+    intro: 'So sánh kết quả thử nghiệm các thông số (trừ độ đục) của mẫu nước mặt nêu trên với mức quy định tương ứng tại QCVN 08:2023/BTNMT, bảng 3 - mức phân loại B:'
+    field: {pH: '6,41', Nhiệt độ: '33,3', DO: '5,54'}
+    photo: !in 'Photo/N8 - Vị trí lấy mẫu.jpg'
+  - ky_hieu: N9
+    kqtn_key: N9
+    time: '-'
+    vi_tri: Vị trí giữa hồ Dầu Tiếng
+    params: !draft_params {path: !in '_form/3. TBKQ - 9 - Q326D132930 (form).docx'}
+    limits: !draft_limits {path: !in '_form/3. TBKQ - 9 - Q326D132930 (form).docx'}
+    standard_vn: QCVN 08:2023/BTNMT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước mặt
+    limit_head: Giá trị giới hạn ^(1)
+    limit_note: Giá trị giới hạn tối đa cho phép tại QCVN 08:2023/BTNMT, bảng 3 - mức phân loại B, do đại diện Công ty TNHH MTV Khai thác Thủy lợi Miền Nam cung cấp.
+    intro: 'So sánh kết quả thử nghiệm các thông số (trừ độ đục) của mẫu nước mặt nêu trên với mức quy định tương ứng tại QCVN 08:2023/BTNMT, bảng 3 - mức phân loại B:'
+    field: {pH: '7,41', Nhiệt độ: '33,5', DO: '7,27'}
+    photo: !in 'Photo/N9 - Vị trí lấy mẫu.jpg'

@@ -1,0 +1,139 @@
+bo_dung: khinen
+mo_ta: |
+  Hồ sơ Q326D145804 - Công ty Cổ phần Dược phẩm Trường Thọ Bình Dương (04/12/2026) — khí nén, 3 vị trí KN1 – KN3,
+  mỗi vị trí một chứng thư /1 – /3: nhiệt độ điểm sương (DP 510 + CS16) + tổng dầu (lấy mẫu, CHƯA có KQTN).
+
+  Nguồn (Input/145804 — chép từ Z `2026\Q326D145804 - duoc pham truong tho - BD - khi nen` 14/12/2026, chỉ đọc):
+    Q326D145804 - BBLM.pdf (2 trang, ký): ngày 04/12/2026; PYC Q326D145804 ngày 13/11/2026; "Công Ty Cổ Phần Dược Phẩm
+        Trường Thọ Bình Dương"; địa chỉ = địa điểm "Số 10-VSIP II-A, đường số 26 KCN VSIP II-A, Phường Vĩnh Tân, TP Hồ Chí
+        Minh"; "Lấy mẫu, đo đạc tổng dầu và điểm sương khí nén"; bắt đầu "?h30" (chữ tay mờ) – 14h00; thiết bị Pall + ORBO,
+        DP 510 + CS16, "TSI 9350 và phụ kiện HPD II" (bụi KHÔNG có trong bảng nội dung -> không đo); N2.TC.KN.01;
+        vị trí 1 "Tầng kỹ thuật - sau hệ thống khí nén" (điểm sương, tổng dầu kí hiệu 1), 2 "Phòng đóng pha chế 1"? (2),
+        3 "Phòng tạo nang mềm"? (3) — chữ tay; đại diện Huỳnh Công Tín; người thực hiện ký "NK Toàn".
+    Q326D145804 - ghi chep.pdf (3 trang): ngày 04/12/2026 9h30 – 14h00; KN1 điểm sương 11h45 – 12h06, dầu 9h35 – 13h35;
+        KN2 10h58 – 11h16, dầu 9h50 – 13h50; KN3 10h33 – 10h50, dầu 10h00 – 14h00; lưu lượng dầu hạt 35 L/phút, dầu hơi
+        1 L/phút; charcoal MTTN26024129.1/.2/.3, cassette HDTN26015990.1/.2/.3; QC charcoal (cả 3), cassette (KN1, KN3).
+    Q326D145804 - tinh toan diem suong.pdf + thuc hien/kq diem suong/Q326D145804  - KN1..3.xlsx: phiếu GĐV Q326D145804/1
+        ngày 11/12/2026 (ĐÃ DỰNG SẴN — người dùng 14/12/2026: "KHÔNG chạy lại phần điểm sương"): Máy 3 (DP 510) +2;
+        KN1 T1 17,65 / 17,81 °C, khí 29,57 / 31,64 °C, 6,1 / 6,25 bar, quy đổi 8573 (CS) 19,48 °C;
+        KN2 17,58 / 17,79; 22,18 / 21,65; 6,52 / 6,36; 18,84; KN3 17,56 / 17,18; 23,9 / 22,67; 6,41 / 6,66; 18,31.
+        (Sheet bụi trong 3 file là dữ liệu 29/04/2026 của form cũ — không dùng.)
+    thuc hien/kq do bui/143386 - *.xls: dữ liệu bụi hồ sơ Boston 143386 — KHÔNG thuộc hồ sơ này, không dùng.
+    PYC thử nghiệm N2.2 (HDTN26015990, dầu hạt 1–3, dự kiến 14/12/2026), N2.3 (MTTN26024129, dầu hơi, dự kiến 16/12/2026).
+    photo/KN1.JPG, KN2.JPG, KN3.JPG — ảnh vị trí.
+    Không có form TBKQ / chứng thư cũ cùng khách; tiền lệ cùng loại: 143386, 140349 (khí nén điểm sương + tổng dầu).
+    Không có MST, không có PYC giám định (mục 15 ngôn ngữ) trong hồ sơ.
+
+  Quyết định của người dùng (14/12/2026): dựng hồ sơ, KHÔNG chạy lại phần điểm sương (dùng số phiếu GĐV /1); chưa có KQTN.
+
+  Suy luận của AI (cần người dùng xác nhận — tô vàng):
+    - Tên vị trí KN2, KN3 đọc chữ tay chưa chắc ("Phòng đóng pha chế 1", "Phòng tạo nang mềm").
+    - Giờ bắt đầu theo phiếu ghi chép 09:30 (BBLM mờ).
+    - Chỉ TBKQ tiếng Việt (không có PYC giám định để xem mục 15).
+    - Tên khách hàng / địa chỉ theo BBLM (chưa đối chiếu MST).
+    - Trạng thái hệ thống / nhà xưởng: phiếu ghi chép không đánh dấu -> ……… tô vàng.
+
+  Chạy:  python lam.py 145804 [--pdf]
+cau_hinh:
+  code: Q326D145804
+  reg_date: 13/11/2026
+  sample_date: 04/12/2026
+  start: 09:30
+  end: '14:00'
+  ngay_yc_kqtn: ………
+  chi_vn: true
+  client:
+    name_vn: Công ty Cổ phần Dược phẩm Trường Thọ Bình Dương
+    name_en: Truong Tho Binh Duong Pharmaceutical Joint Stock Company
+    address_vn: Số 10-VSIP II-A, đường số 26, Khu công nghiệp Việt Nam - Singapore II-A, phường Vĩnh Tân, Thành phố Hồ Chí Minh
+    address_en: No. 10-VSIP II-A, street No. 26, Vietnam - Singapore Industrial Park II-A, Vinh Tan ward, Ho Chi Minh City
+  location_vn: Nhà máy của Công ty Cổ phần Dược phẩm Trường Thọ Bình Dương - Số 10-VSIP II-A, đường số 26, Khu công nghiệp
+    Việt Nam - Singapore II-A, phường Vĩnh Tân, Thành phố Hồ Chí Minh
+  location_en: Factory of Truong Tho Binh Duong Pharmaceutical Joint Stock Company - No. 10-VSIP II-A, street No. 26, Vietnam
+    - Singapore Industrial Park II-A, Vinh Tan ward, Ho Chi Minh City
+  executor: Toàn
+  edoc: !in 'Q326D145804 - BBLM.pdf'
+  edoc_ghi_chep: !in 'Q326D145804 - ghi chep.pdf'
+  anh_toi_uu: !in 'photo/_optimized'
+  diem_suong_toi_uu: !in 'Q326D145804 - thuc hien/kq diem suong/D261204/_optimized'
+  he_thong_tbkq: false
+  tbkq:
+    bia_gon: true
+    ghi_chu_phuong_phap: true
+    to_vang: [Phòng đóng pha chế 1, Phòng tạo nang mềm]
+  chung_thu:
+  - &kn
+    sym: KN1
+    name_vn: Tầng kỹ thuật - Sau hệ thống khí nén
+    name_en: Technical floor - After the compressed air system
+    anh: !in 'photo/KN1.JPG'
+    thiet_bi: [oil_kit, cs_dp510]
+    phieu:
+      dewpoint: {dewp_start: 17.65, dewp_end: 17.81, temp_start: 29.57, temp_end: 31.64, pres_start: 6.1, pres_end: 6.25,
+                 time_start: Lúc 11h45, time_end: Lúc 12h06}
+      oil: {flow_aerosol: 35, flow_vapor: 1, time_aerosol: 240, time_vapor: 240}
+    anh_diem_suong:
+    - !in 'Q326D145804 - thuc hien/kq diem suong/D261204/KN1 - 1.jpg'
+    - !in 'Q326D145804 - thuc hien/kq diem suong/D261204/KN1 - 2.jpg'
+    excel: &xl
+      o:
+        D11: '-'
+        D12: '-'
+        D13: '-'
+        D14: '-'
+        D15: '-'
+        F3: '-'
+        D46: ………
+        C46: ………
+        I43: MTTN
+        J43: 26024129.1
+        I44: HDTN
+        J44: 26015990.1
+      gach_cheo: ['C54:J59', 'C61:J68', 'C77:J83']
+      cho_dau: true
+      h2_xuong_dong: true
+      anh_vi_tri_200: true
+    t2_ghi_de: 19.48
+    dau_cho: true
+    bo_chi_tieu:
+      particles: thay
+    kqtn_vi_tri: |-
+      - Dầu hơi: xem tại phiếu MTTN26024129………
+      - Dầu hạt: xem tại phiếu HDTN26015990………
+    kqtn:
+    - cho: MTTN
+    - cho: HDTN
+  - <<: *kn
+    sym: KN2
+    name_vn: Phòng đóng pha chế 1
+    name_en: Dispensing and preparation room 1
+    anh: !in 'photo/KN2.JPG'
+    phieu:
+      dewpoint: {dewp_start: 17.58, dewp_end: 17.79, temp_start: 22.18, temp_end: 21.65, pres_start: 6.52, pres_end: 6.36,
+                 time_start: Lúc 10h58, time_end: Lúc 11h16}
+      oil: {flow_aerosol: 35, flow_vapor: 1, time_aerosol: 240, time_vapor: 240}
+    anh_diem_suong:
+    - !in 'Q326D145804 - thuc hien/kq diem suong/D261204/KN2 - 1.jpg'
+    - !in 'Q326D145804 - thuc hien/kq diem suong/D261204/KN2 - 2.jpg'
+    excel:
+      <<: *xl
+      o: {D11: '-', D12: '-', D13: '-', D14: '-', D15: '-', F3: '-', D46: ………, C46: ………, I43: MTTN, J43: 26024129.2,
+          I44: HDTN, J44: 26015990.2}
+    t2_ghi_de: 18.84
+  - <<: *kn
+    sym: KN3
+    name_vn: Phòng tạo nang mềm
+    name_en: Soft capsule forming room
+    anh: !in 'photo/KN3.JPG'
+    phieu:
+      dewpoint: {dewp_start: 17.56, dewp_end: 17.18, temp_start: 23.9, temp_end: 22.67, pres_start: 6.41, pres_end: 6.66,
+                 time_start: Lúc 10h33, time_end: Lúc 10h50}
+      oil: {flow_aerosol: 35, flow_vapor: 1, time_aerosol: 240, time_vapor: 240}
+    anh_diem_suong:
+    - !in 'Q326D145804 - thuc hien/kq diem suong/D261204/KN3 - 1.jpg'
+    - !in 'Q326D145804 - thuc hien/kq diem suong/D261204/KN3 - 2.jpg'
+    excel:
+      <<: *xl
+      o: {D11: '-', D12: '-', D13: '-', D14: '-', D15: '-', F3: '-', D46: ………, C46: ………, I43: MTTN, J43: 26024129.3,
+          I44: HDTN, J44: 26015990.3}
+    t2_ghi_de: 18.31

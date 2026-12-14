@@ -1,0 +1,104 @@
+bo_dung: khinen
+mo_ta: |
+  Hồ sơ Q326D151502 - Công ty TNHH Liên doanh Stellapharm (07/12/2026) — khí nén, 1 chứng thư, chỉ đo nhiệt độ điểm
+  sương tại 1 vị trí KN1 (DP510 + CS16).
+
+  Nguồn (Input/151502 — chép từ thư mục hồ sơ trên Z 07/12/2026, chỉ đọc):
+    THUC HIEN/BM3030.02- BBLM -  .docx — KHUNG BBLM CHƯA ĐIỀN (chưa có bản đã ký / scan): PYC Q326D151502 ngày 25/11/2026;
+        "CÔNG TY TNHH LIÊN DOANH STELLAPHARM"; địa chỉ "K63/1 Nguyễn Thị Sóc, ấp 50, Xã Xuân Thới Sơn, TP Hồ Chí Minh";
+        "Giám định chất lượng khí nén"; địa điểm "tại địa chỉ nêu tại mục 3"; thiết bị DP 510 + CS 16; N2.TC.KN.01; "Tại thời
+        điểm lấy mẫu, nhà máy hoạt động sản xuất"; báo giá QONV26018070; vị trí "Khí nén" — nhiệt độ điểm sương — KN1 (tên
+        vị trí để trống); người thực hiện Phạm Quốc Nghĩa; ngày / giờ để trống.
+    THUC HIEN/BM3030.01- ghi chep -  .docx — khung ghi chép chưa điền (giờ, áp suất, tên khu vực trống).
+    THUC HIEN/D261207 - KQ do — màn hình DP510 ngày 07.12.2026: BM00005 - do 1 (09:12:58, −40,98 °Ctd, 30,92 °C, 6,77 bar),
+        BM00017 - do 2 (09:32:05, −43,15 °Ctd, 31,22 °C, 6,76 bar); kn - 7 bar.png (CS HumCalc: −42,1 °Ctd, 31 °C, 6,8 bar
+        -> quy đổi 7 bar −41,88 °Ctd).
+    1.  Q326D151502 - KN1 - TinhToanKhiNen.xlsx — phiếu người dùng (07/12/2026): chỉ khối điểm sương là số của hồ sơ này
+        (C87:D89, 09h12 / 09h32, G87 −41,88); tên vị trí H3, số phiếu B1 (Q326D153358), khối bụi / dầu / vi sinh là chữ còn
+        lại của form hồ sơ 128967 — không dùng.
+    2.  BCKQ.docx, 3.  TBKQ.docx — BCKQ / TBKQ hồ sơ 128967 (Ngọc Nghĩa) để làm form — không lấy số liệu.
+    0.  KN - USE.jpg (= THUC HIEN/PHOTO/KN.jpg) — ảnh vị trí người dùng chọn.
+
+  Quyết định của người dùng (08/12/2026):
+    - "Bỏ mục 151502": TBKQ bỏ mục "Mô tả hệ thống khí nén" (he_thong_tbkq: false) — Ghi chú cùng trang bảng kết quả, chứng thư 2 trang.
+
+  Suy luận của AI (cần người dùng xác nhận — ……… / tô vàng trong file):
+    - Ngày giám định 07/12/2026 (màn hình DP510, tên thư mục D261207); giờ thực hiện tạm theo giờ máy 09:12 – 09:32 (BBLM
+      chưa ghi giờ) — có BBLM đã ký thì sửa.
+    - Tên vị trí KN1: chưa có nguồn (BBLM / ghi chép để trống) -> ……… tô vàng.
+    - Tên khách hàng, địa chỉ theo khung BBLM (chưa đối chiếu MST — không có MST trong hồ sơ); tên tiếng Anh AI dịch, tô vàng.
+    - Trạng thái hệ thống "Đang hoạt động", nhà xưởng "Đang hoạt động sản xuất" (khung BBLM: nhà máy hoạt động sản xuất).
+    - Không có mô tả sơ đồ hệ thống khí nén.
+
+  Chạy:  python lam.py 151502 [--pdf]
+cau_hinh:
+  code: Q326D151502
+  reg_date: 25/11/2026
+  sample_date: 07/12/2026
+  start: 09:12
+  end: 09:32
+  ngay_yc_kqtn: 07/12/2026
+  client:
+    name_vn: Công ty TNHH Liên doanh Stellapharm
+    name_en: Stellapharm Joint Venture Company Limited
+    address_vn: K63/1 Nguyễn Thị Sóc, ấp 50, xã Xuân Thới Sơn, Thành phố Hồ Chí Minh
+    address_en: K63/1 Nguyen Thi Soc street, hamlet 50, Xuan Thoi Son commune, Ho Chi Minh City
+  location_vn: Nhà máy của Công ty TNHH Liên doanh Stellapharm - K63/1 Nguyễn Thị Sóc, ấp 50, xã Xuân Thới Sơn, Thành phố
+    Hồ Chí Minh
+  location_en: Factory of Stellapharm Joint Venture Company Limited - K63/1 Nguyen Thi Soc street, hamlet 50, Xuan Thoi Son
+    commune, Ho Chi Minh City
+  executor: Nghĩa
+  scope_vn: Giám định chất lượng khí nén
+  scope_en: Compressed air quality inspection
+  anh_toi_uu: !in 'THUC HIEN/PHOTO/_optimized'
+  he_thong_tbkq: false
+  diem_suong_toi_uu: !in 'THUC HIEN/D261207 - KQ do/_optimized'
+  tbkq:
+    bia_gon: true
+    anh_cm: 7.0       # ảnh vị trí 7 cm: Ghi chú trọn trang 2, chứng thư 2 trang
+    to_vang_ten_en: true
+  chung_thu:
+  - sym: KN1
+    name_vn: ………
+    name_en: ………
+    anh: !in '0.  KN - USE.jpg'
+    thiet_bi: [cs_dp510]
+    phieu:
+      dewpoint:
+        dewp_start: -40.98
+        dewp_end: -43.15
+        temp_start: 30.92
+        temp_end: 31.22
+        pres_start: 6.77
+        pres_end: 6.76
+        time_start: Lúc 09h12
+        time_end: Lúc 09h32
+    anh_diem_suong:
+    - !in 'THUC HIEN/D261207 - KQ do/BM00005 - do 1.jpg'
+    - !in 'THUC HIEN/D261207 - KQ do/BM00017 - do 2.jpg'
+    excel:
+      o:
+        F3: '-'
+        D4: '-'
+        D5: '-'
+        D6: '-'
+        D7: '-'
+        D9: '-'
+        F9: '-'
+        H9: '-'
+        D11: '-'
+        D12: '-'
+        D13: '-'
+        D14: '-'
+        D15: '-'
+      gach_cheo: ['C54:J59', 'C61:J68', 'C42:J49', 'C77:J83']
+      h2_xuong_dong: true
+      anh_vi_tri_200: true
+    kiem:
+      t2: -41.88
+    t2_ghi_de: -41.88
+    hl_nuoc_nguyen: true
+    bo_chi_tieu:
+      particles: rong
+      oil: rong
+    kqtn: []

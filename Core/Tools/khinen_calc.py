@@ -508,6 +508,8 @@ def build_compressed_air_workbook(
     try:
         import win32com.client
         import gc
+        from ..Exporters.pdf_exporter import avoid_label_printer
+        avoid_label_printer()   # PageSetup theo máy in mặc định: máy in tem HPRT -> phiếu ra khổ tem (15 trang 4×6 cm)
         excel = win32com.client.DispatchEx("Excel.Application")
         excel.Visible = False
         excel.DisplayAlerts = False

@@ -1,0 +1,143 @@
+bo_dung: khinen
+mo_ta: |
+  Hồ sơ Q326D146038 - Công ty TNHH Nhà máy Bia Heineken Việt Nam (01/12/2026) — khí nén, chỉ đo nồng độ hạt bụi 0,1 – 5,0 µm
+  (Lasair III 110 + HPD II) tại 4 vị trí KN1 – KN4; mỗi vị trí một chứng thư (bộ dựng khinen).
+
+  Nguồn (Input/146038 — chép từ thư mục hồ sơ trên Z 07/12/2026, chỉ đọc):
+    0. Q326D146038 - BBLM.pdf — BM3030.02 2 trang, ngày 01/12/2026: PYC Q326D146038 ngày 13/11/2026; "Công Ty TNHH Nhà Máy
+        Bia Heineken Việt Nam"; địa chỉ "Tầng 18 và 19, tòa nhà Vietcombank, số 5 Công trường Mê Linh, Phường Sài Gòn, Thành
+        phố Hồ Chí Minh"; "Đo nồng độ hạt bụi kích thước 0,1 µm đến 5,0µm trong khí nén"; địa điểm "170 Lê Văn Khương, phường
+        Thới An, Quận 12 (gạch) TPHCM"; 10h00 – 15h30; thiết bị Lasair III 110 + HPD II, "Máy đo nhiệt độ khí nén Beko";
+        N2.TC.KN.01; 4 vị trí viết tay (đo bụi 0,1 – 5,0 µm, mỗi vị trí 01): 1 "Sau lọc Pall (trước lọc Sartorius)
+        Brewhouse 1(?)", 2 "Sau lọc CPM - Brewhouse 4", 3 "Sau lọc Sartorius Brewhouse 2", 4 "Sau lọc Pentair Brewhouse 3";
+        người thực hiện ký "NK Toàn"; đại diện khách ký "Dương Thị Ngọc Huỳnh(?) 01.02.26".
+    0. Q326D146038 - ghi chep.pdf — BM3030.01 2 trang (form in sẵn "Lấy mẫu, đo nồng độ hạt bụi, nhiệt độ điểm sương, hàm
+        lượng tổng dầu và độ nhiễm bẩn vi sinh"; chỉ đánh dấu Particle — Lasair III 110): cùng 4 vị trí, cùng thứ tự BBLM,
+        HPD ~4 bar, 28,3 L/phút, ~35 phút; nhiệt độ khí lấy mẫu 31,4 / 31,8 / 32,5 / 32,7 °C; trạng thái hệ thống / nhà xưởng
+        không đánh dấu.
+    Q326D146038 - thuc hien/kq do bui 03122026.csv — database Lasair III 110 S/N 137662, 01/12/2026: zero 10:25, 11:28,
+        12:34, 14:04; đo 11:16 (KN1), 12:17 (KN2), 13:39 (KN3), 14:40 (KN4) — 35:19 phút, ~1,000 m³.
+    1. Q326D146038 - tinh toan bui.pdf (+ 1. Q326D136257 - tinh toan bui.xlsx — file Excel nguồn của phiếu, tên theo form
+        136257) — phiếu người dùng Q326D146038/2 ngày 05/12/2026, Δ N/m³ = Counts / Sample Volume; LƯU Ý: dòng "tỷ số T" cột
+        0,1 – 0,5 µm của KN2, KN3, KN4 nhân hệ số của KN1 ($F$11 = 1,039) -> 119 419 / 609 357 / 937 620 (đúng theo nhiệt độ
+        từng vị trí: 119 576 / 611 558 / 941 625).
+    Q326D146038 -scan kq do bui.pdf — scan phiếu đo bụi (1 trang).
+    Q326D146038 - thuc hien/D261201 - kq do nhiet/*.bmp — màn hình đo nhiệt độ khí (KN1 – KN4.bmp).
+    photo/KN1.JPG … KN4.JPG — ảnh vị trí người dùng chọn.
+    Q326D146038 - TBKQ/Q326D116729 - edoc, Q326D146038 - thuc hien/*Q326D136257.docx — form hồ sơ khác (Olam 116729,
+        Nhật Tân 136257): chỉ tham khảo trình bày.
+
+  Quyết định của người dùng (08/12/2026):
+    - "Bỏ mục, chép Z": TBKQ bỏ mục "Mô tả hệ thống khí nén" (he_thong_tbkq: false) để hết [Page Blank]; chép Z.
+
+  Suy luận của AI (cần người dùng xác nhận — ……… / tô vàng trong file):
+    - 4 chứng thư /1 – /4 (bộ dựng khinen: mỗi vị trí một chứng thư); TBKQ VN + EN (không có PYC trong thư mục).
+    - KN1 – KN4 theo thứ tự BBLM / ghi chép, khớp nhiệt độ khí 31,4 / 31,8 / 32,5 / 32,7 °C và giờ đo trên phiếu bụi.
+    - Tên vị trí theo chữ viết tay BBLM; KN1 số Brewhouse đọc chưa chắc (BBLM "1", ghi chép như "2") -> tô vàng.
+    - Số hạt tính lại theo đúng nhiệt độ từng vị trí (phiếu KN1 – KN4 do code dựng), khác phiếu người dùng /2 ở cột
+      0,1 – 0,5 µm của KN2 – KN4 (lỗi $F$11) -> ô đó tô vàng, chờ người dùng chốt.
+    - Thiết bị: chỉ Lasair III 110 + HPD II (AGENTS 8C); "Máy đo nhiệt độ khí nén Beko" chưa có trong danh mục thiết bị.
+    - Tên tiếng Anh khách hàng AI dịch (chưa có MST) -> tô vàng. Địa điểm: bỏ "Quận 12" (BBLM gạch), địa chỉ 2 cấp.
+    - Trạng thái hệ thống "Đang hoạt động", nhà xưởng "Đang hoạt động sản xuất" (mặc định bộ dựng; ghi chép không đánh dấu).
+
+  Chạy:  python lam.py 146038 [--pdf]
+cau_hinh:
+  code: Q326D146038
+  reg_date: 13/11/2026
+  sample_date: 01/12/2026
+  start: '10:00'
+  end: '15:30'
+  ngay_yc_kqtn: 01/12/2026
+  client:
+    name_vn: Công ty TNHH Nhà máy Bia Heineken Việt Nam
+    name_en: Heineken Vietnam Brewery Company Limited
+    address_vn: Tầng 18 và 19, tòa nhà Vietcombank, số 5 Công trường Mê Linh, phường Sài Gòn, Thành phố Hồ Chí Minh
+    address_en: 18th and 19th floors, Vietcombank Tower, No. 5 Me Linh square, Sai Gon ward, Ho Chi Minh City
+  location_vn: Nhà máy của Công ty TNHH Nhà máy Bia Heineken Việt Nam - 170 Lê Văn Khương, phường Thới An, Thành phố Hồ Chí Minh
+  location_en: Factory of Heineken Vietnam Brewery Company Limited - 170 Le Van Khuong street, Thoi An ward, Ho Chi Minh City
+  executor: Toàn
+  scope_vn: Đo nồng độ hạt bụi kích thước 0,1 µm đến 5,0 µm trong khí nén
+  scope_en: Measuring particle concentration of size 0.1 µm to 5.0 µm in compressed air
+  edoc: !in '0. Q326D146038 - BBLM.pdf'
+  edoc_ghi_chep: !in '0. Q326D146038 - ghi chep.pdf'
+  anh_toi_uu: !in 'photo/_optimized'
+  he_thong_tbkq: false
+  tbkq:
+    bia_gon: true
+    anh_cm: 7.0       # ảnh vị trí 7 cm: Ghi chú trọn trang phụ lục (review 08/12/2026)
+    ghi_chu_3_thanh_2: true
+    to_vang_ten_en: true
+    to_vang: [Brewhouse 1]
+  chung_thu:
+  - sym: KN1
+    name_vn: Sau lọc Pall (trước lọc Sartorius) - Brewhouse 1
+    name_en: After Pall filter (before Sartorius filter) - Brewhouse 1
+    anh: !in 'photo/KN1.JPG'
+    thiet_bi: [lasair_iii_110_hpd2]
+    phieu: &phieu
+      dewpoint: {temp_start: 31.4, temp_end: 31.4}
+      dust: {device: Lasair III 110, raw_channels: [66136, 40675, 28935, 42758, 83582, 21698, 5996, 16], mode: diff,
+        dilution_factor: 1.0}
+    excel: &excel
+      bo_anh_duoi: 84
+      o: {C36: 31.4, D8: '-', F8: '-', D9: '-', F9: '-', H8: '-', H9: '-', C85: '-', D11: '-', D12: '-', D13: '-',
+        D14: '-', D15: '-', B91: null, B102: null}
+      gach_cheo: ['C61:J68', 'C42:J49', 'C77:J83', 'C86:J111']
+      h2_xuong_dong: true
+      anh_vi_tri_200: true
+    bo_chi_tieu: {oil: rong, dewpoint: rong}
+    kqtn: []
+  - sym: KN2
+    name_vn: Sau lọc CPM - Brewhouse 4
+    name_en: After CPM filter - Brewhouse 4
+    anh: !in 'photo/KN2.JPG'
+    thiet_bi: [lasair_iii_110_hpd2]
+    phieu:
+      dewpoint: {temp_start: 31.8, temp_end: 31.8}
+      dust: {device: Lasair III 110, raw_channels: [28057, 20600, 12899, 20536, 32854, 6491, 1735, 2], mode: diff,
+        dilution_factor: 1.0}
+    excel:
+      bo_anh_duoi: 84
+      o: {C36: 31.8, D8: '-', F8: '-', D9: '-', F9: '-', H8: '-', H9: '-', C85: '-', D11: '-', D12: '-', D13: '-',
+        D14: '-', D15: '-', B91: null, B102: null}
+      gach_cheo: ['C61:J68', 'C42:J49', 'C77:J83', 'C86:J111']
+      h2_xuong_dong: true
+      anh_vi_tri_200: true
+    bo_chi_tieu: {oil: rong, dewpoint: rong}
+    kqtn: []
+  - sym: KN3
+    name_vn: Sau lọc Sartorius - Brewhouse 2
+    name_en: After Sartorius filter - Brewhouse 2
+    anh: !in 'photo/KN3.JPG'
+    thiet_bi: [lasair_iii_110_hpd2]
+    phieu:
+      dewpoint: {temp_start: 32.5, temp_end: 32.5}
+      dust: {device: Lasair III 110, raw_channels: [108400, 79942, 65144, 114181, 218869, 37201, 4154, 0], mode: diff,
+        dilution_factor: 1.0}
+    excel:
+      bo_anh_duoi: 84
+      o: {C36: 32.5, D8: '-', F8: '-', D9: '-', F9: '-', H8: '-', H9: '-', C85: '-', D11: '-', D12: '-', D13: '-',
+        D14: '-', D15: '-', B91: null, B102: null}
+      gach_cheo: ['C61:J68', 'C42:J49', 'C77:J83', 'C86:J111']
+      h2_xuong_dong: true
+      anh_vi_tri_200: true
+    bo_chi_tieu: {oil: rong, dewpoint: rong}
+    kqtn: []
+  - sym: KN4
+    name_vn: Sau lọc Pentair - Brewhouse 3
+    name_en: After Pentair filter - Brewhouse 3
+    anh: !in 'photo/KN4.JPG'
+    thiet_bi: [lasair_iii_110_hpd2]
+    phieu:
+      dewpoint: {temp_start: 32.7, temp_end: 32.7}
+      dust: {device: Lasair III 110, raw_channels: [185975, 133307, 96926, 166556, 319740, 56059, 5285, 0], mode: diff,
+        dilution_factor: 1.0}
+    excel:
+      bo_anh_duoi: 84
+      o: {C36: 32.7, D8: '-', F8: '-', D9: '-', F9: '-', H8: '-', H9: '-', C85: '-', D11: '-', D12: '-', D13: '-',
+        D14: '-', D15: '-', B91: null, B102: null}
+      gach_cheo: ['C61:J68', 'C42:J49', 'C77:J83', 'C86:J111']
+      h2_xuong_dong: true
+      anh_vi_tri_200: true
+    bo_chi_tieu: {oil: rong, dewpoint: rong}
+    kqtn: []
