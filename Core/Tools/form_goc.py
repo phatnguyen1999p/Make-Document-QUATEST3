@@ -97,9 +97,25 @@ def pick_form(tbkq_path, forms):
     roots = {os.path.dirname(os.path.abspath(f)) for f in cand}
     top = min(roots, key=len)
     same = [f for f in cand if os.path.dirname(os.path.abspath(f)) == top and _num(f) is not None and _num(f) == n]
-    if same:
+    if same and _shares_rows(tbkq_path, same[0]):
         return same[0]
     return _best_by_structure(tbkq_path, cand)
+
+
+def _shares_rows(docx_path, form):
+    """Form cùng số ``- n -`` mà không chung tên chỉ tiêu nào với chứng thư thì không phải form của nó (144275: chứng
+    thư nước /2 trùng số với form vi sinh ``3. TBKQ - 2 - vskk + swab``). Không đọc được bảng -> coi là khớp."""
+    def sig(p):
+        infos = [table_info(t) for t in result_tables(p)]
+        return ({loose(r["name"]) for x in infos for r in x["rows"] if r["name"]},
+                {loose(h) for x in infos for h in x["head"] if loose(h)})
+    try:
+        (a, ha), (b, hb) = sig(docx_path), sig(form)
+    except Exception:
+        return True
+    if a and b:
+        return bool(a & b)
+    return not ha or not hb or bool(ha & hb)   # bảng không có cột tên chỉ tiêu (vi sinh): so tiêu đề cột
 
 
 def _best_by_structure(docx_path, forms):
@@ -202,7 +218,12 @@ def _header_rows(tbl):
     trs = tbl.findall(W + "tr")
     hs = [tr for tr in trs if tr.find(W + "trPr") is not None and tr.find(W + "trPr").find(W + "tblHeader") is not None]
     if hs:
-        return len(hs)
+        n = len(hs)
+        # form GĐV đôi khi đánh dấu lặp tiêu đề cả hàng dữ liệu đầu (vi sinh 156048: hàng KK1) → ô kết quả bị so như
+        # tiêu đề; hàng có ô đầu là ký hiệu mẫu / vị trí (KK1, NU2, VT5-2) không phải tiêu đề
+        while n > 1 and re.fullmatch(r"[A-Za-zĐđ]{1,5}\s?-?\d+(-\d+)?", _clean(_t(_cells(trs[n - 1])[0][0]))):
+            n -= 1
+        return n
     # không đánh dấu: hàng 1, thêm hàng 2 khi hàng 1 có ô gộp ngang / gộp dọc mở
     c1 = _cells(trs[0])
     return 2 if len(trs) > 1 and any(s > 1 or vm == "restart" for _, s, vm in c1) else 1
@@ -253,6 +274,8 @@ def table_info(tbl):
     if name_c is None:
         name_c = 1 if _col_index(tbl, nh, ("stt",)) == 0 else 0
     unit_c = _col_index(tbl, nh, ("đơn vị", "unit"))
+    if unit_c is not None and unit_c == _col_index(tbl, nh, ("colony", "khuẩn lạc", "cfu")):
+        unit_c = None                                        # "Colony-forming units in air" là cột kết quả, không phải đơn vị
     stt_c = _col_index(tbl, nh, ("stt",))
     lim_c = _col_index(tbl, nh, ("mức", "giới hạn", "qcvn", "quy định", "tccp", "limit", "tiêu chuẩn"))
     rows = []
