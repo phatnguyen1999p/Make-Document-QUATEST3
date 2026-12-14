@@ -1031,7 +1031,10 @@ def run(cfg: dict, pdf: bool = False, only=None, **_):
     for t, d in zip(pts, ds):
         if only and multi and d.sub_no not in only:
             continue
-        docs.append((d, [build_bckq(cfg, t, d), build_tbkq(cfg, t, d, False, multi), build_tbkq(cfg, t, d, True, multi)]))
+        files = [build_bckq(cfg, t, d), build_tbkq(cfg, t, d, False, multi)]
+        if not cfg.get("chi_vn"):                # PYC mục 15 chỉ Tiếng Việt -> không dựng EN (AGENTS 2, 09/12/2026)
+            files.append(build_tbkq(cfg, t, d, True, multi))
+        docs.append((d, files))
     if pdf:
         from Core.Exporters.pdf_exporter import PDFExporter
         for d, files in docs:

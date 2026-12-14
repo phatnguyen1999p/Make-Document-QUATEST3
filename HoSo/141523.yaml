@@ -1,4 +1,4 @@
-bo_dung: nuoc
+﻿bo_dung: nuoc
 mo_ta: "Q326D141523 — Công ty TNHH Giấy Lee & Man Việt Nam (Cần Thơ) — 41 mẫu: nước uống NU1 – NU34 (mỗi mẫu một chứng thư\n\
   /1 – /34), nước sinh hoạt NSH1A, NSH2A, NSH1B, NSH2B (mỗi mẫu một chứng thư /35 – /38), nước thải NT1 – NT3 (/39 – /41).\
   \ CHƯA CÓ KQTN -> bản khung; chỉ tiêu thử nghiệm để \"………\" tô vàng (người dùng chốt).\n\nNguồn (chép từ Z về Input\\141523,\
@@ -151,7 +151,7 @@ cau_hinh:
   equip: [mettler_s2, hanna_hi93703, hach_dr300]
   executor: Quân           # người dùng sửa tay BCKQ trên Z 11/12/2026 (BBLM /2 ký Nguyễn Minh Quân)
   witness_vn: chị Huỳnh Thị Thoa – Tổ trưởng hóa nghiệm
-  req_date: 30/11/2026   # ngày dự kiến trả KQ trên PYC-Q326D141523.N2.4 (nước thải; NU/NSH không có PYC thử nghiệm) — quy tắc 11/12/2026
+  req_date: kqtn   # ngày trên phiếu KQTN (người dùng 14/12/2026: KHÔNG lấy ngày dự kiến trên PYC)
   highlight_bckq: [Không xác định]
   field_devices:
     pH: Mettler Toledo Seven2Go S2
