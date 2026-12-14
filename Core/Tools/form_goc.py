@@ -97,8 +97,10 @@ def pick_form(tbkq_path, forms):
     roots = {os.path.dirname(os.path.abspath(f)) for f in cand}
     top = min(roots, key=len)
     same = [f for f in cand if os.path.dirname(os.path.abspath(f)) == top and _num(f) is not None and _num(f) == n]
-    if same and _shares_rows(tbkq_path, same[0]):
+    if len(same) == 1 and _shares_rows(tbkq_path, same[0]):
         return same[0]
+    # nhiều form cùng số (143325: 5 form GĐV '3. TBKQ - 1 - 1|9|12|15|16' đều đọc ra số 1) -> số không phân biệt được,
+    # chọn theo tên chỉ tiêu trong toàn bộ form (14/12/2026: cả 16 chứng thư từng lấy form '- 1 - 1' của VT7)
     return _best_by_structure(tbkq_path, cand)
 
 
@@ -118,10 +120,27 @@ def _shares_rows(docx_path, form):
     return not ha or not hb or bool(ha & hb)   # bảng không có cột tên chỉ tiêu (vi sinh): so tiêu đề cột
 
 
+def _hits(form_names, built_names):
+    """Số chỉ tiêu form ghép được với chứng thư — ghép mềm như khi điền form (fill_form_ketqua.find_built: "Amoni" ↔
+    "Hàm lượng amoni", "Coliforms" ↔ "Tổng Coliform"); không nạp được thì so ``loose``."""
+    try:
+        from fill_form_ketqua import find_built, _nfc as _n
+    except Exception:
+        return len({loose(x) for x in form_names} & {loose(x) for x in built_names})
+    built = [{"name": b, "low": _n(b).lower().strip()} for b in built_names]
+    used = set()
+    for f in form_names:
+        i = find_built(f, built, used)
+        if i is not None:
+            used.add(i)
+    return len(used)
+
+
 def _best_by_structure(docx_path, forms):
     def sig(p):
         infos = [table_info(t) for t in result_tables(p)]
-        return [loose(h) for x in infos for h in x["head"]], {loose(r["name"]) for x in infos for r in x["rows"] if r["name"]}
+        return ([loose(h) for x in infos for h in x["head"]],
+                list(dict.fromkeys(r["name"] for x in infos for r in x["rows"] if r["name"])))
     try:
         heads, names = sig(docx_path)
     except Exception:
@@ -132,7 +151,10 @@ def _best_by_structure(docx_path, forms):
             fh, fn = sig(f)
         except Exception:
             continue
-        sc = len(names & fn) * 10 - len(names - fn) * 10 + sum(1 for h in heads if h in fh)   # tên chỉ tiêu quyết định
+        hit = _hits(fn, names)
+        # tên chỉ tiêu quyết định (ghép mềm — 143325 14/12/2026: tên KQTN "Hàm lượng amoni…" ≠ form "Amoni…" làm mọi form
+        # hòa điểm, chọn nhầm form đứng đầu); hòa điểm -> form ít dòng thừa nhất (VT5 11 chỉ tiêu: form 12 dòng, không 28)
+        sc = hit * 10 - (len(names) - hit) * 10 + sum(1 for h in heads if h in fh) - (len(fn) - hit) * 0.1
         if best is None or sc > best:
             best, bf = sc, f
     return bf
@@ -372,7 +394,8 @@ def compare(docx_path, form_path, donors=None):
             errs.append(f"[Form Mismatch] {tag}: {len(ra)} dòng ≠ form {len(rb)} dòng ({fb})")
         stt = [r["stt"] for r in ra if r["name"] and r.get("stt") is not None]
         if stt and any(re.fullmatch(r"\d+\.?", x) for x in stt):
-            nums = [int(re.sub(r"\D", "", x)) if re.fullmatch(r"\d+\.?", x) else None for x in stt]
+            # hàng nhóm của form ('Thông số cơ bản' gộp ngang cả hàng — 143325 form '3. TBKQ - 1 - 1') không phải STT
+            nums = [int(re.sub(r"\D", "", x)) for x in stt if re.fullmatch(r"\d+\.?", x)]
             if nums != list(range(1, len(nums) + 1)):
                 errs.append(f"[Form Mismatch] {tag}: STT không liên tục từ 1 ({[x for x in stt][:8]}) ({fb})")
         lost, diff_lim, diff_unit, diff_sig = [], [], [], 0
