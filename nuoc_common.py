@@ -161,6 +161,26 @@ def clo(v):
         return v
 
 
+NEN_MAU = ("nen_mau", "nền mẫu", "ảnh hưởng nền mẫu", "Không xác định")
+NEN_MAU_NOTE = ("Clo dư không trả kết quả do ảnh hưởng của nền mẫu (mẫu đục/ có màu).",
+                "Residual chlorine result is not reported due to sample matrix interference (turbid/ coloured sample).")
+
+
+def clo_nen_mau(cfg):
+    """Clo dư / tổng clo nước thải bị ảnh hưởng nền mẫu (BBLM ghi nước đục / có màu) -> ô kết quả '-' + ghi chú.
+
+    Khai trong HoSo: ``field: {Clo dư: nen_mau}`` (nhận cả 'nền mẫu', 'Không xác định'). GĐV Nguyễn Xuân Nam
+    14/12/2026 (AGENTS mục 8C nước thải): nước đục / có màu không trả kết quả clo; nước trong, không màu ghi bình thường."""
+    for s in cfg.get("samples", []):
+        for d in [s] + list(s.get("members") or []):
+            f = d.get("field") or {}
+            for k, v in list(f.items()):
+                if k.lower().startswith(("clo", "tổng clo")) and isinstance(v, str) \
+                        and v.strip().lower() in [x.lower() for x in NEN_MAU]:
+                    f[k] = "-"
+                    s["nen_mau_clo"] = True
+
+
 def pyc_index(path):
     """{đuôi tên mẫu PYC (N1, NT, M3…): [(tên, phương pháp)]} + dict PYC (ngày dự kiến trả…)."""
     from Core.Tools.pyc_reader import read_pyc
@@ -901,6 +921,8 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
                           "The test method is accredited to ISO 17025 - VILAS 004.")),
                   ("●", L("Lĩnh vực thực hiện được công nhận ISO 17020 - VIAS 004.",
                           "The performance field is accredited to ISO 17020 - VIAS 004."))]
+    if sample.get("nen_mau_clo"):                   # clo dư không trả kết quả do nền mẫu (GĐV Nam 14/12/2026)
+        notes.insert(1 if not byt else 0, ("●", L(*NEN_MAU_NOTE)))
     if sample.get("notes") is not None:             # ghi chú riêng (vd đo độ dẫn điện chỉ câu VIAS 004 — 121198)
         notes = [(m_, L(vn_, en_)) for m_, vn_, en_ in sample["notes"]]
     nt = note_table(b, note_proto, notes)
@@ -1565,6 +1587,7 @@ def run(cfg, pdf=False, only=None):
     global KPH_LOD
     KPH_LOD = bool(cfg.get("kph_lod"))
     split_edoc(cfg)
+    clo_nen_mau(cfg)                                # clo dư nền mẫu đục / có màu -> '-' + ghi chú (14/12/2026)
     by, qc = find_kqtn(cfg)
     for s_ in cfg["samples"]:                       # viết tắt trong tên vị trí (KV -> Khu vực, 20/11/2026) — AGENTS mục 15
         for d_ in [s_] + list(s_.get("members") or []):

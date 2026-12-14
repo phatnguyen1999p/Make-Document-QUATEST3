@@ -6,7 +6,7 @@ python doi_ky.py chuan-bi <code>...      lấy bản Z về thư mục tạm, s�
 python doi_ky.py chep <code>... [--ghi]  chép lên Z (kiểm mã băm bản Z lúc chép = lúc lấy)
 """
 import hashlib, json, os, re, shutil, sys, time, types, io, contextlib
-WS = r"C:\Users\phat.nt\Desktop\Source\Làm KQ"
+WS = os.path.dirname(os.path.abspath(__file__))  # thư mục workspace của máy đang chạy
 sys.path.insert(0, WS); os.chdir(WS)
 from Core.Tools import so_ban_hanh as S, ai_files as A
 import docx
