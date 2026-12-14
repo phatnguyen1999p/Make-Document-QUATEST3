@@ -18,10 +18,10 @@ mo_ta: |
 
   Suy luận của AI (cần người dùng xác nhận):
     1. Số chứng thư /1 – /8 liên tục theo thứ tự BBLM (AGENTS 13, 09/12/2026), không theo số mẫu như tháng 11.
-    2. Khuôn: N1, N2 <- 135228 /1, /2; N3 <- 139925 /3; N4 <- 139925 /3 (form /4 của cả tháng 10, 11 không có Độ màu mà PYC N4
-       có); N5 <- 139925 /5; N6 (Hyosung Vina Industrial Machinery) <- 139925 /7; N8 (Systeel Vina, mẫu mới) <- 139925 /1 (tập
+    2. Khuôn: N1, N2 <- 135228 /1, /2; N3 <- 139925 /3; N4 <- 139925 /4 + 1 hàng Độ màu theo /3 (Minh 11/12/2026); N5 <- 139925 /5; N6 (Hyosung Vina Industrial Machinery) <- 139925 /7; N8 (Systeel Vina, mẫu mới) <- 139925 /1 (tập
        con); N10 (Oto Vina) <- 139925 /9. Dòng form không có trong PYC bị xóa, STT đánh lại (QUY TẮC FORM GỐC 10/12/2026).
-    3. Clo dư N1 (0,05 -> "< 0,1"), N2 (0,19) không có trong form và PYC -> chỉ ghi ở BCKQ.
+    3. Clo dư N1 (0,05 -> "< 0,1"), N2 (0,19): ghi vào TBKQ, hàng theo form 134486 /4 (IDICO Hữu Thạnh, sau Tổng dầu mỡ
+       khoáng) — Minh 11/12/2026 "Clo dư N1, N2 ghi vào TBKQ".
     4. Ngày gửi mẫu = ngày lấy mẫu 09/12/2026 (chưa có biên bản gửi mẫu). MST 3602478261 (đối chiếu 09/12/2026 ở 151462).
 
   Chạy:  python lam.py 151452 [--pdf] [--only 1,3]
@@ -57,7 +57,7 @@ cau_hinh:
       time: '11:30'
       vi_tri: Nước thải đầu vào Nhà máy xử lý nước thải Khu công nghiệp Nhơn Trạch 5
       field: {pH: '7,19', Nhiệt độ: '32,9', Clo dư: '< 0,1'}
-      tbkq: [Nhiệt độ, pH]
+      tbkq: [Nhiệt độ, pH, Clo dư]
       equip: [hanna_hi98190, hach_dr300]
       photo: !in 'Q326D151452 - Photo/N1/0. N1- Vị trí lấy mẫu.jpg'
   - $pyc_sample:
@@ -67,7 +67,7 @@ cau_hinh:
       time: '11:45'
       vi_tri: Nước thải đầu ra Nhà máy xử lý nước thải Khu công nghiệp Nhơn Trạch 5
       field: {pH: '7,02', Nhiệt độ: '33,1', Clo dư: '0,19'}
-      tbkq: [Nhiệt độ, pH]
+      tbkq: [Nhiệt độ, pH, Clo dư]
       equip: [hanna_hi98190, hach_dr300]
       photo: !in 'Q326D151452 - Photo/N2/0. N2 - Vị trí lấy mẫu.jpg'
   - $pyc_sample:
@@ -134,8 +134,12 @@ cau_hinh:
     1: !in '_form_135228/TBKQ - viet - 1 - nuoc thai - Q326D135228.docx'
     2: !in '_form_135228/TBKQ - viet - 2 - nuoc thai - Q326D135228.docx'
     3: !in '_form_139925/TBKQ - viet - 3 - nuoc thai - Q326D139925.docx'
-    4: !in '_form_139925/TBKQ - viet - 3 - nuoc thai - Q326D139925.docx'
+    4: !in '_form_139925/TBKQ - viet - 4 - nuoc thai - Q326D139925.docx'   # form /4 gốc (Minh 11/12/2026)
     5: !in '_form_139925/TBKQ - viet - 5 - nuoc thai - Q326D139925.docx'
     6: !in '_form_139925/TBKQ - viet - 7 - nuoc thai - Q326D139925.docx'
     7: !in '_form_139925/TBKQ - viet - 1 - nuoc thai - Q326D139925.docx'
     8: !in '_form_139925/TBKQ - viet - 9 - nuoc thai - Q326D139925.docx'
+  form_bo_sung:               # form thiếu 1 – 2 chỉ tiêu -> thêm hàng từ form khác (AGENTS 13, Minh 11/12/2026)
+    1: [!in '_form_134486/TBKQ - viet - 4 - nuoc - Q326D134486.docx']   # Clo dư (sau Tổng dầu mỡ khoáng)
+    2: [!in '_form_134486/TBKQ - viet - 4 - nuoc - Q326D134486.docx']
+    4: [!in '_form_139925/TBKQ - viet - 3 - nuoc thai - Q326D139925.docx']   # Độ màu (sau pH)

@@ -1024,6 +1024,23 @@ def lim_of(sample, name):
     for k, v in lims.items():
         if short_name(k) == sn:
             return v
+    # tên KQTN khác tên form (hoa / thường, "Ni" ↔ "Nickel (Ni)", "chỉ số permanganate" ↔ "Permanganat"): ghép như
+    # khi điền form (fill_form_ketqua.find_built). Dựng --bckq không qua apply_forms -> BCKQ từng xếp "không đánh giá"
+    # các thông số form có giới hạn ([Form Limit Lost] 141523 NSH, 14/12/2026)
+    if lims:
+        try:
+            from fill_form_ketqua import find_built, _nfc
+            keys = list(lims)
+            i = find_built(name, [{"name": k, "low": _nfc(k).lower().strip()} for k in keys], set())
+            if i is not None:
+                return lims[keys[i]]
+        except Exception:
+            pass
+        sym = re.fullmatch(r"\s*([A-Z][a-z]?)\s*", name) or re.search(r"\(([A-Z][a-z]?)\)", name)   # "Ni" ↔ "Nickel (Ni)"
+        if sym:
+            hits = [k for k in lims if re.search(rf"\({sym.group(1)}\)", k)]
+            if len(hits) == 1:
+                return lims[hits[0]]
     return "-"
 
 
@@ -1182,6 +1199,9 @@ def _bckq_site_block(cfg, samples, all_rows, b, doc):
             cell_text(t.rows[i].cells[0], s["vi_tri"], align="left")
             cell_text(t.rows[i].cells[1], s["ky_hieu"])
             cell_text(t.rows[i].cells[2], s.get("time", "-"))
+            if s.get("hl_time"):                    # giờ AI suy luận (EXIF ảnh…) -> tô vàng cho GĐV soát (E64, 141523)
+                for r_el in t.rows[i].cells[2]._tc.iter(qn("w:r")):
+                    _set_hl(r_el)
             cell_text(t.rows[i].cells[3], ct_, align="left")
         if len(site) != len(samples):
             merge_same_vertical(t, 3, 1)
@@ -1323,8 +1343,9 @@ def _bckq_results(cfg, samples, all_rows, kqs, qc, b, doc, h2, gdv, out):
     if got and any(k.get("chua_ky") for k in got):  # phiếu "đang xử lý" chưa ký -> ngày KQTN / yêu cầu cấp để trống, tô vàng
         print("[KQTN] phiếu chưa ký -> ngày KQTN, ngày yêu cầu cấp để '………' tô vàng")   # (người dùng 10/12/2026)
         kq_date = PLACEHOLDER
-    if got and cfg.get("send_date"):                # ngày trên BIÊN BẢN GỬI MẪU (AGENTS mục 13, người dùng chốt 18/11/2026); không có biên bản mới lấy ngày nhận mẫu KQTN
-        send = cfg["send_date"]
+    samp = cfg.get("send_date") or (cfg.get("dates") or [None])[0]
+    if samp:                                        # ngày gửi mẫu LUÔN = ngày lấy mẫu theo BBLM (AGENTS mục 13, người dùng chốt
+        send = samp                                 # 11/12/2026 — thay quy tắc 18/11 "biên bản gửi mẫu / ngày nhận mẫu KQTN")
     # ngày yêu cầu cấp KQTN = ngày KQTN (người dùng 26–27/11/2026, kể cả khi PYC thử nghiệm có ngày dự kiến)
     req = (kq_date if got and cfg.get("req_date") in (None, "kqtn") else cfg.get("req_date")) or PLACEHOLDER
     for line in (f"Phiếu KQTN số {so} ngày {kq_date}", f"Ngày gửi mẫu\t: {cfg.get('send_text') or send}",

@@ -284,9 +284,17 @@ def _is_dash(v):
     return v is not None and re.sub(r"[\s\-–—]", "", v) == ""
 
 
-def compare(docx_path, form_path):
-    """-> (errors, warnings) — lệch form của các bảng kết quả."""
+def compare(docx_path, form_path, donors=None):
+    """-> (errors, warnings) — lệch form của các bảng kết quả. ``donors``: form bổ sung (CONFIG ``form_bo_sung``) — hàng
+    lấy từ đó được phép (AGENTS mục 13: form thiếu 1 – 2 chỉ tiêu -> thêm hàng từ form khác, người dùng chốt 11/12/2026)."""
     errs, warns = [], []
+    dset = set()
+    for dp in donors or []:
+        try:
+            for t_ in result_tables(dp):
+                dset |= {loose(r["name"]) for r in table_info(t_)["rows"] if r["name"]}
+        except Exception:
+            pass
     fb = os.path.basename(form_path)
     try:
         ot, ft = result_tables(docx_path), result_tables(form_path)
@@ -316,7 +324,9 @@ def compare(docx_path, form_path):
         na = [r["name"] for r in ra if r["name"]]
         nb = [r["name"] for r in rb if r["name"]]
         la, lb = [loose(x) for x in na], [loose(x) for x in nb]
-        extra = [x for x, lx in zip(na, la) if lx not in lb]
+        extra = [x for x, lx in zip(na, la) if lx not in lb and lx not in dset]
+        la = [lx for lx in la if lx in lb]                     # hàng từ form bổ sung: không xét thứ tự / tên theo form
+        na = [x for x in na if loose(x) in lb]
         if extra:
             errs.append(f"[Form Mismatch] {tag}: chỉ tiêu không có trong form (hoặc bị đổi tên): {extra[:5]}"
                         f"{' …' if len(extra) > 5 else ''} ({fb})")
@@ -452,20 +462,22 @@ def check_docx(docx_path):
             return [], [f"[Form Check Skipped] BCKQ: {type(e).__name__}: {e}"], None
     if "tbkq" not in b or "tem" in b:
         return [], [], None
-    form = None
+    form, donors = None, []
     try:                                                       # form bộ dựng đã dùng (fill_form_ketqua.apply_forms)
         import json
         ck = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(docx_path))), "ThucHien", "_checkpoint",
                           "form_goc.json")
         if os.path.exists(ck):
-            form = json.load(open(ck, encoding="utf-8")).get(os.path.basename(docx_path))
+            m_ = json.load(open(ck, encoding="utf-8"))
+            form = m_.get(os.path.basename(docx_path))
             form = form if form and os.path.exists(form) else None
+            donors = [x for x in m_.get(os.path.basename(docx_path) + "|bo_sung") or [] if os.path.exists(x)]
     except Exception:
         form = None
     form = form or pick_form(docx_path, forms_for_docx(docx_path))
     if not form:
         return [], [], None
-    e, w = compare(docx_path, form)
+    e, w = compare(docx_path, form, donors)
     return e, w, form
 
 
