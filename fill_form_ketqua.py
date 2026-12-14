@@ -77,11 +77,14 @@ def parse_built(d):
         if len(tcs) < 5:
             continue
         ps = [_nfc(txt(p)).strip() for p in tcs[1].findall(qn("w:p")) if txt(p).strip()]
+        if not ps:                                  # hàng 2 của tiêu đề 2 tầng (ô gộp dọc trống, 149075)
+            continue
         m = txt(tcs[3]).strip()
         method = m or method
         vals = _vals(tcs[4])
         comps = [x.lstrip("+ ").strip() for x in ps[1:] if x.startswith("+")]
         rows.append(dict(name=ps[0], low=ps[0].lower(), unit=txt(tcs[2]).strip(), method=method, vals=vals,
+                         cols=[_vals(tc) for tc in tcs[4:]],   # mọi cột sau Phương pháp (bảng nhiều mẫu NT1 | NT2)
                          comps=list(zip(comps, [v for v, _ in vals], [s for _, s in vals])) if comps else []))
     return rows
 
@@ -487,6 +490,12 @@ def apply_form(path, form_path, alias=None, kph=None, ct_full=False, gh=None, ad
             mrow = next((tr for tr in nn.findall(qn("w:tr")) if re.match(r"^\((\*|2)\)", txt(tr).strip())), None)
         mark = re.match(r"^\((\*|\d)\)", txt(mrow).strip()).group(0) if mrow is not None else "(2)"
     any_loq, meth_cells, want, order = False, [], [], []
+    hdr2, n_res = None, 1                                      # tiêu đề 2 tầng ("Kết quả" / NT1 | NT2 — 149075, 14/12/2026):
+    _r = ntbl.findall(qn("w:tr"))                              # tách hàng 2 ra trong lúc điền, gắn lại sau
+    if len(_r) > 1 and _vm(_r[1].findall(qn("w:tc"))[0]) == "continue":
+        hdr2 = _r[1]
+        n_res = sum(1 for tc in hdr2.findall(qn("w:tc")) if _vm(tc) != "continue")
+        ntbl.remove(hdr2)
     trs = ntbl.findall(qn("w:tr"))
     ncols = max(len(tr.findall(qn("w:tc"))) for tr in trs)
     for tr in trs[1:]:
@@ -520,7 +529,23 @@ def apply_form(path, form_path, alias=None, kph=None, ct_full=False, gh=None, ad
             continue
         used.add(i)
         b = built[i]
-        LAST_MAP.append((b["name"], fname, txt(tcs[5]).strip() if len(tcs) > 5 else None))
+        LAST_MAP.append((b["name"], fname, txt(tcs[5]).strip() if len(tcs) > 5 and n_res == 1 else None))
+        for k in range(1, n_res):                              # cột kết quả mẫu thứ 2… (bảng nhiều mẫu)
+            v_ = (b.get("cols") or [])[k] if k < len(b.get("cols") or []) else []
+            all_ = tcs[4 + k].findall(qn("w:p"))
+            ps_ = [p_ for p_ in all_ if txt(p_).strip()] or all_[:1]   # giữ số dòng con như form (Tổng PCB + PCB-18…)
+            if len(v_) == len(ps_) or (v_ and all(x[0].startswith("……") for x in v_)):
+                for j_, p_ in enumerate(ps_):
+                    x_ = v_[min(j_, len(v_) - 1)]
+                    _set_val(p_, x_[0], x_[1], mark)
+                    any_loq |= bool(x_[1])
+            else:
+                _set_val(ps_[0], v_[0][0] if v_ else "………", v_[0][1] if v_ else False, mark)
+                any_loq |= bool(v_ and v_[0][1])
+                for p_ in ps_[1:]:
+                    tcs[4 + k].remove(p_)
+            for h in list(tcs[4 + k].iter(qn("w:highlight"))):
+                h.getparent().remove(h)
         order.append({"name": b["name"]})
         meth_cells.append(tcs[3])
         pend = keep_method and b["method"].strip().startswith("……")   # chưa KQTN: giữ phương pháp của form (146910, 11/12/2026)
@@ -685,6 +710,8 @@ def apply_form(path, form_path, alias=None, kph=None, ct_full=False, gh=None, ad
         for tr in nn.findall(qn("w:tr")):
             if txt(tr).strip().startswith(mark):
                 nn.remove(tr)
+    if hdr2 is not None:
+        ntbl.findall(qn("w:tr"))[0].addnext(hdr2)
     for tr in ntbl.findall(qn("w:tr")):                        # bố cục: không chẻ dòng; đuôi bảng liền Ghi chú
         trpr = tr.find(qn("w:trPr"))
         if trpr is None:

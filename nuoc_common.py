@@ -633,7 +633,7 @@ def build_tbkq(cfg, n, sample, rows, is_en=False):
         for j, h in enumerate(L(["Người chứng kiến", "Ký hiệu mẫu", "Thời điểm lấy mẫu", "Số niêm phong"],
                                 ["Witness", "Sampling code", "Sampling time", "Sealing number"])):
             cell_text(t.rows[0].cells[j], h)
-        for j, v in enumerate([L(cfg["witness_vn"], cfg.get("witness_en", cfg["witness_vn"])), sample["ky_hieu"], sample["time"], sample["seal"]]):
+        for j, v in enumerate([L(sample.get("witness_vn", cfg["witness_vn"]), sample.get("witness_en", cfg.get("witness_en", cfg["witness_vn"]))), sample["ky_hieu"], sample["time"], sample["seal"]]):
             cell_text(t.rows[1].cells[j], v)
         _keep_rows(t._tbl, t._tbl.findall(qn("w:tr")))
         if sample.get("seal_photo"):
@@ -682,6 +682,55 @@ EN_LIMIT = {"Không phát hiện": "Not detected", "Không có mùi lạ": "No s
 EN_METHOD = {FIELD: "On-site measurement", "Cảm quan tại hiện trường": "On-site sensory", "Cảm quan": "Sensory"}
 
 
+def _two_level_header(tbl, n_fixed, n_res, label, names):
+    """Hàng tiêu đề 1 tầng -> 2 tầng: n_fixed cột đầu gộp dọc 2 hàng, n_res cột kết quả gộp ngang dưới nhãn `label`,
+    hàng 2 ghi `names` (giữ định dạng chữ của hàng gốc; cả 2 hàng lặp khi sang trang)."""
+    import copy
+    from docx.oxml import OxmlElement
+    tr0 = tbl.findall(qn("w:tr"))[0]
+    tr1 = copy.deepcopy(tr0)
+    tr0.addnext(tr1)
+
+    def set_text(tc, text):
+        ts = [x for x in tc.iter(qn("w:t"))]
+        if ts:
+            ts[0].text = text
+            for x in ts[1:]:
+                x.text = ""
+
+    def vmerge(tc, val):
+        pr = tc.find(qn("w:tcPr"))
+        old_ = pr.find(qn("w:vMerge"))
+        if old_ is not None:
+            pr.remove(old_)
+        e = OxmlElement("w:vMerge")
+        if val:
+            e.set(qn("w:val"), val)
+        w_ = pr.find(qn("w:tcW"))
+        (w_.addnext(e) if w_ is not None else pr.insert(0, e))
+
+    c0, c1 = tr0.findall(qn("w:tc")), tr1.findall(qn("w:tc"))
+    for k in range(n_fixed):
+        vmerge(c0[k], "restart")
+        vmerge(c1[k], None)
+        set_text(c1[k], "")
+    first = c0[n_fixed]
+    tot = sum(int((c.find(qn("w:tcPr")).find(qn("w:tcW")).get(qn("w:w")) or 0)) for c in c0[n_fixed:n_fixed + n_res]
+              if c.find(qn("w:tcPr")).find(qn("w:tcW")) is not None)
+    for c in c0[n_fixed + 1:n_fixed + n_res]:
+        tr0.remove(c)
+    pr = first.find(qn("w:tcPr"))
+    gs = OxmlElement("w:gridSpan")
+    gs.set(qn("w:val"), str(n_res))
+    w_ = pr.find(qn("w:tcW"))
+    if w_ is not None and tot:
+        w_.set(qn("w:w"), str(tot))
+    (w_.addnext(gs) if w_ is not None else pr.insert(0, gs))
+    set_text(first, label)
+    for k, nm in enumerate(names):
+        set_text(c1[n_fixed + k], nm)
+
+
 def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, is_en=False):
     members = sample.get("members") or [sample]
     L = (lambda vn, en: en if is_en else vn)
@@ -717,6 +766,9 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
             widths = widths + [(100 - sum(widths)) / len(members)] * len(members)
         if sample.get("member_widths"):             # độ rộng cột riêng bảng nhiều mẫu (121198)
             widths = sample["member_widths"]
+    if not is_en:                                   # chữ tiêu đề cột theo nguyên văn form / bản đã ban hành (14/12/2026:
+        thay = dict(cfg.get("hdr_thay") or {}, **(sample.get("hdr_thay") or {}))   # 152115 "Chất ô nhiễm", "Stt")
+        hdr = [thay.get(h, h) for h in hdr]
     t = b.table(1 + len(rows), len(hdr), widths)
     if sample.get("member_widths"):                 # giữ đúng độ rộng cột (Word autofit theo nội dung làm "ST/T" gãy)
         from docx.oxml import OxmlElement
@@ -829,6 +881,9 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
         split_merge_at(t._tbl, len(trs) - 2)             # hồ sơ nước (AGENTS mục 3, người dùng 05/12/2026), tắt: False
     for k in sample.get("split_merge_rows", []):    # tách thêm ô gộp dọc trước hàng STT k (nhóm phương pháp dài giữ cả khối
         split_merge_at(t._tbl, k)                   # đầu bảng -> nhảy trang, [Page Blank] 144115, 08/12/2026)
+    if sample.get("hdr_2tang") and sample.get("members") and sample.get("rows") is None:
+        _two_level_header(t._tbl, 4, len(members), L("Kết quả", "Result"),   # tiêu đề 2 tầng như form: "Kết quả" trên,
+                          [re.sub(r'^[0-9]{6}\s*-\s*', '', m['ky_hieu']).strip() for m in members])   # NT1 | NT2 dưới (149075)
     byt = kind in ("nu", "nsh")
     notes = [] if byt else [("●", L("Các thông số được chứng nhận VIMCERTS 078.",
                                      "Parameters are accredited to VIMCERTS 078."))]

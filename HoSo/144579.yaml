@@ -49,9 +49,10 @@ cau_hinh:
   client_vn: Công ty TNHH MTV Petrolimex Sài Gòn
   address_vn: 15 Lê Duẩn, phường Sài Gòn, Thành phố Hồ Chí Minh
   reg_date: 11/11/2026
-  dates: [04/12/2026, 05/12/2026]
+  dates: [04/12/2026, 05/12/2026, 09/12/2026]
   time_bckq: Ngày 04/12/2026 từ 09:15 đến 10:15 (Tổng kho xăng dầu Nhà Bè) và ngày 05/12/2026 từ 08:40 đến 10:15 (cửa
-    hàng số 26, cửa hàng số 38, tòa nhà văn phòng Công ty)
+    hàng số 26, cửa hàng số 38, tòa nhà văn phòng Công ty) và ngày 09/12/2026 từ 13:00 đến 13:30 (Tổng kho xăng dầu
+    Nhà Bè — NT8)
   site_vn: Tổng kho xăng dầu Nhà Bè của Công ty TNHH MTV Petrolimex Sài Gòn, số 79 đường Đặng Nhữ Lâm, ấp 10, xã Nhà Bè, Thành phố Hồ Chí Minh
   site_bckq: Tổng kho xăng dầu Nhà Bè của Công ty TNHH MTV Petrolimex Sài Gòn, số 79 đường Đặng Nhữ Lâm, ấp 10, xã Nhà Bè, Thành phố Hồ Chí Minh; cửa hàng xăng
     dầu số 26, số 410 – 414 Nguyễn Đình Chiểu, phường Bàn Cờ, Thành phố Hồ Chí Minh; cửa hàng xăng dầu số 38, số 138
@@ -59,14 +60,14 @@ cau_hinh:
     Chí Minh
   scope_vn: Lấy mẫu và giám định chất lượng nước thải
   procedure: QUATEST 3 3030:2025, N2.TC.N.06
-  equip: [mettler_s2, hach_hq2200]
+  equip: [mettler_s2, hach_hq2200, hanna_hi98192]
   executor: Nghĩa
   witness_vn: anh Nguyễn Lưu Khang Thuần
   req_date: ………
   field_devices:
     pH: Mettler Toledo Seven2Go S2
     Nhiệt độ: Mettler Toledo Seven2Go S2
-    TDS: Hach HQ2200
+    TDS: Hach HQ2200 (NT4 – NT7), Hanna HI 98192 (NT8)
   bckq_notes: ['- Số đo hiện trường ghi là trung bình 3 lần đo trên BBLM.']
   samples:
   - &nt
@@ -160,3 +161,29 @@ cau_hinh:
     vi_tri: Hố thu nước thải tại tòa nhà văn phòng Công ty
     field: {pH: '7,38', Nhiệt độ: '29,9', TDS: '78,9'}
     photo: !glob1 'PHOTO USE/NT7*.jpg'
+  - <<: *nt4          # NT8 = chứng thư /8 (người dùng 14/12/2026): BBLM + ghi chép "144579 - BBLM - 8.pdf", "… ghi chep - 8.pdf"
+    ky_hieu: 144579-NT8   # (Minh scan 14/12 09:03): 09/12/2026 13h00 – 13h30, Tổng kho Nhà Bè, "Bể chứa nước thải sau xử lý",
+    kqtn_key: NT8         # pH 7,61 / 7,62 / 7,61; 33,1 / 33,2 / 33,2 °C; TDS 194 / 195 / "19,4" (lần 3 nghi 194 — tô vàng);
+    date: 09/12/2026      # máy Hanna HI98192 + Mettler S2; người thực hiện Phạm Quốc Nghĩa; đại diện Lê Trần Tấn Lộc;
+    time: '13:00'         # chỉ tiêu theo ghi chép: BOD5, TSS, COD, amoni, S2-, dầu mỡ ĐTV, Coliform, phosphat, nitrat,
+    witness_vn: anh Lê Trần Tấn Lộc   # CHĐBM — KHÔNG có tổng dầu mỡ khoáng (khác NT4 – NT7).
+    site_vn: Tổng kho xăng dầu Nhà Bè của Công ty TNHH MTV Petrolimex Sài Gòn, số 79 đường Đặng Nhữ Lâm, ấp 10, xã Nhà Bè, Thành phố Hồ Chí Minh
+    equip: [mettler_s2, hanna_hi98192]
+    vi_tri: Bể chứa nước thải sau xử lý – Tổng kho Nhà Bè
+    params:
+    - [Nhiệt độ, °C, Đo tại hiện trường]
+    - [pH, '-', Đo tại hiện trường]
+    - [Tổng chất rắn hòa tan (TDS), mg/L, Đo tại hiện trường]
+    - [Nhu cầu oxy sinh hóa (BOD₅), mg/L, ………]
+    - [Nhu cầu oxy hóa học (COD), mg/L, ………]
+    - [Tổng chất rắn lơ lửng (TSS), mg/L, ………]
+    - [Amoni (tính theo N), mg/L, ………]
+    - [Nitrat (tính theo N), mg/L, ………]
+    - [Phosphat (tính theo P), mg/L, ………]
+    - [Sunfua, mg/L, ………]
+    - [Dầu mỡ động thực vật, mg/L, ………]
+    - [Tổng các chất hoạt động bề mặt, mg/L, ………]
+    - [Tổng Coliform, MPN/100 mL, ………]
+    field: {pH: '7,61', Nhiệt độ: '33,2', TDS: '194'}
+    hl_field: true
+    photo: !glob1 '**/NT8*.jpg'

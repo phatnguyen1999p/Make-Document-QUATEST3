@@ -51,6 +51,7 @@ cau_hinh:
   - kind: nt
     ky_hieu: 149075-NT1, NT2
     kqtn_key: NT
+    hdr_2tang: true   # tiêu đề "Kết quả" trên, NT1 | NT2 dưới — như form 3. TBKQ.docx (người dùng 14/12/2026)
     members:
     - ky_hieu: 149075-NT1
       kqtn_key: NT1

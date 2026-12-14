@@ -52,6 +52,7 @@ cau_hinh:
     Clo dư: Hach DR300
   samples:
   - ky_hieu: 152115-N1
+    hdr_thay: {Thông số: Chất ô nhiễm}   # nguyên văn 122373 /1 (người dùng 14/12/2026)
     date: 04/12/2026
     kqtn_key: N1
     time: '11:55'
@@ -78,6 +79,7 @@ cau_hinh:
       Clo dư: 0,68
     photo: !in '0. Photo/N1 - Vị trí lấy mẫu.jpg'
   - ky_hieu: 152115-N2
+    hdr_thay: {STT: Stt}                 # nguyên văn 122373 /2 (người dùng 14/12/2026)
     date: 07/12/2026
     kqtn_key: N2
     time: '10:50'
@@ -93,6 +95,7 @@ cau_hinh:
       Nhiệt độ: 29,7
     photo: !in '0. Photo/N2 - Vị trí lấy mẫu.jpg'
   - ky_hieu: 152115-N3
+    hdr_thay: {STT: Stt}                 # nguyên văn 122373 /3 (người dùng 14/12/2026)
     date: 07/12/2026
     kqtn_key: N3
     time: '11:05'
@@ -158,6 +161,7 @@ cau_hinh:
     photo: !in '0. Photo/N4 - Vị trí lấy mẫu.jpg'
   # /5 = N3 chỉ sắt, mức GP 157 (người dùng 07/12/2026: "giữ 6 chứng thư")
   - ky_hieu: 152115-N3
+    hdr_thay: {STT: Stt}                 # như /3 (122373 /3)
     date: 07/12/2026
     kqtn_key: N3
     time: '11:05'
@@ -183,6 +187,7 @@ cau_hinh:
     cert_no: 5
   # /6 = N2 chỉ sắt, không mức (người dùng 07/12/2026)
   - ky_hieu: 152115-N2
+    hdr_thay: {STT: Stt}                 # như /2 (122373 /2)
     date: 07/12/2026
     kqtn_key: N2
     time: '10:50'

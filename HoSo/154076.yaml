@@ -61,7 +61,7 @@ cau_hinh:
       Nhiệt độ: 30,8
       DO: 4,8
     field_tbkq: [pH, DO]
-    limit_head: Giới hạn ^(1)
+    limit_head: Giá trị giới hạn ^(1)   # nguyên văn form 131874 (người dùng 14/12/2026)
     limit_note: Giới hạn theo bảng chỉ tiêu giới hạn về nguồn nước thô do khách hàng cung cấp (QCVN 08:2023/BTNMT).
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước mặt nêu trên với mức giới hạn tương ứng:'
     photo: !in '0. Photo/Vị trí lấy mẫu.jpg'

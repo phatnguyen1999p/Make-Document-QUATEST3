@@ -55,6 +55,7 @@ cau_hinh:
   samples:
   - $nsh_base: !in '3. TBKQ NSH.docx'
     ky_hieu: 154355-NSH
+    hdr_thay: {Thông số: Tên thông số}   # nguyên văn form '3. TBKQ NSH' (người dùng 14/12/2026); bảng vị trí 2 cột: sửa tay trên bản Z
     kqtn_key: NSH
     time: '09:30'
     vi_tri: Vòi nước dịch vụ - Phòng thí nghiệm
