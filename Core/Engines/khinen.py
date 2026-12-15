@@ -451,7 +451,10 @@ def kqtn_entry(k: dict, ngay_yc: str) -> dict:
         return {"so": f"{k['cho']}{PLACEHOLDER}", "ngay": PLACEHOLDER, "ngay_gui": PLACEHOLDER,
                 "ngay_nhan": PLACEHOLDER, "ngay_yc": ngay_yc, "tre_han": PLACEHOLDER}
     return {"so": k["so"], "ngay": k["ngay"], "ngay_gui": k["ngay_nhan_mau"], "ngay_nhan": k["ngay"],
-            "ngay_yc": ngay_yc, "tre_han": tre_han_text(k["ngay"], k["ngay_nhan_mau"], ngay_yc, PLACEHOLDER)}
+            "ngay_yc": ngay_yc,
+            # phiếu chưa ký (ngày KQTN ………): chưa xét trễ hạn
+            "tre_han": (PLACEHOLDER if PLACEHOLDER in f"{k['ngay']}{ngay_yc}"
+                        else tre_han_text(k["ngay"], k["ngay_nhan_mau"], ngay_yc, PLACEHOLDER))}
 
 
 def make_dossier(cfg: dict, t: dict, xlsx: str, sub_no, input_dir: str):

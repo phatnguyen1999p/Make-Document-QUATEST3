@@ -54,7 +54,7 @@ cau_hinh:
   equip: [mettler_s2, hach_dr900]
   executor: Huy
   witness_vn: chị Nguyễn Thị Cẩm Nhung – nhân viên
-  req_date: 15/12/2026
+  req_date: kqtn
   field_devices:
     pH: Mettler Toledo Seven2Go S2
     Nhiệt độ: Mettler Toledo Seven2Go S2
@@ -113,6 +113,7 @@ cau_hinh:
     time: '10:15'
     vi_tri: Phase 1 – DW1 – NF1
     photo: !in '0. Photo/N5 - Vị trí lấy mẫu.jpg'
+    col_widths: [5.6, 24.7, 12.0, 24.7, 16.6, 16.4]   # độ rộng cột theo form '3. TBKQ - 1.docx' (AGENTS 13; bỏ [Page Blank] 15/12/2026)
     scope_vn: Lấy mẫu và giám định chất lượng nước uống
     procedure: QUATEST 3 3030:2025, N2.TC.N.07
     field: {}
@@ -184,6 +185,7 @@ cau_hinh:
     time: 09:35
     vi_tri: Phase 2 – DW1 – NF2
     photo: !in '0. Photo/N6 - Vị trí lấy mẫu.jpg'
+    col_widths: [5.6, 24.7, 12.0, 24.7, 16.6, 16.4]   # độ rộng cột theo form '3. TBKQ - 1.docx' (AGENTS 13; bỏ [Page Blank] 15/12/2026)
   form_ketqua:                # form NSH 10 thông số nhóm A cho N1 – N4 (AGENTS mục 13); N5, N6 không có form đủ bộ
     1: !in 'Q326D145046 - TBKQ/3. TBKQ - Q326D137037.docx'
     2: !in 'Q326D145046 - TBKQ/3. TBKQ - Q326D137037.docx'

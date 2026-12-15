@@ -864,6 +864,9 @@ def _iso8573(doc, lib):
         elif any(re.search(r"diem suong t1|dew point t1|pressure dew", h) for h in hdr):
             kind = "suong"
             cols = {k: None for k, h in enumerate(hdr) if re.search(r"diem suong t1|dew point t1|pressure dew", h)}
+            # có cột T2 (quy về 7 bar, 20 °C — ISO 8573-3): phân loại theo T2 như bộ dựng / phiếu tính toán
+            t2 = {k: None for k, h in enumerate(hdr) if re.search(r"diem suong t2|dew point t2", h)}
+            cols = t2 or cols
         else:
             for k, h in enumerate(hdr):
                 ns = re.findall(r"(\d+(?:[.,]\d+)?)\s*(?:µm|um|μm)", h)

@@ -1061,7 +1061,11 @@ def _shape_rows(s, rows):
     chứng thư một mẫu và nhiều mẫu (người dùng 27/11/2026: làm theo form; 138167 30/11/2026 bảng NT1 + NT2)."""
     for r_ in rows if s.get("rename") else []:
         low = r_["name"].lower()
-        new = next((nm for key_, nm in s["rename"] if key_ in low), None)
+        # khớp đúng tên trước, rồi nguyên từ; chuỗi con chỉ khi khóa ≥ 4 ký tự (152054 15/12/2026: khóa "ph" (pH) từng
+        # đổi phenol, phosphate, photpho, phóng xạ thành "pH" -> BCKQ "pH không đạt")
+        new = (next((nm for key_, nm in s["rename"] if key_ == low.strip()), None)
+               or next((nm for key_, nm in s["rename"] if re.search(r"(?<!\w)" + re.escape(key_) + r"(?!\w)", low)), None)
+               or next((nm for key_, nm in s["rename"] if len(key_) >= 4 and key_ in low), None))
         if not new:
             continue
         if "\n" in r_["name"]:                      # nhóm chất: giữ cấu tử, xếp theo số (PCB 18, 28 … 209 — 138167)
