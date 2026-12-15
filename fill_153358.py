@@ -185,6 +185,76 @@ def common(doc, scope):
             F.set_ptext(p, f"{m.group(1)} {who}{m.group(3)}")
 
 
+# KQTN vi sinh hồ bơi (bản ký 15/12/2026): VSTN26031787.01 = "Q326D153358 - NHB 1", .02 = "NHB 2";
+# 4 chỉ tiêu Coliforms, E. coli, Pseudomonas aeruginosa, Staphylococcus aureus, cả hai "<1" (KPH).
+KQ_VS = {"NHB1": "< 1", "NHB2": "< 1"}
+KQ_VS_SO = "VSTN26031787.01 đến VSTN26031787.02"
+KQ_VS_NGAY = "15/12/2026"
+# Form GĐV (NSH, 12 chỉ tiêu) thiếu 2 chỉ tiêu KQTN có -> thêm hàng theo form hồ bơi Define 103838/5 cùng hồ sơ
+# (AGENTS 13 "Form thiếu 1 – 2 chỉ tiêu": giữ form, thêm hàng, thứ tự theo form kia); ngưỡng QCVN 01-1 chưa chắc -> vàng.
+THEM_VS = [("Staphylococcus aureus", "SMEWW 9213B:2023"), ("Pseudomonas aeruginosa", "ISO 16266:2006")]
+
+
+def unhl(el):
+    for h in list(el.iter(qn("w:highlight"))):
+        h.getparent().remove(h)
+
+
+def set_mixed(p, plain, pending):
+    """Đoạn = phần đã có (không tô) + phần còn chờ (tô vàng)."""
+    F.set_ptext(p, plain)
+    unhl(p)
+    if pending:
+        r0 = next(r for r in p.iter(qn("w:r")) if list(r.iter(qn("w:t"))))
+        r = copy.deepcopy(r0)
+        for t in r.iter(qn("w:t")):
+            t.text = ""
+        r.find(qn("w:t")).text = pending
+        r.find(qn("w:t")).set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+        F.hl(r)
+        r0.addnext(r)
+
+
+def kqtn_ho_boi(doc, samples):
+    t = result_table(doc)
+    trs = t._tbl.findall(qn("w:tr"))
+    ecoli = None
+    for tr in trs[2:]:
+        cells = tcs(tr)
+        name = nfc("".join(x.text or "" for x in cells[1].iter(qn("w:t"))))
+        if name in ("Coliforms", "Escherichia coli"):
+            for k, s in enumerate(samples):
+                set_cell(docx.table._Cell(cells[4 + k], t), KQ_VS[s[1]])
+            if name == "Escherichia coli":
+                ecoli = tr
+    stt = int(nfc("".join(x.text or "" for x in tcs(ecoli)[0].iter(qn("w:t")))))
+    prev = ecoli
+    for name, method in THEM_VS:
+        stt += 1
+        tr = copy.deepcopy(ecoli)
+        cells = tcs(tr)
+        for c in cells:                                     # ô phương pháp gộp dọc của Coliforms / E. coli -> tách
+            vm = c.find(qn("w:tcPr") + "/" + qn("w:vMerge"))
+            if vm is not None:
+                vm.getparent().remove(vm)
+        vals = [str(stt), name, None, method] + [KQ_VS[s[1]] for s in samples]
+        for c, v in zip(cells, vals):
+            if v is not None:
+                set_cell(docx.table._Cell(c, t), v)
+        set_cell(docx.table._Cell(cells[-1], t), DOT, highlight=True)   # ngưỡng: GĐV chốt
+        prev.addnext(tr)
+        prev = tr
+    data = t._tbl.findall(qn("w:tr"))[2:]                    # chỉ giữ liền 2 hàng cuối + Ghi chú (AGENTS 3)
+    for tr in data[:-2]:
+        for kn in tr.findall(".//" + qn("w:keepNext")):
+            kn.getparent().remove(kn)
+    lt = loc_table(doc)
+    for row in lt.rows[1:]:
+        c = row.cells[-1]
+        if nfc(c.text) == CT:
+            set_cell(c, CT + ", " + ", ".join(n for n, _ in THEM_VS), highlight=True)
+
+
 def header(doc, cert):
     for p in F.para_iter(doc):
         t = F.ptext(p)
@@ -199,7 +269,9 @@ def tbkq(n, samples, scope, ct_hl):
     fill_locations(d, samples, ct_hl)
     fill_results(d, samples)
     photos(d, [s[1] for s in samples])
-    if n == 2:                                              # BBLM: hồ bơi chỉ lấy mẫu, không đo -> thiết bị chờ GĐV
+    if n == 2:
+        kqtn_ho_boi(d, samples)
+    if n == 2:                                            # BBLM: hồ bơi chỉ lấy mẫu, không đo -> thiết bị chờ GĐV
         for t in d.tables:
             for row in t.rows:
                 if nfc(row.cells[0].text) == "Thiết bị sử dụng":
@@ -237,7 +309,8 @@ def bckq():
         elif t.startswith(("- Nước uống RO", "- Nước uống trực tiếp", "- Nước RO máy")):
             drop.append(p)
         elif t.startswith("Phiếu KQTN số"):
-            F.set_ptext(p, f"Phiếu KQTN số {DOT} ngày {DOT}", highlight=True)
+            set_mixed(p, f"Phiếu KQTN số {KQ_VS_SO} ngày {KQ_VS_NGAY} (vi sinh NHB1, NHB2); ",
+                      f"phiếu KQTN số {DOT} ngày {DOT}")
         elif t.startswith("Đánh giá"):
             F.set_ptext(p, f"Đánh giá: {DOT}", highlight=True)
         elif t.startswith("Người báo cáo"):
@@ -246,6 +319,14 @@ def bckq():
         p.getparent().remove(p)
     G.DAY = DAY
     G.bckq_dates(d)
+    from datetime import date
+    today = date.today().strftime("%d/%m/%Y")                # ngày kết thúc / ngày báo cáo = ngày dựng (AGENTS 7)
+    for p in F.para_iter(d):
+        t = nfc(F.ptext(p))
+        if t.startswith(("Ngày yêu cầu cấp KQTN", "Ngày nhận KQTN")):
+            set_mixed(p, f"{t.split(':')[0]}: {KQ_VS_NGAY} (VSTN26031787); ", DOT)
+        elif t.startswith(("Ngày kết thúc hồ sơ thực tế", "Ngày báo cáo")):
+            F.set_ptext(p, re.sub(r"\d\d/\d\d/\d{4}", today, F.ptext(p)))
     out = os.path.join(IN, "ThucHien", f"BCKQ - 1 - nuoc - {CODE}.docx")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     d.save(out)
