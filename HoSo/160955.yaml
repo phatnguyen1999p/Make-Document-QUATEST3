@@ -1,0 +1,140 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D160955 — Công ty Cổ phần Kiểm định Hiệu chuẩn Đo lường Khu vực 2 (INTEST, MST 4300899191) — nước thải tại Trạm quan
+  trắc nước thải Victoria Village – Đồng Văn Cống (Thành phố Hồ Chí Minh); 6 mẫu N1 – N6 (13:40 – 14:30), 01 chứng thư gộp
+  (mỗi mẫu một cột kết quả, form GĐV `3. TBKQ - 6 - 2  - ngay 30.10 - Q326D132335.docx`, khung như tiền lệ 150737) + BCKQ.
+  BẢN CHỜ — CHƯA CÓ KQTN (MTTN26025531 .01 – .06 N1 – N6 + .07 QC, dự kiến trả 28/12/2026).
+
+  Nguồn (chép từ Z `0.VIMCERTS078\Q326D160955 - Intest - nước thải  - Victoria` về Input\160955, chỉ đọc, 15/12/2026):
+    - `0. BBLM 160955.pdf` (2 trang): ngày in "14/11/2026" (tháng viết tay sai — PYC 11/12, YCTN nhận 14/12, ảnh 14/12 ->
+      dùng 14/12/2026, hỏi GĐV); PYC Q326D160955 ngày 11/12/2026; "Số 91 An Dương Vương, phường Nghĩa Lộ, tỉnh Quảng Ngãi";
+      "Lấy mẫu, giám định chất lượng nước thải"; địa điểm "Trạm quan trắc nước thải Victoria Village – Đồng Văn Cống, phường
+      Thạnh Mỹ Lợi, thành phố Thủ Đức, Tp. Hồ Chí Minh"; 13h30 – 14h40; Mettler Toledo Seven2Go S2; QTGĐ 3030.2025; N2.TC.N.06;
+      06 mẫu 160955 – N1 đến N6, đo nhanh: N1 13h40 pH 6,90 32,1 °C; N2 13h50 6,90 31,8; N3 14h00 6,90 31,8; N4 14h10
+      6,90 31,7; N5 14h20 6,92 31,7; N6 14h30 6,90 31,8; kiểm pH 4 / 7 / 10 đạt; ghi chú "Tại thời điểm lấy mẫu hệ thống
+      đang hoạt động; nước hơi đục, có ít cặn lơ lửng; có màu"; đại diện đơn vị: Trần Đa Phước; GĐV Hồ Nguyễn Huy.
+    - `PYC-Q326D160955.N2.1.pdf`: YCTN MTTN26025531 (nhận 14/12, trả 28/12): .01 – .06 N1 – N6 amoni, TSS, COD; .07 QC amoni.
+    - Phiếu ghi chép mẫu của GĐV (`Q326D160955 - Thuc Hien`, chưa điền) ghi Hanna HI-98190 -> theo BBLM (Mettler S2).
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. Ngày lấy mẫu 14/12/2026 (BBLM ghi 14/11) — tô vàng ở BCKQ.
+    2. Địa chỉ 2 cấp: bỏ "thành phố Thủ Đức"; "phường Thạnh Mỹ Lợi" giữ theo BBLM, tô vàng (tên hiện hành có thể là
+       phường Cát Lái — GĐV soát).
+    3. Một chứng thư gộp 6 mẫu (form 132335, như 150737), không có mức -> Căn cứ "-", không đánh giá.
+    4. Phiếu YCTN .01 – .06 ↔ N1 – N6 theo thứ tự (kiểm khi KQTN về).
+    5. TBKQ điền vào form GĐV 132335 (QUY TẮC FORM GỐC, AGENTS 13): form không có dòng Nhiệt độ -> TBKQ chỉ pH + 3 thông số
+       KQTN (như 132335); nhiệt độ BBLM vẫn ghi ở BCKQ. Tiền lệ 150737 (người dùng sửa 08/12) có Nhiệt độ — hỏi GĐV.
+    6. Địa điểm giám định theo BBLM (không có tên đơn vị) — QA [Location Short] là báo động giả, giữ theo BBLM.
+
+  Chạy:  python lam.py 160955 [--pdf]
+cau_hinh:
+  code6: '160955'
+  loai: nuoc thai
+  kind: nt
+  client_vn: Công ty Cổ phần Kiểm định Hiệu chuẩn Đo lường Khu vực 2
+  address_vn: Số 91 An Dương Vương, phường Nghĩa Lộ, tỉnh Quảng Ngãi
+  reg_date: 11/12/2026
+  dates: [14/12/2026]
+  time_bckq: Ngày 14/12/2026 từ 13:30 đến 14:40
+  site_vn: Trạm quan trắc nước thải Victoria Village – Đồng Văn Cống, phường Thạnh Mỹ Lợi, Thành phố Hồ Chí Minh
+  scope_vn: Lấy mẫu và giám định chất lượng nước thải
+  procedure: QUATEST 3 3030:2025, N2.TC.N.06
+  equip: [mettler_s2]
+  executor: Huy
+  witness_vn: Trần Đa Phước – đại diện đơn vị
+  req_date: kqtn
+  send_date: 14/12/2026
+  highlight: [phường Thạnh Mỹ Lợi, 14/12/2026]
+  kqtn_map:
+    MTTN26025531.01: N1
+    MTTN26025531.02: N2
+    MTTN26025531.03: N3
+    MTTN26025531.04: N4
+    MTTN26025531.05: N5
+    MTTN26025531.06: N6
+  field_devices:
+    pH: Mettler Toledo Seven2Go S2
+    Nhiệt độ: Mettler Toledo Seven2Go S2
+  samples:
+  - kind: nt
+    ky_hieu: N1 – N6
+    kqtn_key: N
+    members:
+    - ky_hieu: N1
+      kqtn_key: N1
+      time: '13:40'
+      vi_tri: "Trạm quan trắc nước thải Victoria Village\ntại thời điểm lấy mẫu 13:40"
+      field:
+        pH: 6,90
+        Nhiệt độ: 32,1
+      field_tbkq: [pH]
+      photo: !in 'Photo/Vị trí lấy mẫu.jpg'
+    - ky_hieu: N2
+      kqtn_key: N2
+      time: '13:50'
+      vi_tri: "Trạm quan trắc nước thải Victoria Village\ntại thời điểm lấy mẫu 13:50"
+      field:
+        pH: 6,90
+        Nhiệt độ: 31,8
+      field_tbkq: [pH]
+      photo: null
+    - ky_hieu: N3
+      kqtn_key: N3
+      time: '14:00'
+      vi_tri: "Trạm quan trắc nước thải Victoria Village\ntại thời điểm lấy mẫu 14:00"
+      field:
+        pH: 6,90
+        Nhiệt độ: 31,8
+      field_tbkq: [pH]
+      photo: null
+    - ky_hieu: N4
+      kqtn_key: N4
+      time: '14:10'
+      vi_tri: "Trạm quan trắc nước thải Victoria Village\ntại thời điểm lấy mẫu 14:10"
+      field:
+        pH: 6,90
+        Nhiệt độ: 31,7
+      field_tbkq: [pH]
+      photo: null
+    - ky_hieu: N5
+      kqtn_key: N5
+      time: '14:20'
+      vi_tri: "Trạm quan trắc nước thải Victoria Village\ntại thời điểm lấy mẫu 14:20"
+      field:
+        pH: 6,92
+        Nhiệt độ: 31,7
+      field_tbkq: [pH]
+      photo: null
+    - ky_hieu: N6
+      kqtn_key: N6
+      time: '14:30'
+      vi_tri: "Trạm quan trắc nước thải Victoria Village\ntại thời điểm lấy mẫu 14:30"
+      field:
+        pH: 6,90
+        Nhiệt độ: 31,8
+      field_tbkq: [pH]
+      photo: null
+    member_times: false
+    site_cols: [45, 20, 35]
+    member_widths:
+    - 7
+    - 27
+    - 9
+    - 17
+    - 6.666666666666667
+    - 6.666666666666667
+    - 6.666666666666667
+    - 6.666666666666667
+    - 6.666666666666667
+    - 6.666666666666667
+    photo_cm: 7.5
+    field_tbkq: [pH]
+    params:
+    - [pH, '-', Đo tại hiện trường]
+    - [Nhu cầu oxy hóa học (COD) quy về O₂, mg/L, ………]
+    - [Chất rắn lơ lửng (TSS), mg/L, ………]
+    - [Amoni (tính theo Nitơ), mg/L, ………]
+    vi_tri: Trạm quan trắc nước thải Victoria Village
+    time: 13:40 – 14:30
+    chi_tieu: pH, COD, TSS, amoni
+    equip: [mettler_s2]

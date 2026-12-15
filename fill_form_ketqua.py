@@ -462,6 +462,8 @@ def apply_form(path, form_path, alias=None, kph=None, ct_full=False, gh=None, ad
     if any("………" in txt(tc) for tc in rt.iter(qn("w:tc"))):
         pass                                                   # bản dựng còn chờ KQTN: vẫn điền khung theo form
     built = parse_built(d)
+    _h0 = rt.findall(qn("w:tr"))[0].findall(qn("w:tc"))         # ký hiệu mẫu của bản dựng (N1 | N2…) cho tiêu đề tầng 2
+    built_codes = [_nfc(txt(tc)).strip() for tc in _h0[4:]]
     form = docx.Document(form_path)
     frt = result_table(form)._tbl
     fnote = frt.getnext()
@@ -711,6 +713,15 @@ def apply_form(path, form_path, alias=None, kph=None, ct_full=False, gh=None, ad
             if txt(tr).strip().startswith(mark):
                 nn.remove(tr)
     if hdr2 is not None:
+        # ký hiệu mẫu ở tiêu đề tầng 2 lấy theo bản dựng, không giữ ký hiệu hồ sơ cũ của form ("Trạm 14 - M1" — 160955)
+        rc = [tc for tc in hdr2.findall(qn("w:tc"))[4:] if _vm(tc) != "continue"]
+        if built_codes and len(rc) == len(built_codes) and all(built_codes):
+            for tc, c in zip(rc, built_codes):
+                if _nfc(txt(tc)).strip() != c:
+                    report.append(f"ký hiệu mẫu tiêu đề '{_nfc(txt(tc)).strip()}' -> '{c}'")
+                    set_text(tc, c)
+        elif built_codes and len(rc) != len(built_codes):
+            report.append(f"[CẢNH BÁO] tiêu đề mẫu form {len(rc)} cột ≠ bản dựng {len(built_codes)} — soát ký hiệu mẫu")
         ntbl.findall(qn("w:tr"))[0].addnext(hdr2)
     for tr in ntbl.findall(qn("w:tr")):                        # bố cục: không chẻ dòng; đuôi bảng liền Ghi chú
         trpr = tr.find(qn("w:trPr"))

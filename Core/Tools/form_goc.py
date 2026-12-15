@@ -359,7 +359,14 @@ def compare(docx_path, form_path, donors=None):
             if bad:
                 errs.append(f"[Form Mismatch] {tag}: độ rộng cột {bad} lệch form > 2 % "
                             f"({', '.join(f'{a['grid'][i-1]*100:.1f}%/{b['grid'][i-1]*100:.1f}%' for i in bad[:4])}) ({fb})")
-        if a["head"] != b["head"]:
+        hd = [i for i, (x, y) in enumerate(zip(a["head"], b["head"])) if x != y]
+        if (a["head"] != b["head"] and len(a["head"]) == len(b["head"]) and hd and all(i > 0 for i in hd)
+                and b["head"] and "Kết quả" in b["head"][0]):
+            # tiêu đề tầng 2 dưới "Kết quả" là ký hiệu mẫu (N1 | N2 ↔ "Trạm 14 - M1" của form) — theo BBLM hồ sơ, không
+            # phải chữ cố định của form (AGENTS 13; 160955, 15/12/2026)
+            warns.append(f"[Form Sample Code] {tag}: ký hiệu mẫu ở tiêu đề theo BBLM — "
+                         f"'{a['head'][hd[0]][:60]}' (form '{b['head'][hd[0]][:60]}')")
+        elif a["head"] != b["head"]:
             diff = next(((x, y) for x, y in zip(a["head"], b["head"]) if x != y), (a["head"], b["head"]))
             kind = "khác cách viết" if [loose(x) for x in a["head"]] == [loose(x) for x in b["head"]] else "khác form"
             errs.append(f"[Form Mismatch] {tag}: tiêu đề cột {kind} — '{diff[0][:80]}' ≠ form '{diff[1][:80]}' ({fb})")

@@ -551,6 +551,18 @@ def _lcs_ok(seq_a: list[str], seq_b: list[str]) -> bool:
     return common_a == common_b
 
 
+def _sample_code_cols(ha: list[str], hb: list[str]) -> bool:
+    """Chỉ khác ở các ô ký hiệu mẫu (sau cột 'Phương pháp' của bảng kết quả nhiều mẫu — N1 | N2 ↔ 'Trạm 14 - M1' của
+    form, 160955): ký hiệu mẫu theo BBLM từng hồ sơ, không phải chữ cố định của form."""
+    if len(ha) != len(hb) or not any("Kết quả" in clean(y) for y in hb):
+        return False
+    pm = [i for i, y in enumerate(hb) if clean(y).startswith("Phương pháp")]
+    if not pm:
+        return False
+    diff = [i for i, (x, y) in enumerate(zip(ha, hb)) if x != y]
+    return bool(diff) and all(i > pm[-1] and len(clean(ha[i])) <= 30 and re.search(r"\d", ha[i]) for i in diff)
+
+
 def compare(fa: dict, fb: dict, code: str, base_code: str | None = None, pool: set | None = None) -> list[tuple[str, str]]:
     out: list[tuple[str, str]] = []
     for ti, (a, b) in enumerate(_pair(fa["tables"], fb["tables"]), 1):
@@ -563,6 +575,9 @@ def compare(fa: dict, fb: dict, code: str, base_code: str | None = None, pool: s
             if [clean(x) for x in a["header"]] and all(rule_equal(x, y) for x, y in zip(a["header"], b["header"])) \
                     and len(a["header"]) == len(b["header"]):
                 out.append((HOP_LE, f"{lab}: tiêu đề cột đổi mg/l → mg/L (AGENTS 8C nước thải điểm 2)"))
+            elif _sample_code_cols(a["header"], b["header"]):
+                out.append((HOP_LE, f"{lab}: tiêu đề cột ký hiệu mẫu theo BBLM của hồ sơ này, không giữ ký hiệu "
+                                    "mẫu của form (AGENTS 13)"))
             elif all(typo_equal(x, y) for x, y in zip(a["header"], b["header"])) and len(a["header"]) == len(b["header"]):
                 out.append((CANH_BAO, f"{lab}: tiêu đề cột sửa chính tả của form — chờ Minh chốt giữ chữ form hay "
                                       "sửa (E55)"))
