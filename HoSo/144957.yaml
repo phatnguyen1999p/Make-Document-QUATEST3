@@ -57,9 +57,10 @@ cau_hinh:
   scope_en: Sampling and quality inspection of wastewater
   procedure: QUATEST 3 3030:2025, N2.TC.N.06
   equip: [mettler_s2, hach_dr300]
-  executor: Minh
+  executor: Minh + Quân   # 15/12/2026: tab ghi Minh, Minh nói Quân -> ghi cả hai, tô vàng
+  highlight_bckq: [Minh + Quân]
   witness_vn: Nguyễn Huy Hoàng – đại diện cơ sở
-  req_date: 14/12/2026
+  req_date: kqtn
   send_date: 30/11/2026
   field_devices:
     pH: Mettler Toledo Seven2Go S2

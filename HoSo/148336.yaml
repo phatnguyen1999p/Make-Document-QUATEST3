@@ -44,9 +44,9 @@ cau_hinh:
   scope_vn: Lấy mẫu và giám định chất lượng nước sinh hoạt
   procedure: QUATEST 3 3030:2025, N2.TC.N.01
   equip: [mettler_s2, hach_dr900]
-  executor: Huy
+  executor: Quân + Huy   # Minh 15/12/2026: GĐV Quân + Huy
   witness_vn: anh Vũ Văn Thường – giám sát kỹ thuật
-  req_date: 09/12/2026
+  req_date: kqtn         # chưa KQTN -> trống, tô vàng (AGENTS 13)
   send_date: 30/11/2026
   field_devices:
     pH: Mettler Toledo Seven2Go S2

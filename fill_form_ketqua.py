@@ -813,6 +813,50 @@ def _donors(cfg, n):
     return [d_] if isinstance(d_, str) else list(d_)
 
 
+def bold_failures(path):
+    """In đậm ô Kết quả không đạt mức (AGENTS mục 3) trong bảng kết quả đã điền theo form. Cột Kết quả / mức nhận theo
+    tiêu đề (2 hàng đầu). Ô '………' không xét. Trả danh sách ghi chú cho report."""
+    from Core.Tools import nguong
+    d = docx.Document(path)
+    try:
+        t = result_table(d)
+    except StopIteration:
+        return []
+    rows = t.rows
+    if len(rows) < 2:
+        return []
+    ncol = len(rows[0].cells)
+    heads = [" ".join(rows[i].cells[j].text for i in range(min(2, len(rows)))).lower() for j in range(ncol)]
+    res_cols = [j for j, h in enumerate(heads) if "kết quả" in h or "result" in h]
+    lim_cols = [j for j, h in enumerate(heads) if any(k in h for k in ("mức", "giới hạn", "tối đa", "limit", "qcvn"))]
+    if not res_cols or not lim_cols:
+        return []
+    lc, out, n_ = lim_cols[-1], [], 0
+    for r in rows[1:]:
+        cs = r.cells
+        if len(cs) != ncol:
+            continue
+        lim = cs[lc].text.strip()
+        for j in res_cols:
+            v = cs[j].text.strip()
+            if not v or "……" in v or not lim or lim == "-":
+                continue
+            v_ = re.sub(r"\s*\(\d\)\s*$", "", v)
+            try:
+                ok = nguong.evaluate(v_, lim)
+            except Exception:
+                ok = None
+            if ok is False:
+                for p in cs[j].paragraphs:
+                    for run in p.runs:
+                        run.bold = True
+                n_ += 1
+                out.append(f"in đậm không đạt: {cs[1].text.strip()} = {v} (mức {lim})")
+    if n_:
+        d.save(path)
+    return out
+
+
 def apply_forms(cfg, docs, forms, yctn_of=None):
     """Điền bảng kết quả từng TBKQ (VN) trong ``docs`` vào form gốc. forms: {n | None | '*': form} hoặc hàm n -> form,
     hoặc list form (tự chọn bằng ``form_goc.pick_form``). yctn_of: {n: [tên chỉ tiêu YCTN]}. Trả {n: LAST_MAP};
@@ -859,6 +903,7 @@ def apply_forms(cfg, docs, forms, yctn_of=None):
             _j.dump(m_, open(ck, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         except Exception:
             pass
+        rep += bold_failures(f)                      # _set_val gỡ đậm của form -> in đậm lại ô không đạt (148336, 15/12/2026)
         ghts = cfg.get("form_ghi_chu_them") or {}
         them = ghts.get(n, ghts.get(str(n)))
         if them:
