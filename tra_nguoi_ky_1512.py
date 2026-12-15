@@ -1,4 +1,4 @@
-"""ĐỔI NGƯỢC người ký (Minh 15/12/2026 10:31: anh Huyền ký bình thường lại) — CHỈ 142430, 141523.
+"""ĐỔI NGƯỢC người ký (Minh 15/12/2026 10:31: anh Huyền ký bình thường lại) — 142430, 141523; thêm 150271 (Minh 15/12/2026).
 
 Ô ký lãnh đạo TBKQ: '(trống) / GIÁM ĐỐC / Trần Quốc Dũng' (do doi_nguoi_ky_1412.py) -> trả đúng form gốc
 'KT. GIÁM ĐỐC / PHÓ GIÁM ĐỐC / Lê Đăng Huyền' (khôi phục cả cách chia run của form: 'KT.',' ','GIÁM ĐỐC' / 'PHÓ G','IÁM ĐỐC').
@@ -15,8 +15,9 @@ import docx
 from Core.Tools import ai_files as A
 
 ZROOT = r"Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026\0.VIMCERTS078"
-ZDIR = {"142430": ZROOT + r"\Q326D142430 - LEEMAN - Nước thải Hằng Tuần", "141523": ZROOT + r"\Q326D141523 - LEEMAN"}
-SKIPD = {"_cu_cho_xoa", "claude - work", "edoc", "4. edoc", "0", "0. vi tri", "141523 - photo"}
+ZDIR = {"142430": ZROOT + r"\Q326D142430 - LEEMAN - Nước thải Hằng Tuần", "141523": ZROOT + r"\Q326D141523 - LEEMAN",
+        "150271": r"Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026\Q326D150271 - SIG - khi tron"}
+SKIPD = {"_cu_cho_xoa", "draft", "claude - work", "edoc", "4. edoc", "0", "0. vi tri", "141523 - photo"}
 NEWN = ("Trần Quốc Dũng", "Tran Quoc Dung")
 OLDN = ("Lê Đăng Huyền", "Le Dang Huyen")
 SIGN_WORDS = re.compile(r"GIÁM ĐỐC|DIRECTOR|Huyền|Dũng|Huyen|Dung|^KT\.?$", re.I)
@@ -177,7 +178,7 @@ def chuan_bi(code):
         if r["new"]:
             r["pages_old"], r["pages_new"], r["diff_ngoai_o_ky"] = compare(os.path.join(st, "saoluu_z", r["rel"]), r["new"])
             t = text_of(r["new"])
-            r["new_ok"] = OLDN[0] in t and NEWN[0] not in t
+            r["new_ok"] = any(x in t for x in OLDN) and not any(x in t for x in NEWN)
     man["log_qa"] = [l.strip() for l in buf.getvalue().splitlines()
                      if any(k in l for k in ("Signer", "Chữ ký", "PASS", "FAIL", "CẢNH BÁO", "Warning", "ERROR", "Lỗi"))][:200]
     json.dump(man, open(os.path.join(st, "manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -22,6 +22,8 @@ Bản ký (11/12/2026, Edoc Z "4. edoc", ký 10/12/2026, thử 01/12 – 10/12/2
 Người dùng 14/12/2026 (Minh): đổi người ký lãnh đạo "KT. GIÁM ĐỐC / PHÓ GIÁM ĐỐC / Lê Đăng Huyền" -> "GIÁM ĐỐC /
   Trần Quốc Dũng" (EN DIRECTOR / Tran Quoc Dung); đổi tên form trên Z theo quy ước "TBKQ - viet|en - <n> - khi tron -
   Q326D150271.docx", PDF "Q326D150271.0n[-EN].pdf"; xóa nhãn "Ngày:" in sẵn (nền cũ) — xuất lại bằng nền BM201.06.
+Người dùng 15/12/2026 (Minh): anh Huyền ký bình thường lại -> người ký lãnh đạo trả về "KT. GIÁM ĐỐC / PHÓ GIÁM ĐỐC /
+  Lê Đăng Huyền" (EN FOR DIRECTOR / VICE DIRECTOR / Le Dang Huyen); giữ tên file đã đổi 14/12, GĐV giữ nguyên.
 
 Suy luận của AI:
   - KQTN chưa ký -> ô ngày KQTN / ngày nhận KQTN ở BCKQ tô vàng (giữ chữ GĐV).
@@ -123,8 +125,10 @@ def fill_tbkq(n, lang):
             sh.width = Cm(8)
     out = os.path.join(OUT_TB, f"TBKQ - {'viet' if lang == 'vn' else 'en'} - {n} - khi tron - {CODE}.docx")
     d.save(out)
-    # Người ký lãnh đạo: GIÁM ĐỐC / Trần Quốc Dũng (Minh 14/12/2026; cách của doi_nguoi_ky_1412.py)
-    import doi_nguoi_ky_1412 as K
+    # Người ký lãnh đạo: KT. GIÁM ĐỐC / PHÓ GIÁM ĐỐC / Lê Đăng Huyền như form gốc (Minh 15/12/2026: anh Huyền ký
+    # bình thường lại — thay quyết định 14/12 đổi sang Trần Quốc Dũng). Form nguồn còn Dũng thì trả lại theo
+    # tra_nguoi_ky_1512.py (khôi phục cả cách chia run của form).
+    import tra_nguoi_ky_1512 as K
     K.edit(out)
     return out
 
