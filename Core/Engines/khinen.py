@@ -631,9 +631,12 @@ def add_micro(doc, is_en, sym, rows, cot=False):
     """Mục vi sinh khí nén (template chưa có): chép tiêu đề + bảng + Ghi chú của mục tổng dầu.
     `cot=True` (cfg vi_sinh.cot): mỗi chỉ tiêu một cột như bản người dùng (138947)."""
     body = doc.element.body
-    last_param = "Concentration of particle sizes (0.1-5.0) µm." if is_en else "Nồng độ hạt bụi có kích thước (0,1-5,0) µm."
+    # dòng chỉ tiêu cuối ô 9.1 (bụi; không đo bụi thì điểm sương / tổng dầu — 155140 KN1, 16/12/2026)
+    lasts = (["Concentration of particle sizes (0.1-5.0) µm.", "Pressure dew point.", "Total oil content."] if is_en else
+             ["Nồng độ hạt bụi có kích thước (0,1-5,0) µm.", "Nhiệt độ điểm sương.", "Hàm lượng tổng dầu."])
     for p in list(body.iter(_qn("w:p"))):
-        if ptext(p).strip() == last_param:
+        last_param = ptext(p).strip()
+        if last_param in lasts:
             set_text(p, last_param[:-1] + ";")
             extra = copy.deepcopy(p)
             p.addnext(extra)
@@ -882,6 +885,11 @@ def build_tbkq(cfg: dict, t: dict, d, is_en: bool, multi: bool) -> str:
         add_method_note(doc, is_en)
     if t.get("_tach"):
         tach_tidy(doc, is_en, t["_tach"])
+    if op.get("cot_theo_form"):     # độ rộng cột bảng kết quả theo form GĐV (AGENTS 13 — 155140, 16/12/2026)
+        from Core.Tools.form_goc import copy_widths, pick_form, find_forms
+        fp = pick_form(src, find_forms(cfg["_input_dir"] if "_input_dir" in cfg else os.path.dirname(os.path.dirname(src))))
+        if fp:
+            print(f"[khinen] cột theo form {os.path.basename(fp)}: {copy_widths(doc, fp)} bảng")
     fix_cover_lists(doc)
     untab_location_count(doc)
     if op.get("bia_gon"):
@@ -946,6 +954,8 @@ def build_bckq(cfg: dict, t: dict, d) -> str:
         replace_in_paragraphs(body, {
             f"Nồng độ hạt bụi có kích thước ({rng}) µm.": f"Nồng độ hạt bụi có kích thước ({rng}) µm; Độ nhiễm bẩn vi sinh vật.",
         })
+        if "particles" in bo:       # không đo bụi: vi sinh sau điểm sương (155140 KN1, 16/12/2026)
+            replace_in_paragraphs(body, {"Nhiệt độ điểm sương.": "Nhiệt độ điểm sương; Độ nhiễm bẩn vi sinh vật."})
         kids = list(body.iterchildren(_qn("w:p")))
         dp_head = next(p for p in kids if ptext(p).strip() == "Nhiệt độ điểm sương")
         dp_ref = dp_head.getnext()

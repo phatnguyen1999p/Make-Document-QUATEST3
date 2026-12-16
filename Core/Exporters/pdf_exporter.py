@@ -325,6 +325,19 @@ class PDFExporter:
         d.ensure_output_directories()
         created_pdfs = []
 
+        # DOCX chứng thư cùng gốc tên PDF DocHub (người dùng chốt 16/12/2026): đổi tên DOCX TBKQ trước khi xuất,
+        # PDF ra thẳng tên chuẩn (Q326D151669.docx -> Q326D151669.pdf)
+        try:
+            from ..Tools.docx_ten import rename_files as _ren_docx
+            _moved = _ren_docx([os.path.abspath(p) for p in docx_paths if os.path.isfile(p)])
+            if _moved:
+                _new = [_moved.get(os.path.abspath(p), p) for p in docx_paths]
+                if isinstance(docx_paths, list):     # cập nhật tại chỗ: bộ dựng dùng lại danh sách cho QA sau xuất PDF
+                    docx_paths[:] = _new
+                docx_paths = _new
+        except Exception as _e:
+            print(f"  [Warning] Không đổi được tên DOCX theo DocHub: {_e}")
+
         kill_orphaned_word_processes()
         time.sleep(0.5)
 

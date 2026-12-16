@@ -136,6 +136,8 @@ def odoo_pdf_name(pdf_path: str) -> Optional[str]:
         return None
     code, sub, en = m.group(1), m.group(2), m.group(3)
     name = code + (f".{int(sub[1:]):02d}" if sub else "") + ("-EN" if en else "")
+    if re.search(r"\.R$", os.path.splitext(os.path.basename(pdf_path))[0]):
+        name += ".R"    # bản đã sửa "… .R" giữ đuôi .R (người dùng 11/12/2026: Q326D120423.07.R.pdf / .docx)
     return name + ".pdf"
 
 
@@ -143,6 +145,9 @@ def is_tbkq_file(file_name_or_path: str) -> bool:
     """Checks if a file represents a TBKQ deliverable (and not BCKQ or internal calculation)."""
     if ODOO_PDF_RE.match(os.path.basename(file_name_or_path)):
         return True
+    if re.match(r"^Q3\d{2}[A-D]\d{6}(?:\.\d{2})?(?:-(?:EN|VE))?(?:\.R)?\.(?:docx|pdf)$", os.path.basename(file_name_or_path),
+                re.IGNORECASE):
+        return True     # DOCX TBKQ đặt cùng gốc tên PDF DocHub (16/12/2026, docx_ten.py)
     fn = os.path.basename(file_name_or_path).lower()
     if "bckq" in fn:
         return False

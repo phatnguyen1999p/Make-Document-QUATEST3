@@ -104,6 +104,46 @@ def pick_form(tbkq_path, forms):
     return _best_by_structure(tbkq_path, cand)
 
 
+def copy_widths(doc, form_path):
+    """Đặt độ rộng cột bảng kết quả của ``doc`` (python-docx Document) theo bảng cùng tiêu đề + cùng số cột của form
+    (QUY TẮC FORM GỐC, AGENTS 13: không nới / thu cột). Bảng template khác độ rộng form (155140 khí nén: bảng điểm
+    sương template 1869/1271… ≠ form GĐV 1905/1632…). -> số bảng đã chỉnh."""
+    def head(tbl):
+        return [loose(h) for h in table_info(tbl)["head"]]
+    try:
+        forms = [(head(t), t) for t in result_tables(form_path)]
+    except Exception:
+        return 0
+    n = 0
+    for tbl in [t._tbl for t in doc.tables]:
+        if not _is_result(tbl, 0):
+            continue
+        h = head(tbl)
+        f = next((ft for fh, ft in forms if fh == h), None)
+        if f is None:
+            continue
+        gw = [int(c.get(W + "w") or 0) for c in f.find(W + "tblGrid").findall(W + "gridCol")]
+        grid = tbl.find(W + "tblGrid").findall(W + "gridCol")
+        if len(gw) != len(grid):
+            continue
+        tot_o = sum(int(c.get(W + "w") or 0) for c in grid) or 1
+        tot_f = sum(gw) or 1
+        ws = [round(w * tot_o / tot_f) for w in gw]
+        for c, w in zip(grid, ws):
+            c.set(W + "w", str(w))
+        for tr in tbl.findall(W + "tr"):
+            col = 0
+            for tc, span, _vm in _cells(tr):
+                pr = tc.find(W + "tcPr")
+                tw = pr.find(W + "tcW") if pr is not None else None
+                if tw is not None:
+                    tw.set(W + "w", str(sum(ws[col:col + span])))
+                    tw.set(W + "type", "dxa")
+                col += span
+        n += 1
+    return n
+
+
 def _shares_rows(docx_path, form):
     """Form cùng số ``- n -`` mà không chung tên chỉ tiêu nào với chứng thư thì không phải form của nó (144275: chứng
     thư nước /2 trùng số với form vi sinh ``3. TBKQ - 2 - vskk + swab``). Không đọc được bảng -> coi là khớp."""
@@ -347,9 +387,27 @@ def compare(docx_path, form_path, donors=None):
         return [], [f"[Form Check Skipped] {fb}: {type(e).__name__}: {e}"]
     if not ft:
         return [], [f"[Form Check Skipped] {fb}: form không có bảng kết quả nhận được"]
+    pairs_t = list(zip(ot, ft))
     if len(ot) != len(ft):
-        errs.append(f"[Form Mismatch] số bảng kết quả {len(ot)} ≠ form {len(ft)} ({fb})")
-    for k, (o, f) in enumerate(zip(ot, ft), 1):
+        # chứng thư bỏ cả chỉ tiêu (bảng) của form — YCTN quyết định bộ chỉ tiêu (AGENTS 13): mọi bảng ghép được với
+        # bảng form cùng tiêu đề, đúng thứ tự form -> tập con hợp lệ (155140/2: KN2 chỉ đo bụi, form đủ 4 chỉ tiêu)
+        fh = [[loose(h) for h in table_info(f)["head"]] for f in ft]
+        idx, pos = [], -1
+        for o in ot:
+            h = [loose(x) for x in table_info(o)["head"]]
+            k_ = next((k for k in range(pos + 1, len(ft)) if fh[k] == h), None)
+            if k_ is None:
+                idx = None
+                break
+            idx.append(k_)
+            pos = k_
+        if idx is None:
+            errs.append(f"[Form Mismatch] số bảng kết quả {len(ot)} ≠ form {len(ft)} ({fb})")
+        else:
+            warns.append(f"[Form Subset] chứng thư có {len(ot)}/{len(ft)} bảng kết quả của form (bỏ chỉ tiêu không "
+                         f"thực hiện) ({fb})")
+            pairs_t = [(o, ft[k]) for o, k in zip(ot, idx)]
+    for k, (o, f) in enumerate(pairs_t, 1):
         a, b = table_info(o), table_info(f)
         tag = f"bảng kết quả {k}"
         if len(a["grid"]) != len(b["grid"]):

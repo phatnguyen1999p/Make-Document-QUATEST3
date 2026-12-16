@@ -34,7 +34,7 @@ mo_ta: |
     - Tên vị trí KN2 "Van khí nén đầu ra máy SACMI" — chữ viết tay chưa chắc -> tô vàng.
     - Tên EN khách hàng do AI dịch (chưa có MST) -> tô vàng; địa chỉ 2 cấp "xã Bến Lức, tỉnh Tây Ninh".
     - Lưu lượng / thời gian lấy mẫu dầu chưa có (phiếu ghi chép trống) -> ……… tô vàng ở phiếu tính toán.
-    - Ngày gửi mẫu = ngày BBLM 09/12/2026; ngày yêu cầu cấp / ngày KQTN vi sinh ……… (phiếu chưa ký).
+    - Ngày gửi mẫu = ngày BBLM 09/12/2026; ngày yêu cầu cấp / ngày KQTN vi sinh 15/12/2026 theo phiếu VSTN26032669.01–.03 bản ký (16/12/2026).
 
   Chạy:  python lam.py 151578 [--pdf]
 cau_hinh:
@@ -67,7 +67,7 @@ cau_hinh:
     lo: 218
     lit: 500
     blank: VSTN26032669.03
-    ngay: ………
+    ngay: 15/12/2026
     chi_tieu:
     - [Tổng số vi sinh vật hiếu khí, Total aerobic microorganisms, < 1 CFU/đĩa, Không có chỉ thị, No indication]
     blank_bckq: '- KQTN của mẫu Blank (phiếu {blank}): tổng số vi sinh vật hiếu khí < 1 CFU/đĩa → môi trường lấy mẫu
@@ -156,9 +156,9 @@ cau_hinh:
     - cho: HDTN26016237
       ngay_yc: ………
     - so: VSTN26032669
-      ngay: ………
+      ngay: 15/12/2026
       ngay_nhan_mau: 09/12/2026
-      ngay_yc: ………
+      ngay_yc: 15/12/2026
     vi_sinh: VSTN26032669.01
   - sym: KN2
     name_vn: Van khí nén đầu ra máy SACMI
@@ -236,7 +236,7 @@ cau_hinh:
     - cho: HDTN26016237
       ngay_yc: ………
     - so: VSTN26032669
-      ngay: ………
+      ngay: 15/12/2026
       ngay_nhan_mau: 09/12/2026
-      ngay_yc: ………
+      ngay_yc: 15/12/2026
     vi_sinh: VSTN26032669.02

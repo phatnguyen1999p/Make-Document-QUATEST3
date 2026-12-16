@@ -54,6 +54,7 @@ AI_PATTERNS = (
     "thuchien/bckq - *.docx",
     "thuchien/*tinhtoan*.xlsx",
     "tbkq/tbkq - *.docx",
+    "tbkq/q3[0-9][0-9][a-d][0-9][0-9][0-9][0-9][0-9][0-9]*.docx",   # tên DocHub (16/12/2026)
     "tbkq/*tem tu*.docx",
     "tbkq/layout*.png",
     "tbkq/_diagrams/*",
@@ -481,6 +482,19 @@ def cmd_copy(code: str, z_override: str | None, write: bool) -> int:
             print(f"  [Form Mismatch] {rel} — chứng thư lệch form gốc GĐV, không chép Z (AGENTS 13; "
                   f"python Core/Tools/form_goc.py {code})")
             continue
+        if rel.lower().endswith(".docx"):          # DOCX chứng thư cùng gốc tên PDF DocHub (16/12/2026)
+            try:
+                try:
+                    from . import docx_ten as _dt
+                except ImportError:
+                    from Core.Tools import docx_ten as _dt
+                _bad = _dt.check(src)
+            except Exception:  # noqa: BLE001
+                _bad = []
+            if _bad:
+                blocked += 1
+                print(f"  {_bad[0]} — không chép Z")
+                continue
         dst = z_path(z, rel)
         ds = sha256(src)
         record(led, rel, src, ds)

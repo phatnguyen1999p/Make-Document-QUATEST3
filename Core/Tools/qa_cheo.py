@@ -287,6 +287,9 @@ def _value_cell(text):
 # ---------------------------------------------------------------------------------------------------------------
 def en_pair(vn_path):
     d, b = os.path.split(vn_path)
+    m = re.match(r"^(Q3\d{2}[A-D]\d{6}(?:\.\d{2})?)\.docx$", b, re.I)      # tên DocHub (16/12/2026)
+    if m and os.path.isfile(os.path.join(d, m.group(1) + "-EN.docx")):
+        return os.path.join(d, m.group(1) + "-EN.docx")
     for rx in (r"(^|[ ._-])viet([ ._-])", r"(^|[ ._-])vn([ ._-])", r"(^|[ ._-])vi([ ._-])"):
         cand = re.sub(rx, r"\1en\2", b, count=1, flags=re.I)
         if cand != b and os.path.isfile(os.path.join(d, cand)):
@@ -1785,6 +1788,10 @@ def check_tbkq(path):
 
 def _vn_of_en(en_path):
     d, b = os.path.split(en_path)
+    m = re.match(r"^(Q3\d{2}[A-D]\d{6}(?:\.\d{2})?)-EN\.docx$", b, re.I)   # tên DocHub (16/12/2026)
+    if m:
+        c = os.path.join(d, m.group(1) + ".docx")
+        return c if os.path.isfile(c) else None
     for rep in ("viet", "vn", "vi"):
         cand = re.sub(r"(^|[ ._-])en([ ._-])", rf"\1{rep}\2", b, count=1, flags=re.I)
         if cand != b and os.path.isfile(os.path.join(d, cand)):

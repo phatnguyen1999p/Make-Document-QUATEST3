@@ -274,7 +274,7 @@ def check_layout_stale(docx_path: str) -> list:
     d = os.path.dirname(os.path.abspath(docx_path))
     if os.path.basename(d).lower() not in ("tbkq", "thuchien"):
         return []
-    lang = "en" if re.search(r"(^|[\s-])en([\s-]|$)", os.path.basename(docx_path).lower()) else "vn"
+    lang = "en" if re.search(r"(^|[\s-])en([\s.-]|$)", os.path.basename(docx_path).lower()) else "vn"
     fmt = lambda t: time.strftime("%d/%m/%Y %H:%M", time.localtime(t))      # noqa: E731
     media = None
     out = []
@@ -687,7 +687,7 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
                     # Không ghi gọn (AGENTS mục 15): Table 0 tiếng Việt không còn viết tắt; Địa điểm phải nêu tên đơn vị
                     try:
                         from Core.Tools.no_abbrev import find_abbrev, location_missing_org
-                        is_en_doc = bool(re.search(r"(^|[ _-])en([ _-]|$)", base_lower)) and not is_bckq
+                        is_en_doc = bool(re.search(r"(^|[ _-])en([ _.-]|$)", base_lower)) and not is_bckq   # cả `<mã>-EN.docx` (mục 18)
                         for tr in rows:
                             tcs = tr.findall(f"{{{W_NS}}}tc")
                             if len(tcs) < 2:
@@ -829,7 +829,7 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
                 # Check accreditation sentence in the 'Ghi chú:' / 'Note:' table right under every result-data table
                 # (AGENTS.md Section 3; area-info / photo / layout tables are not checked)
                 if not is_tem and not is_bckq:
-                    is_en_doc = " - en - " in base_lower
+                    is_en_doc = " - en - " in base_lower or base_lower.endswith("-en.docx")
                     accredit = ACCREDIT_EN if is_en_doc else ACCREDIT_VN
                     acc_norm = re.sub(r"\s+", " ", accredit.lower())
                     body = root.find(f"{{{W_NS}}}body")
@@ -927,7 +927,7 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
                         issues.append(f"[Unnumbered KN in Multi-Point Dossier] found {bad_kn_captions} when dossier has KN2. First point must be 'KN1', not generic 'KN'.")
 
                 # Cách gọi "vị trí đo" (không "điểm đo"), độ sáng không ghi số lượng — AGENTS mục 6 (11/11/2026)
-                if ent == "word/document.xml" and " - en - " not in base_lower and not is_tem:
+                if ent == "word/document.xml" and " - en - " not in base_lower and not base_lower.endswith("-en.docx") and not is_tem:
                     from Core.Tools.wording import find_point_terms
                     bad_terms = find_point_terms(full_text)
                     if bad_terms:
@@ -1075,6 +1075,17 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
         warnings.extend(cw)
     except Exception as e:
         warnings.append(f"[Cross Check Skipped] {type(e).__name__}: {e}")
+
+    # DOCX chứng thư cùng gốc tên PDF DocHub (người dùng chốt 16/12/2026, AGENTS mục 18)
+    if not is_tem and not is_bckq:
+        try:
+            try:
+                from . import docx_ten as _dt
+            except ImportError:
+                from Core.Tools import docx_ten as _dt
+            issues.extend(_dt.check(docx_path))
+        except Exception as e:
+            warnings.append(f"[DOCX Name Skipped] {type(e).__name__}: {e}")
 
     # So với bản đã ban hành (đợt trước / cùng khách / form GĐV) — chỉ trình bày (AGENTS mục 4, người dùng 11/12/2026)
     if not is_tem:
