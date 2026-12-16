@@ -5,6 +5,8 @@ DOCX và PDF trình ký cùng gốc tên, chỉ khác đuôi:
     EN   Q326D151669-EN.docx   <-> Q326D151669-EN.pdf
     /n   Q326D151669.01.docx   <-> Q326D151669.01.pdf   (EN .01-EN)
 Tên suy từ số chứng thư ở header DOCX (như ``upchungthu_bridge.odoo_pdf_name`` đọc header trang 1 PDF).
+Hậu tố ``.R`` CHỈ cho bản THAY THẾ chứng thư đã ban hành / đã up bị sai (16/12/2026); chứng thư lần đầu không có ``.R``
+(``r_orphan`` -> cảnh báo ``[R Without Original]``).
 Không đổi: bản thay thế /R (PDF giữ tên DOCX — hai bên vốn cùng gốc), báo cáo QTMTLĐ form riêng (tên có ``MTLD`` mà header
 còn ngày), tem tủ, BCKQ (PDF BCKQ cùng tên DOCX), ``LAMKQ_TEN_PDF_CU=1``.
 
@@ -140,6 +142,28 @@ def check(docx_path: str) -> list[str]:
             f"AGENTS mục 18) -> python Core/Tools/docx_ten.py <6 số> --ghi"]
 
 
+def r_orphan(docx_path: str) -> list[str]:
+    """Cảnh báo [R Without Original] — hậu tố ``.R`` CHỈ dành cho bản THAY THẾ chứng thư ĐÃ ban hành / đã up bị sai
+    (người dùng chốt 16/12/2026); chứng thư lần đầu KHÔNG có ``.R``. Tên ``….R.docx`` mà không thấy bản gốc (cùng gốc
+    tên không ``.R``, ``.docx`` hoặc ``.pdf``) trong ``TBKQ\\`` hoặc ``pdf\\`` của hồ sơ -> cảnh báo (bản gốc chỉ nằm
+    trên Z thì vẫn cảnh báo — soát tay, có bằng chứng đã up / ban hành thì bỏ qua)."""
+    if not is_tbkq_docx(docx_path):
+        return []
+    stem = os.path.splitext(os.path.basename(docx_path))[0]
+    if not R_MARK.search(stem):
+        return []
+    base = R_MARK.sub("", stem)
+    tb = os.path.dirname(os.path.abspath(docx_path))
+    pdf = os.path.join(os.path.dirname(tb), "pdf")
+    for d in (tb, pdf):
+        for ext in (".docx", ".pdf"):
+            if os.path.exists(os.path.join(d, base + ext)):
+                return []
+    return [f"[R Without Original] {os.path.basename(docx_path)}: hậu tố .R chỉ cho bản thay thế chứng thư ĐÃ ban hành / "
+            f"đã up bị sai — không thấy bản gốc {base}.docx / .pdf trong TBKQ\\ hoặc pdf\\; chứng thư lần đầu không có .R "
+            f"(AGENTS mục 18)"]
+
+
 def _dossier_dir(arg: str) -> str:
     if os.path.isdir(arg):
         return arg
@@ -168,6 +192,9 @@ def main(argv=None) -> int:
                     print(f"  [ERROR] {msg}")
         else:
             rename_in_dir(tb, write)
+            for n in sorted(os.listdir(tb)) if os.path.isdir(tb) else []:
+                for msg in r_orphan(os.path.join(tb, n)):
+                    print(f"  [CẢNH BÁO] {msg}")
     return 1 if bad else 0
 
 

@@ -609,6 +609,36 @@ def cmd_xem(full: bool = False) -> int:
     return 0
 
 
+def quy_tac_theo_loai(path: str | None = None) -> list[tuple[str, list[str]]]:
+    """[(loại hồ sơ, [file QuyTac/…])] đọc từ bảng "Loại hồ sơ → file QuyTac cần đọc" của QuyTac/_DoiChieu.md
+    (người dùng 16/12/2026: `dau-phien` in danh sách file QuyTac cần đọc theo loại hồ sơ)."""
+    path = path or os.path.join(ROOT, "QuyTac", "_DoiChieu.md")
+    try:
+        lines = open(path, encoding="utf-8").read().splitlines()
+    except OSError:
+        return []
+    out, on = [], False
+    for ln in lines:
+        if ln.startswith("## "):
+            on = ln.startswith("## Loại hồ sơ")
+            continue
+        if on and ln.startswith("|"):
+            cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+            if len(cells) >= 2 and not set(cells[0]) <= set("-: ") and cells[0] != "Loại hồ sơ":
+                out.append((cells[0], [f.strip() for f in cells[1].split(",") if f.strip()]))
+    return out
+
+
+def print_quy_tac() -> None:
+    rows = quy_tac_theo_loai()
+    if not rows:
+        print("\n[CẢNH BÁO] [QuyTac] không đọc được bảng loại hồ sơ → file trong QuyTac/_DoiChieu.md")
+        return
+    print("\nQUY TẮC CHI TIẾT CẦN ĐỌC THEO LOẠI HỒ SƠ (lõi AGENTS.md chỉ tóm tắt) — thư mục QuyTac\\")
+    for loai, files in rows:
+        print(f"  {loai}: " + ", ".join(files))
+
+
 def cmd_duong_dan(code: str) -> int:
     code = norm_code(code)
     print(f"Context hồ sơ: {dossier_path(code)}" + ("" if os.path.exists(dossier_path(code)) else "  (chưa có)"))
@@ -1027,7 +1057,9 @@ def _dispatch(a) -> int:
         return cmd_nhap_z(a.tu, a.ghi)
     if a.cmd == "dau-phien":
         cmd_don(True, quiet=True)
-        return cmd_xem()
+        rc = cmd_xem()
+        print_quy_tac()
+        return rc
     if a.cmd == "xem":
         return cmd_xem(a.day_du)
     if a.cmd == "khoa":

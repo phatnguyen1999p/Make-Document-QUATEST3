@@ -56,6 +56,27 @@ class T(unittest.TestCase):
         make(self.p("Q326D120423.07.R.docx"), "Số: Q326D120423/7")
         self.assertFalse(docx_ten.check(self.p("Q326D120423.07.R.docx")))
 
+    def test_r_orphan_khong_co_ban_goc(self):
+        # ".R" chỉ cho bản thay thế chứng thư đã ban hành (người dùng 16/12/2026)
+        make(self.p("Q326D120423.09.R.docx"), "Số: Q326D120423/9")
+        w = docx_ten.r_orphan(self.p("Q326D120423.09.R.docx"))
+        self.assertEqual(len(w), 1)
+        self.assertIn("[R Without Original]", w[0])
+
+    def test_r_co_ban_goc_thi_khong_canh_bao(self):
+        make(self.p("Q326D120423.07.R.docx"), "Số: Q326D120423/7")
+        make(self.p("Q326D120423.07.docx"), "Số: Q326D120423/7")
+        self.assertEqual(docx_ten.r_orphan(self.p("Q326D120423.07.R.docx")), [])
+        make(self.p("Q326D120423.08.R.docx"), "Số: Q326D120423/8")
+        pdf = os.path.join(os.path.dirname(self.d), "pdf")
+        os.makedirs(pdf)
+        open(os.path.join(pdf, "Q326D120423.08.pdf"), "wb").write(b"%PDF")
+        self.assertEqual(docx_ten.r_orphan(self.p("Q326D120423.08.R.docx")), [])
+
+    def test_ten_thuong_khong_canh_bao_r(self):
+        make(self.p("Q326D151669.01.docx"), "Số: Q326D151669/1")
+        self.assertEqual(docx_ten.r_orphan(self.p("Q326D151669.01.docx")), [])
+
     def test_duplicate_kept(self):
         make(self.p("TBKQ - viet - 1 - tu - Q326D139329.docx"), "Số: Q326D139329/1")
         make(self.p("TBKQ - viet - 1 - nuoc - Q326D139329.docx"), "Số: Q326D139329/1")

@@ -1084,6 +1084,7 @@ def check_single_docx(docx_path: str, code: str = None, old_terms: list[str] = N
             except ImportError:
                 from Core.Tools import docx_ten as _dt
             issues.extend(_dt.check(docx_path))
+            warnings.extend(_dt.r_orphan(docx_path))
         except Exception as e:
             warnings.append(f"[DOCX Name Skipped] {type(e).__name__}: {e}")
 
