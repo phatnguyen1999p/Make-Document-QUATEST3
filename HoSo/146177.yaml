@@ -1,0 +1,63 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D146177 — Công ty TNHH Công nghệ Môi trường Quang Tiến Phát — 1 mẫu nước thải sau xử lý khách gửi đến Trung tâm
+  (mẫu gửi, không lấy mẫu hiện trường), 1 chứng thư mã trần, không có mức (Căn cứ "-", không Đánh giá) + BCKQ.
+  CÓ KQTN MTTN26022335 ngày 26/11/2026.
+
+  Nguồn (chép từ Z `0.VIMCERTS078\Q326D146177 - Quang Tien Phat - nuoc thai` về Input\146177, chỉ đọc):
+    - `PYC-Q326D146177.N2.1.pdf`: phiếu yêu cầu thử nghiệm MTTN26022335.
+    - `Q326D146177 - TBKQ\KQ-Q326D146177-MTTN26022335.pdf` (26/11/2026, "146177 - Nước thải", nhận mẫu 16/11/2026,
+      thử nghiệm 16/11 – 26/11/2026): amoni 3,8; dầu mỡ ĐTV KPH (1,4); tổng nitơ 19,6; TSS KPH (2); COD < 10 (LOQ);
+      BOD₅ KPH (2,5); tổng P 2,09; Coliforms < 1,8 MPN/100 mL.
+    - Bản người dùng tự làm trên Z (sao lưu `Input\146177\_Z_07-12`): `Q326D146177 - TBKQ\2. TBKQ - 146177.docx`
+      (03/12/2026), `Q326D146177 - THUC HIEN\1.  BCKQDG - Q326D146177.docx` (30/11/2026) — đơn vị, địa chỉ, PYC
+      13/11/2026, tên mẫu "Nước thải sau xử lý", mô tả mẫu, người gửi Phạm Đỗ Nhật Trường, ngày nhận mẫu 13/11/2026,
+      người thực hiện Minh, chỉ tiêu, thứ tự / tên chỉ tiêu của bảng kết quả lấy theo các file này.
+    - Ảnh mẫu `Q326D146177 - THUC HIEN\20261116_114928.jpg`.
+    - MST: không có trong giấy tờ của hồ sơ -> chưa đối chiếu MST (AGENTS mục 15).
+
+  Quyết định của người dùng: 07/12/2026 "chạy hồ sơ … 146177" + chọn "Dựng lại hết, đưa chỉnh sửa vào script" -> dựng
+  lại theo quy tắc hiện hành, giữ nội dung bản người dùng (điền KQTN vào bản TBKQ của người dùng — `form_ketqua`).
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. Ngày gửi mẫu = ngày nhận mẫu trên KQTN 16/11/2026 (không có biên bản gửi mẫu); thời gian giám định 16/11/2026 như
+       bản người dùng.
+    2. Ký hiệu mẫu "146177 - Nước thải" theo KQTN / BCKQ người dùng.
+
+  Chạy:  python lam.py 146177 [--pdf]
+cau_hinh:
+  code6: '146177'
+  loai: nuoc thai
+  kind: nt
+  gui_mau: true
+  client_vn: Công ty TNHH Công nghệ Môi trường Quang Tiến Phát
+  address_vn: 409/82 đường Huỳnh Thị Hai, phường Trung Mỹ Tây, Thành phố Hồ Chí Minh
+  reg_date: 13/11/2026
+  dates: [16/11/2026]
+  time_bckq: Ngày 16/11/2026
+  site_vn: Trung tâm Kỹ thuật Tiêu chuẩn Đo lường Chất lượng 3, 49 Pasteur, phường Sài Gòn, Thành phố Hồ Chí Minh
+  scope_vn: Giám định mẫu nước
+  procedure: QUATEST 3 3030:2025
+  equip: []
+  executor: Minh
+  witness_vn: '-'
+  ngay_nhan_mau: 13/11/2026
+  nguoi_gui: Phạm Đỗ Nhật Trường
+  send_date: 16/11/2026           # không có biên bản gửi mẫu -> ngày nhận mẫu trên KQTN (AGENTS 13)
+  form_ketqua:                    # điền KQTN vào bản TBKQ người dùng làm trên Z (giữ tên, thứ tự chỉ tiêu)
+    '*': !in '_Z_07-12/2. TBKQ - 146177.docx'
+  samples:
+  - kind: nt
+    gui_mau: true
+    ky_hieu: 146177 - Nước thải
+    kqtn_key: Nước thải
+    ten_mau: Nước thải sau xử lý
+    mo_ta: Chất lỏng trong suốt, không cặn chứa trong chai nhựa 5L
+    chi_tieu: BOD5, COD, TSS, tổng nitơ, tổng phốt pho, amoni, dầu mỡ động thực vật, coliforms
+    params: !draft_params {path: !in '_Z_07-12/2. TBKQ - 146177.docx'}
+    field: {}
+    equip: []
+    photo: !in 'Q326D146177 - THUC HIEN/20261116_114928.jpg'
+    time: '-'
+    vi_tri: Nước thải sau xử lý
+    standard_vn: '-'

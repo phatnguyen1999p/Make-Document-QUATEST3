@@ -1,0 +1,186 @@
+bo_dung: khinen
+mo_ta: |
+  Hồ sơ Q326D157037 - Công ty Cổ phần Dược phẩm Boston Việt Nam - BD (07 và 08/12/2026) — khí nén, 7 vị trí KN1 – KN7,
+  mỗi vị trí một chứng thư /1 – /7: nhiệt độ điểm sương (DP 510 + CS16) + tổng dầu (lấy mẫu, CHƯA đủ KQTN).
+
+  Nguồn (Input/157037 — chép từ Z `2026\Q326D157037 - duoc boston VN - khi nen` 16/12/2026, chỉ đọc):
+    Q326D157037 - BBLM.pdf (2 trang, ký): ngày 07/12/2026 và 08/12/2026; PYC giám định số / ngày để trống;
+        "Công Ty Cổ Phần Dược Phẩm Boston Việt Nam -BD"; địa chỉ = địa điểm "41 VSIP, đường số 8, KCN Việt Nam - Singapore,
+        Phường An Phú, TP.Hồ Chí Minh"; "Lấy mẫu, đo đạc tổng dầu và điểm sương khí nén"; 9h00 – 15h00 (07/12),
+        9h00 – 15h00 (08/12); Pall + ORBO, DP 510 + CS16, "TSI 9350 và phụ kiện HPD II" (bụi 0,3 – 5,0 µm gạch bỏ -> không
+        đo); QUATEST3 3030:2025; N2.TC.KN.01; vị trí "Van khí nén trong khu vực phòng kỹ thuật: SP01, GP10, GP17, GP18,
+        GP28, GP26, GP27" — điểm sương 07, tổng dầu 07 (kí hiệu 1 -> 7).
+    Q326D157037 - ghi chep.pdf (6 trang): SP01 07/12 điểm sương 13h44 – 13h55, dầu 9h00 – 13h00; GP10 07/12 14h13 – 14h24,
+        dầu 9h45 – 13h45; GP17 07/12 12h19 – 12h29, dầu 10h15 – 14h15; GP18 07/12 14h36 – 14h48, dầu 10h25 – 14h25;
+        GP28 08/12 12h31 – 12h43, dầu 9h15 – 13h15; GP26 08/12 11h43 – 11h53, dầu 10h00 – 14h00; GP27 08/12; dầu hạt
+        35 L/phút, dầu hơi 1 L/phút (240 phút); charcoal MTTN26024578.1 – .7, cassette HDTN26016162.1 – .7; QC cassette +
+        charcoal tại SP01, GP17.
+    Q326D157037 - thuc hien/kq diem suong/Q326D157037 - KN1..KN7.xlsx (phiếu GĐV, "ĐIỂM SƯƠNG - KNn", Máy 3 (DP 510) +2):
+        T1 / khí / áp suất / quy đổi 8573 theo bảng `chung_thu` dưới; ảnh màn hình DP510 trong file (image1, image2) ->
+        photo/_dp510/KNn - 1.jpg, - 2.jpg. Giờ đo trùng phiếu ghi chép -> KN1 = SP01 … KN7 = GP27.
+    Q326D157037 - TBKQ/Edoc/KQ-Q326D157037-HDTN26016162.01 – .07.pdf (dầu hạt; nhận mẫu 07/12/2026, thử 07 – 15/12/2026;
+        .03 "< 0,02 (LOQ)", còn lại KPH, LOD 0,01 mg) — CHƯA KÝ SỐ. Chưa có phiếu MTTN26024578 (dầu hơi, PYC N2.1 dự kiến
+        21/12/2026; PYC N2.2 dầu hạt dự kiến 16/12/2026).
+    Q326D157037 - TBKQ/Q326D143386 - edoc/ — hồ sơ trước cùng khách (form, chỉ tham khảo).
+    photo/KN1.jpg – KN7.jpg — ảnh vị trí.
+
+  Quyết định của người dùng (PROMPT 16/12/2026): GĐV Toàn; dựng từ form / tiền lệ; KQTN chưa ký -> bản chờ KQTN.
+
+  Suy luận của AI (cần người dùng xác nhận — tô vàng):
+    - Mỗi vị trí một chứng thư /1 – /7 (bộ dựng khinen, như 145804); tiền lệ cùng khách 143386 gộp 2 KN một chứng thư.
+    - Dựng TBKQ VN + EN như 143386 (không có PYC giám định để xem mục 15).
+    - Tên khách hàng / tên EN / địa chỉ theo 143386 (chưa đối chiếu MST).
+    - Trạng thái hệ thống / nhà xưởng: phiếu ghi chép không đánh dấu -> ……… tô vàng.
+
+  Chạy:  python lam.py 157037 [--pdf]
+cau_hinh:
+  code: Q326D157037
+  reg_date: ………
+  sample_date: 07/12/2026
+  start: 09:00
+  end: '15:00'
+  ngay_hien_truong: [07/12/2026, 08/12/2026]
+  thoi_gian_vn: Ngày 07/12/2026 từ 09:00 đến 15:00; ngày 08/12/2026 từ 09:00 đến 15:00
+  ngay_yc_kqtn: ………
+  client:
+    name_vn: Công ty Cổ phần Dược phẩm Boston Việt Nam - BD
+    name_en: Boston Vietnam - BD Pharmaceutical Joint Stock Company
+    address_vn: 41 VSIP, đường số 8, Khu công nghiệp Việt Nam - Singapore, phường An Phú, Thành phố Hồ Chí Minh
+    address_en: No. 41 VSIP, street No. 8, Vietnam - Singapore Industrial Park, An Phu ward, Ho Chi Minh City
+  location_vn: Nhà máy của Công ty Cổ phần Dược phẩm Boston Việt Nam - BD - 41 VSIP, đường số 8, Khu công nghiệp Việt
+    Nam - Singapore, phường An Phú, Thành phố Hồ Chí Minh
+  location_en: Factory of Boston Vietnam - BD Pharmaceutical Joint Stock Company - No. 41 VSIP, street No. 8, Vietnam -
+    Singapore Industrial Park, An Phu ward, Ho Chi Minh City
+  executor: Toàn
+  scope_vn: Giám định chất lượng khí nén
+  scope_en: Compressed air quality inspection
+  edoc: !in 'Q326D157037 - BBLM.pdf'
+  edoc_ghi_chep: !in 'Q326D157037 - ghi chep.pdf'
+  anh_toi_uu: !in 'photo/_optimized'
+  diem_suong_toi_uu: !in 'photo/_dp510/_optimized'
+  he_thong_tbkq: false
+  tbkq:
+    bia_gon: true
+    ghi_chu_phuong_phap: true
+    to_vang: [Đang hoạt động, In operation]
+  chung_thu:
+  - &kn
+    sym: KN1
+    name_vn: Van khí nén trong khu vực phòng kỹ thuật - SP01
+    name_en: Compressed air valve in technical room area - SP01
+    anh: !in 'photo/KN1.jpg'
+    thiet_bi: [oil_kit, cs_dp510]
+    phieu:
+      dewpoint: {dewp_start: -79.57, dewp_end: -78.75, temp_start: 35.02, temp_end: 35.12, pres_start: 7.3, pres_end: 7.26,
+                 time_start: Lúc 13h44, time_end: Lúc 13h55}
+      oil: {flow_aerosol: 35, flow_vapor: 1, time_aerosol: 240, time_vapor: 240}
+    anh_diem_suong:
+    - !in 'photo/_dp510/KN1 - 1.jpg'
+    - !in 'photo/_dp510/KN1 - 2.jpg'
+    excel: &xl
+      o: {D11: '-', D12: '-', D13: '-', D14: '-', D15: '-', F3: '-', D46: ………, C46: ………, I43: MTTN, J43: 26024578.1,
+          I44: HDTN, J44: 26016162.1}
+      gach_cheo: ['C54:J59', 'C61:J68', 'C77:J83']
+      cho_dau: true
+      h2_xuong_dong: true
+      anh_vi_tri_200: true
+    t2_ghi_de: -79.37
+    dau_cho: true
+    bo_chi_tieu:
+      particles: thay
+    kqtn_vi_tri: |-
+      - Dầu hơi: xem tại phiếu MTTN26024578………
+      - Dầu hạt: xem tại phiếu HDTN26016162………
+    kqtn:
+    - cho: MTTN
+    - cho: HDTN
+  - <<: *kn
+    sym: KN2
+    name_vn: Van khí nén trong khu vực phòng kỹ thuật - GP10
+    name_en: Compressed air valve in technical room area - GP10
+    anh: !in 'photo/KN2.jpg'
+    phieu:
+      dewpoint: {dewp_start: -79.48, dewp_end: -79.17, temp_start: 31.0, temp_end: 30.3, pres_start: 7.24, pres_end: 7.17,
+                 time_start: Lúc 14h13, time_end: Lúc 14h24}
+      oil: {flow_aerosol: 35, flow_vapor: 1, time_aerosol: 240, time_vapor: 240}
+    anh_diem_suong: [!in 'photo/_dp510/KN2 - 1.jpg', !in 'photo/_dp510/KN2 - 2.jpg']
+    excel:
+      <<: *xl
+      o: {D11: '-', D12: '-', D13: '-', D14: '-', D15: '-', F3: '-', D46: ………, C46: ………, I43: MTTN, J43: 26024578.2,
+          I44: HDTN, J44: 26016162.2}
+    t2_ghi_de: -79.48
+  - <<: *kn
+    sym: KN3
+    name_vn: Van khí nén trong khu vực phòng kỹ thuật - GP17
+    name_en: Compressed air valve in technical room area - GP17
+    anh: !in 'photo/KN3.jpg'
+    phieu:
+      dewpoint: {dewp_start: -79.8, dewp_end: -79.53, temp_start: 29.23, temp_end: 29.23, pres_start: 7.31, pres_end: 7.23,
+                 time_start: Lúc 12h19, time_end: Lúc 12h29}
+      oil: {flow_aerosol: 35, flow_vapor: 1, time_aerosol: 240, time_vapor: 240}
+    anh_diem_suong: [!in 'photo/_dp510/KN3 - 1.jpg', !in 'photo/_dp510/KN3 - 2.jpg']
+    excel:
+      <<: *xl
+      o: {D11: '-', D12: '-', D13: '-', D14: '-', D15: '-', F3: '-', D46: ………, C46: ………, I43: MTTN, J43: 26024578.3,
+          I44: HDTN, J44: 26016162.3}
+    t2_ghi_de: -79.87
+  - <<: *kn
+    sym: KN4
+    name_vn: Van khí nén trong khu vực phòng kỹ thuật - GP18
+    name_en: Compressed air valve in technical room area - GP18
+    anh: !in 'photo/KN4.jpg'
+    phieu:
+      dewpoint: {dewp_start: -79.06, dewp_end: -78.5, temp_start: 28.5, temp_end: 28.39, pres_start: 7.18, pres_end: 6.68,
+                 time_start: Lúc 14h36, time_end: Lúc 14h48}
+      oil: {flow_aerosol: 35, flow_vapor: 1, time_aerosol: 240, time_vapor: 240}
+    anh_diem_suong: [!in 'photo/_dp510/KN4 - 1.jpg', !in 'photo/_dp510/KN4 - 2.jpg']
+    excel:
+      <<: *xl
+      o: {D11: '-', D12: '-', D13: '-', D14: '-', D15: '-', F3: '-', D46: ………, C46: ………, I43: MTTN, J43: 26024578.4,
+          I44: HDTN, J44: 26016162.4}
+    t2_ghi_de: -78.73
+  - <<: *kn
+    sym: KN5
+    name_vn: Van khí nén trong khu vực phòng kỹ thuật - GP28
+    name_en: Compressed air valve in technical room area - GP28
+    anh: !in 'photo/KN5.jpg'
+    phieu:
+      dewpoint: {dewp_start: -78.83, dewp_end: -79.43, temp_start: 30.05, temp_end: 30.18, pres_start: 7.5, pres_end: 7.53,
+                 time_start: Lúc 12h31, time_end: Lúc 12h43}
+      oil: {flow_aerosol: 35, flow_vapor: 1, time_aerosol: 240, time_vapor: 240}
+    anh_diem_suong: [!in 'photo/_dp510/KN5 - 1.jpg', !in 'photo/_dp510/KN5 - 2.jpg']
+    excel:
+      <<: *xl
+      o: {D11: '-', D12: '-', D13: '-', D14: '-', D15: '-', F3: '-', D46: ………, C46: ………, I43: MTTN, J43: 26024578.5,
+          I44: HDTN, J44: 26016162.5}
+    t2_ghi_de: -79.51
+  - <<: *kn
+    sym: KN6
+    name_vn: Van khí nén trong khu vực phòng kỹ thuật - GP26
+    name_en: Compressed air valve in technical room area - GP26
+    anh: !in 'photo/KN6.jpg'
+    phieu:
+      dewpoint: {dewp_start: -78.79, dewp_end: -78.5, temp_start: 28.91, temp_end: 28.94, pres_start: 7.47, pres_end: 7.47,
+                 time_start: Lúc 11h43, time_end: Lúc 11h53}
+      oil: {flow_aerosol: 35, flow_vapor: 1, time_aerosol: 240, time_vapor: 240}
+    anh_diem_suong: [!in 'photo/_dp510/KN6 - 1.jpg', !in 'photo/_dp510/KN6 - 2.jpg']
+    excel:
+      <<: *xl
+      o: {D11: '-', D12: '-', D13: '-', D14: '-', D15: '-', F3: '-', D46: ………, C46: ………, I43: MTTN, J43: 26024578.6,
+          I44: HDTN, J44: 26016162.6}
+    t2_ghi_de: -78.99
+  - <<: *kn
+    sym: KN7
+    name_vn: Van khí nén trong khu vực phòng kỹ thuật - GP27
+    name_en: Compressed air valve in technical room area - GP27
+    anh: !in 'photo/KN7.jpg'
+    phieu:
+      dewpoint: {dewp_start: -79.48, dewp_end: -79.28, temp_start: 29.74, temp_end: 29.9, pres_start: 7.48, pres_end: 7.46,
+                 time_start: Lúc 12h12, time_end: Lúc 12h22}
+      oil: {flow_aerosol: 35, flow_vapor: 1, time_aerosol: 240, time_vapor: 240}
+    anh_diem_suong: [!in 'photo/_dp510/KN7 - 1.jpg', !in 'photo/_dp510/KN7 - 2.jpg']
+    excel:
+      <<: *xl
+      o: {D11: '-', D12: '-', D13: '-', D14: '-', D15: '-', F3: '-', D46: ………, C46: ………, I43: MTTN, J43: 26024578.7,
+          I44: HDTN, J44: 26016162.7}
+    t2_ghi_de: -79.73

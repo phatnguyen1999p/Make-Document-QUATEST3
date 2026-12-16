@@ -43,7 +43,7 @@ cau_hinh:
   equip: [mettler_s2]
   executor: Minh
   witness_vn: đại diện Công ty TNHH Topband Smart Đồng Nai (Việt Nam)
-  req_date: 14/12/2026
+  req_date: kqtn   # ngày yêu cầu cấp = ngày trên phiếu KQTN; chưa có KQTN -> ……… tô vàng (Minh 14/12/2026)
   send_date: 30/11/2026
   field_devices:
     pH: Mettler Toledo Seven2Go S2
@@ -51,6 +51,7 @@ cau_hinh:
   - kind: nt
     ky_hieu: 149075-NT1, NT2
     kqtn_key: NT
+    hdr_2tang: true   # tiêu đề "Kết quả" trên, NT1 | NT2 dưới — như form 3. TBKQ.docx (người dùng 14/12/2026)
     members:
     - ky_hieu: 149075-NT1
       kqtn_key: NT1

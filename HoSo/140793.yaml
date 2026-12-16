@@ -1,0 +1,71 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D140793 — Công ty TNHH Tư vấn - Thiết kế - Xây dựng - Thương mại Trần Gia Huy — 1 mẫu nước hồ bơi khách mang đến
+  Trung tâm (mẫu gửi, không lấy mẫu hiện trường), so sánh QCVN 01-1:2024/BYT (10 thông số nhóm A), 1 chứng thư mã trần
+  + BCKQ. CÓ KQTN MTTN26021167 ngày 12/11/2026.
+
+  Nguồn (chép từ Z `Q326D140793 - Tran Gia Huy - nuoc ho boi` về Input\140793, chỉ đọc):
+    - `PYC-Q326D140793.N2.1.pdf`: phiếu yêu cầu thử nghiệm MTTN26021167.
+    - `Q326D140793 - TBKQ\edoc\KQ-Q326D140793-MTTN26021167.pdf` (12/11/2026, "140793 - NƯỚC SẠCH", nhận mẫu 05/11/2026):
+      10 thông số nhóm A (pH 7,2; clo dư tự do KPH (0,02); độ màu, độ đục, As, permanganat, amoni KPH; mùi không có mùi lạ;
+      Coliforms, E. coli < 1).
+    - Bản người dùng tự làm và ban hành trên Z (sao lưu `Input\140793\_Z_08-12`): `Q326D140793 - TBKQ\Q326D140793 -
+      TBKQ.docx` (23/11/2026, form BM201.05), `Q326D140793 - thuc hien\Q326D140793 - BCKQDG.docx` (23/11/2026) — đơn vị,
+      địa chỉ, PYC 04/11/2026, tên mẫu "Nước hồ bơi", mô tả mẫu, người gửi Lê Văn Thảo, ngày nhận mẫu 04/11/2026, ngày gửi
+      mẫu 05/11/2026, người thực hiện Minh, chỉ tiêu, mức; bảng kết quả (tên, thứ tự, mức) lấy theo các file này.
+    - Ảnh mẫu `Q326D140793 - PHOTO\20261105_132958.jpg` (chép về Input\140793\Photo).
+    - MST: không có trong giấy tờ của hồ sơ -> chưa đối chiếu MST (AGENTS mục 15).
+
+  Quyết định của người dùng: 08/12/2026 "chạy hồ sơ … 140793" + chọn "Dựng lại đầy đủ" -> dựng lại theo quy tắc hiện
+  hành (form BM201.06, PDF tên DocHub), giữ nội dung bản người dùng, điền KQTN vào bản TBKQ người dùng (`form_ketqua`).
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. Ngày yêu cầu cấp KQTN = ngày KQTN 12/11/2026 (quy ước người dùng 26/11/2026; bản tay ghi 13/11).
+    2. Đánh giá tính theo QCVN 01-1:2024/BYT như bản người dùng (nước hồ bơi so với nước sạch sinh hoạt): clo dư tự do
+       < 0,02 dưới khoảng 0,2 – 1,0 -> không đạt (bản tay BCKQ ghi "Đánh giá: -").
+
+  Chạy:  python lam.py 140793 [--pdf]
+cau_hinh:
+  code6: '140793'
+  loai: nuoc sinh hoat
+  kind: nsh
+  gui_mau: true
+  client_vn: Công ty TNHH Tư vấn - Thiết kế - Xây dựng - Thương mại Trần Gia Huy
+  address_vn: 79/5 Quốc lộ 13, phường Bình Thạnh, Thành phố Hồ Chí Minh
+  reg_date: 04/11/2026
+  dates: [05/11/2026]
+  time_bckq: Ngày 05/11/2026
+  site_vn: Trung tâm Kỹ thuật Tiêu chuẩn Đo lường Chất lượng 3, 49 Pasteur, phường Sài Gòn, Thành phố Hồ Chí Minh
+  site_bckq: 49 Pasteur, phường Sài Gòn, Thành phố Hồ Chí Minh (mẫu do khách hàng mang trực tiếp đến Trung tâm Kỹ thuật 3)
+  scope_vn: Giám định mẫu nước
+  procedure: QUATEST 3 3030:2025
+  equip: []
+  executor: Minh
+  witness_vn: '-'
+  ngay_nhan_mau: 04/11/2026
+  nguoi_gui: Lê Văn Thảo
+  req_date: null                  # = ngày KQTN (người dùng 26/11/2026)
+  send_date: 05/11/2026           # bản người dùng BCKQ
+  form_ketqua:                    # điền KQTN vào bản TBKQ người dùng làm trên Z (giữ tên, thứ tự, mức)
+    '*': !in '_Z_08-12/Q326D140793 - TBKQ.docx'
+  samples:
+  - kind: nsh
+    gui_mau: true
+    ky_hieu: 140793 – Nước sạch
+    kqtn_key: NƯỚC SẠCH
+    ten_mau: Nước hồ bơi
+    mo_ta: Chất lỏng trong suốt, không cặn được chứa trong chai nhựa 5 lít
+    chi_tieu: 10 thông số nhóm A nêu tại QCVN 01-1:2024/BYT
+    ct_form: true
+    params: !draft_params {path: !in '_Z_08-12/Q326D140793 - TBKQ.docx'}
+    limits: !draft_limits {path: !in '_Z_08-12/Q326D140793 - TBKQ.docx'}
+    rename: [[permanganat, Chỉ số permanganat]]   # KQTN "permanganate" -> tên form (mức đánh giá ở BCKQ)
+    field: {}
+    equip: []
+    photo: !in 'Photo/20261105_132958.jpg'
+    time: '-'
+    vi_tri: Nước hồ bơi
+    standard_vn: QCVN 01-1:2024/BYT - Quy chuẩn kỹ thuật quốc gia về chất lượng nước sạch sử dụng cho mục đích sinh hoạt
+    limit_head: Ngưỡng giới hạn ^(1)
+    limit_note: Ngưỡng giới hạn tham chiếu nêu tại QCVN 01-1:2024/BYT.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước nêu trên với mức quy định tương ứng tại QCVN 01-1:2024/BYT:'

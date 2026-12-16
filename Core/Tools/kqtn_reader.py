@@ -58,7 +58,7 @@ def _norm(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
-_CACHE_VER = 1
+_CACHE_VER = 2                                  # 2: chua_ky, ngày ký cuối trang 1 (10/12/2026)
 
 
 def read_kqtn_all(path):
@@ -78,7 +78,8 @@ def read_kqtn_all(path):
             out = pickle.load(f)
         for k in out:
             k["path"] = path
-        return _fix_ngay(out, path)
+        if all(k.get("rows") for k in out):          # cache không có dòng nào -> đọc lại (dự phòng theo chữ, 10/12/2026)
+            return _fix_ngay(out, path)
     except Exception:
         pass
     out = _read_kqtn_all(path)
@@ -163,6 +164,15 @@ def _parse(doc, path):
     m = re.search(r"5\. Thời gian thử nghiệm\s*\n\s*:\s*([\d/]+)\s*-\s*([\d/]+)", first) or \
         re.search(r"Thời gian thử nghiệm\s*\n\s*:\s*\n\s*([\d/]+)\s*-\s*([\d/]+)", first)
     info["thu_nghiem"] = (m.group(1), m.group(2)) if m else ("", "")
+    if not info["ngay"]:                             # bản ký điện tử: ngày ký là dòng cuối trang 1, sau tên người ký (148162)
+        m = re.search(r"\n[ \t]*(\d{2}/\d{2}/\d{4})[ \t\n]*$", first)
+        if m:
+            info["ngay"] = m.group(1)
+    info["chua_ky"] = not info["ngay"]               # bản "đang xử lý" chưa ký, chưa ngày (137040, 10/12/2026)
+    if not info["ngay"] and info["thu_nghiem"][1]:   # phiếu chưa đóng ngày (150737, 07/12/2026) -> tạm ngày kết thúc thử nghiệm
+        info["ngay"] = info["thu_nghiem"][1]
+        info["ngay_suy"] = True
+        print(f"[WARNING] [KQTN Date] {info.get('so_phieu')}: phiếu không ghi ngày, tạm lấy ngày kết thúc thử nghiệm {info['ngay']}")
     rows = []
     for page in doc:
         for tab in page.find_tables().tables:
@@ -183,6 +193,10 @@ def _parse(doc, path):
                 if not re.match(r"^7\.", vals[0].replace(" ", "")):
                     continue
                 rows.append({"stt": vals[0], "cols": vals[1:6]})
+    if not rows or any(not _norm(r["cols"][3]) for r in rows):   # bảng không khung (148162 .20 – .22) / ô kết quả đọc
+        alt = _rows_from_text(doc)                   # rỗng (140063 VSTN26030986.02) -> đọc theo chữ giữa tiêu đề và "Ghi chú"
+        if alt and (not rows or len(alt) == len(rows)):
+            rows = alt
     out = []
     for r in rows:
         stt = re.sub(r"\s+", "", r["stt"]).rstrip(".")
@@ -196,6 +210,41 @@ def _parse(doc, path):
                          level=stt.count(".") - 1, marks=marks))
     info["rows"] = out
     return info
+
+
+_UNIT = re.compile(r"^(CFU|MPN|mg|µg|ug|NTU|TCU|Pt|mS|µS|%|pH|-)\b.*|.*/\s*\d*\s*m?L$", re.I)
+
+
+def _rows_from_text(doc):
+    """Dự phòng: hàng 7.n đọc theo dòng chữ (tên | đơn vị | phương pháp | kết quả, không cột giới hạn)."""
+    rows = []
+    for page in doc:
+        t = page.get_text()
+        i = t.find("Kết quả thử nghiệm", t.find("Phương pháp thử"))
+        if i < 0:
+            continue
+        body = t[i + len("Kết quả thử nghiệm"):]
+        body = body[:body.find("Ghi chú")] if "Ghi chú" in body else body
+        groups, cur = [], None
+        for ln in (x.strip() for x in body.splitlines()):
+            if not ln:
+                continue
+            if re.match(r"^7\.\d+(\.\d+)*$", ln):
+                cur = [ln, []]
+                groups.append(cur)
+            elif cur is not None:
+                cur[1].append(ln)
+        for stt, ls in groups:
+            if len(ls) < 3:
+                continue
+            u = next((k for k, x in enumerate(ls[:-1]) if k > 0 and _UNIT.match(x)), None)
+            if u is None:
+                continue
+            meth = ""
+            for x in ls[u + 1:-1]:
+                meth += x if (not meth or meth.endswith("-")) else " " + x
+            rows.append({"stt": stt, "cols": [" ".join(ls[:u]), ls[u], meth, ls[-1], ""]})
+    return rows
 
 
 if __name__ == "__main__":

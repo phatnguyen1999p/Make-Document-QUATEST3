@@ -23,6 +23,7 @@ from docx import Document
 # thứ tự xét: tên dài / riêng trước ("Coliforms" sau "Escherichia", "men - mốc" gộp trước "men", "mốc")
 INDICATORS = [
     ("E. coli", r"escherichia|e\. ?coli"), ("Coliforms", r"coliform"), ("Staphylococcus", r"staphylo"),
+    ("Enterobacteriaceae", r"enterobacteriaceae"), ("Listeria", r"listeria"), ("Vibrio", r"vibrio"),
     ("Salmonella", r"salmonella"), ("Bacillus cereus", r"bacillus"), ("Pseudomonas", r"pseudomonas"),
     ("Nấm men - mốc", r"men.{0,14}mốc|yeast.{0,10}mou?ld"), ("Nấm men", r"nấm men|yeast"), ("Nấm mốc", r"nấm mốc|mou?ld"),
     ("TSVSV hiếu khí", r"hiếu khí|plate count|aerobic"),
@@ -39,7 +40,8 @@ def norm(v):
     """'＜ 5 ⁽ᶻ⁾' -> '<5'; '7,9 × 10²' / '7.9 x 10' + mũ 2 -> '7,9x10^2'."""
     s = re.sub(r"⁽.*?⁾", "", v or "")
     s = unicodedata.normalize("NFKC", re.sub(r"([⁰¹²³⁴⁵⁶⁷⁸⁹]+)", r"^\1", s)).replace("×", "x").replace(".", ",")
-    return re.sub(r"\s+", "", s)
+    s = re.sub(r"\s+", "", s)
+    return "KPH" if s.lower() in ("khôngpháthiện", "notdetected", "nd") else s   # 144267: TBKQ ghi chữ đủ của KPH
 
 
 def read_kqtn(paths):
@@ -98,11 +100,15 @@ def check(docx_path, kqtn, offsets):
             seen.add(no)
             for c, k in zip(r[1:], cols[1:]):
                 want, got = recs[0].get(k), cell_value(c)
+                if want is None and k in ("Nấm men", "Nấm mốc") and str(recs[0].get("Nấm men - mốc", "")).startswith("<"):
+                    want = recs[0]["Nấm men - mốc"]     # phiếu gộp "< 10" -> từng cột men / mốc cũng "< 10"
                 if want == got:
                     ok += 1
                 else:
                     bad.append((r[0].text, k or "cột không nhận ra", got, want or "phiếu không có chỉ tiêu này"))
             for k in recs[0]:
+                if k == "Nấm men - mốc" and "Nấm men" in cols and "Nấm mốc" in cols:
+                    continue
                 if k not in cols:
                     bad.append((r[0].text, k, "TBKQ không có cột", recs[0][k]))
     return ok, bad, skipped, seen

@@ -22,7 +22,7 @@ mo_ta: |
   Suy luận của AI (cần người dùng xác nhận):
     1. Khung bảng kết quả, mức theo form (giống 139584/1 đã duyệt); mức thêm như 139584 (chất hoạt động bề mặt 10, độ màu
        121,5, phóng xạ alpha 0,1, beta 1,0 — form có nhưng ô mức đọc không ra).
-    3. Ngày gửi mẫu = ngày BBLM 30/11/2026 (chưa có biên bản gửi mẫu); ngày yêu cầu cấp = dự kiến trả 15/12/2026.
+    3. Ngày gửi mẫu = ngày BBLM 30/11/2026; ngày yêu cầu cấp = ngày trên KQTN (AGENTS 13). 15/12/2026: KQTN MTTN26023323.01 (ký 15/12, mẫu "122373 - N1") điền; .02 = mẫu QC (COD), chỉ ghi BCKQ.
     4. Quy trình chỉ N2.TC.N.06 (không lấy bùn thải dù BBLM ghi thêm N2.TC.B.01).
 
   Chạy:  python lam.py 152054 [--pdf]
@@ -41,7 +41,9 @@ cau_hinh:
   equip: [mettler_s2, hach_dr900]
   executor: Huy
   witness_vn: anh Võ Trung Trực – nhân viên vận hành Nhà máy xử lý nước thải Bình Hưng
-  req_date: 15/12/2026
+  req_date: kqtn
+  form_alias:   # form ghi tên khác KQTN (15/12/2026)
+    tổng các chất hoạt động bề mặt: Hàm lượng chất hoạt động bề mặt anion
   send_date: 30/11/2026
   field_devices:
     pH: Mettler Toledo Seven2Go S2

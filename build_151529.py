@@ -50,7 +50,7 @@ CONFIG = dict(
     kqtn_map={f"MTTN26023237.0{i}": f"CNC-{i}" for i in range(1, 7)},
     field_devices={},
     bckq_notes=["- Ghi chú BBLM: mẫu CNC-1 được lấy lúc 15h55, mỗi mẫu cách nhau 10 phút; nước thải có cặn lơ lửng."],
-    samples=[dict(kind="nt", ky_hieu="CNC-1 – CNC-6", kqtn_key="CNC", members=MEMBERS, member_times=True, member_widths=[7, 27, 9, 17] + [40 / 6] * 6,   # cột tên rộng hơn (chữ không gãy)
+    samples=[dict(kind="nt", ky_hieu="CNC-1 – CNC-6", kqtn_key="CNC", members=MEMBERS, member_times=True, member_widths=[6, 12, 7.5, 16] + [9.75] * 6,   # vừa "STT", "5220D:2023", "CNC-1" ở 13pt để "CNC-1" không gãy (07/12/2026)
                   photo_cm=7.5, field_tbkq=[],
                   params=[("Nhu cầu oxy hóa học (COD) quy về O₂", "mg/L", P)],
                   vi_tri=VT, time="15:55 – 16:45", chi_tieu="COD", equip=[])],

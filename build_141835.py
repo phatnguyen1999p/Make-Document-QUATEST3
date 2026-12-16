@@ -38,7 +38,15 @@ Suy luận của AI (cần người dùng xác nhận):
 Khi có KQTN: điền CHI_TIEU (tên VN, tên EN, đơn vị, phương pháp, kết quả), KQTN_SO, KQTN_NGAY, NGAY_NHAN_MAU,
 NGAY_NHAN_KQTN rồi chạy lại.
 
+KQTN 08/12/2026: VSTN26029775 ngày 17/11/2026 (Z `TBKQ\Edoc`, chép về Input\141835\KQTN): 1 chỉ tiêu "Tổng số vi sinh
+  vật dị dưỡng /Vi sinh vật hiếu khí", CFU/mL, SMEWW 9215D:2023, < 1. Người dùng đã tự điền KQTN trên Z 01/12/2026
+  ("TBKQ\3. TBKQ - viet - nuoc", "2.  BCKQ"): nội dung "Giám định chất lượng nước siêu sạch", chỉ tiêu "Tổng số vi sinh vật
+  hiếu khí", ngày yêu cầu cấp 20/11, ngày nhận KQTN 27/11 (PVS không add GĐV trên DocHub — email 27/11), trễ hạn "Có",
+  ngày báo cáo 27/11/2026; bản EN trên Z chưa điền. -> `--tu-ban-z`: lấy nguyên bản người dùng (chép về _Z_08-12), TBKQ đổi
+  header sang BM201.06, BCKQ người báo cáo "Nghĩa + Minh" -> "Nghĩa" (AGENTS 7, 03/12/2026); chỉ VN.
+
 Chạy:  python build_141835.py          (DOCX + Edoc)
+       python build_141835.py --tu-ban-z --pdf   (bản cuối theo bản người dùng trên Z)
        python build_141835.py --pdf    (thêm PDF qua Word COM + UpChungThu, chỉ Windows)
        python build_141835.py --chi-vn | --chi-en   (chỉ dựng một bản TBKQ)
 Không đồng bộ ổ mạng Z trong code — chép bằng `python Core/Tools/ai_files.py chep 141835 --ghi` (AGENTS mục 0).
@@ -87,16 +95,16 @@ PHOTO_LOC = os.path.join(INPUT_DIR, "0.  NUOC SIEU SACH .jpg")
 PHOTO_DIR = os.path.join(INPUT_DIR, "THUC HIEN", "D141835 - PHOTO")
 
 # --- KQTN (chưa có) ---------------------------------------------------------------------------------------------
-KQTN_SO = ""              # vd "HDTN26xxxxxx"
-KQTN_NGAY = ""            # dd/mm/yyyy — cũng là ngày ban hành TBKQ (AGENTS 2)
-NGAY_NHAN_MAU = ""        # "Ngày nhận mẫu" trên phiếu KQTN (= ngày gửi mẫu, AGENTS 13)
-NGAY_NHAN_KQTN = ""
+KQTN_SO = "VSTN26029775"      # 08/12/2026: KQTN về (bản chính thức trên Z 07/12)
+KQTN_NGAY = "17/11/2026"       # ngày phiếu; ngày ban hành TBKQ = ngày dựng (AGENTS 2, 01/12/2026)
+NGAY_NHAN_MAU = "14/11/2026"   # "Ngày nhận mẫu" trên phiếu KQTN = ngày gửi mẫu (bản người dùng 01/12)
+NGAY_NHAN_KQTN = "27/11/2026"  # bản người dùng 01/12/2026 (PVS không add GĐV trên DocHub — email 27/11)
 # PYC chưa có -> "Ngày yêu cầu cấp KQTN" tạm = ngày lấy mẫu + 8 ngày (AGENTS 13)
-NGAY_YEU_CAU_KQTN = PLACEHOLDER        # người dùng chốt 17/11/2026: để trống, tô vàng
+NGAY_YEU_CAU_KQTN = "20/11/2026"       # bản người dùng 01/12/2026
 # Chỉ tiêu theo báo giá QONV26012970 / KQTN: (tên VN, tên EN, đơn vị, phương pháp thử, kết quả VN). Trống -> 3 dòng "………".
-CHI_TIEU = []
+CHI_TIEU = [("Tổng số vi sinh vật hiếu khí", "Total aerobic microorganisms", "CFU/mL", "SMEWW 9215D:2023", "< 1")]   # tên theo bản người dùng 01/12
 N_PLACEHOLDER_ROWS = 3
-CERT_DATE = KQTN_NGAY or date.today().strftime("%d/%m/%Y")   # chưa KQTN -> ngày dựng (AGENTS mục 2, 16/11/2026)
+CERT_DATE = date.today().strftime("%d/%m/%Y")   # ngày ban hành = ngày dựng (AGENTS mục 2, 01/12/2026)
 
 CLIENT = ClientInfo(
     name_vn="Công ty TNHH Quốc tế Sampure Việt Nam",
@@ -108,8 +116,8 @@ LOCATION_VN = ("Công ty TNHH Electronic Tripod Việt Nam (Châu Đức) tại 
                "xã Nghĩa Thành, Thành phố Hồ Chí Minh")
 LOCATION_EN = ("Electronic Tripod Vietnam Company Limited (Chau Duc) at Lot 40, D.10 street, Chau Duc Industrial Park, "
                "Nghia Thanh commune, Ho Chi Minh City")
-SCOPE_VN = "Giám định chất lượng nước RO"          # BBLM mục 4
-SCOPE_EN = "Inspection of RO water quality"
+SCOPE_VN = "Giám định chất lượng nước siêu sạch"   # bản người dùng 01/12/2026 (BBLM mục 4 "nước RO")
+SCOPE_EN = "Inspection of ultrapure water quality"
 PROCEDURE = "QUATEST 3 3030:2025, N2.TC.N.03"      # BBLM mục 8
 EQUIP_VN = "Túi vô trùng Whirl-Pak"                # vật tư lấy mẫu (BBLM mục 7), ghi thẳng (AGENTS 14)
 EQUIP_EN = "Whirl-Pak sterile sampling bag"
@@ -370,16 +378,17 @@ def photos() -> list:
 
 
 def photo_grid(body: Body):
-    """Lưới 3 cột 4,8 cm, không chú thích (AGENTS mục 3)."""
+    """Lưới 2 cột 7,5 cm, không chú thích — mẫu nước 1 điểm đo không dùng lưới 3 cột (AGENTS mục 3, 20/11/2026)."""
+    from docx.shared import Cm
     ps = [_optimized(p) for p in photos()]
-    ncol = 3
+    ncol = 2
     nrow = (len(ps) + ncol - 1) // ncol
     t = body.doc.add_table(rows=nrow, cols=ncol)
     body.emit(t._tbl)
     set_table_autofit_window(t)
     for i, path in enumerate(ps):
         cell = t.rows[i // ncol].cells[i % ncol]
-        insert_image_to_cell(cell, path, width=PHOTO_WIDTH_3COL)
+        insert_image_to_cell(cell, path, width=Cm(7.5))
         cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
     for row in t.rows:
         add_cant_split(row)
@@ -504,13 +513,43 @@ def build_tbkq(d: Dossier, is_en: bool) -> str:
     _appendix_total_from_numpages(doc)
     _highlight_header_placeholders(doc)
     from nuoc_common import highlight_text          # điểm người dùng chốt giữ nhưng tô vàng (17/11/2026)
-    highlight_text(doc, [CLIENT.name_en, SCOPE_EN, SAMPLE_CODE_EN] if is_en else [SCOPE_VN, SAMPLE_CODE])
+    if is_en:                                       # bản EN: tên EN do AI dịch, chưa duyệt -> tô vàng
+        highlight_text(doc, [CLIENT.name_en, SCOPE_EN, SAMPLE_CODE_EN])
     dst = os.path.join(os.path.dirname(src), f"TBKQ - {'en' if is_en else 'viet'} - nuoc - {CODE}.docx")
     doc.save(dst)
     if os.path.abspath(src) != os.path.abspath(dst):
         os.remove(src)          # tên handler phòng sạch (file do code tạo)
     print(f"[build_141835] TBKQ {'EN' if is_en else 'VN'} -> {dst}")
     return dst
+
+
+NOTE_NHAN = ("Ngày nhận KQTN: 27/11/2026 (Do thư ký PTN CNSH thiếu sót không add email của GĐV là người nhận KQTN trên luồng "
+             "ký số DocHub nên GĐV không nhận được KQ trên DocHub. Ngày 26/11, GĐV liên hệ chị Thủy – thư ký PVS về KQTN, và "
+             "nhận được email từ chị Thủy PVS xin lỗi về việc sai sót này. Ngày 27/11, GĐV nhận KQTN và ra TBKQ cho KH)")
+
+
+def _set_text(p, text):
+    runs = p.runs
+    runs[0].text = text
+    for r in runs[1:]:
+        r.text = ""
+
+
+def user_tail(doc):
+    """Phần KQTN / báo cáo GĐV theo bản người dùng điền trên Z 01/12/2026 (quyết định riêng của hồ sơ)."""
+    for p in doc.paragraphs:
+        t = p.text.strip()
+        if t.startswith("Ngày nhận KQTN"):
+            _set_text(p, NOTE_NHAN)
+        elif t.startswith("KQTN có trễ hạn"):
+            _set_text(p, "KQTN có trễ hạn so với yêu cầu của GĐV hay không? [X] có	[  ] không")
+        elif t.startswith("Ngày kết thúc hồ sơ thực tế"):
+            _set_text(p, "Ngày kết thúc hồ sơ thực tế: 27/11/2026")
+        elif t.startswith("Trễ hạn"):
+            _set_text(p, "Trễ hạn: [X] có (lý do từ phía PVS như trên)	[  ] không")
+        elif "Ngày báo cáo:" in t:
+            for r in p.runs:
+                r.text = re.sub(r"\d{2}/\d{2}/\d{4}", "27/11/2026", r.text)
 
 
 # ---------------------------------------------------------------------------
@@ -567,7 +606,8 @@ def build_bckq(d: Dossier) -> str:
             p.paragraph_format.keep_with_next = True
         _hl_only_placeholders(p)
     from nuoc_common import highlight_text          # người dùng chốt 17/11/2026: tô vàng
-    highlight_text(doc, [SCOPE_VN, SAMPLE_CODE, END, PLACEHOLDER])
+    highlight_text(doc, [PLACEHOLDER])
+    user_tail(doc)
     doc.save(out)
     print(f"[build_141835] BCKQ -> {out}")
     return out
@@ -591,13 +631,42 @@ def split_edoc() -> list:
     return [p]
 
 
+def from_user(z_dir):
+    """Bản người dùng điền KQTN trên Z (01/12/2026) -> tên file AI; TBKQ chỉ đổi header sang form BM201.06 (AGENTS 2)."""
+    from Core.Styling.elements import new_form_headers, add_document_ending_line as _end
+    tbkq = os.path.join(INPUT_DIR, "TBKQ", f"TBKQ - viet - nuoc - {CODE}.docx")
+    bckq = os.path.join(INPUT_DIR, "ThucHien", f"BCKQ - 1 - nuoc - {CODE}.docx")
+    doc = Document(os.path.join(z_dir, f"3. TBKQ - viet - nuoc - {CODE}.docx"))
+    print("  header bỏ ngày:", new_form_headers(doc))
+    if not any("thinThick" in el.xml for el in doc.element.body.iter(qn("w:p")) if "thinThick" in el.xml):
+        _end(doc)
+    doc.save(tbkq)
+    doc = Document(os.path.join(z_dir, f"2.  BCKQ - {CODE}.docx"))
+    for para in doc.paragraphs:                     # người báo cáo: không tự thêm Minh (AGENTS 7, người dùng 03/12/2026)
+        for r in para.runs:
+            if "Nghĩa + Minh" in r.text:
+                r.text = r.text.replace("Nghĩa + Minh", "Nghĩa")
+    doc.save(bckq)
+    return [bckq, tbkq]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", action="store_true", help="Xuất PDF (Word COM) + chèn giấy tiêu đề UpChungThu")
     g = ap.add_mutually_exclusive_group()
     g.add_argument("--chi-vn", action="store_true", help="Chỉ dựng TBKQ tiếng Việt")
     g.add_argument("--chi-en", action="store_true", help="Chỉ dựng TBKQ tiếng Anh")
+    ap.add_argument("--tu-ban-z", action="store_true", help="bản cuối = bản người dùng điền KQTN trên Z (Input/141835/_Z_08-12)")
     args = ap.parse_args()
+    if args.tu_ban_z:
+        d = build_dossier()
+        docs = from_user(os.path.join(INPUT_DIR, "_Z_08-12"))
+        if args.pdf:
+            from Core.Exporters.pdf_exporter import PDFExporter
+            PDFExporter(d).export_files(docs)
+        for p in docs:
+            print(f"  {check_single_docx(p, code=d.code).get('status')}	{os.path.basename(p)}")
+        return
 
     print(f"[build_141835] KQTN: {KQTN_SO or 'CHƯA CÓ'} {KQTN_NGAY} | chỉ tiêu: {len(CHI_TIEU) or 'CHƯA CÓ'}")
     d = build_dossier()

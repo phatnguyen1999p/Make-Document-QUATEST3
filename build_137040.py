@@ -16,7 +16,8 @@ Nguồn (chép từ Z `0.1.Tân Hiệp\Q326D137040 - Nhà máy nước Tân Hi�
   - MST 0312583043: EXACT_MATCH tên + địa chỉ (01/12/2026).
   - Ảnh `Q326D137040 - photo\0. Photo\Vị trí lấy mẫu.jpg`.
 
-Quyết định của người dùng: 16/11/2026 (137038) chức vụ "trưởng ban hóa nghiệm" đúng; 20/11/2026 nước sinh hoạt luôn
+Quyết định của người dùng: 10/12/2026 KQTN MTTN26023498 .01 (NSH) + .02 (QC) về, bản "đang xử lý" chưa ký -> điền kết
+quả, ô ngày KQTN / ngày yêu cầu cấp để trống tô vàng; ngày yêu cầu cấp = ngày trên KQTN. 16/11/2026 (137038) chức vụ "trưởng ban hóa nghiệm" đúng; 20/11/2026 nước sinh hoạt luôn
 N2.TC.N.01 (AGENTS 8C); 01/12/2026 "Dựng khung 3 hồ sơ mới" khi chưa có KQTN.
 
 Suy luận của AI (cần người dùng xác nhận):
@@ -45,12 +46,16 @@ CONFIG = dict(
     procedure="QUATEST 3 3030:2025, N2.TC.N.01",   # AGENTS 8C (BBLM ghi N2.TC.N.02)
     equip=["mettler_s2", "hach_dr900"], executor="Huy",
     witness_vn="chị Mai Thị Hậu – trưởng ban hóa nghiệm",
-    req_date="12/12/2026", send_date="30/11/2026",
+    req_date="kqtn", send_date="30/11/2026",
     field_devices={"pH": "Mettler Toledo Seven2Go S2", "Nhiệt độ": "Mettler Toledo Seven2Go S2",
                    "Clo dư tự do": "Hach DR900", "Mùi": "-"},
     samples=[
         dict(nsh_base(FORM), ky_hieu="137040-NSH", kqtn_key="NSH", time="09:15",
              vi_tri="Vòi nước dịch vụ - Phòng thí nghiệm",
+             rename=[("permanganat", "Chỉ số permanganat"), ("amoni", "Amoni (NH₃ và NH₄⁺ tính theo N)"),   # tên KQTN ->
+                     ("asen", "Asen (As)"), ("độ màu", "Màu sắc"), ("coliforms", "Coliform tổng số")],   # tên form (10/12)
+             order=["pH", "Clo dư tự do", "Màu sắc", "Độ đục", "Asen (As)", "Chỉ số permanganat",
+                    "Amoni (NH₃ và NH₄⁺ tính theo N)", "Mùi", "Coliform tổng số", "Escherichia coli"],
              field={"pH": "7,73", "Nhiệt độ": "30,3", "Clo dư tự do": "0,91", "Mùi": "Không có mùi lạ"},
              photo=os.path.join(IN, "Q326D137040 - photo", "0. Photo", "Vị trí lấy mẫu.jpg")),
     ],

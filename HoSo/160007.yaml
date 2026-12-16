@@ -1,0 +1,115 @@
+bo_dung: phongsach
+mo_ta: |
+  Q326D160007 — Công ty TNHH Kỹ thuật Nhật Khang — BV Đa khoa Quốc tế Vinmec Nha Trang — nồng độ hạt bụi phòng sạch
+  (ISO 14644-1:2015, trạng thái nghỉ), 1 chứng thư (mã trần). BẢN NHÁP 14/12/2026 (Claude, máy VietNH) — còn nhiều ô
+  tô vàng chờ người dùng / GĐV quyết.
+
+  Nguồn (Input\160007, chép từ Z gốc thư mục hồ sơ — chỉ đọc):
+    - 160007 - BBLM.pdf (2 trang, scan 14/12 11:08): BBLM ngày 13/12/2026, PYC Q326D160007 ngày 10/12/2026; Công ty TNHH
+      Kỹ thuật Nhật Khang, 49/24/7A Nguyễn Hữu Cảnh, phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh; "Đo nồng độ hạt bụi
+      trong không khí phòng sạch theo ISO 14644-1:2015 (cỡ hạt ≥ 0,5 µm và ≥ 5,0 µm)"; địa điểm Bệnh viện Đa khoa Quốc tế
+      Vinmec Nha Trang – Đường Trần Phú, P. Vĩnh Nguyên, Nha Trang, Khánh Hòa; ngày 12/12/2026 và 13/12/2026; TSI
+      AeroTrak 9350; QUATEST3 3030:2025; N2.TC.PS.01; trạng thái nghỉ; người thực hiện Nguyễn Xuân Nam.
+      Ghi tay: 02_074A + 02_074B gộp "10" (M1–M10); Khu XN Hóa sinh (16) và P. XN GPB (6) gạch "không lọc" (không đo);
+      Hành lang sạch 12 → 15; Kho vô khuẩn 7 → 8; P. Cách ly ICU (03_032) + 3031 + 3033 "6 + 6 + 4 = 16";
+      P. Pha độc tế bào + Airlock + phòng pha vô khuẩn "6 + 9 = 15"; tổng 149 → 148.
+    - 160007 - ghi chep.pdf (8 trang): số file máy từng phòng / từng vị trí (ghép ở dưới).
+    - 160007 - kq do.xlsx (6ChannelFixed, Σ, # / m³): AeroTrak 9350 S/N 93501302003, #653 – #818, 12/12 22:53 – 13/12
+      04:48 (giờ máy). Zone máy: "160007-ISO7" (phòng mổ 1, 2, 3), "160007-iso8" (còn lại).
+    - Layout\layout_*.png: 5 ảnh mặt bằng đã đánh lại số 14/12/2026 (Thuc Hien\Anh mat bang trên Z).
+
+  Quyết định của người dùng (14/12/2026, Minh): đánh lại số vị trí theo vòng chu vi (mẫu Phòng mổ 3); M cũ = bản
+    " - cu" (bản GĐV mang đi đo); trong mỗi phòng giả định đo theo thứ tự M cũ; mẫu thừa / phòng không ghép chắc tô
+    vàng, không tự bỏ; người ký lãnh đạo GIÁM ĐỐC / Trần Quốc Dũng.
+
+  Suy luận của AI (cần người dùng xác nhận):
+    - Ghép theo số file GĐV ghi trên phiếu ghi chép (12/14 số zero khớp máy). 7 phòng máy có thêm 1 mẫu cuối không ghi
+      trên phiếu (#664, #681, #694, #704, #722, #760, #791) -> coi là mẫu thừa, không dùng (#760 đang dùng làm M9 của
+      02_074A + 02_074B — xem dưới).
+    - Phòng mổ 2 #791 (zone ISO7) là mẫu thừa; GĐV ghi zero Pha độc "791" nhưng zero thật là #792 -> từ Pha độc trở đi số
+      trên phiếu = số máy − 1: Pha độc #793–798, Airlock #799–801, Phòng pha vô khuẩn #802–806 (thiếu vị trí 6 — số
+      phiếu "806" = #807 là mẫu zero), Phòng mổ 1 zero #808, #809–818.
+    - P. Cách ly ICU: phiếu ghi "Đ: 724 → 727" (4 vị trí, M1–M4 cũ) nhưng sơ đồ ghi 728, 729 ở M5, M6; khóa khí 3031
+      "4 đ 728 → 731", cách ly 3033 "6 đ 732 → 737" -> dùng 4 / 4 / 6 (đủ 14 mẫu #724–737); M3, M4 mới (M5, M6 cũ)
+      chưa có số liệu. BBLM ghi "6 + 6 + 4". Mặt bằng hiện vẽ 03_031 3 vị trí, 03_033 3 vị trí (theo yêu cầu 14/12).
+    - 02_074A + 02_074B gộp: phiếu "5 → 8", "752 → 759", diện tích 30,5 m²; BBLM 10 vị trí; máy 9 mẫu #752–760.
+    - Cấp sạch theo zone đặt trên máy (ISO 7 phòng mổ, ISO 8 còn lại) và ghi chú ISO 7 đầu trang 2 phiếu ghi chép;
+      BBLM / PYC không ghi cấp sạch.
+    - Thời gian đo theo giờ máy (phiếu / BBLM không ghi giờ) -> không tính được độ lệch giờ.
+    - Tên EN khách hàng do AI dịch (chưa có MST). Ngôn ngữ chứng thư: chưa có PYC -> chỉ dựng bản VN.
+
+  Chạy: python lam.py 160007 [--pdf]
+cau_hinh:
+  code: Q326D160007
+  reg_date: 10/12/2026
+  dot:
+    - {ngay: 12/12/2026, start: '22:53', end: '23:59'}
+    - {ngay: 13/12/2026, start: '00:00', end: '04:49'}
+  client:
+    name_vn: Công ty TNHH Kỹ thuật Nhật Khang
+    name_en: Nhat Khang Engineering Company Limited
+    address_vn: 49/24/7A Nguyễn Hữu Cảnh, phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh
+    address_en: 49/24/7A Nguyen Huu Canh street, Thanh My Tay ward, Ho Chi Minh City
+  location_vn: Phòng sạch của Bệnh viện Đa khoa Quốc tế Vinmec Nha Trang - Đường Trần Phú, phường Vĩnh Nguyên, Nha Trang, tỉnh Khánh Hòa
+  location_en: Cleanroom of Vinmec Nha Trang International General Hospital - Tran Phu street, Vinh Nguyen ward, Nha Trang, Khanh Hoa province
+  executor: Nam
+  scope_vn: Đo nồng độ hạt bụi trong không khí phòng sạch theo ISO 14644-1:2015
+  scope_en: Measurement of airborne particle concentration in cleanroom according to ISO 14644-1:2015
+  equipments: [aerotrak_9350]
+  trang_thai: {vn: Trạng thái nghỉ, en: At rest}
+  ngon_ngu: [vn]
+  phong:
+    - {vn: Tầng 2 - P. Khóa khí (02_071), en: Floor 2 - Airlock (02_071), area: '7,5', cap: ISO 8}
+    - {vn: Tầng 2 - Phòng 02_072A (phòng chuẩn bị hóa chất), en: Floor 2 - Room 02_072A, area: '9,2', cap: ISO 8}
+    - {vn: Tầng 2 - Phòng 02_072B (chiết tách DNA), en: Floor 2 - Room 02_072B, area: '9,1', cap: ISO 8}
+    - {vn: Tầng 2 - P. Xét nghiệm vi sinh + P. Nuôi cấy (02_074A + 02_074B), en: Floor 2 - Microbiology + Culture room, area: '30,5', cap: ISO 8}
+    - {vn: Tầng 2 - P. Xét nghiệm sinh học phân tử (02_073), en: Floor 2 - Molecular biology room (02_073), area: '11', cap: ISO 8}
+    - {vn: Tầng 3 - Phòng mổ 1 (03_059), en: Floor 3 - Operating room 1 (03_059), area: '44', cap: ISO 7}
+    - {vn: Tầng 3 - Phòng mổ 2 (03_061), en: Floor 3 - Operating room 2 (03_061), area: '43', cap: ISO 7}
+    - {vn: Tầng 3 - Phòng mổ 3 (03_062), en: Floor 3 - Operating room 3 (03_062), area: '43', cap: ISO 7}
+    - {vn: Tầng 3 - Hành lang vô trùng (03_063), en: Floor 3 - Sterile corridor (03_063), area: '54', cap: ISO 8}
+    - {vn: Tầng 3 - Hành lang sạch – ngoài phòng mổ, en: Floor 3 - Clean corridor, area: '58', cap: ISO 8}
+    - {vn: Tầng 3 - Kho vô khuẩn – CSSD, en: Floor 3 - Sterile store – CSSD, area: '25', cap: ISO 8}
+    - {vn: Tầng 3 - ICU, en: Floor 3 - ICU, area: '99,5', cap: ISO 8}
+    - {vn: Tầng 3 - P. Cách ly ICU (03_032), en: Floor 3 - ICU isolation room (03_032), area: '12', cap: ISO 8}
+    - {vn: Tầng 3 - P. Khóa khí (03_031), en: Floor 3 - Airlock (03_031), area: '………', cap: ISO 8}
+    - {vn: Tầng 3 - P. Cách ly (03_033), en: Floor 3 - Isolation room (03_033), area: '12', cap: ISO 8}
+    - {vn: Tầng 3 - NICU, en: Floor 3 - NICU, area: '25', cap: ISO 8}
+    - {vn: Tầng hầm - P. Pha độc tế bào (B1_032), en: Basement - Cytotoxic preparation room (B1_032), area: '16', cap: ISO 8}
+    - {vn: Tầng hầm - Airlock P. Pha độc tế bào, en: Basement - Airlock, area: '………', cap: ISO 8}
+    - {vn: Tầng hầm - Phòng pha vô khuẩn, en: Basement - Aseptic preparation room, area: '………', cap: ISO 8}
+  so_do:
+    anh:
+      - {anh: Layout/layout_T3cssd.png, vn: 'Tầng 3 – Kho vô khuẩn CSSD', en: 'Floor 3 – CSSD sterile store'}
+      - {anh: Layout/layout_T2.png, vn: 'Tầng 2 – Khu xét nghiệm', en: 'Floor 2 – Laboratory area'}
+      - {anh: Layout/layout_T3icu.png, vn: 'Tầng 3 – ICU, NICU, phòng cách ly', en: 'Floor 3 – ICU, NICU, isolation rooms'}
+      - {anh: Layout/layout_T3mo.png, vn: 'Tầng 3 – Khu phòng mổ', en: 'Floor 3 – Operating rooms'}
+      - {anh: Layout/layout_MB.png, vn: 'Tầng hầm – P. Pha độc tế bào', en: 'Basement – Cytotoxic preparation room'}
+  results_data: {layout_cols: 1, layout_width_cm: 11.0}
+  bui:
+    file: 160007 - kq do.xlsx
+    trang_so_do: '2'
+    nhom:
+      - {phong: Tầng 2 - P. Khóa khí (02_071), zero: 746, files: [750, 749, 747, 748], nhan: [M1, M2, M3, M4]}
+      - {phong: Tầng 2 - Phòng 02_072A (phòng chuẩn bị hóa chất), zero: 774, files: [775, 776, 779, 778, 777], nhan: [M1, M2, M3, M4, M5]}
+      - {phong: Tầng 2 - Phòng 02_072B (chiết tách DNA), zero: 761, files: 762-766, nhan: [M1, M2, M3, M4, M5]}
+      - {phong: Tầng 2 - P. Xét nghiệm vi sinh + P. Nuôi cấy (02_074A + 02_074B), zero: 751, files: 752-760, nhan: [M1, M2, M3, M4, M5, M6, M7, M8, M9]}
+      - {phong: Tầng 2 - P. Xét nghiệm sinh học phân tử (02_073), zero: 767, files: [770, 772, 771, 773, 768, 769], nhan: [M1, M2, M3, M4, M5, M6]}
+      - {phong: Tầng 3 - Phòng mổ 1 (03_059), zero: 808, files: 809-818, nhan: [M1, M2, M3, M4, M5, M6, M7, M8, M9, M10]}
+      - {phong: Tầng 3 - Phòng mổ 2 (03_061), zero: 780, files: [782, 781, 785, 784, 786, 790, 787, 789, 788, 783], nhan: [M1, M2, M3, M4, M5, M6, M7, M8, M9, M10]}
+      - {phong: Tầng 3 - Phòng mổ 3 (03_062), zero: 653, files: 654-663, nhan: [M1, M2, M3, M4, M5, M6, M7, M8, M9, M10]}
+      - {phong: Tầng 3 - Hành lang vô trùng (03_063), zero: 682, files: 683-693, nhan: [M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11]}
+      - {phong: Tầng 3 - Hành lang sạch – ngoài phòng mổ, zero: 665, files: 666-680, nhan: [M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15]}
+      - {phong: Tầng 3 - Kho vô khuẩn – CSSD, zero: 695, files: 696-703, nhan: [M1, M2, M3, M4, M5, M6, M7, M8]}
+      - {phong: Tầng 3 - ICU, zero: 705, files: [706, 711, 710, 712, 713, 709, 708, 707, 721, 716, 715, 714, 719, 718, 717, 720], nhan: [M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13, M14, M15, M16]}
+      - {phong: Tầng 3 - P. Cách ly ICU (03_032), zero: 723, files: [726, 727, 724, 725], nhan: [M1, M2, M5, M6]}
+      - {phong: Tầng 3 - P. Khóa khí (03_031), files: 728-731, nhan: [M1, M2, M3, M4]}
+      - {phong: Tầng 3 - P. Cách ly (03_033), files: 732-737, nhan: [M1, M2, M3, M4, M5, M6]}
+      - {phong: Tầng 3 - NICU, zero: 738, files: [739, 742, 745, 743, 740, 741, 744], nhan: [M1, M2, M3, M4, M5, M6, M7]}
+      - {phong: Tầng hầm - P. Pha độc tế bào (B1_032), zero: 792, files: 793-798, nhan: [M1, M2, M3, M4, M5, M6]}
+      - {phong: Tầng hầm - Airlock P. Pha độc tế bào, files: 799-801, nhan: [M1, M2, M3]}
+      - {phong: Tầng hầm - Phòng pha vô khuẩn, files: 802-806, nhan: [M1, M2, M3, M4, M5]}
+  edoc:
+    BBLM: [[160007 - BBLM.pdf, null]]
+    Ghi Chep: [[160007 - ghi chep.pdf, null], [160007 - kq do.pdf, null]]
+  bckq: {nhan: {bui: Nồng độ hạt bụi}}

@@ -1,0 +1,60 @@
+bo_dung: phongsach
+mo_ta: |
+  Q326D154349 — Công ty TNHH Thương mại Dịch vụ Kỹ thuật Đại Việt — phòng sạch ISO 8, chỉ đo nồng độ hạt bụi
+  (AeroTrak 9350), 1 chứng thư (mã trần), Việt - Anh (PYC mục 15). Khuôn theo HoSo/146815.yaml.
+
+  Nguồn (Input\154349, chép từ Z "Q326D154349 - Đại Việt - Phòng sạch" — chỉ đọc):
+    - 20261215152555951.pdf (16 trang): tr.1 PKSCV (GĐV Phát); tr.2 trắng; tr.3–6 PYC Q326D154349 ngày 01/12/2026 (2 bản)
+      + điều kiện chung — MST 3703416818, "Xưởng thực hành đóng gói và kiểm thử vi mạch khu công nghệ cao", 01, nồng độ
+      hạt bụi theo ISO 8, Việt-Anh; tr.7–8 báo giá QONV26017421 (28 m × 6,8 m = 190,4 m², ISO 8, 21 vị trí);
+      tr.9–10 BBLM ngày 14/12/2026, 09:00 – 10:00, Xưởng thực hành đóng gói và kiểm thử vi mạch - Trung tâm Đào tạo
+      Khu công nghệ cao – Lô E1…, 21 vị trí, TSI AeroTrak 9350, N2.TC.PS.01, "tại thời điểm thực hiện khu vực nêu trên
+      ở trạng thái nghỉ", người thực hiện Nguyễn Tiến Phát; tr.11 bản vẽ bố trí điểm đo; tr.12 trắng; tr.13–15 phiếu
+      ghi chép (DPC 9350, file zeroing 820, vị trí 1–21 = file 822–842); tr.16 trắng.
+    - KQDo\6ChannelFixed.xlsx (Σ, # / m³, serial 93501302003) + .pdf: file 819 – 843, ngày máy 15/12/2026 08:53 – 09:33.
+    - Thuc hien\Q326D154349 - Bố trí điểm đo - Đại Việt.pdf -> Layout\so_do.png (AI xuất ảnh, 200 dpi).
+    - Photos-1-001 (12)\Use: 5 ảnh (tên file ngày 20261215).
+    - MST 3703416818 (tax_helper 16/12/2026): EXACT_MATCH tên + địa chỉ, đang hoạt động, chưa đăng ký tên quốc tế.
+
+  Quyết định của người dùng: (chưa có)
+
+  Suy luận của AI (cần GĐV xác nhận):
+    - NGÀY ĐO LỆCH: BBLM + ghi chép ghi 14/12/2026 09:00 – 10:00; máy đếm (file 822 – 842) và ảnh ghi 15/12/2026
+      09:01 – 09:32 -> dựng theo BBLM (AGENTS 13), chờ GĐV chốt ngày.
+    - Tên EN do AI dịch (MST không có tên quốc tế); tên khu EN do AI dịch.
+    - Diện tích 190,4 m² theo báo giá (28 m × 6,8 m).
+
+  Chạy: python lam.py 154349 [--pdf]
+cau_hinh:
+  code: Q326D154349
+  reg_date: 01/12/2026
+  sample_date: 14/12/2026
+  start: '09:00'
+  end: '10:00'
+  client:
+    name_vn: Công ty TNHH Thương mại Dịch vụ Kỹ thuật Đại Việt
+    name_en: Dai Viet Technical Service Trading Company Limited
+    address_vn: Số 5B, đường Nguyễn Văn Tiết, khu phố Bình Hòa, phường Lái Thiêu, Thành phố Hồ Chí Minh
+    address_en: No. 5B, Nguyen Van Tiet street, Binh Hoa quarter, Lai Thieu ward, Ho Chi Minh City
+  location_vn: Xưởng thực hành đóng gói và kiểm thử vi mạch - Trung tâm Đào tạo Khu công nghệ cao - Lô E1, Khu công nghệ cao, Xa lộ Hà Nội, phường Tăng Nhơn Phú, Thành phố Hồ Chí Minh
+  location_en: Practice workshop for chip packaging and testing - Saigon Hi-Tech Park Training Center - Lot E1, Saigon Hi-Tech Park, Ha Noi Highway, Tang Nhon Phu ward, Ho Chi Minh City
+  executor: Phát
+  scope_vn: Đo nồng độ hạt bụi phòng sạch
+  scope_en: Measurement of particle concentration in cleanroom
+  equipments: [aerotrak_9350]
+  trang_thai: {vn: Trạng thái nghỉ, en: At rest}
+  phong:
+    - {vn: Xưởng thực hành đóng gói và kiểm thử vi mạch, en: Practice workshop for chip packaging and testing, area: '190,4', cap: ISO 8}
+  anh: {thu_muc: Photos-1-001 (12)\Use}
+  so_do: {anh: Layout\so_do.png}
+  results_data: {layout_cols: 1, layout_width_cm: 11.0, photo_cols: 3}
+  bui:
+    file: KQDo\6ChannelFixed.xlsx
+    trang_so_do: '2'
+    nhom:
+      - {phong: Xưởng thực hành đóng gói và kiểm thử vi mạch, zero: 820, files: 822-842}
+  edoc:
+    BBLM: [[20261215152555951.pdf, [9, 10]]]
+    Ghi Chep: [[20261215152555951.pdf, [11, 13, 14, 15]], [KQDo\6ChannelFixed.pdf, null]]
+    Khac: [[20261215152555951.pdf, [1, 3, 4, 5, 6, 7, 8]]]
+  bckq: {nhan: {bui: Nồng độ hạt bụi}}

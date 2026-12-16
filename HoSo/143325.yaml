@@ -14,7 +14,7 @@ mo_ta: |
       .19 PQL-2 (Cd, Pb). Phiếu .02 (VT5-2) As và .07 (VT7-1) Pb in "Error" -> ……… tô vàng.
     - Form GĐV (bản Minh, chứng thư 128082 tháng 10): `3. TBKQ - 1 - 12.docx` (VT5, 12 dòng), `- 1 - 9.docx` (VT6, 28 dòng),
       `- 1 - 1.docx` (VT7, 28 dòng), `- 1 - 15.docx` (PQL-1), `- 1 - 16.docx` (PQL-2).
-    - Ảnh `143325 - photo - đợt 1\0. Photo` (VT5-n, VT7-n, PQL-n); VT6 không có ảnh theo ký hiệu mới -> chưa chèn.
+    - Ảnh `143325 - photo - đợt 1\0. Photo` (VT5-n, VT7-n, PQL-n); VT6 (14/12/2026): GĐV đổi tên 3 ảnh 20261120_125938 -> VT6-1, _131232 -> VT6-2, _132814 -> VT6-3 (khớp ảnh GĐV chèn tay vào TBKQ /4–/6 trên Z 11/12) -> đã chèn.
 
   Quyết định của người dùng (09/12/2026): dùng form GĐV; số chứng thư /1, /2… theo AGENTS; VT6-2 = Võ Thị Ba giếng 1,
   VT6-1 = Võ Thị Ba giếng 2, VT6-3 = Võ Thị Thanh Thảo giếng 1 (BBLM sửa tay); mẫu YCTN Lê Thị Bích Thủy (hết nước) bỏ;
@@ -144,7 +144,7 @@ cau_hinh:
     params:
     - [pH, '-', Đo tại hiện trường]
     field: {pH: '5,23', Nhiệt độ: '30,1'}
-    photo_note: ………
+    photo: !in 'Photo/VT6-2 Vị trí lấy mẫu.jpg'
     limits:
       pH: 5,8 - 8,5
       Chỉ số permanganate: '4'
@@ -187,7 +187,7 @@ cau_hinh:
     params:
     - [pH, '-', Đo tại hiện trường]
     field: {pH: '5,79', Nhiệt độ: '31,1'}
-    photo_note: ………
+    photo: !in 'Photo/VT6-1 Vị trí lấy mẫu.jpg'
     limits:
       pH: 5,8 - 8,5
       Chỉ số permanganate: '4'
@@ -230,7 +230,7 @@ cau_hinh:
     params:
     - [pH, '-', Đo tại hiện trường]
     field: {pH: '7,5', Nhiệt độ: '31,3'}
-    photo_note: ………
+    photo: !in 'Photo/VT6-3 Vị trí lấy mẫu.jpg'
     limits:
       pH: 5,8 - 8,5
       Chỉ số permanganate: '4'

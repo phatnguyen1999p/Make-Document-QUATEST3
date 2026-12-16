@@ -1,0 +1,254 @@
+bo_dung: khinen
+mo_ta: |
+  Hồ sơ Q326D150039 - Chi nhánh Công ty TNHH Nước giải khát Swire Coca-Cola Việt Nam tại thành phố Đà Nẵng (25 và
+  26/11/2026) — khí nén 2 vị trí: KN1 khí nén cao áp, KN2 khí nén thấp áp; mỗi vị trí một chứng thư (/1, /2), đủ 4 chỉ
+  tiêu (tổng dầu, điểm sương, nồng độ hạt bụi, vi sinh khí nén).
+
+  Nguồn (Input/150039 — chép từ thư mục hồ sơ trên Z, chỉ đọc):
+    Q326D150039 - Thuc hien/BBLM.pdf — BM3030.02 2 trang (scan): ngày 25-26/11/2026; PYC Q326D150039 ngày 20/11/2026;
+        "CHI NHÁNH CÔNG TY TNHH NƯỚC GIẢI KHÁT SWIRE COCA COLA VIỆT NAM TẠI THÀNH PHỐ ĐÀ NẴNG"; địa chỉ = địa điểm "414
+        TÔN ĐỨC THẮNG, PHƯỜNG HÒA KHÁNH, THÀNH PHỐ ĐÀ NẴNG"; thời gian "bắt đầu từ 25/11 kết thúc lúc 26/11" (không ghi
+        giờ); Pall + ORBO, AeroTrak 9350 + HPD III, DP 510 + CS16, Pinocchio; QUATEST3 3030:2025; N2.TC.KN.01. Bảng (viết
+        tay): "Khí nén cao áp và khí nén thấp áp" — tổng dầu (lấy mẫu, 02, KN1, KN2), điểm sương (đo, 02), nồng độ hạt bụi
+        (đo, 02; "(0,3 - 5µm)" gạch bỏ), vi sinh (lấy mẫu, 02, VSKN1, VSKN2). Người thực hiện "Nguyễn Minh Quân".
+    Q326D150039 - Thuc hien/Q326D150039 - TinhToanKhiNen - KN1.xlsx (người dùng, 05/12/2026): "Khí nén cao áp", KN1;
+        DP510 máy 1: T1 3,08 / 2,46 °C, khí 27,61 / 28,14 °C, 7,58 / 7,549 bar, lúc 11h59 / 12h17; AeroTrak 9350 (cột
+        0,3 / 0,5 / 1 / 2 / 3 / 5 µm): 884778, 8775, 322, 242, 37, 6 — người dùng gom dải theo số vi phân (1–5 µm =
+        322 + 242 + 37) -> 9 012 / 617 / 6 hạt/m³; tổng dầu 35 L/phút × 240 phút, 1 L/phút × 240 phút; vi sinh 218 lỗ,
+        500 L, tổng số < 1.
+    … - KN2.xlsx (người dùng): "Khí nén thấp áp"; DP510 máy 1: T1 2,22 / 1,83 °C, khí 26,06 / 26,5 °C, 6,691 / 6,683 bar,
+        10h45 / 11h05; chưa có số bụi (file đo + zero 645, 646); vi sinh 218 lỗ, 500 L, tổng số < 1.
+    Q326D150039 - Thuc hien/D261126/KN1/BM00056, BM00082; KN2/BM00008, BM00038 — màn hình DP510 (theo context 05/12/2026).
+    Q326D150039 - Photo/IMG_8054.jpg (KN1), IMG_8047.jpg (KN2) — ảnh vị trí (theo context 05/12/2026).
+    Q326D150039 - TBKQ/Edoc/KQ-…-HDTN26015455.01, .02 (dầu hạt, mỗi phiếu "01 mẫu dầu hạt + 01 blank", KPH, LOD 0,01 mg;
+        nhận mẫu 23/11/2026 — trước ngày lấy mẫu; thử 23/11 – 07/12/2026; PDF tạo 07/12/2026); VSTN26030980.01, .02, .03
+        (vi sinh khí nén, tổng số VSV hiếu khí < 1 CFU/đĩa; nhận mẫu 27/11/2026; PDF tạo 02/12/2026). Tên mẫu không ghi
+        ký hiệu. Chưa có phiếu MTTN dầu hơi.
+    Q326D150039 - Thuc hien/150039 - BCKQTĐ.docx, BM3030.01/.02 *.docx — khung làm tay (đợt 06/2026: KN1 thấp áp Line 14 -
+        ASSP, KN2 cao áp) — chỉ tham khảo, không lấy số.
+
+  Quyết định của người dùng:
+    - 05/12/2026: KN2 hạt bụi "để trống phần bụi, tôi sẽ update sau" -> giữ chỉ tiêu, ……… tô vàng.
+    - 08/12/2026: "Dựng lại trên máy này" — dựng từ đầu vào trên Z; dầu hơi, bụi KN2 để ……… tô vàng; được chép Z.
+    - 08/12/2026: "giữ số phiếu của tôi" — bụi KN1 908 634 / 9 012 / 617 / 6 (nhiệt độ khí làm tròn 27,9 °C), T2 KN1
+      2,8 °C, KN2 2,0 °C như phiếu người dùng.
+    - 09/12/2026 (máy N2-PHAT, sửa thẳng DOCX trên Z): "ở phần kí hiệu mẫu, sửa theo như này cho tôi * Khí nén cao áp -
+      Mẫu khí nén lấy tại máy thổi chai Line 3 * Khí nén thấp áp - Mẫu khí nén lấy tại máy chiết Line 3" -> tên vị trí
+      KN1 / KN2 (TBKQ VN/EN bảng 9.1, BCKQ); ký hiệu KN1 / KN2 giữ nguyên. Tên EN do AI dịch.
+
+  Suy luận của AI (cần người dùng xác nhận):
+    - KN1 = cao áp, KN2 = thấp áp theo thứ tự BBLM và tên vị trí trong phiếu người dùng (tên vị trí đã chốt 09/12/2026).
+    - AeroTrak KN1 đọc là số vi phân (Diff) như người dùng gom dải — chưa có phiếu in để kiểm Count Mode.
+    - HDTN26015455.01 -> KN1, .02 -> KN2; VSTN26030980.01 -> VSKN1, .02 -> VSKN2, .03 -> blank (theo thứ tự, tên mẫu
+      không có ký hiệu).
+    - Ngày gửi mẫu 27/11/2026 (ngày nhận mẫu vi sinh; phiếu dầu ghi nhận 23/11 trước ngày lấy mẫu; chưa có biên bản gửi mẫu).
+    - Ngày yêu cầu cấp KQTN = ngày KQTN (không có PYC thử nghiệm).
+    - Tên EN khách hàng do AI dịch (chưa có MST chi nhánh) — tô vàng ở TBKQ EN.
+    - Giờ thực hiện chưa có (BBLM không ghi giờ, chưa có scan phiếu ghi chép) -> BCKQ ……… tô vàng.
+
+  Chạy:  python lam.py 150039 [--pdf]
+  Không đồng bộ ổ mạng Z: trong code — chép lên Z theo AGENTS mục 0.
+cau_hinh:
+  code: Q326D150039
+  reg_date: 20/11/2026
+  sample_date: 25/11/2026
+  start: ………
+  end: ………
+  ngay_hien_truong: [25/11/2026, 26/11/2026]
+  thoi_gian_vn: Ngày 25/11/2026 từ ……… đến ………; ngày 26/11/2026 từ ……… đến ………
+  ngay_yc_kqtn: ………
+  client:
+    name_vn: Chi nhánh Công ty TNHH Nước giải khát Swire Coca-Cola Việt Nam tại thành phố Đà Nẵng
+    name_en: Branch of Swire Coca-Cola Beverages Vietnam Company Limited in Da Nang City
+    address_vn: 414 Tôn Đức Thắng, phường Hòa Khánh, Thành phố Đà Nẵng
+    address_en: 414 Ton Duc Thang street, Hoa Khanh ward, Da Nang City
+  location_vn: Chi nhánh Công ty TNHH Nước giải khát Swire Coca-Cola Việt Nam tại thành phố Đà Nẵng - 414 Tôn Đức Thắng,
+    phường Hòa Khánh, Thành phố Đà Nẵng
+  location_en: Branch of Swire Coca-Cola Beverages Vietnam Company Limited in Da Nang City - 414 Ton Duc Thang street, Hoa
+    Khanh ward, Da Nang City
+  executor: Quân
+  edoc: !in 'Q326D150039 - Thuc hien/BBLM.pdf'
+  anh_toi_uu: !in 'Q326D150039 - Photo/_optimized'
+  diem_suong_toi_uu: !in 'Q326D150039 - Thuc hien/D261126/_optimized'
+  scope_vn: Giám định chất lượng khí nén
+  scope_en: Compressed air quality inspection
+  he_thong_tbkq: false
+  bckq_anh_cm: 7.0      # ảnh BCKQ 7 cm: ảnh vị trí lên trang 1 (bỏ [Page Blank] 22 %)
+  vi_sinh:
+    lo: 218
+    lit: 500
+    blank: VSTN26030980.03
+    ngay: 02/12/2026
+    chi_tieu:
+    - [Tổng số vi sinh vật hiếu khí, Total aerobic microorganisms, < 1 CFU/đĩa, Không có chỉ thị, No indication]
+    blank_bckq: '- KQTN của mẫu Blank (phiếu {blank}): tổng số vi sinh vật hiếu khí < 1 CFU/đĩa → môi trường lấy mẫu
+      đảm bảo kết quả.'
+  tbkq:
+    hat_03: true
+    ghi_chu_3_thanh_2: true
+    bia_gon: true
+    anh_cm: 7.0
+    to_vang_ten_en: true
+  chung_thu:
+  - sym: KN1
+    name_vn: Khí nén cao áp - Mẫu khí nén lấy tại máy thổi chai Line 3
+    name_en: High-pressure compressed air - Compressed air sample taken at the bottle blowing machine Line 3
+    anh: !in 'Q326D150039 - Photo/IMG_8054.jpg'
+    thiet_bi: [aerotrak_9350_hpd3, cs_dp510, oil_kit, sas_pinocchio]
+    phieu:
+      dewpoint:
+        dewp_start: 3.08
+        dewp_end: 2.46
+        temp_start: 27.61
+        temp_end: 28.14
+        pres_start: 7.58
+        pres_end: 7.549
+        time_start: Lúc 11h59
+        time_end: Lúc 12h17
+      dust:
+        device: AeroTrak 9350
+        raw_channels: [884778, 8775, 322, 242, 37, 6]
+        mode: diff
+        dilution_factor: 1.0
+      oil:
+        flow_aerosol: 35
+        flow_vapor: 1
+        time_aerosol: 240
+        time_vapor: 240
+        kqtn_aerosol: < 10
+        kqtn_vapor: ………
+        kqtn_no_aerosol: HDTN26015455.01
+    anh_diem_suong:
+    - !in 'Q326D150039 - Thuc hien/D261126/KN1/BM00056.bmp'
+    - !in 'Q326D150039 - Thuc hien/D261126/KN1/BM00082.bmp'
+    excel:
+      thoi_diem: truoc
+      o:
+        C4: '- Kích thước 0,3 - 0,5 µm'
+        C36: =ROUND(E88,1)  # nhiệt độ khí làm tròn 1 số lẻ như phiếu người dùng (27,9 °C)
+        G87: 2.8            # điểm sương quy đổi theo phiếu người dùng (G88 phiếu KN1)
+        D4: =C68
+        D5: =D68
+        D6: =E68
+        D7: =F68
+        H9: ………
+        C15: null
+        D15: null
+        E15: null
+        C77: 218
+        C78: 500
+        C81: < 1
+        I77: VSTN26030980.01
+        I43: MTTN
+        J43: ………
+      cho_dau: true
+      gach_cheo: ['C54:J59']
+      h2_xuong_dong: true
+      anh_vi_tri_200: true
+    kiem:
+      bui: [908634, 9012, 617, 6]
+      t2: 2.8
+    he_thong_vn: ['-']
+    hl_nuoc_nguyen: true
+    bui_ghi_de: [908634, 9012, 617, 6]   # số bụi theo phiếu người dùng (08/12/2026)
+    t2_ghi_de: 2.8          # phiếu người dùng (08/12/2026: "giữ số phiếu của tôi")
+    dau_cho: true
+    kqtn_vi_tri: |-
+      - Dầu hơi: xem tại phiếu MTTN………
+      - Dầu hạt: xem tại phiếu HDTN26015455.01
+    kqtn:
+    - cho: MTTN
+      ngay_yc: ………
+    - so: HDTN26015455
+      ngay: 07/12/2026
+      ngay_nhan_mau: 27/11/2026
+      ngay_yc: 07/12/2026
+    - so: VSTN26030980
+      ngay: 02/12/2026
+      ngay_nhan_mau: 27/11/2026
+      ngay_yc: 02/12/2026
+    vi_sinh: VSTN26030980.01
+  - sym: KN2
+    name_vn: Khí nén thấp áp - Mẫu khí nén lấy tại máy chiết Line 3
+    name_en: Low-pressure compressed air - Compressed air sample taken at the filling machine Line 3
+    anh: !in 'Q326D150039 - Photo/IMG_8047.jpg'
+    thiet_bi: [aerotrak_9350_hpd3, cs_dp510, oil_kit, sas_pinocchio]
+    phieu:
+      dewpoint:
+        dewp_start: 2.22
+        dewp_end: 1.83
+        temp_start: 26.06
+        temp_end: 26.5
+        pres_start: 6.691
+        pres_end: 6.683
+        time_start: Lúc 10h45
+        time_end: Lúc 11h05
+      dust:
+        device: AeroTrak 9350
+        raw_channels: [0, 0, 0, 0, 0, 0]
+        mode: diff
+        dilution_factor: 1.0
+      oil:
+        flow_aerosol: 35
+        flow_vapor: 1
+        time_aerosol: 240
+        time_vapor: 240
+        kqtn_aerosol: < 10
+        kqtn_vapor: ………
+        kqtn_no_aerosol: HDTN26015455.02
+    anh_diem_suong:
+    - !in 'Q326D150039 - Thuc hien/D261126/KN2/BM00008.bmp'
+    - !in 'Q326D150039 - Thuc hien/D261126/KN2/BM00038.bmp'
+    excel:
+      thoi_diem: sau        # ô số đọc ……… ghi sau khi đọc phiếu (đọc phiếu cần số)
+      o:
+        C36: =ROUND(E88,1)  # nhiệt độ khí làm tròn 1 số lẻ như phiếu người dùng (26,3 °C)
+        G87: 2.0            # điểm sương quy đổi theo phiếu người dùng (G54 phiếu KN2)
+        C4: '- Kích thước 0,3 - 0,5 µm'
+        D4: ………
+        D5: ………
+        D6: ………
+        D7: ………
+        F3: ………
+        H9: ………
+        C15: null
+        D15: null
+        E15: null
+        C77: 218
+        C78: 500
+        C81: < 1
+        I77: VSTN26030980.02
+        I43: MTTN
+        J43: ………
+        C63: ………
+        D63: ………
+        E63: ………
+        F63: ………
+        G63: ………
+        H63: ………
+      cho_dau: true
+      gach_cheo: ['C54:J59']
+      h2_xuong_dong: true
+      anh_vi_tri_200: true
+    kiem:
+      t2: 2.0
+    he_thong_vn: ['-']
+    hl_nuoc_nguyen: true
+    t2_ghi_de: 2.0          # phiếu người dùng (08/12/2026: "giữ số phiếu của tôi")
+    dau_cho: true
+    bui_cho: true
+    kqtn_vi_tri: |-
+      - Dầu hơi: xem tại phiếu MTTN………
+      - Dầu hạt: xem tại phiếu HDTN26015455.02
+    kqtn:
+    - cho: MTTN
+      ngay_yc: ………
+    - so: HDTN26015455
+      ngay: 07/12/2026
+      ngay_nhan_mau: 27/11/2026
+      ngay_yc: 07/12/2026
+    - so: VSTN26030980
+      ngay: 02/12/2026
+      ngay_nhan_mau: 27/11/2026
+      ngay_yc: 02/12/2026
+    vi_sinh: VSTN26030980.02

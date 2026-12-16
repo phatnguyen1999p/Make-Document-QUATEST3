@@ -273,7 +273,11 @@ def build_context(d: Dossier, is_en: bool) -> dict:
                 gt5_num = int(float(str(gt5).replace(" ", "").replace(",", ".")))
             except ValueError:
                 gt5_num = 0
-            if gt5_num > 0:
+            if PLACEHOLDER in str(gt5):     # chưa có số bụi (khinen bui_cho)
+                cls = (r.get("class_en") if is_en else r.get("class_vi")) or PLACEHOLDER
+                mo_ta = (f"Airborne particle concentration of size d > 5.0 µm: {PLACEHOLDER} particles/m3" if is_en
+                         else f"Nồng độ hạt bụi có kích thước d > 5,0 µm: {PLACEHOLDER} hạt/m3")
+            elif gt5_num > 0:
                 any_gt5 = True
                 cls = "Not classified\n(3)" if is_en else "Không\nphân loại\n(3)"
                 mo_ta = (f"Airborne particle concentration of size d > 5.0 µm: {thousands(gt5_num)} "

@@ -135,6 +135,12 @@ class TestRegression(Base):
                 "- KQTN mẫu VT6-2: xem tại phiếu KQTN số MTTN26022147.05 ngày ………;",
                 "- KQTN mẫu VT6-1: xem tại phiếu KQTN số MTTN26022147.04 ngày ………;"]
         self.assertEqual(S.bckq_kqtn_issues(good), [])
+        # Phiếu liền số nhưng khác ngày ký -> tách dòng là đúng (143325, 14/12/2026)
+        khac_ngay = ["- KQTN mẫu 143325-VT6-3: xem tại phiếu KQTN số MTTN26022147.06 ngày 11/12/2026;",
+                     "- KQTN mẫu 143325-VT7-1: xem tại phiếu KQTN số MTTN26022147.07 ngày 14/12/2026;"]
+        self.assertEqual(S.bckq_kqtn_issues(khac_ngay), [])
+        cung_ngay = [x.replace("14/12", "11/12") for x in khac_ngay]
+        self.assertTrue(any(l == S.LOI for l, _ in S.bckq_kqtn_issues(cung_ngay)))
         p = os.path.join(self.d, "BCKQ - nuoc - Q326D123456.docx")
         doc = Document()
         for x in bad:

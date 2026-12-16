@@ -18,7 +18,11 @@ Nguồn (chép từ Z `0.VIMCERTS078\Q326D146198 - KHCN Việt Nam - Nhà máy X
   - Ảnh `0. vi tri\NT.jpg`.
   - MST: không có trong giấy tờ của hồ sơ -> chưa đối chiếu MST (AGENTS mục 15).
 
-Quyết định của người dùng: 01/12/2026 "chạy hồ sơ … mỗi hồ sơ đều có form sẵn, chạy hồ sơ cập nhật form cho từng hồ sơ".
+Quyết định của người dùng:
+  - 07/12/2026 "chạy hồ sơ" + chọn "Dựng lại hết, đưa chỉnh sửa vào script": KQTN MTTN26022919 về; người dùng đã tự điền TBKQ /
+    BCKQ trên Z 04/12/2026 -> dựng lại bằng cách điền KQTN vào bản Z (`_Z_07-12`), GĐV Nguyễn Khánh Toàn, người báo cáo
+    "Minh + Toàn", câu nhận xét mẫu QC như bản Z.
+  - 01/12/2026 "chạy hồ sơ … mỗi hồ sơ đều có form sẵn, chạy hồ sơ cập nhật form cho từng hồ sơ".
 
 Suy luận của AI (cần người dùng xác nhận):
   1. TDS 663 mg/L đo bằng Hanna HI 98192 tại hiện trường -> phương pháp "Đo tại hiện trường".
@@ -32,6 +36,7 @@ from nuoc_common import run, WORKSPACE, params_from_draft
 
 IN = os.path.join(WORKSPACE, "Input", "146198")
 FORM = os.path.join(IN, "3. TBKQ.docx")
+FORM_Z = os.path.join(IN, "_Z_07-12", "TBKQ - viet - nuoc thai - Q326D146198.docx")   # bản người dùng sửa trên Z
 HCM = "Thành phố Hồ Chí Minh"
 PARAMS = [(n, u, "Đo tại hiện trường" if "TDS" in n else m) for n, u, m in params_from_draft(FORM)]
 
@@ -43,12 +48,14 @@ CONFIG = dict(
     site_vn=f"Nhà máy xử lý nước thải Rạch Bà, số 847/8 đường 30/4, phường Phước Thắng, {HCM}",
     scope_vn="Lấy mẫu và giám định chất lượng nước thải",
     procedure="QUATEST 3 3030:2025, N2.TC.N.06",
-    equip=["hanna_hi98192"], executor="Minh",
+    equip=["hanna_hi98192"], executor="Minh", reporter="Minh + Toàn", gdv="Toàn",   # theo bản người dùng trên Z 04/12/2026 (GĐV Toàn)
     witness_vn="đại diện Công ty Cổ phần Khoa học Công nghệ Việt Nam",
     req_date="04/12/2026", send_date="23/11/2026",
+    form_alias={"tổng chất rắn hòa tan (tds)": "tds"}, form_kph="Không phát hiện",   # như bản Z
+    qc_note="(Kết quả BOD5 < 2,5 mg/L Phù hợp với bản chất nước khử ion)",   # người dùng ghi trong BCKQ trên Z 04/12/2026
     field_devices={"TDS": "Hanna HI 98192"},
     samples=[dict(kind="nt", ky_hieu="146198-NT", kqtn_key="NT", time="14:00", equip=["hanna_hi98192"],
-                  vi_tri="Đầu ra của hệ thống xử lý nước thải", chi_tieu="", params=PARAMS, standard_vn="-",
+                  vi_tri="Đầu ra của hệ thống xử lý nước thải", chi_tieu="BOD₅, TDS, dầu mỡ động thực vật, chất hoạt động bề mặt anion, S²⁻, Coliform, Salmonella, Shigella, Vibrio cholerae", params=PARAMS, standard_vn="-",
                   field={"TDS": "663"}, field_tbkq=["TDS"],
                   photo=os.path.join(IN, "0. vi tri", "NT.jpg"))],
 )
@@ -57,4 +64,5 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--pdf", action="store_true")
     a = ap.parse_args()
-    run(CONFIG, pdf=a.pdf)
+    from fill_form_ketqua import run_with_form
+    run_with_form(CONFIG, {None: FORM_Z}, pdf=a.pdf)   # điền vào bản người dùng làm trên Z 04/12/2026 (giữ tên, thứ tự, đơn vị)

@@ -43,6 +43,7 @@ cau_hinh:
   procedure: QUATEST 3 3030:2025, N2.TC.N.01
   equip: [mettler_s2, hach_dr900]
   executor: Toàn
+  hdr_thay: {Thông số: Tên thông số}   # nguyên văn form 137036 (người dùng 14/12/2026)
   witness_vn: chị Mai Thị Hậu – trưởng ban hóa nghiệm
   req_date: 30/11/2026
   send_date: 23/11/2026

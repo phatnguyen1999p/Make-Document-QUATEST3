@@ -246,6 +246,8 @@ def evaluate(result, limit):
     if lim in ("", "-"):
         return None
     if lim.lower() in ("không phát hiện", "< 1"):
+        if res.upper().startswith("KPH") or res.lower().startswith("không phát hiện"):
+            return True                     # KQTN vi sinh định tính "KPH" (không ghi LOD) -> đạt (149426, 09/12/2026)
         op, v = _num(res)
         return op == "<" or v == 0
     if lim.lower().startswith("không có mùi"):

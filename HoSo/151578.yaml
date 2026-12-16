@@ -1,0 +1,242 @@
+bo_dung: khinen
+mo_ta: |
+  Hồ sơ Q326D151578 - Công ty TNHH Bao Bì Ziri Việt Nam (09/12/2026) — khí nén 2 vị trí (KN1, KN2), mỗi vị trí một
+  chứng thư (/1, /2), đủ 4 chỉ tiêu (tổng dầu, điểm sương, nồng độ hạt bụi từ 0,3 µm, vi sinh khí nén). GĐV Toàn.
+
+  Nguồn (Input/151578 — chép từ thư mục hồ sơ trên Z, chỉ đọc):
+    Q326D151578 - BBLM.pdf — BM3030.02 2 trang (scan, xoay 270°): số Q326D151578 ngày 09/12/2026; PYC Q326D151578 ngày
+        25/11/2026; "Công Ty TNHH Bao Bì Ziri Việt Nam"; địa chỉ = địa điểm "Nhà xưởng A-5, Lô A6-2, A7, A8, A17-1, A18,
+        A19-2, đường Dọc 2, Khu công nghiệp Phú An Thạnh, Xã Bến Lức, Tây Ninh"; nội dung "Lấy mẫu, phân tích chất lượng
+        khí nén"; 9h00 – 14h00; Pall + ORBO, AeroTrak 9350 + HPD III, DP510 + CS16, Pinocchio Super II; QUATEST3
+        3030:2025; N2.TC.KN.01. Vị trí 1 (viết tay) "Van khí nén đầu vào máy SACMI", vị trí 2 "Van khí nén đầu … máy
+        SACMI" (chữ giữa đọc chưa chắc); mỗi vị trí bụi 01, điểm sương 01, tổng dầu 01, vi sinh (TPC) 01. Người thực
+        hiện Toàn.
+    Q326D151578 - tinh toan diem suong.pdf (người dùng, số Q326D151578/1, 11/12/2026; 2 trang, tiêu đề đều ghi "KN1"):
+        trang 2 — DP510 máy 3: T1 1,53 / 1,60 °C, khí 28,57 / 29 °C, 5,95 / 5,95 bar, 9h53 / 10h11, quy đổi 3,54 °C;
+        trang 1 — T1 2,03 / 2,10 °C, khí 29,07 / 29 °C, 5,93 / 5,90 bar, 10h50 / 11h16, quy đổi 4,11 °C. Số và giờ khớp
+        màn hình DP510 D261209/BM00002 (09:53), BM00011 (10:11), BM00014 (10:50), BM00017 (11:16) ngày 09/12/2026.
+        (Hai file xlsx điểm sương KN1 / KN2 trong thư mục kq diem suong cùng số điểm sương, nhưng sheet bụi là số máy ngày
+        29/04/2026 của lần đo khác — tinh_toan_san LOẠI — không dùng file đó.)
+    Q326D151578 - thuc hien/Q326D151578 - kq do bui/*.xls — mang số 141070 (hồ sơ khác) — KHÔNG dùng -> bụi chờ số liệu.
+    Q326D151578 - thu nghiem/PYC-…N2.2 (HDTN26016237, dầu hạt), N2.3 (MTTN26024797, dầu hơi), N2.4 (VSTN26032669, vi
+        sinh) — nhận mẫu 08/12/2026 (PYC nội bộ).
+    KQTN/KQ-Q326D151578-VSTN26032669.01, .02, .03 — CHƯA KÝ: tổng số VSV hiếu khí < 1 CFU/đĩa (ISO 4833-1:2013/
+        Amd 1:2022); .01 = mẫu 1 (KN1), .02 = mẫu 2 (KN2), .03 = Blank.
+    photo/KN1.jpg, KN2.jpg — ảnh vị trí người dùng chọn.
+
+  Quyết định của người dùng:
+    - 15/12/2026 (brief phiên): dựng TBKQ + BCKQ khí nén; điền vi sinh; ngày KQTN tô vàng (phiếu chưa ký); dầu / bụi
+      chưa có KQTN -> chờ số liệu (……… tô vàng); chép Z.
+
+  Suy luận của AI (cần người dùng xác nhận):
+    - KN1 = 1,53 °C (9h53 – 10h11), KN2 = 2,03 °C (10h50 – 11h16): theo thứ tự giờ đo (KN1 trước) + tên file xlsx của
+      người dùng; tiêu đề cả 2 trang PDF đều ghi KN1.
+    - Tên vị trí KN2 "Van khí nén đầu ra máy SACMI" — chữ viết tay chưa chắc -> tô vàng.
+    - Tên EN khách hàng do AI dịch (chưa có MST) -> tô vàng; địa chỉ 2 cấp "xã Bến Lức, tỉnh Tây Ninh".
+    - Lưu lượng / thời gian lấy mẫu dầu chưa có (phiếu ghi chép trống) -> ……… tô vàng ở phiếu tính toán.
+    - Ngày gửi mẫu = ngày BBLM 09/12/2026; ngày yêu cầu cấp / ngày KQTN vi sinh 15/12/2026 theo phiếu VSTN26032669.01–.03 bản ký (16/12/2026).
+
+  Chạy:  python lam.py 151578 [--pdf]
+cau_hinh:
+  code: Q326D151578
+  reg_date: 25/11/2026
+  sample_date: 09/12/2026
+  start: 09:00
+  end: '14:00'
+  ngay_yc_kqtn: ………
+  client:
+    name_vn: Công ty TNHH Bao Bì Ziri Việt Nam
+    name_en: Ziri Packaging Vietnam Company Limited
+    address_vn: Nhà xưởng A-5, Lô A6-2, A7, A8, A17-1, A18, A19-2, đường Dọc 2, Khu công nghiệp Phú An Thạnh, xã Bến Lức,
+      tỉnh Tây Ninh
+    address_en: Factory A-5, Lot A6-2, A7, A8, A17-1, A18, A19-2, Doc 2 street, Phu An Thanh Industrial Park, Ben Luc
+      commune, Tay Ninh province
+  location_vn: Công ty TNHH Bao Bì Ziri Việt Nam - Nhà xưởng A-5, Lô A6-2, A7, A8, A17-1, A18, A19-2, đường Dọc 2, Khu
+    công nghiệp Phú An Thạnh, xã Bến Lức, tỉnh Tây Ninh
+  location_en: Ziri Packaging Vietnam Company Limited - Factory A-5, Lot A6-2, A7, A8, A17-1, A18, A19-2, Doc 2 street, Phu
+    An Thanh Industrial Park, Ben Luc commune, Tay Ninh province
+  executor: Toàn
+  edoc: !in 'Q326D151578 - BBLM.pdf'
+  anh_toi_uu: !in 'photo/_optimized'
+  diem_suong_toi_uu: !in 'Q326D151578 - thuc hien/Q326D151578 - kq diem suong/D261209/_optimized'
+  scope_vn: Giám định chất lượng khí nén
+  scope_en: Compressed air quality inspection
+  he_thong_tbkq: false
+  bckq_anh_cm: 7.0
+  vi_sinh:
+    lo: 218
+    lit: 500
+    blank: VSTN26032669.03
+    ngay: 15/12/2026
+    chi_tieu:
+    - [Tổng số vi sinh vật hiếu khí, Total aerobic microorganisms, < 1 CFU/đĩa, Không có chỉ thị, No indication]
+    blank_bckq: '- KQTN của mẫu Blank (phiếu {blank}): tổng số vi sinh vật hiếu khí < 1 CFU/đĩa → môi trường lấy mẫu
+      đảm bảo kết quả.'
+  tbkq:
+    hat_03: true
+    ghi_chu_3_thanh_2: true
+    bia_gon: true
+    anh_cm: 7.0
+    to_vang_ten_en: true
+    to_vang: [đầu ra máy SACMI, outlet of the SACMI machine]
+  chung_thu:
+  - sym: KN1
+    name_vn: Van khí nén đầu vào máy SACMI
+    name_en: Compressed air valve at the inlet of the SACMI machine
+    anh: !in 'photo/KN1.jpg'
+    thiet_bi: [aerotrak_9350_hpd3, cs_dp510, oil_kit, sas_pinocchio]
+    phieu:
+      dewpoint:
+        dewp_start: 1.53
+        dewp_end: 1.60
+        temp_start: 28.57
+        temp_end: 29
+        pres_start: 5.95
+        pres_end: 5.95
+        time_start: Lúc 9h53
+        time_end: Lúc 10h11
+      dust:
+        device: AeroTrak 9350
+        raw_channels: [0, 0, 0, 0, 0, 0]
+        mode: diff
+        dilution_factor: 1.0
+      oil:
+        kqtn_aerosol: ………
+        kqtn_vapor: ………
+    anh_diem_suong:
+    - !in 'Q326D151578 - thuc hien/Q326D151578 - kq diem suong/D261209/BM00002.jpg'
+    - !in 'Q326D151578 - thuc hien/Q326D151578 - kq diem suong/D261209/BM00011.jpg'
+    excel:
+      thoi_diem: sau
+      o:
+        G87: 3.54           # điểm sương quy đổi theo phiếu người dùng (phiếu PDF người dùng, trang 2)
+        C4: '- Kích thước 0,3 - 0,5 µm'
+        D4: ………
+        D5: ………
+        D6: ………
+        D7: ………
+        F3: ………
+        H9: ………
+        C15: null
+        D15: null
+        E15: null
+        C43: ………
+        D43: ………
+        C44: ………
+        D44: ………
+        C77: 218
+        C78: 500
+        C81: < 1
+        I77: VSTN26032669.01
+        I43: MTTN26024797
+        J43: HDTN26016237
+        C63: ………
+        D63: ………
+        E63: ………
+        F63: ………
+        G63: ………
+        H63: ………
+      cho_dau: true
+      gach_cheo: ['C54:J59']
+      h2_xuong_dong: true
+      anh_vi_tri_200: true
+    kiem:
+      t2: 3.54
+    he_thong_vn: ['-']
+    hl_nuoc_nguyen: true
+    t2_ghi_de: 3.54         # phiếu người dùng
+    dau_cho: true
+    bui_cho: true
+    kqtn_vi_tri: |-
+      - Dầu hơi: xem tại phiếu MTTN26024797………
+      - Dầu hạt: xem tại phiếu HDTN26016237………
+    kqtn:
+    - cho: MTTN26024797
+      ngay_yc: ………
+    - cho: HDTN26016237
+      ngay_yc: ………
+    - so: VSTN26032669
+      ngay: 15/12/2026
+      ngay_nhan_mau: 09/12/2026
+      ngay_yc: 15/12/2026
+    vi_sinh: VSTN26032669.01
+  - sym: KN2
+    name_vn: Van khí nén đầu ra máy SACMI
+    name_en: Compressed air valve at the outlet of the SACMI machine
+    anh: !in 'photo/KN2.jpg'
+    thiet_bi: [aerotrak_9350_hpd3, cs_dp510, oil_kit, sas_pinocchio]
+    phieu:
+      dewpoint:
+        dewp_start: 2.03
+        dewp_end: 2.10
+        temp_start: 29.07
+        temp_end: 29
+        pres_start: 5.93
+        pres_end: 5.90
+        time_start: Lúc 10h50
+        time_end: Lúc 11h16
+      dust:
+        device: AeroTrak 9350
+        raw_channels: [0, 0, 0, 0, 0, 0]
+        mode: diff
+        dilution_factor: 1.0
+      oil:
+        kqtn_aerosol: ………
+        kqtn_vapor: ………
+    anh_diem_suong:
+    - !in 'Q326D151578 - thuc hien/Q326D151578 - kq diem suong/D261209/BM00014.jpg'
+    - !in 'Q326D151578 - thuc hien/Q326D151578 - kq diem suong/D261209/BM00017.jpg'
+    excel:
+      thoi_diem: sau
+      o:
+        G87: 4.11           # điểm sương quy đổi theo phiếu người dùng (phiếu PDF người dùng, trang 1)
+        C4: '- Kích thước 0,3 - 0,5 µm'
+        D4: ………
+        D5: ………
+        D6: ………
+        D7: ………
+        F3: ………
+        H9: ………
+        C15: null
+        D15: null
+        E15: null
+        C43: ………
+        D43: ………
+        C44: ………
+        D44: ………
+        C77: 218
+        C78: 500
+        C81: < 1
+        I77: VSTN26032669.02
+        I43: MTTN26024797
+        J43: HDTN26016237
+        C63: ………
+        D63: ………
+        E63: ………
+        F63: ………
+        G63: ………
+        H63: ………
+      cho_dau: true
+      gach_cheo: ['C54:J59']
+      h2_xuong_dong: true
+      anh_vi_tri_200: true
+    kiem:
+      t2: 4.11
+    he_thong_vn: ['-']
+    hl_nuoc_nguyen: true
+    t2_ghi_de: 4.11
+    dau_cho: true
+    bui_cho: true
+    kqtn_vi_tri: |-
+      - Dầu hơi: xem tại phiếu MTTN26024797………
+      - Dầu hạt: xem tại phiếu HDTN26016237………
+    kqtn:
+    - cho: MTTN26024797
+      ngay_yc: ………
+    - cho: HDTN26016237
+      ngay_yc: ………
+    - so: VSTN26032669
+      ngay: 15/12/2026
+      ngay_nhan_mau: 09/12/2026
+      ngay_yc: 15/12/2026
+    vi_sinh: VSTN26032669.02

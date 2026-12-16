@@ -18,6 +18,12 @@ mo_ta: |
       mẫu QC (BOD₅).
     - `0\142430-1 - VIMCERTS - Biên bản hiện trường.xlsx` (biên bản in sẵn), ảnh `0\0.Photo\0.NT1`, `0.NT2`.
 
+  Quyết định của người dùng (08/12/2026): "thêm so sánh 2 QCVN 12-MT2015 và QCVN 40:2011 cho 2 TBKQ" theo 3 ảnh giấy phép môi
+  trường (mục 2.3.3, bảng 30 chất ô nhiễm) -> 1 cột "Giá trị giới hạn cho phép" như giấy phép (người dùng chọn), ký hiệu ⁽¹⁾ QCVN 12
+  cột A / ⁽²⁾ QCVN 40 cột A (Kq = 1,2; Kf = 0,9); ghi chú theo Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023 (như 141523);
+  thay quyết định 17/11 "Căn cứ -, không đánh giá". AOX, dioxin có trong giấy phép nhưng không có trong KQTN -> không thêm.
+  09/12/2026 người dùng: ghi chú (1) (2) ghi "… số 557/GPMT-BTNMT cấp ngày 27/12/2023 của Công ty TNHH Giấy Lee&Man, tính theo …".
+
   Quyết định của người dùng (17/11/2026):
     - Quy chuẩn / mức: "Cứ để đó, chưa cần thêm gì vào" -> Căn cứ "-", không đánh giá.
     - Số đo hiện trường = trung bình 2 lần: "oke highlight chỗ đó" -> ô số đo hiện trường tô vàng (TBKQ, BCKQ).
@@ -68,6 +74,75 @@ cau_hinh:
       photo: !in '0/0.Photo/0.NT1/NT1-Vị trí lấy mẫu .jpg'
       ky_hieu: NT1
       hl_field: true
+      limits: &gh142430
+        Nhiệt độ: '40'
+        pH: 6 – 9
+        Độ màu: '54'
+        Nhu cầu oxy sinh hóa sau 5 ngày (BOD₅): 32,4
+        Nhu cầu oxy hóa học (COD): '81'
+        Hàm lượng tổng chất rắn lơ lửng (TSS): '54'
+        Hàm lượng asen (As): 0,054
+        Hàm lượng thủy ngân (Hg): 0,0054
+        Hàm lượng chì (Pb): 0,108
+        Hàm lượng cadmi (Cd): 0,054
+        Hàm lượng crom VI (Cr⁶⁺): 0,054
+        Hàm lượng crom III (Cr³⁺): 0,216
+        Hàm lượng đồng (Cu): 2,16
+        Hàm lượng kẽm (Zn): 3,24
+        Hàm lượng niken (Ni): 0,216
+        Hàm lượng mangan (Mn): 0,54
+        Hàm lượng sắt (Fe): 1,08
+        Hàm lượng xyanua tổng (CN⁻): 0,0756
+        Tổng phenol/ chỉ số phenol: 0,108
+        Hàm lượng dầu mỡ khoáng (hydrocacbon): 5,4
+        Hàm lượng sunfua (S²⁻): 0,216
+        Hàm lượng florua (F⁻): 5,4
+        Hàm lượng amoni (NH₄⁺ tính theo N): 5,4
+        Hàm lượng nitơ tổng: 21,6
+        Tổng phospho (P): 4,32
+        Hàm lượng clorua (Cl⁻): '540'
+        Clo dư: 1,08
+        Coliforms: 3 000
+      limit_marks: &mk142430
+        Nhiệt độ: '(1)'
+        pH: '(1)'
+        Độ màu: '(1)'
+        Nhu cầu oxy sinh hóa sau 5 ngày (BOD₅): '(1)'
+        Nhu cầu oxy hóa học (COD): '(1)'
+        Hàm lượng tổng chất rắn lơ lửng (TSS): '(1)'
+        Hàm lượng asen (As): '(2)'
+        Hàm lượng thủy ngân (Hg): '(2)'
+        Hàm lượng chì (Pb): '(2)'
+        Hàm lượng cadmi (Cd): '(2)'
+        Hàm lượng crom VI (Cr⁶⁺): '(2)'
+        Hàm lượng crom III (Cr³⁺): '(2)'
+        Hàm lượng đồng (Cu): '(2)'
+        Hàm lượng kẽm (Zn): '(2)'
+        Hàm lượng niken (Ni): '(2)'
+        Hàm lượng mangan (Mn): '(2)'
+        Hàm lượng sắt (Fe): '(2)'
+        Hàm lượng xyanua tổng (CN⁻): '(2)'
+        Tổng phenol/ chỉ số phenol: '(2)'
+        Hàm lượng dầu mỡ khoáng (hydrocacbon): '(2)'
+        Hàm lượng sunfua (S²⁻): '(2)'
+        Hàm lượng florua (F⁻): '(2)'
+        Hàm lượng amoni (NH₄⁺ tính theo N): '(2)'
+        Hàm lượng nitơ tổng: '(2)'
+        Tổng phospho (P): '(2)'
+        Hàm lượng clorua (Cl⁻): '(2)'
+        Clo dư: '(2)'
+        Coliforms: '(2)'
+      limit_head: Giá trị giới hạn cho phép
+      limit_notes: &ln142430
+      - ['(1)', 'Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT cấp ngày 27/12/2023 của Công ty TNHH Giấy Lee&Man, tính theo QCVN 12:2015/BTNMT, cột A (Kq = 1,2; Kf = 0,9).']
+      - ['(2)', 'Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT cấp ngày 27/12/2023 của Công ty TNHH Giấy Lee&Man, tính theo QCVN 40:2011/BTNMT, cột A (Kq = 1,2; Kf = 0,9).']
+      limit_note: Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023.
+      standard_vn: |-
+        - Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023;
+        - QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy;
+        - QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp.
+      intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023:'
+      bckq_std: giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023
   - $pyc_sample:
       code6: '142430'
       key: NT2
@@ -83,3 +158,14 @@ cau_hinh:
       photo: !in '0/0.Photo/0.NT2/NT2-Vị trí lấy mẫu.jpg'
       ky_hieu: NT2
       hl_field: true
+      limits: *gh142430
+      limit_marks: *mk142430
+      limit_head: Giá trị giới hạn cho phép
+      limit_notes: *ln142430
+      limit_note: Giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023.
+      standard_vn: |-
+        - Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023;
+        - QCVN 12:2015/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp giấy và bột giấy;
+        - QCVN 40:2011/BTNMT - Quy chuẩn kỹ thuật quốc gia về nước thải công nghiệp.
+      intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên so với giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023:'
+      bckq_std: giá trị giới hạn cho phép theo Giấy phép môi trường số 557/GPMT-BTNMT ngày 27/12/2023

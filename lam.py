@@ -49,7 +49,7 @@ def main():
     ap.add_argument("code6", nargs="?", help="6 số cuối mã hồ sơ")
     ap.add_argument("phan", nargs="?", help="phần (khi có nhiều file HoSo/<6 số> - <phần>.yaml)")
     ap.add_argument("--pdf", action="store_true", help="xuất PDF + UpChungThu")
-    ap.add_argument("--only", default="", help="chỉ dựng các chứng thư /n (vd 1,3)")
+    ap.add_argument("--only", default="", help="chỉ dựng + xuất PDF các chứng thư /n (vd 1,3); không đụng BCKQ, thêm 999 để dựng cả BCKQ")
     ap.add_argument("--ds", action="store_true", help="liệt kê file HoSo")
     ap.add_argument("--bckq-rieng", action="store_true", help="hồ sơ nhiều tủ: BCKQ từng tủ (mặc định gộp)")
     ap.add_argument("--khac-phuc", action="store_true", help="dựng thêm chứng thư thay thế /n/R (khóa khac_phuc)")
@@ -110,6 +110,14 @@ def main():
         runlog.ghi(code6, viec, f"LỖI {type(e).__name__}: {e}"[:300], files=runlog.files_since(code6, t0),
                    chep_z=False)
         raise
+    try:                                   # DOCX chứng thư cùng gốc tên PDF DocHub (16/12/2026) — chỉ file vừa dựng
+        from Core.Tools import docx_ten
+        tb = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Input", code6, "TBKQ")
+        if os.path.isdir(tb):
+            docx_ten.rename_files([os.path.join(tb, n) for n in os.listdir(tb)
+                                   if os.path.getmtime(os.path.join(tb, n)) >= t0 - 1])
+    except Exception as e:  # noqa: BLE001
+        print(f"[CẢNH BÁO] [DOCX Name] {e}")
     kq = "dựng xong"
     if zdata.enabled():
         try:

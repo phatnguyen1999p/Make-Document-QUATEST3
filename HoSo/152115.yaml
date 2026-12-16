@@ -1,0 +1,204 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D152115 — Công ty Cổ phần Đầu tư Xây dựng & Thương mại Phú Điền — nước thải tháng 12 (4 mẫu): N1 nước thải đầu ra
+  NM Bình Hưng (GPMT 3336), N2 / N3 nước thải đầu vào / đầu ra NM Tham Lương – Bến Cát (N3 theo GP 157), N4 bùn thải
+  NM Bình Hưng (QCVN 07:2025/BNNMT). CHƯA CÓ KQTN -> bản khung, kết quả + phương pháp phòng thí nghiệm "………" tô vàng.
+  Bố cục 6 chứng thư như tháng 11 (139584): /5 = N3 chỉ sắt, /6 = N2 chỉ sắt.
+
+  Nguồn (chép từ Z `0.VIMCERTS078\Q326D152115 - Phú Điền - Nước thải Tháng 12` về Input\152115, chỉ đọc):
+    - `0. BBLM 152115 - Bình Hưng.pdf` — 04/12/2026, 11:30 – 12:15; Hach DR300 + Mettler S2; N2.TC.N.06, N2.TC.B.01;
+      chỉ định: anh Võ Trung Trực – nhân viên; N1 (đầu ra) 11:55 pH 6,80 – 31,4 °C, clo dư 0,68; N4 bùn thải 11:40.
+    - `0. BBLM 152115 - Tham Lương.pdf` — 07/12/2026, 10:35 – 11:25; Mettler S2; N2.TC.N.06; chỉ định: anh Trần Ngọc
+      Tiến – quản lý nhà máy; N2 (đầu vào) 10:50 pH 7,70 – 29,7 °C; N3 (đầu ra) 11:05 pH 7,49 – 29,6 °C.
+      Người thực hiện cả hai BBLM: Hồ Nguyễn Huy. PYC giám định Q326D152115 ngày 26/11/2026, hợp đồng 12/KT3-DL26.
+    - `0. PYC-Q326D152115.N2.1.pdf` (PYC thử nghiệm MTTN26023844): nhận 02/12/2026, dự kiến trả 19/12/2026;
+      N1 29 chỉ tiêu (như tháng 11), N2 / N3 24 chỉ tiêu (có sắt, KHÔNG có TDS), N4 8 chỉ tiêu ngâm chiết.
+    - Form `3. TBKQ - viet - 1 / 4 - … - Q326D139584.docx` (chứng thư tháng 11): khung thông số, phương pháp, mức lấy
+      theo cùng nguồn của 139584 (`Input\139584\Q326D122373 - TBKQ\3. TBKQ - 122373 - n.docx`, mức ghi đè như 139584).
+    - Ảnh `0. Photo\N1…N4 - Vị trí lấy mẫu.jpg`.
+    - MST 0302801990 (Payment Q326D152115): tên, địa chỉ khớp (tra 07/12/2026); tên EN PHU DIEN JOINT STOCK COMPANY.
+
+  Quyết định của người dùng (07/12/2026): "giữ 6 chứng thư" (sắt N3 -> /5, sắt N2 -> /6 như tháng 11).
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. Bỏ TDS ở N2, N3 vì PYC thử nghiệm tháng 12 không có (tháng 11 có).
+    2. Thời điểm lấy mẫu N4 theo BBLM 11:40.
+
+  Chạy:  python lam.py 152115 [--pdf] [--only 1,3]
+cau_hinh:
+  code6: '152115'
+  loai: nuoc thai
+  kind: nt
+  client_vn: Công ty Cổ phần Đầu tư Xây dựng & Thương mại Phú Điền
+  address_vn: Số 31 Tân Canh, phường Tân Sơn Hòa, Thành phố Hồ Chí Minh
+  reg_date: 26/11/2026
+  dates: [04/12/2026, 07/12/2026]
+  time_bckq: Ngày 04/12/2026 từ 11:30 đến 12:15 (Nhà máy Bình Hưng); ngày 07/12/2026 từ 10:35 đến 11:25 (Nhà máy Tham Lương – Bến Cát)
+  site_vn: Nhà máy xử lý nước thải Bình Hưng, ấp 37, xã Bình Hưng, Thành phố Hồ Chí Minh
+  site_bckq: Nhà máy xử lý nước thải lưu vực Tham Lương – Bến Cát, phường An Phú Đông, Thành phố Hồ Chí Minh; Nhà máy xử lý
+    nước thải Bình Hưng, ấp 37, xã Bình Hưng, Thành phố Hồ Chí Minh
+  scope_vn: Lấy mẫu và giám định chất lượng nước thải
+  scope_bckq: Lấy mẫu và giám định chất lượng nước thải, bùn thải
+  procedure: QUATEST 3 3030:2025, N2.TC.N.06
+  procedure_bckq: QUATEST 3 3030:2025, N2.TC.N.06, N2.TC.B.01
+  equip: [mettler_s2, hach_dr300]
+  executor: Huy
+  witness_vn: anh Trần Ngọc Tiến – quản lý Nhà máy xử lý nước thải lưu vực Tham Lương – Bến Cát và anh Võ Trung Trực –
+    nhân viên Nhà máy xử lý nước thải Bình Hưng
+  req_date: 19/12/2026
+  field_devices:
+    pH: Mettler Toledo Seven2Go S2
+    Nhiệt độ: Mettler Toledo Seven2Go S2
+    Clo dư: Hach DR300
+  samples:
+  - ky_hieu: 152115-N1
+    hdr_thay: {Thông số: Chất ô nhiễm}   # nguyên văn 122373 /1 (người dùng 14/12/2026)
+    date: 04/12/2026
+    kqtn_key: N1
+    time: '11:55'
+    site_vn: Nhà máy xử lý nước thải Bình Hưng, ấp 37, xã Bình Hưng, Thành phố Hồ Chí Minh
+    equip: [mettler_s2, hach_dr300]
+    vi_tri: Điểm nước thải đầu ra tại nhà máy Bình Hưng
+    chi_tieu: ''                   # ghi đủ từng chất theo bảng kết quả (AGENTS 8C, 21/11/2026)
+    params: !draft_params {path: !ws 'Input/139584/Q326D122373 - TBKQ/3. TBKQ - 122373 - 1.docx'}
+    limits: !draft_limits
+      path: !ws 'Input/139584/Q326D122373 - TBKQ/3. TBKQ - 122373 - 1.docx'
+      ghi_de: {Hàm lượng chất hoạt động bề mặt anion: '10', Độ màu: '121,5', Hoạt độ phóng xạ alpha tổng: '0,1', Hoạt độ phóng xạ beta tổng: '1,0'}
+    hl_limits: false
+    methods: !draft_methods {path: !ws 'Input/139584/Q326D122373 - TBKQ/3. TBKQ - 122373 - 1.docx', chuan_amp: true}
+    standard_vn: Phụ lục kèm theo Giấy phép môi trường (Cấp điều chỉnh lần 1) số 3336/GPMT-SNNMT-CCBVMT ngày 15/05/2026
+    limit_head: Giới hạn cho phép ^(1)
+    limit_note: Giá trị giới hạn tối đa cho phép của các chất ô nhiễm quy định tại phụ lục kèm theo Giấy phép môi trường (Cấp
+      điều chỉnh lần 1) số 3336/GPMT-SNNMT-CCBVMT ngày 15/05/2026.
+    intro: 'So sánh kết quả thử nghiệm các chất ô nhiễm của mẫu nước thải nêu trên với mức quy định tương ứng tại phụ lục
+      kèm theo Giấy phép môi trường (Cấp điều chỉnh lần 1) số 3336/GPMT-SNNMT-CCBVMT ngày 15/05/2026:'
+    eval_words: [Chất ô nhiễm, không đạt, đạt]
+    field:
+      pH: 6,80
+      Nhiệt độ: 31,4
+      Clo dư: 0,68
+    photo: !in '0. Photo/N1 - Vị trí lấy mẫu.jpg'
+  - ky_hieu: 152115-N2
+    hdr_thay: {STT: Stt}                 # nguyên văn 122373 /2 (người dùng 14/12/2026)
+    date: 07/12/2026
+    kqtn_key: N2
+    time: '10:50'
+    site_vn: Nhà máy xử lý nước thải lưu vực Tham Lương – Bến Cát, phường An Phú Đông, Thành phố Hồ Chí Minh
+    equip: [mettler_s2]
+    vi_tri: Điểm nước thải đầu vào tại nhà máy xử lý nước thải lưu vực Tham Lương - Bến Cát
+    chi_tieu: ''
+    drop: [sắt, rắn hòa tan]       # sắt tách /5, /6 như 139584; TDS không có trong PYC tháng 12
+    params: !draft_params {path: !ws 'Input/139584/Q326D122373 - TBKQ/3. TBKQ - 122373 - 2.docx'}
+    methods: !draft_methods {path: !ws 'Input/139584/Q326D122373 - TBKQ/3. TBKQ - 122373 - 2.docx', chuan_amp: true}
+    field:
+      pH: 7,70
+      Nhiệt độ: 29,7
+    photo: !in '0. Photo/N2 - Vị trí lấy mẫu.jpg'
+  - ky_hieu: 152115-N3
+    hdr_thay: {STT: Stt}                 # nguyên văn 122373 /3 (người dùng 14/12/2026)
+    date: 07/12/2026
+    kqtn_key: N3
+    time: '11:05'
+    site_vn: Nhà máy xử lý nước thải lưu vực Tham Lương – Bến Cát, phường An Phú Đông, Thành phố Hồ Chí Minh
+    equip: [mettler_s2]
+    vi_tri: Điểm nước thải đầu ra tại nhà máy xử lý nước thải lưu vực Tham Lương - Bến Cát
+    chi_tieu: ''
+    drop: [sắt, rắn hòa tan]       # sắt tách /5, /6 như 139584; TDS không có trong PYC tháng 12
+    params: !draft_params {path: !ws 'Input/139584/Q326D122373 - TBKQ/3. TBKQ - 122373 - 3.docx'}
+    limits: !draft_limits
+      path: !ws 'Input/139584/Q326D122373 - TBKQ/3. TBKQ - 122373 - 3.docx'
+      ghi_de: {Hàm lượng chất hoạt động bề mặt anion: '5'}
+    hl_limits: false
+    methods: !draft_methods {path: !ws 'Input/139584/Q326D122373 - TBKQ/3. TBKQ - 122373 - 3.docx', chuan_amp: true}
+    standard_vn: Bảng 1 - Giấy phép xả nước thải vào nguồn nước số 157/GP-BTNMT ngày 22/01/2018
+    limit_head: Giới hạn cho phép ^(1)
+    limit_note: Giới hạn tối đa cho phép tại Bảng 1 - Giấy phép xả nước thải vào nguồn nước số 157/GP-BTNMT ngày 22/01/2018.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên với mức quy định tương ứng tại Bảng 1 - Giấy
+      phép xả nước thải vào nguồn nước số 157/GP-BTNMT ngày 22/01/2018:'
+    field:
+      pH: 7,49
+      Nhiệt độ: 29,6
+    photo: !in '0. Photo/N3 - Vị trí lấy mẫu.jpg'
+  - ky_hieu: 152115-N4
+    date: 04/12/2026
+    kqtn_key: N4
+    time: '11:40'
+    site_vn: Nhà máy xử lý nước thải Bình Hưng, ấp 37, xã Bình Hưng, Thành phố Hồ Chí Minh
+    equip: []
+    scope_vn: Lấy mẫu và giám định chất lượng bùn thải
+    procedure: QUATEST 3 3030:2025, N2.TC.B.01
+    standard_vn: QCVN 07:2025/BNNMT - Quy chuẩn kỹ thuật quốc gia về ngưỡng chất thải nguy hại
+    vi_tri: Điểm lấy mẫu bùn thải tại nhà máy Bình Hưng
+    chi_tieu: 'Thành phần nguy hại theo nồng độ ngâm chiết: asen, cadmi, đồng, chì, kẽm, niken, thủy ngân, crom VI'
+    params:
+    - [Asen (As), mg/L, US EPA 1311 & US EPA 200.7]
+    - [Niken (Ni), mg/L, US EPA 1311 & US EPA 200.7]
+    - [Cadmi (Cd), mg/L, US EPA 1311 & US EPA 200.7]
+    - [Chì (Pb), mg/L, US EPA 1311 & US EPA 200.7]
+    - [Đồng (Cu), mg/L, US EPA 1311 & US EPA 200.7]
+    - [Kẽm (Zn), mg/L, US EPA 1311 & US EPA 200.7]
+    - [Thủy ngân (Hg), mg/L, 'US EPA 1311 & SMEWW 3112B:2023']
+    - [Crom VI (Cr⁶⁺), mg/L, 'US EPA 1311 & SMEWW 3500-Cr B:2023']
+    limits:
+      Asen (As): ≥ 5,0
+      Hàm lượng arsen (As): ≥ 5,0   # KQTN 20/11 viết "arsen"
+      Niken (Ni): ≥ 70
+      Cadmi (Cd): ≥ 1,0
+      Chì (Pb): ≥ 5,0
+      Đồng (Cu): Không quy định
+      Kẽm (Zn): Không quy định
+      Thủy ngân (Hg): ≥ 0,2
+      Crom VI (Cr⁶⁺): Không quy định
+      Hàm lượng kẽm (Zn): Không quy định
+    hl_limits: false
+    cols: [name, method, result, limit]
+    headers: [STT, Thành phần nguy hại, Phương pháp, 'Kết quả, mg/L', 'Ngưỡng CTNH ^(1), mg/L']
+    widths: [8, 32, 30, 14, 16]
+    limit_note: Ngưỡng chất thải nguy hại tính theo nồng độ ngâm chiết tại QCVN 07:2025/BNNMT, bảng 2.
+    intro: 'So sánh kết quả thử nghiệm nồng độ ngâm chiết của các thành phần nguy hại với các ngưỡng nguy hại tương ứng nêu
+      tại QCVN 07:2025/BNNMT:'
+    eval_words: [Chỉ tiêu, cao hơn mức quy định, thấp hơn mức quy định]
+    photo: !in '0. Photo/N4 - Vị trí lấy mẫu.jpg'
+  # /5 = N3 chỉ sắt, mức GP 157 (người dùng 07/12/2026: "giữ 6 chứng thư")
+  - ky_hieu: 152115-N3
+    hdr_thay: {STT: Stt}                 # như /3 (122373 /3)
+    date: 07/12/2026
+    kqtn_key: N3
+    time: '11:05'
+    site_vn: Nhà máy xử lý nước thải lưu vực Tham Lương – Bến Cát, phường An Phú Đông, Thành phố Hồ Chí Minh
+    equip: [mettler_s2]
+    vi_tri: Điểm nước thải đầu ra tại nhà máy xử lý nước thải lưu vực Tham Lương - Bến Cát
+    chi_tieu: sắt
+    drop: null
+    keep: [sắt]
+    params: !draft_params {path: !ws 'Input/139584/Q326D122373 - TBKQ/3. TBKQ - 122373 - 3.docx'}
+    limits: !draft_limits
+      path: !ws 'Input/139584/Q326D122373 - TBKQ/3. TBKQ - 122373 - 3.docx'
+      ghi_de: {Hàm lượng chất hoạt động bề mặt anion: '5'}
+    hl_limits: false
+    methods: !draft_methods {path: !ws 'Input/139584/Q326D122373 - TBKQ/3. TBKQ - 122373 - 3.docx', chuan_amp: true}
+    standard_vn: Bảng 1 - Giấy phép xả nước thải vào nguồn nước số 157/GP-BTNMT ngày 22/01/2018
+    limit_head: Giới hạn cho phép ^(1)
+    limit_note: Giới hạn tối đa cho phép tại Bảng 1 - Giấy phép xả nước thải vào nguồn nước số 157/GP-BTNMT ngày 22/01/2018.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên với mức quy định tương ứng tại Bảng 1 - Giấy
+      phép xả nước thải vào nguồn nước số 157/GP-BTNMT ngày 22/01/2018:'
+    field: {}
+    photo: !in '0. Photo/N3 - Vị trí lấy mẫu.jpg'
+    cert_no: 5
+  # /6 = N2 chỉ sắt, không mức (người dùng 07/12/2026)
+  - ky_hieu: 152115-N2
+    hdr_thay: {STT: Stt}                 # như /2 (122373 /2)
+    date: 07/12/2026
+    kqtn_key: N2
+    time: '10:50'
+    site_vn: Nhà máy xử lý nước thải lưu vực Tham Lương – Bến Cát, phường An Phú Đông, Thành phố Hồ Chí Minh
+    equip: [mettler_s2]
+    vi_tri: Điểm nước thải đầu vào tại nhà máy xử lý nước thải lưu vực Tham Lương - Bến Cát
+    chi_tieu: sắt
+    drop: null
+    keep: [sắt]
+    params: !draft_params {path: !ws 'Input/139584/Q326D122373 - TBKQ/3. TBKQ - 122373 - 2.docx'}
+    methods: !draft_methods {path: !ws 'Input/139584/Q326D122373 - TBKQ/3. TBKQ - 122373 - 2.docx', chuan_amp: true}
+    field: {}
+    photo: !in '0. Photo/N2 - Vị trí lấy mẫu.jpg'
+    cert_no: 6

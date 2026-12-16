@@ -1,0 +1,195 @@
+bo_dung: khinen
+mo_ta: |
+  Hồ sơ Q326D155140 - Chi nhánh Công ty Cổ phần Sữa Việt Nam - Nhà máy Sữa bột Việt Nam (16/12/2026) — khí nén KN1, KN2
+  (chứng thư /1, /2, bộ dựng khinen) + khí nitơ N2 (/3, build_155140_nito.py). GĐV Phạm Quốc Nghĩa, hiện trường 12/12/2026.
+
+  Nguồn (Input\155140, chép từ Z — chỉ đọc):
+    - 0.  BBLM.pdf: BBLM 12/12/2026 8h30 – 15h00; PYC Q326D155140 ngày 02/12/2026; N2.TC.KN.01; nhà máy hoạt động;
+      KN1 "Ống dẫn khí nén khu vực máy nén khí": điểm sương, tổng dầu, vi sinh (bụi gạch bỏ);
+      KN2 "Ống dẫn khí nén phòng rót lon": nồng độ hạt bụi; N2 "(L.CD.127) Ống dẫn khí Nitơ tại khu vực máy tạo nitơ":
+      CO bằng ống Kitagawa 600SP (BBLM không ghi số); KH không cho thể hiện sơ đồ hệ thống; 04 máy nén Atlas Copco có dầu.
+    - 1.  TinhToanKhiNen - KN1 - KO BUI.xlsx (GĐV): điểm sương T1 -34,79 / -35,62 °C, nhiệt độ khí 34,45 / 34,62 °C,
+      áp suất 7,08 / 7,10 bar, 10h42 – 11h03, quy đổi -35,3 °C Class 3 — khớp màn hình DP510 BM00024 (do 1), BM00032 (do 2).
+    - 1.  TinhToanKhiNen - KN2 - do bui.xlsx (GĐV) + THUC HIEN\1.  TINH TOAN KN2 - bui.pdf (bản ký, 14/12/2026):
+      AeroTrak 9350 vi phân 5753 / 1801 / 540 / 408 / 9 / 0, T = 32 °C, Pdd = 1 -> quy đổi 5989 / 1875 / 996 / 0.
+      Khối dầu / vi sinh trong file là số sót của hồ sơ khác -> không dùng.
+    - THUC HIEN\PYC-Q326D155140.N2.2.pdf: PYC thử nghiệm nội bộ VSTN26032327 (hẹn trả 22/12/2026), mẫu D155140-KN1 (.01),
+      KN2 (.02): tổng số nấm men, nấm mốc; tổng số vi sinh vật hiếu khí.
+    - 3.  TBKQ - viet - khi nen.docx / khi nito.docx: form của 135843/1 và 138304 (cùng template khí nén của Core).
+    - Tên / địa chỉ EN theo hồ sơ cùng khách Q326D011769.
+
+  Quyết định của người dùng (16/12/2026, PROMPT 16/12): dựng bản chờ từ BBLM + 2 file tính toán; vi sinh VSTN26032327
+    hẹn 22/12; chưa có phiếu dầu -> dầu tô vàng; ngày gửi mẫu = ngày BBLM; ngày yêu cầu cấp KQTN = ngày trên phiếu ký
+    (chưa có -> ……… tô vàng).
+
+  Suy luận của AI (cần GĐV xác nhận):
+    - Chỉ dựng TBKQ tiếng Việt (không có PYC khách hàng để xem mục 15 ngôn ngữ).
+    - KN2 không đưa vi sinh vào chứng thư (BBLM chỉ ghi bụi) dù PYC thử nghiệm có mẫu .02.
+    - KN2 quy đổi bụi theo T = 32 °C của phiếu GĐV (KN2 không đo điểm sương) -> ô C36 = 32.
+    - Tên EN vị trí do AI dịch; chuỗi hệ thống khí nén BCKQ chỉ có "04 máy nén khí Atlas Copco" (phần giữa ……… tô vàng).
+
+  Chạy:  python lam.py 155140 [--pdf]   (khí nitơ: python build_155140_nito.py [--pdf])
+cau_hinh:
+  code: Q326D155140
+  reg_date: 02/12/2026
+  sample_date: 12/12/2026
+  start: 08:30
+  end: '15:00'
+  ngay_yc_kqtn: ………
+  client:
+    name_vn: Chi nhánh Công ty Cổ phần Sữa Việt Nam - Nhà máy Sữa bột Việt Nam
+    name_en: Branch of Viet Nam Dairy products Joint Stock Company – Vietnam Powdered Dairy Factory
+    address_vn: Số 9, Đại lộ Tự do, Khu công nghiệp Việt Nam - Singapore 1, phường Bình Hòa, Thành phố Hồ Chí Minh
+    address_en: No. 9, Tu Do avenue, Vietnam - Singapore industrial park 1, Binh Hoa ward, Ho Chi Minh City
+  location_vn: Nhà máy của Chi nhánh Công ty Cổ phần Sữa Việt Nam - Nhà máy Sữa bột Việt Nam - Số 9, Đại lộ Tự do, Khu công
+    nghiệp Việt Nam - Singapore 1, phường Bình Hòa, Thành phố Hồ Chí Minh
+  location_en: Factory of Branch of Viet Nam Dairy products Joint Stock Company – Vietnam Powdered Dairy Factory - No. 9, Tu
+    Do avenue, Vietnam - Singapore industrial park 1, Binh Hoa ward, Ho Chi Minh City
+  executor: Nghĩa
+  scope_vn: Giám định chất lượng khí nén
+  scope_en: Compressed air quality inspection
+  edoc: !in '0.  BBLM.pdf'
+  anh_toi_uu: !in '0.  PHOTO - USE/_optimized'
+  diem_suong_toi_uu: !in 'THUC HIEN/D261212/KN1/_optimized'
+  he_thong_tbkq: false
+  bckq_anh_cm: 7.0
+  chi_vn: true
+  vi_sinh:
+    lo: 218
+    lit: 500
+    blank: ………
+    ngay: ………
+    chi_tieu:
+    - [Tổng số vi sinh vật hiếu khí, Total aerobic microorganisms, ………, ………, ………]
+    - ['Tổng số nấm men, nấm mốc', Total yeasts and molds, ………, ………, ………]
+    blank_bckq: '- KQTN của mẫu Blank: ………'
+  tbkq:
+    hat_03: true
+    ghi_chu_3_thanh_2: true
+    bia_gon: true
+    cot_theo_form: true
+    anh_cm: 7.0
+  chung_thu:
+  - sym: KN1
+    name_vn: Ống dẫn khí nén khu vực máy nén khí
+    name_en: Compressed air pipeline at the air compressor area
+    anh: !in '0.  PHOTO - USE/KN1  -.jpg'
+    thiet_bi: [cs_dp510, oil_kit, sas_pinocchio]
+    phieu:
+      dewpoint:
+        dewp_start: -34.79
+        dewp_end: -35.62
+        temp_start: 34.45
+        temp_end: 34.62
+        pres_start: 7.08
+        pres_end: 7.10
+        time_start: Lúc 10h42
+        time_end: Lúc 11h03
+      dust:
+        device: AeroTrak 9350
+        raw_channels: [0, 0, 0, 0, 0, 0]
+        mode: diff
+        dilution_factor: 1.0
+      oil:
+        kqtn_aerosol: ………
+        kqtn_vapor: ………
+    anh_diem_suong:
+    - !in 'THUC HIEN/D261212/KN1/BM00024 - do 1.jpg'
+    - !in 'THUC HIEN/D261212/KN1/BM00032 - do 2.jpg'
+    excel:
+      thoi_diem: sau
+      o:
+        C4: '- Kích thước 0,3 - 0,5 µm'
+        D4: '-'
+        D5: '-'
+        D6: '-'
+        D7: '-'
+        F3: '-'
+        H9: ………
+        C43: ………
+        D43: ………
+        C44: ………
+        D44: ………
+        C77: 218
+        C78: 500
+        C81: ………
+        D81: ………
+        I77: VSTN26032327.01
+        I43: MTTN………
+        J43: HDTN………
+      cho_dau: true
+      gach_cheo: ['C54:J59', 'C61:J68']
+      h2_xuong_dong: true
+      anh_vi_tri_200: true
+    kiem:
+      t2: -35.3
+    he_thong_vn: [04 máy nén khí Atlas Copco (có dùng dầu bôi trơn), ………, 'KN1, KN2']
+    bo_chi_tieu:
+      particles: thay
+    hl_nuoc_nguyen: true
+    dau_cho: true
+    kqtn_vi_tri: |-
+      - Dầu hơi: xem tại phiếu MTTN………
+      - Dầu hạt: xem tại phiếu HDTN………
+      - Vi sinh: xem tại phiếu VSTN26032327.01………
+    kqtn:
+    - cho: MTTN
+    - cho: HDTN
+    - cho: VSTN26032327
+    vi_sinh: VSTN26032327.01
+  - sym: KN2
+    name_vn: Ống dẫn khí nén phòng rót lon
+    name_en: Compressed air pipeline in the can filling room
+    anh: !in '0.  PHOTO - USE/KN2 - KH GUI.jpg'
+    thiet_bi: [aerotrak_9350_hpd3]
+    phieu:
+      dewpoint:
+        dewp_start: -40
+        dewp_end: -40
+        temp_start: 32
+        temp_end: 32
+        pres_start: 7
+        pres_end: 7
+      dust:
+        device: AeroTrak 9350
+        raw_channels: [5753, 1801, 540, 408, 9, 0]
+        mode: diff
+        dilution_factor: 1.0
+      oil:
+        flow_aerosol: 35
+        flow_vapor: 1
+        time_aerosol: 240
+        time_vapor: 240
+    excel:
+      bo_anh_duoi: 84
+      o:
+        C36: 32
+        C4: '- Kích thước 0,3 - 0,5 µm'
+        D4: =C68
+        D5: =D68
+        D6: =E68
+        D7: =F68
+        D8: '-'
+        F8: '-'
+        D9: '-'
+        F9: '-'
+        H8: '-'
+        H9: '-'
+        C85: '-'
+        D11: '-'
+        D12: '-'
+        D13: '-'
+        D14: '-'
+        D15: '-'
+        B91: null
+        B102: null
+      gach_cheo: ['C54:J59', 'C42:J49', 'C77:J83', 'C86:J111']
+      h2_xuong_dong: true
+      anh_vi_tri_200: true
+    kiem:
+      bui: [5989, 1875, 996, 0]
+    he_thong_vn: [04 máy nén khí Atlas Copco (có dùng dầu bôi trơn), ………, 'KN1, KN2']
+    bo_chi_tieu:
+      oil: rong
+      dewpoint: rong
+    kqtn: []

@@ -37,6 +37,9 @@ Quyết định của người dùng (25/11/2026):
   - Clo dư tự do ở /1: "oke, tô vàng nhé"; tên máy AMI Inspector Conductivity: "oke, tô vàng nhé"; MST: "để trống, sẽ thêm
     vào sau".
 
+Quyết định của người dùng (08/12/2026, KQTN đủ): "Bỏ hết tô vàng" (clo dư /1, đơn vị /2, tên máy AMI); /5 "Giữ VIAS 004";
+  "Cho ghi đè" /2 trên Z (bản 02/12 chỉ khác header ngày); thư mục Thực hiện trùng trên Z -> "Tạm bỏ qua BCKQ" (chưa chép).
+
 Người dùng (25/11/2026, lần 2): "trong thư mục pdf có file PYC, bạn dựa vào chỉ tiêu đó mà làm lại 5 TBKQ, còn BCKQ
 không cần ghi kết quả đo, mà ghi số hồ sơ của KQ đó … ghi xem tại hồ sơ Q326D121198/1 là đủ, không cần ghi dài dòng".
   PYC `pdf\121198 - PYC.pdf` (scan, 28/09/2026, MST 0310845896): NSH 4 mẫu — pH, độ đục, độ cứng, độ kiềm, clo dư, As,
@@ -137,10 +140,15 @@ CT_NU_VS = ("Coliforms, Escherichia coli, Pseudomonas aeruginosa, Enterococci (S
 VS_NAMES = ["Nước rửa tay phòng mổ số 3 VF1", "Nước rửa tay phòng mổ số 15 VF2", "Nước rửa tay phòng mổ số 11 VF3",
             "Nước rửa tay phòng mổ số 5 VF4", "Nước rửa tay phòng mổ Safari", "Nước rửa tay phòng mổ ghế nha số 2"]
 
-S1 = dict(NSH_STD, member_widths=[7, 19, 9, 12] + [9.5] * 4 + [15], kind="nsh", loai="nuoc sinh hoat", word="thông số", cert_no=1, ky_hieu="NSH1 ÷ NSH4",
+S1 = dict(NSH_STD, photo_cm=4.5, photo_cols=3, member_widths=[6, 16, 8, 16] + [9.5] * 4 + [16], kind="nsh", loai="nuoc sinh hoat", word="thông số", cert_no=1, ky_hieu="NSH1 ÷ NSH4",
           ten_bckq="Nước sinh hoạt", vi_tri="Nước sinh hoạt", kqtn_key="NSH",
           members=[m(k, v, field={"pH": ph, "Nhiệt độ": t, "Clo dư tự do": clo(c)}) for k, v, ph, t, c in NSH_FIELD],
-          field_tbkq=["pH", "Clo dư tự do"], hl_rows=["Clo dư tự do"], no_eval_line=False, params=NSH_PARAMS, chi_tieu=CT_NSH, limits=NSH_LIMITS, equip=["mettler_s2", "hach_dr300"],
+          # 07/12/2026: KQTN về — tên, thứ tự thông số giữ như khung TBKQ /1 trên Z (form người dùng)
+          rename=[("độ cứng", "Độ cứng (tính theo CaCO₃)"), ("độ kiềm", "Độ kiềm (tính theo CaCO₃)"), ("asen", "Asen (As)"),
+                  ("đồng (cu)", "Đồng (Cu)"), ("sắt (fe)", "Sắt (Fe)"), ("mangan", "Mangan (Mn)")],
+          order=["pH", "Clo dư tự do", "Độ đục", "Độ cứng (tính theo CaCO₃)", "Độ kiềm (tính theo CaCO₃)", "Asen (As)",
+                 "Tổng chất rắn hòa tan (TDS)", "Đồng (Cu)", "Sắt (Fe)", "Mangan (Mn)", "Coliforms", "Escherichia coli"],
+          field_tbkq=["pH", "Clo dư tự do"], no_eval_line=False, params=NSH_PARAMS, chi_tieu=CT_NSH, limits=NSH_LIMITS, equip=["mettler_s2", "hach_dr300"],
           scope_vn="Lấy mẫu và giám định chất lượng nước sinh hoạt", procedure="QUATEST 3 3030:2025, N2.TC.N.01",
           intro=f"So sánh kết quả thử nghiệm các thông số của các mẫu nước sinh hoạt nêu trên so với ngưỡng giới hạn "
                 f"tương ứng tại {QC01}:")
@@ -148,18 +156,22 @@ S1 = dict(NSH_STD, member_widths=[7, 19, 9, 12] + [9.5] * 4 + [15], kind="nsh", 
 S2 = dict(NSH_STD, member_widths=[6, 16, 10, 18] + [6.5] * 6 + [11], photo_cm=4.8, photo_cols=3, kind="nsh", loai="vi sinh nuoc y te", word="chỉ tiêu", cert_no=2, ky_hieu="VS1 ÷ VS6",
           ten_bckq="Vi sinh nước rửa tay phòng mổ, nước ghế nha khoa", vi_tri="Nước rửa tay phòng mổ / ghế nha khoa",
           kqtn_key="VS", members=[m(f"VS{i}", v) for i, v in enumerate(VS_NAMES, start=1)], params=NSH_VS,
-          highlight=["CFU/ 250 mL", "CFU/ 50 mL"],      # người dùng 26/11/2026: KQTN đơn vị /250 mL, mức QCVN 01-1 /100 mL -> tô vàng
+          # 08/12/2026: bỏ tô vàng đơn vị CFU/ 250 mL, CFU/ 50 mL (người dùng "Bỏ hết tô vàng")
           no_eval_line=False, chi_tieu=CT_NSH_VS,
           limits={k: NSH_LIMITS[k] for k, _u, _m in NSH_VS}, equip=[], eval_words=("Chỉ tiêu", "không đạt", "đạt"),
           scope_vn="Lấy mẫu và giám định vi sinh nước rửa tay phòng mổ, nước sử dụng cho ghế nha khoa",
           procedure="QUATEST 3 3030:2025, N2.TC.N.03",
+          standard_vn="-",                              # người dùng sửa TBKQ /2 trên Z 02/12/2026: Căn cứ "-"
           intro=f"So sánh kết quả thử nghiệm các chỉ tiêu vi sinh của các mẫu nước nêu trên so với ngưỡng giới hạn "
                 f"tương ứng tại {QC01}:")
-S3 = dict(NU_STD, kind="nu", loai="nuoc uong RO", word="chỉ tiêu", cert_no=3, ky_hieu="RO1, RO2",
+S3 = dict(NU_STD, photo_cm=7.0, member_widths=[6, 30, 9, 18, 12, 12, 13], kind="nu", loai="nuoc uong RO", word="chỉ tiêu", cert_no=3, ky_hieu="RO1, RO2",
           ten_bckq="Nước uống RO trung tâm, phòng máy đóng chai", vi_tri="Nước uống RO", kqtn_key="RO",
           members=[m("RO1", "Nước uống RO trung tâm - tầng mái", "RO1 - NUOC UONG"),
                    m("RO2", "Nước uống RO phòng máy đóng chai - tầng hầm", "RO2 - NUOC UONG")],
           params=NU_PARAMS_28, limits=NU_LIMITS_28, equip=[], chi_tieu=CT_NU,
+          # 07/12/2026: KQTN về — tên, thứ tự chỉ tiêu giữ như khung TBKQ /3 trên Z
+          rename=[("phóng xạ alpha", "Tổng hoạt độ phóng xạ α"), ("phóng xạ beta", "Tổng hoạt độ phóng xạ β")],
+          order=[n for n, _u, _m in NU_PARAMS_28],
           scope_vn="Lấy mẫu và giám định chất lượng nước uống", procedure="QUATEST 3 3030:2025, N2.TC.N.07",
           intro=f"So sánh kết quả thử nghiệm các chỉ tiêu của các mẫu nước uống nêu trên so với mức quy định tương "
                 f"ứng tại {QC06}, phụ lục II và phụ lục III:")
@@ -176,6 +188,7 @@ S5 = dict(kind="ec", loai="do dan dien", word="chỉ tiêu", cert_no=5, ky_hieu=
                    m("HS-057", "Máy RO AU680 (2) - Khoa Hóa sinh", "RO 2 -", field={"Độ dẫn điện": "0,057"})],
           field_tbkq=["Độ dẫn điện"], params=[("Độ dẫn điện", "µS/cm", F)], limits={}, equip=["ami_inspector_cond"],
           scope_vn="Đo độ dẫn điện của nước RO máy xét nghiệm", procedure="QUATEST 3 3030:2025, N2.TC.N.02",
+          # người dùng 08/12/2026: "Giữ VIAS 004" (QA báo [Missing/Wrong Accreditation Note] — ngoại lệ đã chốt)
           notes=[("●", "Lĩnh vực thực hiện được công nhận ISO 17020 - VIAS 004.",
                   "The performance field is accredited to ISO 17020 - VIAS 004.")])
 
@@ -195,12 +208,14 @@ CONFIG = dict(
     # 26/11/2026: KQTN vi sinh VSTN26030085 (26/11/2026) về — tên mẫu "D121198 - VS 1" … "VS 6", "NU 1", "NU 2" (có dấu
     # cách) -> ghép .01 – .06 = VS1 – VS6 (/2), .07 – .08 = NU1 – NU2 (/4); /1 NSH, /3 RO, /5 độ dẫn điện vẫn chờ KQTN
     kqtn_map=dict({f"VSTN26030085.{i:02d}": f"VS{i}" for i in range(1, 7)},
-                  **{"VSTN26030085.07": "NU1", "VSTN26030085.08": "NU2"}),
-    req_date=P, bckq_ref_cert=True,
+                  **{"VSTN26030085.07": "NU1", "VSTN26030085.08": "NU2"},
+                  # 07/12/2026: KQTN MTTN26022166 (04/12/2026) về — "D121198 - NSH 1" … "NSH 4" (/1), "RO 1", "RO 2" (/3)
+                  **{f"MTTN26022166.{i:02d}": f"NSH{i}" for i in range(1, 5)},
+                  **{"MTTN26022166.05": "RO1", "MTTN26022166.06": "RO2"}),
+    req_date=None, bckq_ref_cert=True,   # đủ KQTN (07/12/2026) -> ngày yêu cầu cấp = ngày KQTN
     field_devices={"pH": "Mettler Toledo S2", "Nhiệt độ": "Mettler Toledo S2", "Clo dư tự do": "Hach DR300",
                    "Độ dẫn điện": "AMI Inspector"},
-    highlight=["AMI Inspector Conductivity"],      # người dùng 25/11: tên máy chưa chốt -> tô vàng
-    highlight_bckq=["Clo dư tự do [mg/L]"],
+    # 08/12/2026: KQTN đủ — người dùng "Bỏ hết tô vàng" (clo dư /1, tên máy AMI, cột clo BCKQ)
     samples=[S1, S2, S3, S4, S5],
 )
 

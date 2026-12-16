@@ -19,6 +19,12 @@ Bản ký (11/12/2026, Edoc Z "4. edoc", ký 10/12/2026, thử 01/12 – 10/12/2
   - .02 H2 50,43, N2 24,80, CH4 24,76; .03 H2 2,60, N2 0,02 — không đổi so với bản chưa ký -> /3 bỏ vàng.
   - Chưa chạy: GĐV đang mở form trên Z (~$ 11/12 08:48 BCKQTĐ, 08:57 TBKQ /2), form /1 sửa 08:56–08:57.
 
+Người dùng 14/12/2026 (Minh): đổi người ký lãnh đạo "KT. GIÁM ĐỐC / PHÓ GIÁM ĐỐC / Lê Đăng Huyền" -> "GIÁM ĐỐC /
+  Trần Quốc Dũng" (EN DIRECTOR / Tran Quoc Dung); đổi tên form trên Z theo quy ước "TBKQ - viet|en - <n> - khi tron -
+  Q326D150271.docx", PDF "Q326D150271.0n[-EN].pdf"; xóa nhãn "Ngày:" in sẵn (nền cũ) — xuất lại bằng nền BM201.06.
+Người dùng 15/12/2026 (Minh): anh Huyền ký bình thường lại -> người ký lãnh đạo trả về "KT. GIÁM ĐỐC / PHÓ GIÁM ĐỐC /
+  Lê Đăng Huyền" (EN FOR DIRECTOR / VICE DIRECTOR / Le Dang Huyen); giữ tên file đã đổi 14/12, GĐV giữ nguyên.
+
 Suy luận của AI:
   - KQTN chưa ký -> ô ngày KQTN / ngày nhận KQTN ở BCKQ tô vàng (giữ chữ GĐV).
 
@@ -68,7 +74,9 @@ def set_cell(cell, text, yellow):
 
 
 def fill_tbkq(n, lang):
-    src = os.path.join(SRC_TB, f"150271 - TBKQ - {n} - {lang}.docx")
+    src = os.path.join(SRC_TB, f"TBKQ - {'viet' if lang == 'vn' else 'en'} - {n} - khi tron - {CODE}.docx")
+    if not os.path.isfile(src):   # tên form GĐV trước khi đổi tên 14/12/2026
+        src = os.path.join(SRC_TB, f"150271 - TBKQ - {n} - {lang}.docx")
     d = docx.Document(src)
     res_tbl = None
     for t in d.tables:
@@ -117,6 +125,11 @@ def fill_tbkq(n, lang):
             sh.width = Cm(8)
     out = os.path.join(OUT_TB, f"TBKQ - {'viet' if lang == 'vn' else 'en'} - {n} - khi tron - {CODE}.docx")
     d.save(out)
+    # Người ký lãnh đạo: KT. GIÁM ĐỐC / PHÓ GIÁM ĐỐC / Lê Đăng Huyền như form gốc (Minh 15/12/2026: anh Huyền ký
+    # bình thường lại — thay quyết định 14/12 đổi sang Trần Quốc Dũng). Form nguồn còn Dũng thì trả lại theo
+    # tra_nguoi_ky_1512.py (khôi phục cả cách chia run của form).
+    import tra_nguoi_ky_1512 as K
+    K.edit(out)
     return out
 
 
