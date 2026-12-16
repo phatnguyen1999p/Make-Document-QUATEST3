@@ -47,7 +47,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 Z_ROOT = os.environ.get("LAMKQ_Z_ROOT", r"Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026")
-Z_SUBDIRS = ("", "0.VIMCERTS078", "0.1.Tân Hiệp")
+# Hồ sơ MTLĐ 2026 nằm ở `<...>\1.Ho So Moi Truong\1.Môi trường lao động\2026` (AGENTS mục 0 (a), 16/12/2026)
+Z_SUBDIRS = ("", "0.VIMCERTS078", "0.1.Tân Hiệp",
+             os.path.join("..", "1.Môi trường lao động", os.path.basename(Z_ROOT)))
 SUBS = ("ThucHien", "TBKQ", "pdf")
 SKIP_DIRS = {"_checkpoint", "_optimized"}
 AI_PATTERNS = (

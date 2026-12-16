@@ -311,7 +311,8 @@ def _flatten_white(path: str):
 # ---------------------------------------------------------------------------
 Z_ROOTS = [r"Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026",
            r"Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026\0.VIMCERTS078",
-           r"Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026\0.1.Tân Hiệp"]
+           r"Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026\0.1.Tân Hiệp",
+           r"Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\1.Môi trường lao động\2026"]
 
 
 def _plain(value: str) -> str:

@@ -49,7 +49,9 @@ if ROOT not in sys.path:
 CACHE_NAME = "tinh_toan_san.json"
 CACHE_VER = 3
 Z_ROOT = os.environ.get("LAMKQ_Z_ROOT", r"Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026")
-Z_SUBDIRS = ("", "0.VIMCERTS078", "0.1.Tân Hiệp")
+# Hồ sơ MTLĐ 2026 nằm ở `<...>\1.Ho So Moi Truong\1.Môi trường lao động\2026` (AGENTS mục 0 (a), 16/12/2026)
+Z_SUBDIRS = ("", "0.VIMCERTS078", "0.1.Tân Hiệp",
+             os.path.join("..", "1.Môi trường lao động", os.path.basename(Z_ROOT)))
 
 CODE_RE = re.compile(r"Q3\s?\d{2}\s?([A-D])\s?(\d{6})(?!\d)")
 CODE_SUB = re.compile(r"Q3\s?\d{2}\s?[A-D]\s?\d{6}")

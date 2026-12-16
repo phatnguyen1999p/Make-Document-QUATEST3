@@ -53,7 +53,9 @@ import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 Z_ROOT = os.environ.get("LAMKQ_Z_ROOT", r"Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026")
-Z_SUBDIRS = ("", "0.VIMCERTS078", "0.1.Tân Hiệp")
+# Hồ sơ MTLĐ 2026 nằm ở `<...>\1.Ho So Moi Truong\1.Môi trường lao động\2026` (AGENTS mục 0 (a), 16/12/2026)
+Z_SUBDIRS = ("", "0.VIMCERTS078", "0.1.Tân Hiệp",
+             os.path.join("..", "1.Môi trường lao động", os.path.basename(Z_ROOT)))
 WORK = "Claude - Work"     # thư mục ẩn chứa context (người dùng chốt 20/11/2026 — nhiều máy chạy song song)
 # Phần chung (lỗi / việc, phiên, khóa không thuộc hồ sơ, lưu trữ nhật ký) ở `<Z_ROOT>\Claude - Work\`;
 # context + khóa của từng hồ sơ ở `<thư mục hồ sơ trên Z>\Claude - Work\`. Đổi chỗ (thư mục thử) bằng biến môi trường.
