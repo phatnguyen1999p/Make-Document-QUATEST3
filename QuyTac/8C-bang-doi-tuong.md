@@ -1,0 +1,17 @@
+# Mục 8C — Bảng đối tượng (tủ BSC / LAF / tủ hút / phòng sạch / khí nén / vi sinh bề mặt)
+
+<!-- Chuyển NGUYÊN VĂN từ AGENTS.md ngày 16/12/2026 (gọn AGENTS — không đổi nghĩa quy tắc nào). Lõi AGENTS.md giữ tóm tắt + đường dẫn; số mục giữ nguyên để code / tài liệu viện dẫn. -->
+
+## 8C. Quy tắc theo loại đối tượng (rút ra từ các hồ sơ đã làm)
+
+| Đối tượng | Handler / script | Quy trình thực hiện | Căn cứ / mức | Ghi chú |
+|---|---|---|---|---|
+| Tủ an toàn sinh học cấp II (BSC) — 131638, 132918, 134804/2 | `BSCHandler`, `bsc_calc` | `QUATEST 3 3030:2025, N2.TC.BSC.02` | `EN 12469:2000; ISO 14644-1:2015` | Inflow (DIM TSI 8380 hoặc Kanomax; phương pháp lưu lượng **mặc định TSI 8380** — `eq("tsi_8380")`, Excel A10 `DIM - TSI 8380`; TSI 8375 chỉ khi người dùng xác nhận — người dùng chốt 11/11/2026, 139329), downflow, HEPA cấp/thải, khói, lux, ồn, đếm hạt, UVC |
+| Tủ an toàn sinh học cấp I — 134804/1 (ESCO AC1-6A1) | `BSCHandler` với `downflow.skip`, `hepa.skip_downflow`, `inflow.limit_range=(0.70, 1.00)` | `QUATEST 3 3030:2025, N2.TC.BSC.01` | `EN 12469:2000` — inflow tủ cấp I **0,7 – 1,0 m/s** | Không có dòng khí cấp, chỉ lọc khí thải. Inflow lấy theo Kanomax đo trực tiếp tại cửa (k = 1), không dùng DIM (người dùng chốt 02/11/2026). Excel: khung downflow `C37:I41` gạch chéo, lọc cấp `-` |
+| Tủ cấy / tủ LAF (clean bench) — 132488/1 | `BSCHandler` với `inflow.skip`, `hepa.skip_exhaust`; TBKQ LAF `LAFBSCHandler` dùng chung `BSCHandler.result_rows` | `QUATEST 3 3030:2025, N2.TC.LAF.01` (theo BBLM) | `EN 12469:2000; ISO 14644-1:2015` + tài liệu NSX nếu có | Không đo inflow, không có lọc thải. Có catalogue NSX → đánh giá theo NSX (dưới); không có mức → `no_eval` |
+| Tủ hút khí độc có đánh giá — 043915 | `FumeHoodHandler` (form có đánh giá) | theo BBLM (043915 làm 04/2026 còn ghi `ASHRAE 110, SEFA 1-2010`) | `SEFA 1-2010, ASHRAE 110` | |
+| Tủ hút khí độc không đánh giá — 132488/2–4 | `FumeHoodHandler`, `has_assessment=False`, tên file `- KhongDanhGia` | `QUATEST 3 3030:2025, N2.TC.T.01` | Mức khuyến nghị `SEFA 1-2010`: inflow 0,35 – 0,51 m/s; lux ≥ 861; ồn ≤ 85 dBA | Chỉ tiêu không đo thì `lux.skip` / `airflow_pattern.skip`; STT tự đánh lại |
+| Phòng sạch — 132115 | script riêng `build_cleanroom_132115.py` + `generate_all_reports.py` (chưa qua `DossierRunner`, E5) | `QUATEST 3 3030:2025, N2.TC.PS.01` | `ISO 14644-1:2015` + mức khách hàng (từ Excel) | Xem dưới |
+| Tủ cấy / tủ ATSH **không thể hiện đánh giá** theo yêu cầu KH (BBLM ghi) — 134792 | `BSCHandler`, `Dossier.has_assessment=False` | theo BBLM | — | Bảng kết quả 3 cột STT / Chỉ tiêu / Kết quả (bỏ cột mức + đánh giá), Ghi chú chỉ câu công nhận (người dùng chốt 03/11/2026) |
+| Khí nén — 133266/2, 122266 | `CompressedAirHandler`, `khinen_calc` (mẫu `build_133266.py`) | `QUATEST 3 3030:2025, N2.TC.KN.01` | `ISO 8573-1:2010` + ngưỡng KH / **ngưỡng nội bộ nhà máy ghi trên phiếu ghi chép** | Điểm sương theo ảnh màn hình CS DP510 đầu/cuối (`KQDo\KNn\Use`); hạt theo thể tích / thời gian mẫu KH yêu cầu (nhãn ghi tay trên phiếu in); dầu theo KQTN, KPH → `< LOD` (mục 13); mục Đánh giá chỉ có khi có mức |
+| Vi sinh bề mặt (swab) — 137058 | bìa qua `CleanroomHandler` + phụ lục dựng riêng (mẫu `build_137058.py`) | `QUATEST 3 3030:2025, N2.TC.09` | mức KH nếu có | **Không** hiệu chỉnh Feller, **không** phiếu tính toán Excel; kết quả CFU/100 cm² ghi như KQTN; tổng số VSV hiếu khí, **nấm men, nấm mốc tách cột riêng** (người dùng chốt 05/11/2026); mã mẫu theo bảng vị trí KH (mục 13); lưới ảnh 3 cột giữ nhãn mã mẫu; khuôn phụ lục TBKQ: xem ngay dưới bảng |
