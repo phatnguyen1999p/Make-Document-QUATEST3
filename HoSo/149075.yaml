@@ -25,6 +25,9 @@ mo_ta: |
     3. Không có mức (như form) -> bảng 5 cột, Căn cứ "-", không Đánh giá.
     4. Ngày gửi mẫu = ngày BBLM 30/11/2026 (chưa có biên bản gửi mẫu).
 
+  16/12/2026: điền KQTN MTTN26023503.01 (NT1), .02 (NT2) — bản CHƯA KÝ; .03 là QC (TSS), không điền. Không ghi Minh là
+  người thực hiện (BBLM ký 'Hoàng Minh'). Phiếu ghi nhận mẫu 29/11, BBLM + tên ảnh ghi lấy mẫu 30/11 -> giữ 30/11.
+
   Chạy:  python lam.py 149075 [--pdf]
 cau_hinh:
   code6: '149075'
@@ -41,7 +44,7 @@ cau_hinh:
   scope_vn: Lấy mẫu và giám định chất lượng nước thải
   procedure: QUATEST 3 3030:2025, N2.TC.N.06
   equip: [mettler_s2]
-  executor: Minh
+  executor: '………'   # BBLM ký 'Hoàng Minh' -> không ghi (người dùng 16/12/2026); chờ GĐV cho tên
   witness_vn: đại diện Công ty TNHH Topband Smart Đồng Nai (Việt Nam)
   req_date: kqtn   # ngày yêu cầu cấp = ngày trên phiếu KQTN; chưa có KQTN -> ……… tô vàng (Minh 14/12/2026)
   send_date: 30/11/2026
@@ -51,6 +54,7 @@ cau_hinh:
   - kind: nt
     ky_hieu: 149075-NT1, NT2
     kqtn_key: NT
+    rename: [[crom vi, Crôm VI]]   # tên KQTN 'crom VI (Cr⁶⁺)' -> tên form (16/12/2026)
     hdr_2tang: true   # tiêu đề "Kết quả" trên, NT1 | NT2 dưới — như form 3. TBKQ.docx (người dùng 14/12/2026)
     members:
     - ky_hieu: 149075-NT1

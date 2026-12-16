@@ -50,8 +50,8 @@ cau_hinh:
     name_en: Nhat Khang Engineering Company Limited
     address_vn: 49/24/7A Nguyễn Hữu Cảnh, phường Thạnh Mỹ Tây, Thành phố Hồ Chí Minh
     address_en: 49/24/7A Nguyen Huu Canh street, Thanh My Tay ward, Ho Chi Minh City
-  location_vn: Phòng sạch của Bệnh viện Đa khoa Quốc tế Vinmec Nha Trang - Đường Trần Phú, phường Vĩnh Nguyên, Nha Trang, tỉnh Khánh Hòa
-  location_en: Cleanroom of Vinmec Nha Trang International General Hospital - Tran Phu street, Vinh Nguyen ward, Nha Trang, Khanh Hoa province
+  location_vn: Phòng sạch của Bệnh viện Đa khoa Quốc tế Vinmec Nha Trang - Đường Trần Phú, phường Nha Trang, tỉnh Khánh Hòa
+  location_en: Cleanroom of Vinmec Nha Trang International General Hospital - Tran Phu street, Nha Trang ward, Khanh Hoa province
   executor: Nam
   scope_vn: Đo nồng độ hạt bụi trong không khí phòng sạch theo ISO 14644-1:2015
   scope_en: Measurement of airborne particle concentration in cleanroom according to ISO 14644-1:2015
