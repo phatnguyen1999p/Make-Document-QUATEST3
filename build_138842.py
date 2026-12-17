@@ -305,6 +305,40 @@ def ecg_limited(e):
     return bad
 
 
+def owas_one_page(d) -> int:
+    """Mỗi bảng OWAS (1 người) nằm trọn 1 trang (người dùng yêu cầu 17/12/2026: "format cho bảng OWAS nằm đúng
+    trên 1 trang giấy"): bảng đầu sang trang mới cùng tiêu đề "KẾT QUẢ ĐÁNH GIÁ YẾU TỐ TÂM SINH LÝ…", các bảng
+    sau bắt đầu trang mới (đoạn ngăn 1pt có ngắt trang trước); hàng không chẻ qua trang, cả bảng đi liền nhau.
+    Không đổi cột, cỡ chữ, nội dung của form."""
+    from docx.text.paragraph import Paragraph
+    from docx.oxml import OxmlElement
+    from Core.Tools.mtld_form import tight_gap as _tight
+
+    owas = [t for t in d.tables if t.rows[0].cells[0].text.startswith("VỊ TRÍ ĐÁNH GIÁ")]
+    for k, t in enumerate(owas):
+        rows = t._tbl.findall(qn("w:tr"))
+        for i, tr in enumerate(rows):
+            trPr = tr.find(qn("w:trPr"))
+            if trPr is None:
+                trPr = OxmlElement("w:trPr"); tr.insert(0, trPr)
+            if trPr.find(qn("w:cantSplit")) is None:
+                trPr.insert(0, OxmlElement("w:cantSplit"))
+            for pp in tr.iter(qn("w:p")):
+                Paragraph(pp, d._body).paragraph_format.keep_with_next = i < len(rows) - 1
+        if k == 0:
+            head = next(p for p in d.paragraphs if p.text.strip().startswith("KẾT QUẢ ĐÁNH GIÁ YẾU TỐ TÂM SINH LÝ"))
+            head.paragraph_format.page_break_before = True
+            continue
+        prev = t._tbl.getprevious()
+        if prev is None or prev.tag != qn("w:p") or "".join(prev.itertext()).strip():
+            prev = OxmlElement("w:p"); t._tbl.addprevious(prev)
+        _tight(prev)
+        pf = Paragraph(prev, d._body).paragraph_format
+        pf.page_break_before = True
+        pf.keep_with_next = True
+    return len(owas)
+
+
 # ----------------------------------------------------------------------------------------------
 # Dựng báo cáo
 # ----------------------------------------------------------------------------------------------
@@ -794,6 +828,7 @@ def build_tbkq():
         if r.height is not None and r.height < docx.shared.Cm(1.2):
             r.height = docx.shared.Cm(1.2)
     drop_page_break_before(d, "TÀI LIỆU THAM KHẢO")
+    owas_one_page(d)
 
     TBKQ_DIR.mkdir(parents=True, exist_ok=True)
     out = TBKQ_DIR / f"TBKQ - viet - mtld - {CODE}.docx"
