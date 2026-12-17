@@ -55,7 +55,8 @@ Suy luận của AI (cần người dùng xác nhận)
 Chạy
 ----
     python build_138842.py          # DOCX + XLSX + Edoc
-    python build_138842.py --pdf    # thêm PDF (Word / Excel COM)
+    python build_138842.py --pdf    # thêm PDF (Word / Excel COM); PDF TBKQ tên DocHub `pdf/Q326D138842.pdf`
+                                    # (đổi từ `TBKQ - viet - mtld - Q326D138842.pdf`, người dùng đồng ý 17/12/2026)
 """
 from __future__ import annotations
 
@@ -952,7 +953,9 @@ if __name__ == "__main__":
         PDF_DIR.mkdir(parents=True, exist_ok=True)
         avoid_label_printer()
         try:
-            print("[OK]", convert_docx_to_pdf(str(t), str(PDF_DIR / (t.stem + ".pdf")), add_bg=False))
+            # Tên PDF trình ký theo chuẩn DocHub (người dùng đồng ý đổi 17/12/2026: "Đổi tên đi"); DOCX giữ tên cũ
+            # (báo cáo QTMTLĐ form riêng — AGENTS mục 1, 18).
+            print("[OK]", convert_docx_to_pdf(str(t), str(PDF_DIR / f"{CODE}.pdf"), add_bg=False))
             print("[OK]", convert_xlsx_to_pdf(str(x), str(PDF_DIR / (x.stem + ".pdf"))))
         finally:
             _restore_default_printer()
