@@ -38,6 +38,12 @@ mo_ta: |
     - Thời gian đo theo giờ máy (phiếu / BBLM không ghi giờ) -> không tính được độ lệch giờ.
     - Tên EN khách hàng do AI dịch (chưa có MST). Ngôn ngữ chứng thư: chưa có PYC -> chỉ dựng bản VN.
 
+  *** CẢNH BÁO 17/12/2026 (N2-PHAT): bản TBKQ / BCKQ / phiếu tính toán trên Z đã được SỬA TRỰC TIẾP bằng
+  Input\160007\_lam\sua_17_12.py (+ sua_keepnext_17_12.py): cấp sạch, giới hạn ISO, kết luận đạt / không đạt để trống '………' tô vàng
+  (anh Phát: không giấy nào ghi cấp sạch), 02_074AB còn 8 vị trí (phiếu 752→759). Engine phongsach chưa hỗ trợ cấp sạch rỗng
+  (cap bên dưới 'ISO 7 / ISO 8' chỉ là giá trị giữ chỗ suy từ zone máy) -> KHÔNG chạy lam.py 160007 để ghi đè bản Z; nếu
+  buộc phải dựng lại thì phải chạy lại 2 script trên sau khi dựng và kiểm địa chỉ 'phường Nha Trang, tỉnh Khánh Hòa'.
+
   Chạy: python lam.py 160007 [--pdf]
 cau_hinh:
   code: Q326D160007
@@ -93,7 +99,7 @@ cau_hinh:
       - {phong: Tầng 2 - P. Khóa khí (02_071), zero: 746, files: [750, 749, 747, 748], nhan: [M1, M2, M3, M4]}
       - {phong: Tầng 2 - Phòng 02_072A (phòng chuẩn bị hóa chất), zero: 774, files: [775, 776, 779, 778, 777], nhan: [M1, M2, M3, M4, M5]}
       - {phong: Tầng 2 - Phòng 02_072B (chiết tách DNA), zero: 761, files: 762-766, nhan: [M1, M2, M3, M4, M5]}
-      - {phong: Tầng 2 - P. Xét nghiệm vi sinh + P. Nuôi cấy (02_074A + 02_074B), zero: 751, files: 752-760, nhan: [M1, M2, M3, M4, M5, M6, M7, M8, M9]}
+      - {phong: Tầng 2 - P. Xét nghiệm vi sinh + P. Nuôi cấy (02_074A + 02_074B), zero: 751, files: 752-759, nhan: [M1, M2, M3, M4, M5, M6, M7, M8]}
       - {phong: Tầng 2 - P. Xét nghiệm sinh học phân tử (02_073), zero: 767, files: [770, 772, 771, 773, 768, 769], nhan: [M1, M2, M3, M4, M5, M6]}
       - {phong: Tầng 3 - Phòng mổ 1 (03_059), zero: 808, files: 809-818, nhan: [M1, M2, M3, M4, M5, M6, M7, M8, M9, M10]}
       - {phong: Tầng 3 - Phòng mổ 2 (03_061), zero: 780, files: [782, 781, 785, 784, 786, 790, 787, 789, 788, 783], nhan: [M1, M2, M3, M4, M5, M6, M7, M8, M9, M10]}
