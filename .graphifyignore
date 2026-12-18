@@ -1,0 +1,20 @@
+# graphify: chỉ quét mã nguồn + tài liệu quy tắc, bỏ dữ liệu hồ sơ / form / file lớn
+# (graphify đã tự theo .gitignore: Input/, HieuChuan/, MTLD/, Context/, scratch/, dist/…)
+Input/
+HieuChuan/
+MTLD/
+Nước/
+Context/
+ContextLuuTru/
+scratch/
+dist/
+graphify-out/
+New From 2026/
+Old Form 2025/
+QUY TRINH/
+TinhToan KQ Khi nen/
+CongCu/UpChungThu/build/
+CongCu/UpChungThu/dist/
+Core/Source Code/
+*.egg-info/
+__pycache__/
