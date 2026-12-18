@@ -658,7 +658,8 @@ def build_tbkq(cfg, n, sample, rows, is_en=False):
         _keep_rows(t._tbl, t._tbl.findall(qn("w:tr")))
         if sample.get("seal_photo"):
             b.photo(sample["seal_photo"])
-    else:
+    elif sample.get("thong_tin_mau", cfg.get("thong_tin_mau", True)):
+        # `thong_tin_mau: false` (mẫu hoặc cấu hình) -> bỏ hẳn dòng này (người dùng 17/12/2026, hồ sơ 145330)
         b.para(L("- Thông tin về quá trình lấy mẫu và hình ảnh mẫu niêm phong: -",
                  "- Information on the sampling process and photo of sealed sample: -"), space_before=6)
     if sample.get("members"):
