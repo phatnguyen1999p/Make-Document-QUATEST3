@@ -5,6 +5,8 @@ HieuChuan/
 MTLD/
 Nước/
 Context/
+# dữ liệu từng hồ sơ (YAML) — không phải kiến trúc, làm đồ thị đội > 50 % nút
+HoSo/
 ContextLuuTru/
 scratch/
 dist/
