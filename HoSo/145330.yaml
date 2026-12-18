@@ -1,0 +1,220 @@
+bo_dung: nuoc
+mo_ta: |
+  Q326D145330 — Công ty SGS Việt Nam TNHH (thầu chính) — lấy mẫu nước thải tại Nhà máy Bông Sen, Công ty TNHH Nestlé
+  Việt Nam (KCN Thăng Long II, Hưng Yên): 2 mẫu N1 (đầu vào), N2 (đầu ra), gói 33 thông số QCVN 40:2011/BTNMT, so giới hạn tiếp nhận KCN Thăng Long II (Exhibit 6.1);
+  2 chứng thư /2, /3 (chứng thư /1 dành cho kết quả QTMTLĐ, dựng riêng) VN + EN + BCKQ nước thải.
+  CHƯA CÓ KQTN (MTTN26023248.01–.02, nhận 26/11/2026, dự kiến trả 08/12/2026) -> bản chờ, kết quả + phương pháp PTN "………".
+
+  Nguồn (chép từ Z `2026\Q326D145330 - SGS - Nestle HY` về Input\145330, chỉ đọc):
+    - `145330 - BBLM 1.pdf` (2 trang scan, BBLM nước thải số Q326D145330, ngày 27/11/2026): PYC Q326D145330 ngày 12/11/2026;
+      Công ty SGS Việt Nam TNHH, 198 Nguyễn Thị Minh Khai, phường Xuân Hòa, Thành phố Hồ Chí Minh; "Lấy mẫu nước thải; đo
+      nhiệt độ, pH, clo dư tại hiện trường"; địa điểm "Nhà máy Bông Sen – Công ty TNHH Nestlé Việt Nam - Lô đất số P1A, Khu
+      công nghiệp Thăng Long II, huyện Mỹ Hào, tỉnh Hưng Yên"; 08h00 25/11/2026 – 17h00 27/11/2026 (chung cả hồ sơ, không
+      ghi giờ / ngày lấy mẫu nước); Seven2Go S2, Hach DR900; QUATEST 3 3030:2025, N2.TC.N.06; 02 mẫu N1 -> N2 (viết tay
+      "Lấy mẫu nước thải đầu vào, đầu ra"), không niêm phong. Trang 2: N1 đầu vào 26,2 °C, pH 8,26, clo dư "Không đo (*)"
+      (nền mẫu có sắc tố); N2 đầu ra 26,0 °C, pH 7,62, clo dư 0,22 mg/L. Chỉ tiêu theo QCVN 40:2011/BTNMT (gói đầy đủ).
+      Đại diện đơn vị yêu cầu ký "Nguyễn Hằng Hải" (chữ tay, chưa chắc); người thực hiện Nguyễn Tiến Phát.
+    - `145330 - hop dong dich vu.pdf` (hợp đồng Q326D145330 ký 12/11/2026): bên A SGS, MST 0100114025; 2.1.2 giám định nước
+      thải 33 chỉ tiêu, 02 mẫu; hiện trường 25, 26, 27/11/2026 tại KCN Thăng Long II, tỉnh Hưng Yên; không nêu mức so sánh.
+    - `145330 - PYC.pdf` (scan PKSCV + PYC giám định): mục 15 ngôn ngữ chứng thư bỏ trống, mục 10 MST bỏ trống.
+    - `PYC-Q326D145330.N2.3.pdf` (PYC thử nghiệm N2NV26005741, MTTN26023248, nhận 26/11/2026, dự kiến trả 08/12/2026):
+      .01, .02 cùng tên "Nước thải", 29 dòng (gói PCB, BVTV clo / phospho hữu cơ, phóng xạ, vi sinh QCVN 40:2025).
+    - Ảnh `Photo\Nước thải đầu vào` (4), `Photo\Nước thải đầu ra` (11; Zalo, tên file = 01/12/2026 16:53 / 17:09 — giờ gửi).
+    - MST 0100114025 (tax_helper 17/12/2026): CÔNG TY SGS VIỆT NAM TRÁCH NHIỆM HỮU HẠN / SGS VIETNAM LIMITED, 198 đường
+      Nguyễn Thị Minh Khai, Phường Xuân Hòa, TP Hồ Chí Minh, đang hoạt động — khớp BBLM.
+
+  Quyết định của người dùng:
+    - 17/12/2026: mức so sánh "Tạm tính cột B, rồi chờ t xem lại" -> cột B QCVN 40:2011/BTNMT (bản 11:47, đã thay).
+    - 17/12/2026 11:51: "Cập nhật ngưỡng" + ảnh Exhibit 6.1 TLIPII Wastewater Quality Standard (dấu Công ty TNHH Khu công
+      nghiệp Thăng Long II; lưu `Input\145330\Exhibit 6.1 - TLIPII Wastewater Quality Standard.jpg`) -> mức = cột "TLIPII
+      Internal Regulation (kq = 0,9; kf = 0,9)" (không dùng cột QCĐP 02/2019/HY), không tô vàng.
+    - 17/12/2026: "Dựng tiếng Anh thêm cho phần nước thải thôi" -> nước thải VN + EN; MTLĐ chỉ VN.
+    - 17/12/2026: "Bỏ phần thông tin mẫu trong kết quả nước thải" -> `seal: ''`: TBKQ VN/EN bỏ bảng Người chứng kiến /
+      Ký hiệu mẫu / Thời điểm lấy mẫu / Số niêm phong; rồi "bỏ phần thông tin đó" -> `thong_tin_mau: false` bỏ hẳn dòng "- Thông tin về
+      quá trình lấy mẫu …: -".
+
+  Suy luận của AI (cần người dùng xác nhận):
+    1. Ngưỡng TLIPII áp cả N1 (đầu vào) và N2 (đầu ra); chọn cột TLIPII Internal Regulation, không cột QCĐP 02/2019/HY.
+    2. Số chứng thư: QTMTLĐ /1 (BBLM, phiếu ghi chép MTLĐ số /1), nước thải N1 /2, N2 /3.
+    3. Ngày lấy mẫu nước: BBLM không ghi -> tạm 26/11/2026 (ngày PTN nhận mẫu MTTN26023248), tô vàng; giờ lấy mẫu "………".
+    4. Địa điểm: tên hành chính hiện hành chưa chắc (BBLM ghi "huyện Mỹ Hào", đã bỏ cấp huyện) -> ghi như phiếu ghi chép
+       "khu công nghiệp Thăng Long II, tỉnh Hưng Yên", tô vàng.
+    5. Clo dư N1: "Không đo" do nền mẫu -> `nen_mau` (ô "-" + ghi chú, AGENTS 0 (c)).
+    6. Tên EN thông số do AI dịch theo cách viết 109764; tên EN khách theo MST (SGS Vietnam Limited).
+
+  Chạy:  python lam.py 145330 [--pdf]
+cau_hinh:
+  code6: '145330'
+  loai: nuoc thai
+  kind: nt
+  en: true
+  names_en:
+    Nhiệt độ: Temperature
+    pH: pH
+    Độ màu: Colour
+    Nhu cầu oxy sinh hóa sau 5 ngày (BOD₅): Biochemical oxygen demand (BOD₅)
+    Nhu cầu oxy hóa học (COD): Chemical oxygen demand (COD)
+    Hàm lượng tổng chất rắn lơ lửng (TSS): Total suspended solids (TSS)
+    Hàm lượng asen (As): Arsenic (As)
+    Hàm lượng thủy ngân (Hg): Mercury (Hg)
+    Hàm lượng chì (Pb): Lead (Pb)
+    Hàm lượng cadmi (Cd): Cadmium (Cd)
+    Hàm lượng crom VI (Cr⁶⁺): Chromium VI (Cr⁶⁺)
+    Hàm lượng crom III (Cr³⁺): Chromium III (Cr³⁺)
+    Hàm lượng đồng (Cu): Copper (Cu)
+    Hàm lượng kẽm (Zn): Zinc (Zn)
+    Hàm lượng niken (Ni): Nickel (Ni)
+    Hàm lượng mangan (Mn): Manganese (Mn)
+    Hàm lượng sắt (Fe): Iron (Fe)
+    Hàm lượng xyanua tổng (CN⁻): Total cyanide (CN⁻)
+    Tổng phenol/ chỉ số phenol: Total phenol/ phenol index
+    Hàm lượng dầu mỡ khoáng (hydrocacbon): Mineral oil and grease (hydrocarbon)
+    Hàm lượng sunfua (S²⁻): Sulfide (S²⁻)
+    Hàm lượng florua (F⁻): Fluoride (F⁻)
+    Hàm lượng amoni (NH₄⁺ tính theo N): Ammonium (NH₄⁺ as N)
+    Hàm lượng nitơ tổng: Total nitrogen
+    Tổng phospho (P): Total phosphorus (P)
+    Hàm lượng clorua (Cl⁻): Chloride (Cl⁻)
+    Clo dư: Residual chlorine
+    Dư lượng thuốc bảo vệ thực vật họ chlor hữu cơ: Organochlorine pesticide residues
+    Dư lượng thuốc bảo vệ thực vật họ phospho hữu cơ: Organophosphorus pesticide residues
+    Dư lượng polychlorinated biphenyls (PCBs): Polychlorinated biphenyls (PCBs) residues
+    Coliforms: Coliforms
+    Tổng hoạt độ phóng xạ α: Gross α activity
+    Tổng hoạt độ phóng xạ β: Gross β activity
+  client_vn: Công ty SGS Việt Nam TNHH
+  client_en: SGS Vietnam Limited
+  address_vn: 198 Nguyễn Thị Minh Khai, phường Xuân Hòa, Thành phố Hồ Chí Minh
+  address_en: 198 Nguyen Thi Minh Khai street, Xuan Hoa ward, Ho Chi Minh City
+  reg_date: 12/11/2026
+  dates: [26/11/2026]
+  time_bckq: Ngày 26/11/2026 từ ……… đến ………
+  site_vn: Nhà máy Bông Sen – Công ty TNHH Nestlé Việt Nam, lô đất số P1A, khu công nghiệp Thăng Long II, tỉnh Hưng Yên
+  site_en: Bong Sen factory – Nestlé Vietnam Company Limited, lot P1A, Thang Long II industrial park, Hung Yen province
+  scope_vn: Lấy mẫu và giám định chất lượng nước thải
+  scope_en: Sampling and quality inspection of wastewater
+  procedure: QUATEST 3 3030:2025, N2.TC.N.06
+  equip: [mettler_s2, hach_dr900]
+  executor: Phát
+  thong_tin_mau: false     # người dùng 17/12/2026 "bỏ phần thông tin đó" -> bỏ hẳn dòng "- Thông tin về quá trình lấy mẫu …"
+  witness_vn: Nguyễn Hằng Hải – đại diện Công ty SGS Việt Nam TNHH
+  witness_en: Nguyen Hang Hai – representative of SGS Vietnam Limited
+  req_date: kqtn
+  highlight: ['26/11/2026', 'khu công nghiệp Thăng Long II, tỉnh Hưng Yên', 'Nguyễn Hằng Hải']
+  highlight_en: ['26/11/2026', 'Thang Long II industrial park, Hung Yen province', 'Nguyen Hang Hai']
+  highlight_bckq: ['26/11/2026', 'khu công nghiệp Thăng Long II, tỉnh Hưng Yên', 'Nguyễn Hằng Hải']
+  field_devices:
+    pH: Mettler Toledo Seven2Go S2
+    Nhiệt độ: Mettler Toledo Seven2Go S2
+    Clo dư: Hach DR900
+  samples:
+  - &nt1
+    kind: nt
+    cert_no: 2
+    ky_hieu: N1
+    kqtn_key: N1
+    time: '………'
+    seal: ''                # người dùng 17/12/2026 "Bỏ phần thông tin mẫu trong kết quả nước thải" -> bỏ bảng người chứng kiến / thời điểm / niêm phong (như 142705: giữ dòng "…: -")
+    equip: [mettler_s2, hach_dr900]
+    vi_tri: Nước thải đầu vào
+    vi_tri_en: Influent wastewater
+    chi_tieu: ''
+    params: &params
+    - [Nhiệt độ, °C, Đo tại hiện trường]
+    - [pH, '-', Đo tại hiện trường]
+    - [Độ màu, Pt-Co, '………']
+    - [Nhu cầu oxy sinh hóa sau 5 ngày (BOD₅), mg/L, '………']
+    - [Nhu cầu oxy hóa học (COD), mg/L, '………']
+    - [Hàm lượng tổng chất rắn lơ lửng (TSS), mg/L, '………']
+    - [Hàm lượng asen (As), mg/L, '………']
+    - [Hàm lượng thủy ngân (Hg), mg/L, '………']
+    - [Hàm lượng chì (Pb), mg/L, '………']
+    - [Hàm lượng cadmi (Cd), mg/L, '………']
+    - [Hàm lượng crom VI (Cr⁶⁺), mg/L, '………']
+    - [Hàm lượng crom III (Cr³⁺), mg/L, '………']
+    - [Hàm lượng đồng (Cu), mg/L, '………']
+    - [Hàm lượng kẽm (Zn), mg/L, '………']
+    - [Hàm lượng niken (Ni), mg/L, '………']
+    - [Hàm lượng mangan (Mn), mg/L, '………']
+    - [Hàm lượng sắt (Fe), mg/L, '………']
+    - [Hàm lượng xyanua tổng (CN⁻), mg/L, '………']
+    - [Tổng phenol/ chỉ số phenol, mg/L, '………']
+    - [Hàm lượng dầu mỡ khoáng (hydrocacbon), mg/L, '………']
+    - [Hàm lượng sunfua (S²⁻), mg/L, '………']
+    - [Hàm lượng florua (F⁻), mg/L, '………']
+    - [Hàm lượng amoni (NH₄⁺ tính theo N), mg/L, '………']
+    - [Hàm lượng nitơ tổng, mg/L, '………']
+    - [Tổng phospho (P), mg/L, '………']
+    - [Hàm lượng clorua (Cl⁻), mg/L, '………']
+    - [Clo dư, mg/L, Đo tại hiện trường]
+    - [Dư lượng thuốc bảo vệ thực vật họ chlor hữu cơ, mg/L, '………']
+    - [Dư lượng thuốc bảo vệ thực vật họ phospho hữu cơ, mg/L, '………']
+    - [Dư lượng polychlorinated biphenyls (PCBs), mg/L, '………']
+    - [Coliforms, MPN/100mL, '………']
+    - [Tổng hoạt độ phóng xạ α, Bq/L, '………']
+    - [Tổng hoạt độ phóng xạ β, Bq/L, '………']
+    limits: &limits
+      Nhiệt độ: '40'
+      pH: 6 – 9
+      Độ màu: '50'
+      Nhu cầu oxy sinh hóa sau 5 ngày (BOD₅): '300'
+      Nhu cầu oxy hóa học (COD): '350'
+      Hàm lượng tổng chất rắn lơ lửng (TSS): '200'
+      Hàm lượng asen (As): 0,0405
+      Hàm lượng thủy ngân (Hg): 0,00405
+      Hàm lượng chì (Pb): 0,081
+      Hàm lượng cadmi (Cd): 0,0405
+      Hàm lượng crom VI (Cr⁶⁺): 0,0405
+      Hàm lượng crom III (Cr³⁺): 0,162
+      Hàm lượng đồng (Cu): 1,62
+      Hàm lượng kẽm (Zn): 2,43
+      Hàm lượng niken (Ni): 0,162
+      Hàm lượng mangan (Mn): 0,405
+      Hàm lượng sắt (Fe): 0,81
+      Hàm lượng xyanua tổng (CN⁻): 0,0567
+      Tổng phenol/ chỉ số phenol: 0,081
+      Hàm lượng dầu mỡ khoáng (hydrocacbon): 4,05
+      Hàm lượng sunfua (S²⁻): 0,162
+      Hàm lượng florua (F⁻): 4,05
+      Hàm lượng amoni (NH₄⁺ tính theo N): '15'
+      Hàm lượng nitơ tổng: '60'
+      Tổng phospho (P): '15'
+      Hàm lượng clorua (Cl⁻): '405'
+      Clo dư: 0,81
+      Dư lượng thuốc bảo vệ thực vật họ chlor hữu cơ: 0,0405
+      Dư lượng thuốc bảo vệ thực vật họ phospho hữu cơ: 0,243
+      Dư lượng polychlorinated biphenyls (PCBs): 0,00243
+      Coliforms: 3 000
+      Tổng hoạt độ phóng xạ α: 0,1
+      Tổng hoạt độ phóng xạ β: '1'
+    hl_limits: false
+    standard_vn: Exhibit 6.1 TLIPII Wastewater Quality Standard - Tiêu chuẩn chất lượng nước thải của Khu công nghiệp Thăng
+      Long II (TLIPII Internal Regulation, Kq = 0,9; Kf = 0,9), do đại diện Công ty SGS Việt Nam TNHH cung cấp
+    standard_en: Exhibit 6.1 TLIPII Wastewater Quality Standard - Thang Long II industrial park wastewater quality standard
+      (TLIPII Internal Regulation, Kq = 0.9; Kf = 0.9), provided by the representative of SGS Vietnam Limited
+    limit_head: Giới hạn tiếp nhận ^(1)
+    limit_head_en: Acceptance limit ^(1)
+    limit_note: Giới hạn tiếp nhận theo TLIPII Internal Regulation (Kq = 0,9; Kf = 0,9) - Exhibit 6.1 TLIPII Wastewater Quality
+      Standard, do đại diện Công ty SGS Việt Nam TNHH cung cấp.
+    limit_note_en: Acceptance limit according to TLIPII Internal Regulation (Kq = 0.9; Kf = 0.9) - Exhibit 6.1 TLIPII Wastewater
+      Quality Standard, provided by the representative of SGS Vietnam Limited.
+    intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên với giới hạn tiếp nhận của Khu công nghiệp Thăng
+      Long II (TLIPII Internal Regulation, Kq = 0,9; Kf = 0,9):'
+    intro_en: 'Comparing the test results of parameters of the wastewater sample mentioned above with the acceptance limits of
+      Thang Long II industrial park (TLIPII Internal Regulation, Kq = 0.9; Kf = 0.9):'
+    field:
+      Nhiệt độ: 26,2
+      pH: 8,26
+      Clo dư: nen_mau
+    photo: !in 'Photo/Nước thải đầu vào/1796118782580_3013287783651783755_3013287783651783755_f6b3322b6b2359756cf7b45a4eda1385.jpg'
+  - <<: *nt1
+    cert_no: 3
+    ky_hieu: N2
+    kqtn_key: N2
+    vi_tri: Nước thải đầu ra
+    vi_tri_en: Effluent wastewater
+    field:
+      Nhiệt độ: 26,0
+      pH: 7,62
+      Clo dư: 0,22
+    photo: !in 'Photo/Nước thải đầu ra/1796119784185_3013287783651783755_3013287783651783755_a11bbf2d4fe1573535d6bd62fe3c8933.jpg'
