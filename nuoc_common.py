@@ -40,8 +40,10 @@ from build_nuoc_mau import (Body, cell_text, note_table, fix_cover, appendix_pro
 from Core.Models import Dossier, ClientInfo, PersonnelInfo
 from Core.Builders.bckq_builder import BCKQBuilder
 from Core.Builders.handlers.cleanroom import CleanroomHandler
-from Core.Builders.tag_context import PLACEHOLDER, merge_same_vertical, style_note_tables, appendix_total_field
-from Core.Styling.elements import add_document_ending_line
+from Core.Builders.tag_context import (PLACEHOLDER, merge_same_vertical, style_note_tables, appendix_total_field,
+                                       cover_context, render, open_tag_template, find_tagged_tables,
+                                       justify_body_text)
+from Core.Styling.elements import add_document_ending_line, strip_all_highlights
 from Core.Styling.tables import set_table_autofit_window, insert_image_to_cell, add_cant_split
 from Core.Tools.equipment_names import eq
 from Core.Tools.kqtn_reader import read_kqtn, read_kqtn_all
@@ -551,15 +553,138 @@ def split_merge_at(tbl, k):
 # ---------------------------------------------------------------------------
 # TBKQ một mẫu
 # ---------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# Template TAG TBKQ nước (Core/Templates/TBKQ - viet|en - nuoc.docx, người dùng yêu cầu 19/12/2026): bìa + khung
+# "Nội dung thực hiện" (bảng vị trí, niêm phong, ảnh). "Kết quả giám định" vẫn dựng bằng code (_tbkq_results).
+# Dựng lại template: python -m Core.Tools.build_tag_templates --only nuoc
+# Đường cũ (dựng TBKQ phòng sạch rồi xóa phụ lục, khung vẽ bằng code) giữ cho mẫu khách gửi (gui_mau), mẫu cùng vị trí
+# khác giờ (member_times), hoặc khi khai `tbkq_template: false` (cấu hình / mẫu).
+# ---------------------------------------------------------------------------
+WATER_TPL = os.path.join(WORKSPACE, "Core", "Templates", "TBKQ - {} - nuoc.docx")
+_MARK = {"seal": "§§ANH_NIEM_PHONG§§", "photo": "§§ANH_VI_TRI§§", "kq": "§§KET_QUA§§"}
+
+
+def _use_water_template(cfg, sample):
+    if not sample.get("tbkq_template", cfg.get("tbkq_template", True)):
+        return False
+    if sample.get("gui_mau") or (sample.get("members") and sample.get("member_times")):
+        return False
+    return os.path.isfile(WATER_TPL.format("viet")) and os.path.isfile(WATER_TPL.format("en"))
+
+
+def _site_photos(sample):
+    if sample.get("members"):
+        return [m["photo"] for m in (sample.get("members") or []) if m.get("photo")]
+    return [sample["photo"]] if sample.get("photo") else []
+
+
+def _water_context(d, cfg, sample, rows, is_en):
+    L = (lambda vn, en: en if is_en else vn)
+    ctx = cover_context(d, is_en)
+    ct = ct_full(sample, rows, is_en)
+    seal = sample.get("seal")
+    ctx.update(
+        nd_chi_dinh="được chỉ định bởi" if cfg.get("chi_dinh") else "theo yêu cầu của",   # form 120476 (138689)
+        nd_khach=cfg.get("client_en", cfg["client_vn"]) if is_en else cfg["client_vn"],
+        mau=[dict(vi_tri=(m.get("vi_tri_en") if is_en else None) or m["vi_tri"], ky_hieu=m["ky_hieu"], chi_tieu=ct)
+             for m in (sample.get("members") or [sample])],
+        niem_phong=dict(nguoi=L(sample.get("witness_vn", cfg.get("witness_vn", "")),
+                                sample.get("witness_en", cfg.get("witness_en", cfg.get("witness_vn", "")))),
+                        ky_hieu=sample["ky_hieu"], thoi_diem=sample["time"], so_niem=seal) if seal else None,
+        anh_niem_phong=_MARK["seal"] if seal else "",
+        # `thong_tin_mau: false` (mẫu hoặc cấu hình) -> bỏ hẳn dòng này (người dùng 17/12/2026, hồ sơ 145330)
+        thong_tin_mau=bool(sample.get("thong_tin_mau", cfg.get("thong_tin_mau", True))),
+        anh_vi_tri=_MARK["photo"] if _site_photos(sample) else "",
+        # ảnh chưa đặt tên -> để trống, ghi chú (người dùng chốt 16/11/2026); chứng thư gộp nhiều mẫu thì không
+        ghi_chu_anh="" if sample.get("members") else (sample.get("photo_note") or ""),
+        ket_qua=_MARK["kq"],
+    )
+    return ctx, ct
+
+
+def _render_water_template(d, cfg, sample, rows, is_en):
+    """Điền template nước; trả (doc, khuôn đoạn, khuôn Ghi chú, khuôn tiêu đề mục, chữ cột Chỉ tiêu)."""
+    doc = open_tag_template(WATER_TPL.format("en" if is_en else "viet"))
+    ctx, ct = _water_context(d, cfg, sample, rows, is_en)
+    render(doc, ctx, label=f"TBKQ nước {'EN' if is_en else 'VN'}")
+    strip_all_highlights(doc)
+    body = doc.element.body
+    kq = next(p for p in body.iter(qn("w:p")) if M._ptext(p).strip() == _MARK["kq"])
+    text_proto = copy.deepcopy(kq)                  # đoạn trơn của template (khuôn đoạn cho Body, như đường cũ)
+    for ch in [c for c in text_proto if c.tag != qn("w:pPr")]:
+        text_proto.remove(ch)
+    note_el = kq.getnext()                          # khuôn bảng Ghi chú nằm ngay sau {{ ket_qua }}
+    note_proto = copy.deepcopy(note_el)
+    body.remove(note_el)
+    head_el = next(p for p in body.iter(qn("w:p"))
+                   if M._ptext(p).strip() in ("Nội dung thực hiện", "Performance content"))
+    head_proto = copy.deepcopy(head_el)
+    justify_body_text(doc)                          # như đường cũ (save_outputs căn đều bìa; AGENTS mục 3, 30/11/2026)
+    return doc, text_proto, note_proto, head_proto, ct
+
+
+def _finish_water_frame(doc, b, sample, ct, is_en=False):
+    """Sau khi điền template: độ rộng / căn chữ / gộp ô bảng vị trí, chèn ảnh vào chỗ đánh dấu, xóa đánh dấu."""
+    sites = find_tagged_tables(doc, "nuoc_vi_tri")
+    if sites:
+        t = sites[0]
+        # ghi lại ô bằng cell_text như đường cũ: chữ có xuống dòng (vd "Trạm …\ntại thời điểm …", 160955) thành
+        # nhiều đoạn trong ô, không phải ngắt dòng của TAG
+        members = sample.get("members") or [sample]
+        for row, m in zip(t.rows[1:], members):
+            cell_text(row.cells[0], (m.get("vi_tri_en") if is_en else None) or m["vi_tri"])
+            cell_text(row.cells[1], m["ky_hieu"])
+            cell_text(row.cells[2], ct, align="left" if len(ct) > 40 else "center")
+        if sample.get("site_cols"):                 # độ rộng cột riêng mẫu (như Body.table)
+            ws = sample["site_cols"]
+            for gc, w in zip(t._tbl.tblGrid.findall(qn("w:gridCol")), ws):
+                gc.set(qn("w:w"), str(round(9355 * w / 100)))
+            for row in t.rows:
+                for c, w in zip(row._tr.findall(qn("w:tc")), ws):
+                    tcw = c.get_or_add_tcPr().find(qn("w:tcW"))
+                    if tcw is not None:
+                        tcw.set(qn("w:w"), str(round(50 * w)))
+                        tcw.set(qn("w:type"), "pct")
+        if len(t.rows) > 2:
+            merge_same_vertical(t, 2, 1)
+    for name in ("nuoc_vi_tri", "nuoc_niem_phong"):
+        for t in find_tagged_tables(doc, name):
+            for x in t._tbl.tblPr.findall(qn("w:tblDescription")):
+                t._tbl.tblPr.remove(x)
+    body = doc.element.body
+    for key in ("seal", "photo", "kq"):
+        p = next((p for p in body.iter(qn("w:p")) if M._ptext(p).strip() == _MARK[key]), None)
+        if p is None:
+            continue
+        b.anchor = p
+        if key == "seal" and sample.get("seal_photo"):
+            b.photo(sample["seal_photo"])
+        elif key == "photo":
+            photos = _site_photos(sample)
+            if sample.get("members"):
+                photo_grid(b, doc, photos, width_cm=min(sample.get("photo_cm", 7.5), PHOTO_MAX_CM),
+                           cols=sample.get("photo_cols"))
+            elif photos:                            # cỡ ảnh để bỏ trang thừa (135226)
+                b.photo(photos[0], width_cm=min(sample.get("photo_cm", 7.0), PHOTO_MAX_CM))
+        body.remove(p)
+    b.anchor = body.find(qn("w:sectPr"))
+
+
 def build_tbkq(cfg, n, sample, rows, is_en=False):
     """``is_en``: bản tiếng Anh (CONFIG ``en=True``; tên chỉ tiêu EN theo ``names_en``, câu chữ EN theo khung
     người dùng 131229 — người dùng yêu cầu 17/11/2026)."""
     d = make_dossier(cfg, sample, sub_no=n, multi=len(cfg["samples"]) > 1)
     d.ensure_output_directories()
-    src = CleanroomHandler(d).build_tbkq(is_en=is_en)
-    doc = Document(src)
-    kind = sample.get("kind", cfg.get("kind"))
     L = (lambda vn, en: en if is_en else vn)
+    use_tpl = _use_water_template(cfg, sample)
+    if use_tpl:                                     # template nước (19/12/2026); src = tên đích, không có file tạm
+        doc, text_proto, note_proto, head_proto, ct_tpl = _render_water_template(d, cfg, sample, rows, is_en)
+        mid = f"{n} - " if n else ""
+        src = os.path.join(d.tbkq_dir, f"TBKQ - {L('viet', 'en')} - {mid}{sample.get('loai', cfg['loai'])} - {d.code}.docx")
+    else:
+        src = CleanroomHandler(d).build_tbkq(is_en=is_en)
+        doc = Document(src)
+    kind = sample.get("kind", cfg.get("kind"))
     fix_cover(doc, is_en, header_colon=kind in ("nu", "nsh"))
     if kind in ("nu", "nsh") and not is_en:                       # header nước BYT 'Ngày: ' cả khi ngày còn '………' (AGENTS mục 2)
         for sec in doc.sections:
@@ -592,6 +717,11 @@ def build_tbkq(cfg, n, sample, rows, is_en=False):
             if row.cells[0].text.strip().startswith(("Căn cứ", "Applicable")):
                 for r_el in row.cells[-1]._tc.iter(qn("w:r")):
                     _set_hl(r_el)
+    if use_tpl:
+        b = Body(doc, text_proto)
+        head = make_head(b, head_proto)
+        _finish_water_frame(doc, b, sample, ct_tpl, is_en)
+        return _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, is_en)
     text_proto, note_proto, head_proto = appendix_protos(doc)
     b = Body(doc, text_proto)
     head = make_head(b, head_proto)
