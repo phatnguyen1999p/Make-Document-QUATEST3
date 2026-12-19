@@ -551,14 +551,9 @@ def tbkq_post(path: str, ops: dict):
     doc = docx.Document(path)
     if "bia_gon" in ops:
         _cover(doc, ops["bia_gon"])
-    if ops.get("dam_khong_dat"):   # giá trị Không đạt -> in đậm (AGENTS mục 3)
-        for t in doc.tables:
-            for r in t.rows:
-                cells = r.cells
-                if len(cells) >= 5 and cells[-1].text.strip() in ("Không đạt", "Fail"):
-                    for p in cells[2].paragraphs:
-                        for run in p.runs:
-                            run.bold = True
+    if ops.get("dam_khong_dat"):   # giá trị Không đạt -> in đậm (AGENTS mục 3); handler tủ đã làm sẵn từ 19/12/2026
+        from Core.Styling.fail_style import bold_fail_rows
+        bold_fail_rows(doc)
     if ops.get("anh_3cot_cm"):
         _shrink_photos(doc, ops["anh_3cot_cm"])
     if ops.get("de_muc_10_thanh_9"):

@@ -1011,7 +1011,10 @@ def op_do_on_khong_danh_gia(doc, c):
 
 
 def op_dam_khong_dat(doc, c):
-    """Giá trị không đạt in đậm (AGENTS mục 3): nhiệt độ, độ ẩm, độ ồn, chênh áp, ACH."""
+    """Giá trị không đạt in đậm (AGENTS mục 3): nhiệt độ, độ ẩm, độ ồn, chênh áp, ACH.
+    Từ 19/12/2026 handler phòng sạch tự in đậm TỪNG ô vượt mức (Core/Styling/fail_style) cho mọi hồ sơ — bước này
+    (in đậm cả cột khi có phòng không đạt, kể cả phòng đạt) không chạy nữa; giữ tên để YAML cũ không lỗi."""
+    return
     R_, OK = c.R, c.R.ok
     targets = []
     if OK.get("t") is False:

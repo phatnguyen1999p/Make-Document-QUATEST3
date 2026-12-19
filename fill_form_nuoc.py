@@ -30,6 +30,7 @@ from docx.oxml.ns import qn
 WS = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, WS)
 from Core.Tools.kqtn_reader import read_kqtn           # noqa: E402
+from Core.Styling.fail_style import bold_cell           # noqa: E402
 from fill_131229 import fill_runs, dash_numbering, txt  # noqa: E402
 from fill_135226 import highlight                       # noqa: E402
 
@@ -238,6 +239,7 @@ def main(h6, pdf):
             report.append(f"{name}: '{old}' -> '{v}'")
         if not lim_ok(v, txt(tcs[5]).strip()):
             fails.append(name)
+            bold_cell(tcs[4])                              # giá trị không đạt in đậm (AGENTS mục 3)
     fix_methods(rt._tbl, kq_methods, report)
     nt = next(t for t in d.tables if t.rows[0].cells[0].text.strip().startswith("Ghi chú"))
     rows2 = [tr for tr in nt._tbl.findall(qn("w:tr")) if txt(tr).strip().startswith("(2)")]

@@ -45,6 +45,7 @@ from ...Styling import (
     merge_stt_column_child_rows,
     get_fumehood_row_heights,
 )
+from ...Styling.fail_style import is_fail_text   # giá trị không đạt in đậm (AGENTS mục 3)
 from ..tag_context import render_cover, build_tem_tu_doc
 from ...Styling.tables import add_tbl_header, add_cant_split, set_cell_margins, A_NS
 from ...Tools.fumehood_calc import generate_sash_measurement_image
@@ -395,7 +396,7 @@ class FumeHoodHandler:
                     tcPr.append(parse_xml(f'<w:tcW xmlns:w="{W_NS}" w:w="{widths[c_idx]}" w:type="dxa"/>'))
                 set_cell_content(row.cells[0], stt, font_size=13, align=WD_ALIGN_PARAGRAPH.CENTER, valign="top", space_before=3, space_after=3)
                 set_cell_content(row.cells[1], param, font_size=13, align=WD_ALIGN_PARAGRAPH.LEFT, valign="top", space_before=3, space_after=3)
-                set_cell_content(row.cells[2], res_v, font_size=13, align=WD_ALIGN_PARAGRAPH.CENTER, valign="top", space_before=3, space_after=3)
+                set_cell_content(row.cells[2], res_v, bold=is_fail_text(assess_v), font_size=13, align=WD_ALIGN_PARAGRAPH.CENTER, valign="top", space_before=3, space_after=3)
                 set_cell_content(row.cells[3], lim_v, font_size=13, align=WD_ALIGN_PARAGRAPH.CENTER, valign="top", space_before=3, space_after=3)
                 if has_assessment:
                     set_cell_content(row.cells[4], assess_v, bold=(assess_v != "-"), italic=(assess_v != "-"), font_size=13, align=WD_ALIGN_PARAGRAPH.CENTER, valign="top", space_before=3, space_after=3)

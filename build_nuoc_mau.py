@@ -611,8 +611,9 @@ def build_tbkq_sludge(d, code6, sp):
     t = b.table(2, 4, [30, 20, 14, 36])
     for j, h in enumerate(["Tính chất nguy hại", "Phương pháp", "Kết quả", "Ngưỡng CTNH ^(1)"]):
         cell_text(t.rows[0].cells[j], h)
+    ph_bad = not 2.0 < (_num(sp["ph"][0])[1] or 7) < 12.5          # vượt ngưỡng CTNH -> in đậm (AGENTS mục 3)
     for j, v in enumerate(["Tính kiềm/ tính axit (pH)", "US EPA 9045D", sp["ph"][0], sp["ph"][1]]):
-        cell_text(t.rows[1].cells[j], v)
+        cell_text(t.rows[1].cells[j], v, bold=(j == 2 and ph_bad))
     _keep_rows(t._tbl, t._tbl.findall(qn("w:tr")))
     nt = note_table(b, note_proto, [vim, ("(1)", "Ngưỡng chất thải nguy hại tại QCVN 07:2025/BNNMT, bảng 1.")])
     _keep_rows(nt, nt.findall(qn("w:tr"))[:-1])
@@ -628,7 +629,9 @@ def build_tbkq_sludge(d, code6, sp):
             cell_text(c[0], str(i))
             cell_text(c[1], name, align="left")
             cell_text(c[2], meth.replace(" & ", " &\n"))
-            cell_text(c[3], res)
+            op, v = _num(res.split("\n")[0])
+            _, lv = _num(thr.lstrip("≥> "))
+            cell_text(c[3], res, bold=(v is not None and lv is not None and op != "<" and v >= lv))   # vượt ngưỡng in đậm
             cell_text(c[4], thr)
         merge_same_vertical(t, 2, 1)
         trs = t._tbl.findall(qn("w:tr"))
