@@ -234,6 +234,10 @@ class V:
         oks = [self.col_ok(kind, j, v) for j, v in vals]
         return all(ok is not False for ok in oks)
 
+    def fails(self, kind, row):
+        """Cột nào của dòng ``row`` không phù hợp mức (giá trị in đậm — AGENTS mục 3)."""
+        return [self.col_ok(kind, j, self.value(kind, x)) is False for j, x in enumerate(self.raws(row))]
+
     def limit_text(self, kind, is_en, j=0):
         lim = self.col_limit(kind, j)
         if lim is None:
@@ -763,10 +767,17 @@ def _build_tbkq_tpl(v: V, d, is_en: bool, layout) -> str:
         merge_runs(lambda r: (r[0], r[3]), 0, lambda r: v.room(r[3], is_en))
         merge_runs(lambda r: r[0], 3, lambda r: v.content(r[0], is_en))
         _keep_table_head(t._tbl, 4)
-    for t in find_tagged_tables(doc, "vs_ket_qua"):
+    specs = [(kind, g) for kind in v.kinds for g in v.groups(kind)]
+    for t, (kind, g) in zip(find_tagged_tables(doc, "vs_ket_qua"), specs):
         trs = t._tbl.findall(_qn("w:tr"))
         _keep_rows(trs[:4])
         _keep_rows(trs[-3:])
+        for k, row in enumerate(v.rows[kind], start=2):       # giá trị không phù hợp in đậm (AGENTS mục 3)
+            bad = v.fails(kind, row)
+            for c, j in enumerate(g):
+                if bad[j]:
+                    for run in t.rows[k].cells[1 + c].paragraphs[0].runs:
+                        run.bold = True
     for name in ("vs_vi_tri", "vs_ket_qua"):
         for t in find_tagged_tables(doc, name):
             for x in t._tbl.tblPr.findall(_qn("w:tblDescription")):
@@ -890,9 +901,9 @@ def build_tbkq(v: V, d, is_en: bool, layout) -> str:
                 unshade(t.rows[1].cells[1 + c])
             for k, row in enumerate(data, start=2):
                 cell_text(t, t.rows[k].cells[0], row[0])
-                raws = v.raws(row)
-                for c, j in enumerate(g):
-                    cell_text(t, t.rows[k].cells[1 + c], v.value(kind, raws[j], is_en))
+                raws, bad = v.raws(row), v.fails(kind, row)
+                for c, j in enumerate(g):       # giá trị không phù hợp in đậm (AGENTS mục 3)
+                    cell_text(t, t.rows[k].cells[1 + c], v.value(kind, raws[j], is_en), bold=bad[j])
             if lim:  # dòng cuối: mức quy định của khách hàng (AGENTS mục 3) — nhãn ở cột vị trí, mức ở cột kết quả
                 foot = t.rows[-1].cells   # (người dùng 19/12/2026)
                 cell_text(t, foot[0], "Specified limit" if is_en else "Mức quy định")
