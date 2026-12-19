@@ -45,6 +45,7 @@ from Core.Builders.tag_context import (PLACEHOLDER, merge_same_vertical, style_n
                                        justify_body_text)
 from Core.Styling.elements import add_document_ending_line, strip_all_highlights
 from Core.Styling.tables import set_table_autofit_window, insert_image_to_cell, add_cant_split
+from Core.Styling.fail_style import mark_fail, bold_marked   # giá trị không phù hợp in đậm (AGENTS mục 3)
 from Core.Tools.equipment_names import eq
 from Core.Tools.kqtn_reader import read_kqtn, read_kqtn_all
 from Core.Tools.qa_check import check_single_docx
@@ -632,7 +633,7 @@ def _bun_context(sample, rows, is_en, names_en):
         _, v = M._num(r["result"])
         ok = None if v is None else 2.0 < v < 12.5          # ngưỡng CTNH: pH ≥ 12,5 hoặc pH ≤ 2,0
         ctx["tc"] = dict(muc=f"9.2.{k}.", mark=f"({k})", ten=L("Tính kiềm/ tính axit (pH)", "Alkalinity/ acidity (pH)"),
-                         pp=r["method"], kq=num(r["result"]), nguong=num(L(thr, _bun_en(thr))),
+                         pp=r["method"], kq=mark_fail(num(r["result"]), ok), nguong=num(L(thr, _bun_en(thr))),
                          danh_gia=PLACEHOLDER if ok is None else
                          L("không vượt" if ok else "vượt", "does not exceed" if ok else "exceeds"))
     moist = opt.get("do_am")
@@ -646,8 +647,10 @@ def _bun_context(sample, rows, is_en, names_en):
             res = r["result"]
             if key == "td" and moist and "\n" not in res and PLACEHOLDER not in res:
                 res = M.dry_value(res, moist)
-            dong.append(dict(ten=name(r), pp=r["method"].replace(" & ", " &\n"), kq=num(res),
-                             nguong=num(L(lim_of(sample, r["name"]), _bun_en(lim_of(sample, r["name"])))), _over=_bun_over(res, lim_of(sample, r["name"]))))
+            over = _bun_over(res, lim_of(sample, r["name"]))
+            dong.append(dict(ten=name(r), pp=r["method"].replace(" & ", " &\n"),
+                             kq=mark_fail(num(res), not over),       # vượt ngưỡng CTNH in đậm (AGENTS mục 3)
+                             nguong=num(L(lim_of(sample, r["name"]), _bun_en(lim_of(sample, r["name"])))), _over=over))
         ctx[key] = dict(muc=f"9.2.{k}.", mark=f"({k})", dong=dong)
         hi = [x["ten"].split("\n")[0] for x in dong if x["_over"]]
         ctx["danh_gia"].append(dict(
@@ -680,6 +683,7 @@ def _finish_bun(cfg, n, sample, d, src, doc, is_en=False):
                 _keep_rows(t._tbl, trs[-2:])
             for x in t._tbl.tblPr.findall(qn("w:tblDescription")):
                 t._tbl.tblPr.remove(x)
+    bold_marked(doc)                                # giá trị vượt ngưỡng in đậm (Core/Styling/fail_style)
     style_note_tables(doc)
     _highlight_ph(doc)
     highlight_text(doc, L(list(cfg.get("highlight", [])) + list(sample.get("highlight", [])),
@@ -1097,10 +1101,16 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
             for k in range(len(r["results"])):      # ký hiệu LOQ từng mẫu (138167, 30/11/2026)
                 if (r.get("loqs") or [])[k:k + 1] == [True] and not r["group"]:
                     vals[f"res{k}"] += f" ^{loq_mark}"
+        bad = {}                                    # mẫu thành phần vượt mức -> in đậm cột của mẫu đó (AGENTS mục 3)
+        if sample.get("members") and sample.get("rows") is None and not r["group"]:
+            for k, v in enumerate(r["results"]):
+                if v and PLACEHOLDER not in str(v):
+                    bad[f"res{k}"] = ((has_lim and evaluate(v, lim) is False)
+                                      or (has_lim2 and evaluate(v, lim2) is False))
         cell_text(c[0], str(i))
         for j, key in enumerate(cols, start=1):
             cell_text(c[j], vals[key], align="left" if key == "name" else "center",
-                      bold=(key == "result" and ok is False))
+                      bold=(key == "result" and ok is False) or bool(bad.get(key)))
     cols = sample.get("cols") or (["name", "unit", "method", "result"] + (["limit"] if has_lim else [])
                                   + (["limit2"] if has_lim2 else []))
     if sample.get("members") and sample.get("rows") is None:   # vị trí cột theo bảng nhiều mẫu

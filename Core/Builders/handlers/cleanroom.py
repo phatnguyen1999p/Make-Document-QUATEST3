@@ -23,6 +23,7 @@ import os
 
 from ...Models.dossier import Dossier
 from ...Styling import strip_all_highlights, add_document_ending_line, drop_section_gaps, strip_image_crops
+from ...Styling.fail_style import mark_fail, bold_marked
 from ...Tools.tag_engine import TagImage
 from ..tag_context import (
     PLACEHOLDER,
@@ -147,9 +148,10 @@ class CleanroomHandler:
                 for p in g.get("diem", []):
                     vals = list(p.get("gia_tri") or []) + [""] * n
                     vals = vals[:n]
+                    ok_p = [within(v, "≤ " + l) if l else None for v, l in zip(vals, lim)]
                     diem.append({"khu_vuc": kv(p.get("khu_vuc"), p.get("khu_vuc_en")), "vi_tri": str(p.get("vi_tri", "")),
-                                 "v": [_num_text(v, is_en) for v in vals]})
-                    oks += [within(v, "≤ " + l) if l else None for v, l in zip(vals, lim)]
+                                 "v": [mark_fail(_num_text(v, is_en), ok) for v, ok in zip(vals, ok_p)]})   # vượt mức in đậm
+                    oks += ok_p
                 cap = str(g.get("cap", "")).strip()
                 cap = cap[4:].strip() if cap.upper().startswith("ISO ") else cap
                 groups.append({"cap": cap or PLACEHOLDER, "gioi_han": lim, "diem": diem,
@@ -160,8 +162,11 @@ class CleanroomHandler:
         # --- Vi sinh ---
         ctx["vi_sinh"] = []
         for g in _as_list(rd.get("vi_sinh")):
+            gh = str(g.get("gioi_han") or "").strip()
+            gh = gh if gh[:1] in ("≤", "<", "≥", ">") or not gh else "≤ " + gh
             diem = [{"khu_vuc": kv(p.get("khu_vuc"), p.get("khu_vuc_en")), "vi_tri": str(p.get("vi_tri", "")),
-                     "gia_tri": _num_text(p.get("gia_tri", ""), is_en)} for p in g.get("diem", [])]
+                     "gia_tri": mark_fail(_num_text(p.get("gia_tri", ""), is_en),
+                                          within(p.get("gia_tri", ""), gh) if gh else None)} for p in g.get("diem", [])]
             ctx["vi_sinh"].append({"cap": str(g.get("cap") or PLACEHOLDER), "gioi_han": _num_text(g.get("gioi_han") or PLACEHOLDER, is_en),
                                    "trang_so_do": str(g.get("trang_so_do") or PLACEHOLDER), "diem": diem})
 
@@ -176,6 +181,7 @@ class CleanroomHandler:
                     row[k] = dec(r.get(k, "-"), is_en) if r.get(k) not in (None, "") else "-"
                     if row[k] != "-":
                         oks.append(within(row[k], muc[mk]))
+                        row[k] = mark_fail(row[k], oks[-1])
                 dong.append(row)
             ctx["nhiet_am"] = dict(muc, dong=dong, ds_khu_vuc=ds(r["khu_vuc"] for r in dong), ket_luan=kl(na, all_ok(oks)))
         else:
@@ -189,6 +195,7 @@ class CleanroomHandler:
                 row = {"khu_vuc_1": kv(r.get("khu_vuc_1"), r.get("khu_vuc_1_en")), "khu_vuc_2": kv(r.get("khu_vuc_2"), r.get("khu_vuc_2_en")),
                        "gia_tri": dec(r.get("gia_tri", ""), is_en), "muc": dec(r.get("muc", "-"), is_en)}
                 oks.append(within(row["gia_tri"], row["muc"]))
+                row["gia_tri"] = mark_fail(row["gia_tri"], oks[-1])
                 dong.append(row)
             ctx["chenh_ap"] = {"dong": dong, "ket_luan": kl(ca, all_ok(oks))}
         else:
@@ -202,7 +209,10 @@ class CleanroomHandler:
             diem = [{"khu_vuc": kv(p.get("khu_vuc"), p.get("khu_vuc_en")), "vi_tri": str(p.get("vi_tri", "")),
                      "gia_tri": dec(p.get("gia_tri", ""), is_en)} for p in g.get("diem", [])]
             muc = dec(hepa_leak_limit(g), is_en)
-            ok = all_ok(within(p["gia_tri"], muc) for p in diem)
+            ok_p = [within(p["gia_tri"], muc) for p in diem]
+            ok = all_ok(ok_p)
+            for p, o in zip(diem, ok_p):
+                p["gia_tri"] = mark_fail(p["gia_tri"], o)
             ctx["hepa"].append({"diem": diem, "muc": muc, "trang_so_do": str(g.get("trang_so_do") or PLACEHOLDER),
                                 "ds_khu_vuc": ds(p["khu_vuc"] for p in diem), "ket_luan": kl(g, ok)})
 
@@ -235,6 +245,10 @@ class CleanroomHandler:
                              "ach": _num_text(info.get("ach", ""), is_en)})
             for name, info in phong.items():
                 oks.append(within(info.get("ach", ""), "≥ " + str(g.get("muc_ach", ""))) if g.get("muc_ach") else None)
+            room_ok = {name: (within(info.get("ach", ""), "≥ " + str(g.get("muc_ach", ""))) if g.get("muc_ach") else None)
+                       for name, info in phong.items()}
+            for p, dp in zip(g.get("diem", []), diem):                 # ACH phòng không đạt in đậm
+                dp["ach"] = mark_fail(dp["ach"], room_ok.get(p.get("khu_vuc", "")))
             ctx["luu_luong"].append({"diem": diem, "muc_ach": muc, "trang_so_do": str(g.get("trang_so_do") or PLACEHOLDER),
                                      "ds_khu_vuc": ds(p["khu_vuc"] for p in diem), "ket_luan": kl(g, all_ok(oks))})
         return ctx
@@ -260,6 +274,7 @@ class CleanroomHandler:
         doc = open_tag_template(self.template_en if is_en else self.template_vn)
         render(doc, self.build_context(is_en), label=f"TBKQ phòng sạch {'EN' if is_en else 'VN'}")
         self._merge_rooms(doc)
+        bold_marked(doc)                # giá trị không phù hợp in đậm (Core/Styling/fail_style, AGENTS mục 3)
         ensure_result_tables(doc)
         format_assessments(doc)
         keep_intros_with_next(doc)
