@@ -3,6 +3,7 @@ r"""
 Bộ dựng chung hồ sơ VI SINH KHÔNG KHÍ / BỀ MẶT theo khuôn TBKQ K Pack (Q326D124796, AGENTS mục 8C) —
 ``bo_dung: vi_sinh`` (12/12/2026). Mẫu: ``HoSo/143038.yaml`` (Opella: không khí Buck 9 vị trí + bề mặt Rodac 6 vị trí,
 mức của khách hàng, sơ đồ draw.io vẽ lại từ sơ đồ tay). Chuyển từ ``build_143038.py`` (script cũ giữ lại).
+TBKQ dựng theo template TAG `Core/Templates/TBKQ - viet/en - vi sinh.docx` (19/12/2026; `tbkq_template: false` -> đường cũ).
 Chưa gồm (vẫn script riêng): ảnh gom nhóm có chú thích (134179/2, 135843/2), bảng không cột khu vực / nấm men nấm
 mốc tách cột (137058), khí nén kèm vi sinh.
 
@@ -617,7 +618,130 @@ def _block_spec(v: V, kind, is_en):
              "bề mặt được lấy mẫu."))
 
 
+# ---------------------------------------------------------------------------------------------------------------------
+# TBKQ theo template TAG `Core/Templates/TBKQ - viet/en - vi sinh.docx` (build_tag_templates --only vi_sinh,
+# 19/12/2026). Đường cũ (khung phòng sạch rồi vẽ lại phụ lục bằng code) giữ khi khai `tbkq_template: false`.
+# ---------------------------------------------------------------------------------------------------------------------
+VS_TPL = os.path.join(WORKSPACE, "Core", "Templates", "TBKQ - {} - vi sinh.docx")
+_MARK_ANH, _MARK_SO_DO = "§§ANH§§", "§§SO_DO§§"
+
+
+def _use_template(v: V) -> bool:
+    if not v.cfg.get("tbkq_template", True):
+        return False
+    return all(os.path.isfile(VS_TPL.format(x)) for x in ("viet", "en"))
+
+
+def _tpl_context(v: V, d, is_en: bool, layout) -> dict:
+    from Core.Builders.tag_context import cover_context
+    from Core.Tools.wording import customer_source
+    cl = v.client
+    st = v.cfg.get("trang_thai_xuong") or {"vn": "không hoạt động sản xuất.", "en": "Not in operation."}
+    cap = (v.cfg.get("so_do") or {}).get("chu_thich") or ["Sơ đồ 1: Vị trí lấy mẫu vi sinh vật",
+                                                          "Diagram 1: Microbial sampling locations"]
+    multi = len(v.kinds) > 1
+    khoi = []
+    for n, kind in enumerate(v.kinds):
+        title, hdr, unit, lod_note = _block_spec(v, kind, is_en)
+        lim = v.lim(kind)
+        khoi.append(dict(
+            tieu_de=f"9.2.{n + 1} {title}" if multi else title, cot=hdr, don_vi=unit,
+            dong=[dict(ky_hieu=r[0], kq=v.value(kind, r[5], is_en)) for r in v.rows[kind]],
+            muc=v.limit_text(kind, is_en) if lim else "", ghi_chu_lod=lod_note,
+            ghi_chu_muc=(f"The specified limit is {customer_source(cl.name_en, True)}." if is_en else
+                         f"Mức quy định {customer_source(cl.name_vn, False)}.") if lim else "",
+            danh_gia=v.assessment_text(kind, is_en) if lim else ""))
+    ctx = cover_context(d, is_en)
+    ctx.update(
+        khach=cl.name_en if is_en else cl.name_vn, trang_thai=st["en" if is_en else "vn"],
+        vi_tri=[dict(khu_vuc=v.room(r[2], is_en), vi_tri=r[4] if is_en else r[3], ky_hieu=r[0],
+                     noi_dung=v.content(k, is_en)) for k in v.kinds for r in v.rows[k]],
+        anh=_MARK_ANH if v.cfg.get("anh") else "", so_do=_MARK_SO_DO if layout else "",
+        chu_thich_so_do=cap[1 if is_en else 0], chi_tieu=v.item[1 if is_en else 0], khoi=khoi)
+    return ctx
+
+
+class _At:
+    """Body tối giản cho photo_grid2: ghi khối vào trước một đoạn đánh dấu."""
+
+    def __init__(self, doc, anchor):
+        self.doc, self.anchor = doc, anchor
+
+    def emit(self, el):
+        self.anchor.addprevious(el)
+        return el
+
+
+def _build_tbkq_tpl(v: V, d, is_en: bool, layout) -> str:
+    from docx.shared import Cm
+    from docx.text.paragraph import Paragraph
+    from Core.Builders.tag_context import (open_tag_template, render, style_note_tables, appendix_total_field,
+                                           find_tagged_tables, justify_body_text)
+    from Core.Styling.elements import add_document_ending_line, strip_all_highlights
+    from Core.Styling.paragraphs import set_assessment_paragraph
+    doc = open_tag_template(VS_TPL.format("en" if is_en else "viet"))
+    render(doc, _tpl_context(v, d, is_en, layout), label=f"TBKQ vi sinh {'EN' if is_en else 'VN'}")
+    strip_all_highlights(doc)
+    justify_body_text(doc)          # bìa như đường cũ (save_outputs của handler phòng sạch căn đều trước khi vẽ phụ lục)
+    # bảng vị trí: gộp ô khu vực (theo loại mẫu + phòng) và ô nội dung (theo loại mẫu) như location_table
+    rows = [(k, *r) for k in v.kinds for r in v.rows[k]]
+    for t in find_tagged_tables(doc, "vs_vi_tri"):
+        t._size, t._gap = 13, 1
+
+        def merge_runs(key, col, text_of):
+            start = 1
+            for i in range(2, len(rows) + 2):
+                if i == len(rows) + 1 or key(rows[i - 1]) != key(rows[start - 1]):
+                    c = t.rows[start].cells[col]
+                    if i - 1 > start:
+                        c = c.merge(t.rows[i - 1].cells[col])
+                    cell_text(t, c, text_of(rows[start - 1]), align="left" if col == 0 else "center")
+                    start = i
+        merge_runs(lambda r: (r[0], r[3]), 0, lambda r: v.room(r[3], is_en))
+        merge_runs(lambda r: r[0], 3, lambda r: v.content(r[0], is_en))
+        _keep_table_head(t._tbl, 4)
+    for t in find_tagged_tables(doc, "vs_ket_qua"):
+        trs = t._tbl.findall(_qn("w:tr"))
+        _keep_rows(trs[:4])
+        _keep_rows(trs[-3:])
+    for name in ("vs_vi_tri", "vs_ket_qua"):
+        for t in find_tagged_tables(doc, name):
+            for x in t._tbl.tblPr.findall(_qn("w:tblDescription")):
+                t._tbl.tblPr.remove(x)
+    body = doc.element.body
+    for p_el in list(body.iter(_qn("w:p"))):
+        txt = _ptext(p_el).strip()
+        if txt == _MARK_ANH:
+            photo_grid2(v, _At(doc, p_el), (v.cfg.get("anh") or {}).get("rong_tbkq", 7.0))
+            body.remove(p_el)
+        elif txt == _MARK_SO_DO:
+            for r in p_el.findall(_qn("w:r")):
+                p_el.remove(r)
+            Paragraph(p_el, doc._body).add_run().add_picture(
+                layout["en" if is_en else "vn"], width=Cm((v.cfg.get("so_do") or {}).get("rong_tbkq_cm", 15.0)))
+    sect_i = next(i for i, el in enumerate(body) if el.tag == _qn("w:p")
+                  and el.find(f"{_qn('w:pPr')}/{_qn('w:sectPr')}") is not None)
+    for el in list(body)[sect_i + 1:]:                       # câu Đánh giá: in đậm + nghiêng cụm phù hợp (mục 3)
+        prev = el.getprevious()
+        if (el.tag == _qn("w:p") and prev is not None and prev.tag == _qn("w:p")
+                and _ptext(prev).strip() in ("Đánh giá:", "Assessment:")):
+            set_assessment_paragraph(Paragraph(el, doc._body), _ptext(el), font_size=13, keep_next=False)
+    _fix_cover_lists(doc)
+    add_document_ending_line(doc)
+    appendix_total_field(doc)
+    style_note_tables(doc)
+    _highlight_placeholders(doc)
+    _highlight_header_placeholders(doc)
+    d.ensure_output_directories()
+    dst = os.path.join(d.tbkq_dir, f"TBKQ - {'en' if is_en else 'viet'} - vi sinh - {v.code}.docx")
+    doc.save(dst)
+    print(f"[vi_sinh] TBKQ {'EN' if is_en else 'VN'} (template) -> {dst}")
+    return dst
+
+
 def build_tbkq(v: V, d, is_en: bool, layout) -> str:
+    if _use_template(v):
+        return _build_tbkq_tpl(v, d, is_en, layout)
     from docx import Document
     from docx.text.paragraph import Paragraph
     from Core.Builders.handlers.cleanroom import CleanroomHandler
