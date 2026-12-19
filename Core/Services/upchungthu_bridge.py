@@ -116,7 +116,10 @@ def get_background_paths(old_form: bool = False) -> Tuple[str, str]:
 #   (/1 -> .01): Q326D139329.01.pdf, Q326D139329.01-EN.pdf. Chỉ áp cho PDF xuất ra (DOCX giữ tên cũ); không áp báo cáo QTMTLĐ form
 #   riêng (header còn ngày) và bản thay thế /R (giữ tên cũ). Dự phòng tên cũ: biến môi trường LAMKQ_TEN_PDF_CU=1.
 ODOO_PDF_RE = re.compile(r"^Q3\d{2}[A-D]\d{6}(?:\.\d{2})?(?:-(?:EN|VE))?\.pdf$", re.IGNORECASE)
-_CERT_IN_HDR = re.compile(r"(?:Số|No)\s*:\s*(Q3\d{2}[A-D]\d{6})((?:/\d+)?)((?:/E)?)((?:/R\d*)?)(?![\w/])")
+# Header ghi số chứng thư bằng nhiều run ("Q326D145330/2" + "/E") -> PyPDF2 trích ra "Q326D145330/2 /E" (có dấu cách):
+# cho phép khoảng trắng trước mỗi "/…" (145330, 19/12/2026: thiếu -EN làm PDF EN ghi đè PDF VN)
+_CERT_IN_HDR = re.compile(r"(?:Số|No)\s*:\s*(Q3\d{2}[A-D]\d{6})((?:[ \t]*/[ \t]*\d+)?)((?:[ \t]*/[ \t]*E)?)"
+                          r"((?:[ \t]*/[ \t]*R\d*)?)(?![\w/])")
 
 
 def odoo_pdf_name(pdf_path: str) -> Optional[str]:
@@ -134,8 +137,8 @@ def odoo_pdf_name(pdf_path: str) -> Optional[str]:
     m = _CERT_IN_HDR.search(txt)
     if not m or m.group(4):
         return None
-    code, sub, en = m.group(1), m.group(2), m.group(3)
-    name = code + (f".{int(sub[1:]):02d}" if sub else "") + ("-EN" if en else "")
+    code, sub, en = m.group(1), re.sub(r"\D", "", m.group(2)), m.group(3)
+    name = code + (f".{int(sub):02d}" if sub else "") + ("-EN" if en else "")
     if re.search(r"\.R$", os.path.splitext(os.path.basename(pdf_path))[0]):
         name += ".R"    # bản đã sửa "… .R" giữ đuôi .R (người dùng 11/12/2026: Q326D120423.07.R.pdf / .docx)
     return name + ".pdf"

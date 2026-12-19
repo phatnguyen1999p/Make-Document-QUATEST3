@@ -79,6 +79,14 @@ cau_hinh:
     Dư lượng thuốc bảo vệ thực vật họ chlor hữu cơ: Organochlorine pesticide residues
     Dư lượng thuốc bảo vệ thực vật họ phospho hữu cơ: Organophosphorus pesticide residues
     Dư lượng polychlorinated biphenyls (PCBs): Polychlorinated biphenyls (PCBs) residues
+    # tên theo KQTN MTTN26023248 (19/12/2026): phóng xạ + cấu tử nhóm BVTV chlor hữu cơ (AI dịch)
+    Hoạt độ phóng xạ alpha tổng: Gross alpha activity
+    Hoạt độ phóng xạ beta tổng: Gross beta activity
+    endosulfan sulfat: endosulfan sulfate
+    heptaclo epoxit: heptachlor epoxide
+    hexaclo benzen: hexachlorobenzene
+    metoxyclo: methoxychlor
+    γ-HCH (lindan): γ-HCH (lindane)
     Coliforms: Coliforms
     Tổng hoạt độ phóng xạ α: Gross α activity
     Tổng hoạt độ phóng xạ β: Gross β activity
@@ -116,6 +124,7 @@ cau_hinh:
   - &nt1
     kind: nt
     cert_no: 2
+    danh_gia_en_gon: true     # Đánh giá EN tên gọn như VN (S²⁻, Fe, TSS…): /2 EN không dài hơn VN 1 trang (19/12/2026)
     ky_hieu: N1
     kqtn_key: N1
     time: '………'
@@ -205,8 +214,8 @@ cau_hinh:
       Quality Standard, provided by the representative of SGS Vietnam Limited.
     intro: 'So sánh kết quả thử nghiệm các thông số của mẫu nước thải nêu trên với giới hạn tiếp nhận của Khu công nghiệp Thăng
       Long II (TLIPII Internal Regulation, Kq = 0,9; Kf = 0,9):'
-    intro_en: 'Comparing the test results of parameters of the wastewater sample mentioned above with the acceptance limits of
-      Thang Long II industrial park (TLIPII Internal Regulation, Kq = 0.9; Kf = 0.9):'
+    intro_en: 'Comparing the test results of the wastewater sample above with the acceptance limits of Thang Long II industrial
+      park (TLIPII Internal Regulation, Kq = 0.9; Kf = 0.9):'     # rút gọn 19/12/2026 cho /2 EN = VN số trang
     field:
       Nhiệt độ: 26,2
       pH: 8,26

@@ -384,6 +384,9 @@ class PDFExporter:
                         try:
                             from ..Services.upchungthu_bridge import odoo_pdf_name
                             new_name = odoo_pdf_name(pdf_target)
+                            # tên giữ nguyên (DOCX đã đặt tên DocHub) cũng phải ghi vào bảng chống trùng — trước chỉ ghi
+                            # khi đổi tên nên PDF sau cùng số chứng thư ghi đè PDF trước (145330, 19/12/2026)
+                            odoo_seen.setdefault(pdf_name, fname)
                             if new_name and new_name in odoo_seen and odoo_seen[new_name] != fname:
                                 print(f"  [CẢNH BÁO] [Tên Odoo trùng] {fname} và {odoo_seen[new_name]} cùng ra {new_name} "
                                       f"(trùng số chứng thư) -> giữ tên cũ {pdf_name}, báo người dùng")

@@ -711,6 +711,19 @@ def check_kqtn(docx_path, kqtn_paths, mau=None):
                       f"'{kq.get('ten_mau')}' — kiểm ghép mẫu (chạy lại với --mau).")
     n_ok = 0
     for r in rows:
+        comps = _group_comps(r)
+        if comps is not None:                  # dòng nhóm (PCB, BVTV…): so từng cấu tử '+ …' với dòng con của phiếu —
+            for nm, got in comps:              # dòng nhóm trên phiếu ghi '-' (145330, 19/12/2026: báo lệch nhầm)
+                k = _kq_comp(kq, nm)
+                if k is None or "……" in got:
+                    continue
+                want = k.ket_qua()[0]
+                if _res_key(got) == _res_key(want):
+                    n_ok += 1
+                else:
+                    issues.append(f"[Result Mismatch] '{_one(r['name'].split(chr(10))[0])} / {nm}': TBKQ '{got}' ≠ "
+                                  f"KQTN '{want}' ({kq.get('so_phieu', '')})")
+            continue
         k = _kq_row(kq, r["name"])
         if k is None:
             continue
@@ -727,6 +740,34 @@ def check_kqtn(docx_path, kqtn_paths, mau=None):
                           f"({kq.get('so_phieu', '')}){hint}")
     info.append(f"{n_ok} ô khớp, {len(issues)} ô lệch")
     return issues, info
+
+
+def _group_comps(r):
+    """Dòng nhóm của bảng kết quả ('Dư lượng PCBs\n+ PCB 101\n…' / '\n< 0,00005\n…') -> [(tên cấu tử, kết quả)];
+    dòng thường -> None."""
+    names = [x.strip() for x in (r.get("name") or "").split("\n")]
+    res = [x.strip() for x in (r.get("result") or "").split("\n")]
+    comp = [n for n in names[1:] if n]
+    if len(comp) < 1 or not all(n.startswith("+") for n in comp):
+        return None
+    vals = [v for v in res if v]
+    if len(vals) != len(comp):
+        return None
+    return [(n.lstrip("+ ").strip(), v) for n, v in zip(comp, vals)]
+
+
+def _comp_key(name):
+    name = re.sub(r"^\d(?=[^\d\s,.’'])", "", (name or "").strip())   # STT dính tên trên phiếu ('0PCB 209')
+    return re.sub(r"^ham luong\s+", "", fold(name)).strip()
+
+
+def _kq_comp(kq, name):
+    """Dòng cấu tử (level ≥ 1) của phiếu theo tên (bỏ 'Hàm lượng', STT dính tên)."""
+    key = _comp_key(name)
+    for k in kq["rows"]:
+        if k.level >= 1 and _comp_key(k.name) == key:
+            return k
+    return None
 
 
 def _kq_row(kq, name):
