@@ -319,12 +319,13 @@ def _fix_cover_lists(doc):
 
 
 # Body / cell_text / note_rows: bản chung Core/Styling/body.py (gộp với bộ dựng nước 19/12/2026), tùy chọn kiểu vi sinh:
-# '………' tô vàng ngay, chỉ font.name, giữ thụt đầu dòng của khuôn, hàng bảng ngắt được, ký hiệu ghi chú để
-# style_note_tables làm chỉ số trên, giữ thụt phải của khuôn Ghi chú.
+# '………' tô vàng ngay, chỉ font.name, giữ thụt đầu dòng của khuôn, ký hiệu ghi chú để style_note_tables làm chỉ số
+# trên. Từ 19/12/2026 như bộ dựng nước: bỏ thụt phải 590 twips của khuôn Ghi chú (ghi chú ngắt dòng sớm — 139329) —
+# người dùng "áp luôn hai chỗ đó cho vi sinh" (hàng bảng vốn đã không ngắt qua trang: format_table_structure).
 def note_rows(proto, lines):
     """Bảng 'Ghi chú' chép từ bảng mẫu: dòng tiêu đề + mỗi ghi chú một dòng (marker | nội dung)."""
     from Core.Styling.body import note_rows as _rows
-    return _rows(proto, lines, sup_marker=False, drop_right_indent=False)
+    return _rows(proto, lines, sup_marker=False)
 
 
 def _body_base():
@@ -337,7 +338,7 @@ class Body(_body_base()):
 
     def __init__(self, doc, text_proto, size):
         super().__init__(doc, text_proto, size, hl_placeholder=True, full_fonts=False, first_line_zero=False,
-                         cant_split=False, cell_reset_indent=False)
+                         cell_reset_indent=False)
 
     def table(self, rows, cols, widths_pct, header_rows=1, size=13, row_height=440):
         return super().table(rows, cols, widths_pct, header_rows=header_rows, row_height=row_height, size=size)

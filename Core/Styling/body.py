@@ -10,7 +10,6 @@ Gộp 19/12/2026 từ hai bản gần giống nhau (``build_nuoc_mau.Body / cell
     hl_placeholder         False (tô vàng làm sau)      True: '………' thành run riêng, tô vàng ngay (AGENTS mục 13)
     full_fonts             True: rFonts đủ 4 thuộc tính  False: chỉ font.name
     first_line_zero        True: đoạn thụt đầu dòng 0    False: giữ thụt của khuôn (trừ khi có indent_cm)
-    cant_split             True: hàng bảng không ngắt    False
     cell_reset_indent      True: ô bảng thụt 0           False
     note: sup_marker       True: '(n)' chỉ số trên       False (style_note_tables làm sau)
     note: drop_right_indent True: bỏ thụt phải khuôn     False
@@ -178,11 +177,11 @@ class Body:
     ``anchor`` (bộ dựng vi sinh)."""
 
     def __init__(self, doc, text_proto, size=13, *, hl_placeholder=False, full_fonts=True, first_line_zero=True,
-                 cant_split=True, cell_reset_indent=True):
+                 cell_reset_indent=True):
         self.doc, self.proto, self.size = doc, text_proto, size
         self.anchor = doc.element.body.find(qn("w:sectPr"))
         self.hl_placeholder, self.full_fonts = hl_placeholder, full_fonts
-        self.first_line_zero, self.cant_split, self.cell_reset_indent = first_line_zero, cant_split, cell_reset_indent
+        self.first_line_zero, self.cell_reset_indent = first_line_zero, cell_reset_indent
 
     @property
     def sect(self):
@@ -248,8 +247,7 @@ class Body:
                 tcW.set(qn("w:w"), str(round(50 * w)))
                 tcW.set(qn("w:type"), "pct")
                 tcPr.insert(0, tcW)
-            if self.cant_split:
-                add_cant_split(row)
+            add_cant_split(row)          # format_table_structure đã đặt; giữ cho chắc (hàng không ngắt qua trang)
         for r in t.rows[:header_rows]:
             add_tbl_header(r)
             for c in r.cells:
