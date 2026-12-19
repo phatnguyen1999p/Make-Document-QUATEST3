@@ -2,7 +2,7 @@ bo_dung: nuoc
 mo_ta: |
   Q326D145330 — Công ty SGS Việt Nam TNHH (thầu chính) — lấy mẫu nước thải tại Nhà máy Bông Sen, Công ty TNHH Nestlé
   Việt Nam (KCN Thăng Long II, Hưng Yên): 2 mẫu N1 (đầu vào), N2 (đầu ra), gói 33 thông số QCVN 40:2011/BTNMT, so giới hạn tiếp nhận KCN Thăng Long II (Exhibit 6.1);
-  2 chứng thư /2, /3 (chứng thư /1 dành cho kết quả QTMTLĐ, dựng riêng) VN + EN + BCKQ nước thải.
+  2 chứng thư /1 (N1 đầu vào), /2 (N2 đầu ra) VN + EN + BCKQ nước thải; /3 là báo cáo QTMTLĐ (dựng riêng, build_145330.py).
   CHƯA CÓ KQTN (MTTN26023248.01–.02, nhận 26/11/2026, dự kiến trả 08/12/2026) -> bản chờ, kết quả + phương pháp PTN "………".
 
   Nguồn (chép từ Z `2026\Q326D145330 - SGS - Nestle HY` về Input\145330, chỉ đọc):
@@ -35,7 +35,8 @@ mo_ta: |
 
   Suy luận của AI (cần người dùng xác nhận):
     1. Ngưỡng TLIPII áp cả N1 (đầu vào) và N2 (đầu ra); chọn cột TLIPII Internal Regulation, không cột QCĐP 02/2019/HY.
-    2. Số chứng thư: QTMTLĐ /1 (BBLM, phiếu ghi chép MTLĐ số /1), nước thải N1 /2, N2 /3.
+    2. Số chứng thư: NGƯỜI DÙNG CHỐT 19/12/2026 — nước thải N1 đầu vào /1, N2 đầu ra /2, QTMTLĐ /3 (thay suy luận cũ
+       QTMTLĐ /1 theo BBLM MTLĐ số /1, nước /2, /3).
     3. Ngày lấy mẫu nước: BBLM không ghi -> tạm 26/11/2026 (ngày PTN nhận mẫu MTTN26023248), tô vàng; giờ lấy mẫu "………".
     4. Địa điểm: tên hành chính hiện hành chưa chắc (BBLM ghi "huyện Mỹ Hào", đã bỏ cấp huyện) -> ghi như phiếu ghi chép
        "khu công nghiệp Thăng Long II, tỉnh Hưng Yên", tô vàng.
@@ -123,7 +124,7 @@ cau_hinh:
   samples:
   - &nt1
     kind: nt
-    cert_no: 2
+    cert_no: 1     # người dùng chốt 19/12/2026: /1 nước thải đầu vào
     danh_gia_en_gon: true     # Đánh giá EN tên gọn như VN (S²⁻, Fe, TSS…): /2 EN không dài hơn VN 1 trang (19/12/2026)
     ky_hieu: N1
     kqtn_key: N1
@@ -222,7 +223,7 @@ cau_hinh:
       Clo dư: nen_mau
     photo: !in 'Photo/Nước thải đầu vào/1796118782580_3013287783651783755_3013287783651783755_f6b3322b6b2359756cf7b45a4eda1385.jpg'
   - <<: *nt1
-    cert_no: 3
+    cert_no: 2     # /2 nước thải đầu ra
     ky_hieu: N2
     kqtn_key: N2
     vi_tri: Nước thải đầu ra

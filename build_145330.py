@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-build_145330.py — Hồ sơ Q326D145330/1: Quan trắc môi trường lao động 2026 tại Nhà máy Bông Sen – Công ty TNHH
+build_145330.py — Hồ sơ Q326D145330/3: Quan trắc môi trường lao động 2026 tại Nhà máy Bông Sen – Công ty TNHH
 Nestlé Việt Nam (KCN Thăng Long II, Hưng Yên), đơn vị yêu cầu Công ty SGS Việt Nam TNHH. Dựng theo FORM MTLĐ
 Biên Hòa (`MTLD/334N2.25DG - KTN Biên Hoà/334 - TBKQ/334-TBKQ (ban in).docx`), cùng khuôn `build_138842.py`.
-(Nước thải /2, /3 của cùng hồ sơ dựng bằng `HoSo/145330.yaml`.)
+(Nước thải /1 đầu vào, /2 đầu ra của cùng hồ sơ dựng bằng `HoSo/145330.yaml` — người dùng chốt số 19/12/2026.)
 
 Nguồn (Input\\145330, chép từ Z `2026\\Q326D145330 - SGS - Nestle HY`, chỉ đọc)
 -----------------------------------------------------------------------------
@@ -39,7 +39,7 @@ Suy luận của AI (cần người dùng xác nhận — ô tô vàng)
 ----------------------------------------------------
 - Bảng chỉ tiêu thực hiện là bản chính; ghi chép 1 chỉ điền ô bảng chính để trống (tô vàng). Ồn TT13 file 0232, TT15
   file 0230 theo bảng chính (ghi chép 1 ghi 0228 / 0227) — tô vàng.
-- Số báo cáo Q326D145330/1 (BBLM MTLĐ số /1). Header + bìa ghi ngày (ngoại lệ QTMTLĐ form riêng, AGENTS mục 2).
+- Số báo cáo Q326D145330/3 (người dùng chốt 19/12/2026: /1, /2 nước thải, /3 MTLĐ; BBLM MTLĐ ghi số /1). Header + bìa ghi ngày (ngoại lệ QTMTLĐ form riêng, AGENTS mục 2).
 - Ngưỡng: vi khí hậu theo form (20 – 34 °C, 40 – 80 %, 0,1 – 1,5 m/s); ánh sáng ≥ 300 lux mọi vị trí (tô vàng ô mức —
   QCVN 22:2016/BYT có mức riêng theo khu vực); ồn ≤ 85 ⁽¹⁾, buồng điều khiển lò hơi ≤ 80 ⁽²⁾; bụi toàn phần ≤ 8,0, hô hấp
   ≤ 4,0 (bụi hữu cơ và vô cơ không có quy định khác); CO2 ≤ 9000 mg/m³; CO / NO2 / SO2 TWA QCVN 03:2019/BYT; STEL
@@ -88,7 +88,7 @@ SRC = ROOT / "MTLD" / "334N2.25DG - KTN Biên Hoà" / "334 - TBKQ" / "334-TBKQ (
 OUT_DIR = ROOT / "Input" / "145330"
 TBKQ_DIR, TH_DIR, PDF_DIR = OUT_DIR / "TBKQ", OUT_DIR / "ThucHien", OUT_DIR / "pdf"
 CODE = "Q326D145330"
-SO = f"{CODE}/1"
+SO = f"{CODE}/3"     # người dùng chốt 19/12/2026 (trước /1)
 TODAY = date.today()
 DATES = "từ ngày 25/11/2026 đến ngày 27/11/2026"
 TSV = TH_DIR / "_checkpoint" / "mtld_chep_tay.tsv"
@@ -1032,7 +1032,7 @@ def build_tbkq():
     drop_page_break_before(d, "TÀI LIỆU THAM KHẢO")
 
     TBKQ_DIR.mkdir(parents=True, exist_ok=True)
-    out = TBKQ_DIR / f"TBKQ - viet - 1 - mtld - {CODE}.docx"
+    out = TBKQ_DIR / f"TBKQ - viet - 3 - mtld - {CODE}.docx"
     d.save(str(out))
     return out, stats
 
@@ -1180,7 +1180,7 @@ def build_xlsx():
     thin_outside_borders(wb)
     spread_workbook_a4(wb)
     TH_DIR.mkdir(parents=True, exist_ok=True)
-    out = TH_DIR / f"{CODE} - 1 - TinhToanMTLD.xlsx"
+    out = TH_DIR / f"{CODE} - 3 - TinhToanMTLD.xlsx"
     wb.save(str(out))
     return out
 
