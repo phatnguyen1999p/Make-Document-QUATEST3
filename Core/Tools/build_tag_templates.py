@@ -1936,11 +1936,11 @@ def build_vi_sinh(lang: str):
     VS.cell_text(t, t.rows[3].cells[1], "{{ r.kq }}")
     VS.cell_text(t, t.rows[4].cells[0], "{%tr endfor %}")
     VS.cell_text(t, t.rows[5].cells[0], "{%tr if k.muc %}")
-    foot = t.rows[6].cells[0].merge(t.rows[6].cells[1])
-    VS.cell_text(t, foot, E("Specified limit", "Mức quy định"), align="left")
-    VS.add_runs(foot.paragraphs[0], "(1)", 13)
-    foot.paragraphs[0].runs[-1].font.superscript = True
-    VS.add_runs(foot.paragraphs[0], ": {{ k.muc }}", 13)
+    foot = t.rows[6].cells           # nhãn ở cột vị trí, mức ở cột kết quả (người dùng 19/12/2026)
+    VS.cell_text(t, foot[0], E("Specified limit", "Mức quy định"))
+    VS.add_runs(foot[0].paragraphs[0], "(1)", 13)
+    foot[0].paragraphs[0].runs[-1].font.superscript = True
+    VS.cell_text(t, foot[1], "{{ k.muc }}")
     VS.cell_text(t, t.rows[7].cells[0], "{%tr endif %}")
     set_tbl_desc(t._tbl, "vs_ket_qua")
     vilas, vias = VS.NOTES[is_en]

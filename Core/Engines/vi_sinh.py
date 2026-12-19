@@ -695,12 +695,12 @@ def build_tbkq(v: V, d, is_en: bool, layout) -> str:
         for k, row in enumerate(data, start=2):
             cell_text(t, t.rows[k].cells[0], row[0])
             cell_text(t, t.rows[k].cells[1], v.value(kind, row[5], is_en))
-        if lim:      # dòng cuối: mức quy định của khách hàng (AGENTS mục 3)
-            foot = t.rows[-1].cells[0].merge(t.rows[-1].cells[1])
-            cell_text(t, foot, ("Specified limit" if is_en else "Mức quy định"), align="left")
-            add_runs(foot.paragraphs[0], "(1)", t._size)
-            foot.paragraphs[0].runs[-1].font.superscript = True
-            add_runs(foot.paragraphs[0], f": {v.limit_text(kind, is_en)}", t._size)
+        if lim:      # dòng cuối: mức quy định của khách hàng (AGENTS mục 3) — nhãn ở cột vị trí, mức ở cột kết quả
+            foot = t.rows[-1].cells       # (người dùng 19/12/2026)
+            cell_text(t, foot[0], "Specified limit" if is_en else "Mức quy định")
+            add_runs(foot[0].paragraphs[0], "(1)", t._size)
+            foot[0].paragraphs[0].runs[-1].font.superscript = True
+            cell_text(t, foot[1], v.limit_text(kind, is_en))
         rows = t._tbl.findall(_qn("w:tr"))
         _keep_rows(rows[:4])                       # tiêu đề + 2 dòng đầu; 2 dòng cuối + Ghi chú + Đánh giá
         _keep_rows(rows[-3:])
