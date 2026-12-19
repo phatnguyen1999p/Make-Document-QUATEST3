@@ -37,6 +37,8 @@ kèm vi sinh.
                                                      # dong là danh sách theo cột, muc.chap_nhan một số hoặc danh sách
       bang_nhieu_cot: tach | ngang                   # trên 3 chỉ tiêu: tách bảng ≤ 3 cột (giấy đứng, mặc định) hoặc
                                                      # một bảng trên trang giấy ngang
+                                                     # kết quả / mức dạng chữ: 'Không phát hiện' (EN tự đổi 'Not
+                                                     # detected'), vd Salmonella: chap_nhan: [100, …, Không phát hiện]
     so_do:                                           # draw.io vẽ lại (Core/Tools/drawio_layout.ensure_layout)
       thu_muc: TBKQ/_diagrams/vi_tri, rong, cao, phong: {tên: [x0, y0, x1, y1]}, duong: [[[x, y], [x, y]], ...]
       khong_khi: {K1: [x, y]}, be_mat: {BM1: [[x, y], [nhãn x, nhãn y]]}, chu: {vn: [[x, y, chữ]], en: [...]}
@@ -86,6 +88,17 @@ def buck_feller(r: int, holes: int) -> int:
     for i in range(1, r + 1):
         s = round(s + 1 / (holes - i + 1), 6)
     return round(s * holes)
+
+
+# Kết quả / mức dạng chữ (vd Salmonella "Không phát hiện" — người dùng 19/12/2026): khóa viết thường -> (VN, EN, phát hiện?)
+QUAL = {"không phát hiện": ("Không phát hiện", "Not detected", False),
+        "not detected": ("Không phát hiện", "Not detected", False),
+        "phát hiện": ("Phát hiện", "Detected", True), "detected": ("Phát hiện", "Detected", True)}
+
+
+def qual(text):
+    """Kết quả / mức dạng chữ ('Không phát hiện', 'Phát hiện', bản EN) -> (VN, EN, phát hiện?); còn lại None."""
+    return QUAL.get(text.strip().lower()) if isinstance(text, str) else None
 
 
 def num(text: str) -> float:
@@ -157,6 +170,9 @@ class V:
         return v.replace(",", ".") if is_en else v
 
     def value(self, kind, raw, is_en=False):
+        q = qual(raw)
+        if q:
+            return q[1 if is_en else 0]
         return self.air_value(raw) if kind == "air" else self.bm_value(raw, is_en)
 
     def cols(self, kind):
@@ -189,24 +205,43 @@ class V:
         return list(row[5]) if isinstance(row[5], (list, tuple)) else [row[5]]
 
     def col_limit(self, kind, j):
-        """Mức của cột j: ``muc.chap_nhan`` một số (chung mọi cột) hoặc danh sách theo cột (null = không mức)."""
+        """Mức của cột j: ``muc.chap_nhan`` một số (chung mọi cột) hoặc danh sách theo cột (null = không mức;
+        chữ 'Không phát hiện' = mức định tính, vd Salmonella)."""
         c = self.lim(kind)["chap_nhan"]
         return c[j] if isinstance(c, (list, tuple)) else c
+
+    def col_ok(self, kind, j, val):
+        """Kết quả ``val`` (đã ghi như bảng) của cột j đạt mức? None khi không mức / chưa có kết quả."""
+        from Core.Builders.tag_context import PLACEHOLDER
+        lim = self.col_limit(kind, j)
+        if lim is None or PLACEHOLDER in val:
+            return None
+        q = qual(val)
+        if q:                                   # 'Không phát hiện' đạt mọi mức; 'Phát hiện' chỉ không đạt mức định tính
+            return not q[2] if isinstance(lim, str) else (None if q[2] else True)
+        if isinstance(lim, str):                # mức 'Không phát hiện' mà kết quả ghi số: dưới LOD ('< …') mới đạt
+            return val.strip().startswith("<")
+        return num(val) <= lim
 
     def results(self, kind):
         return [self.value(kind, x) for r in self.rows[kind] for x in self.raws(r)]
 
     def all_ok(self, kind):
         from Core.Builders.tag_context import PLACEHOLDER
-        pairs = [(self.value(kind, x), self.col_limit(kind, j)) for r in self.rows[kind]
-                 for j, x in enumerate(self.raws(r))]
-        if any(PLACEHOLDER in v for v, _ in pairs):
+        vals = [(j, self.value(kind, x)) for r in self.rows[kind] for j, x in enumerate(self.raws(r))]
+        if any(PLACEHOLDER in v for _, v in vals):
             return None
-        return all(num(v) <= lim for v, lim in pairs if lim is not None)
+        oks = [self.col_ok(kind, j, v) for j, v in vals]
+        return all(ok is not False for ok in oks)
 
     def limit_text(self, kind, is_en, j=0):
         lim = self.col_limit(kind, j)
-        return f"≤ {lim} {self.lim_unit(kind, is_en)}" if lim is not None else "-"
+        if lim is None:
+            return "-"
+        if isinstance(lim, str):
+            q = qual(lim)
+            return q[1 if is_en else 0] if q else lim
+        return f"≤ {lim} {self.lim_unit(kind, is_en)}"
 
     def assessment_text(self, kind, is_en):
         """Câu Đánh giá theo giới hạn chấp nhận của khách hàng — "do đại diện <tên KH> cung cấp" (AGENTS mục 3)."""
@@ -225,7 +260,23 @@ class V:
         if len(self.cols(kind)) == 1:       # 1 cột: câu cũ (không theo chi_tieu)
             joined = "total aerobic plate count" if is_en else "tổng số vi sinh vật hiếu khí"
         lims = {lim for _, lim in cols}
-        if len(lims) == 1:
+        idx = [j for j in range(len(self.cols(kind))) if self.col_limit(kind, j) is not None]
+        if any(isinstance(lim, str) for lim in lims):   # có mức định tính (vd Salmonella 'Không phát hiện')
+            nums = [j for j in idx if not isinstance(self.col_limit(kind, j), str)]
+            quals = [j for j in idx if isinstance(self.col_limit(kind, j), str)]
+
+            def qtxt(j):
+                t = self.limit_text(kind, is_en, j)
+                return t[0].lower() + t[1:]
+            if len({self.col_limit(kind, j) for j in nums}) <= 1:     # '≤ 100 CFU/…; Salmonella: không phát hiện'
+                parts = [self.limit_text(kind, is_en, nums[0])] if nums else []
+                parts += [f"{self.cols(kind)[j][1 if is_en else 0]}: {qtxt(j)}" if (nums or len(quals) > 1)
+                          else qtxt(j) for j in quals]
+                lim_txt = "; ".join(parts)
+            else:                                                       # mức khác nhau: liệt kê theo thứ tự cột
+                lim_txt = (("respectively " if is_en else "lần lượt ")
+                           + "; ".join(qtxt(j) if j in quals else self.limit_text(kind, is_en, j) for j in idx))
+        elif len(lims) == 1:
             lim_txt = f"≤ {cols[0][1]} {u}"
         else:
             lim_txt = (("respectively " if is_en else "lần lượt ") + "; ".join(f"≤ {lim}" for _, lim in cols) + f" {u}")
@@ -1000,10 +1051,9 @@ def build_bckq(v: V, d, layout) -> str:
             stt += 1
             ten = names[kind] if len(cols) == 1 else f"{c[0]} {where[kind]}"
             rows.append({"stt": str(stt), "ten": f"{ten}, {unit}", "cha": True})
-            cl_ = v.col_limit(kind, j) if lim else None
             for r in v.rows[kind]:
                 val = v.value(kind, v.raws(r)[j])
-                ok = None if (cl_ is None or PLACEHOLDER in val) else num(val) <= cl_
+                ok = v.col_ok(kind, j, val) if lim else None
                 rows.append({"stt": "", "ten": f"Vị trí {r[0]}", "kq": val,
                              "muc": v.limit_text(kind, False, j) if lim else "-", "dg": ok})
     tbl = summary_table(doc, rows, has_assessment=has_lim)
