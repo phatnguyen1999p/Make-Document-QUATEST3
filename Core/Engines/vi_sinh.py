@@ -251,19 +251,9 @@ def _hl(run):
 
 
 def add_runs(p, text, size, bold=False, italic=False):
-    """Ghi chữ vào đoạn; chỉ phần '………' được tô vàng (AGENTS mục 13)."""
-    from docx.shared import Pt
-    from Core.Builders.tag_context import PLACEHOLDER
-    for i, piece in enumerate(text.split(PLACEHOLDER)):
-        if i:
-            r = p.add_run(PLACEHOLDER)
-            r.font.size, r.bold, r.italic = Pt(size), bold, italic
-            r.font.name = "Times New Roman"
-            _hl(r)
-        if piece:
-            r = p.add_run(piece)
-            r.font.size, r.bold, r.italic = Pt(size), bold, italic
-            r.font.name = "Times New Roman"
+    """Ghi chữ vào đoạn; chỉ phần '………' được tô vàng (AGENTS mục 13) — bản chung Core/Styling/body.py."""
+    from Core.Styling.body import add_runs as _add
+    _add(p, text, size, bold, italic, hl_placeholder=True, full_fonts=False)
 
 
 def _highlight_runs(runs):
@@ -294,15 +284,13 @@ def _highlight_header_placeholders(doc):
 
 
 def _keep(p_el):
-    pPr = p_el.get_or_add_pPr()
-    if pPr.find(_qn("w:keepNext")) is None:
-        pPr.insert(0, _el("w:keepNext"))
+    from Core.Styling.body import keep
+    keep(p_el)
 
 
 def _keep_rows(rows):
-    for tr in rows:
-        for p_el in tr.iter(_qn("w:p")):
-            _keep(p_el)
+    from Core.Styling.body import keep_rows
+    keep_rows(rows)
 
 
 def _keep_table_head(tbl_el, n=4):
@@ -330,147 +318,35 @@ def _fix_cover_lists(doc):
                 pPr.append(ind)
 
 
-def _set_text(p_el, text: str, superscript_tail: str = ""):
-    """Đặt lại chữ của đoạn, giữ định dạng run đầu; `superscript_tail` = phần cuối in chỉ số trên."""
-    runs = p_el.findall(_qn("w:r"))
-    proto = copy.deepcopy(runs[0])
-    for r in runs:
-        p_el.remove(r)
-    for ch in [c for c in p_el if c.tag != _qn("w:pPr")]:
-        p_el.remove(ch)
-
-    def run(txt, sup=False):
-        r = copy.deepcopy(proto)
-        for c in [c for c in r if c.tag != _qn("w:rPr")]:
-            r.remove(c)
-        rpr = r.find(_qn("w:rPr"))
-        if rpr is None:
-            rpr = _el("w:rPr")
-            r.insert(0, rpr)
-        for va in rpr.findall(_qn("w:vertAlign")):
-            rpr.remove(va)
-        if sup:
-            va = _el("w:vertAlign")
-            va.set(_qn("w:val"), "superscript")
-            rpr.append(va)
-        t = _el("w:t")
-        t.set(_qn("xml:space"), "preserve")
-        t.text = txt
-        r.append(t)
-        p_el.append(r)
-    run(text)
-    if superscript_tail:
-        run(superscript_tail, True)
-
-
-def _set_cell(tc, text: str, superscript_tail: str = ""):
-    ps = tc.findall(_qn("w:p"))
-    base = next((p for p in ps if p.findall(_qn("w:r"))), ps[0])
-    for p in ps:
-        if p is not base:
-            tc.remove(p)
-    lines = text.split("\n")
-    cur = base
-    for i, line in enumerate(lines):
-        if i:
-            nxt = copy.deepcopy(base)
-            cur.addnext(nxt)
-            cur = nxt
-        _set_text(cur, line, superscript_tail if i == len(lines) - 1 else "")
-
-
+# Body / cell_text / note_rows: bản chung Core/Styling/body.py (gộp với bộ dựng nước 19/12/2026), tùy chọn kiểu vi sinh:
+# '………' tô vàng ngay, chỉ font.name, giữ thụt đầu dòng của khuôn, hàng bảng ngắt được, ký hiệu ghi chú để
+# style_note_tables làm chỉ số trên, giữ thụt phải của khuôn Ghi chú.
 def note_rows(proto, lines):
     """Bảng 'Ghi chú' chép từ bảng mẫu: dòng tiêu đề + mỗi ghi chú một dòng (marker | nội dung)."""
-    el = copy.deepcopy(proto)
-    rows = el.findall(_qn("w:tr"))
-    item = rows[-1]
-    for r in rows[1:]:
-        el.remove(r)
-    for marker, text in lines:
-        tr = copy.deepcopy(item)
-        el.append(tr)
-        tcs = tr.findall(_qn("w:tc"))
-        _set_cell(tcs[0], marker)
-        _set_cell(tcs[1], text)
-    return el
+    from Core.Styling.body import note_rows as _rows
+    return _rows(proto, lines, sup_marker=False, drop_right_indent=False)
 
 
-class Body:
-    """Ghi tuần tự các khối vào trước một mốc (mặc định: sectPr cuối thân văn bản)."""
+def _body_base():
+    from Core.Styling.body import Body as _B
+    return _B
+
+
+class Body(_body_base()):
+    """Ghi tuần tự các khối vào trước một mốc (mặc định: sectPr cuối thân văn bản; đổi mốc: ``b.sect = …``)."""
 
     def __init__(self, doc, text_proto, size):
-        self.doc, self.proto, self.size = doc, text_proto, size
-        self.sect = doc.element.body.find(_qn("w:sectPr"))
-
-    def emit(self, el):
-        self.sect.addprevious(el)
-        return el
-
-    def para(self, text="", bold=False, italic=False, indent_cm=None, keep_next=False, space_before=None):
-        from docx.shared import Pt, Cm
-        from docx.text.paragraph import Paragraph
-        el = copy.deepcopy(self.proto)
-        for ch in [c for c in el if c.tag != _qn("w:pPr")]:
-            el.remove(ch)
-        self.emit(el)
-        p = Paragraph(el, self.doc._body)
-        add_runs(p, text, self.size, bold, italic)
-        pf = p.paragraph_format
-        if indent_cm is not None:
-            pf.left_indent = Cm(indent_cm)
-            pf.first_line_indent = Cm(0)
-        if keep_next:
-            pf.keep_with_next = True
-        if space_before is not None:
-            pf.space_before = Pt(space_before)
-        return p
+        super().__init__(doc, text_proto, size, hl_placeholder=True, full_fonts=False, first_line_zero=False,
+                         cant_split=False, cell_reset_indent=False)
 
     def table(self, rows, cols, widths_pct, header_rows=1, size=13, row_height=440):
-        from Core.Styling.styles import set_cell_shading
-        from Core.Styling.tables import format_table_structure, add_tbl_header
-        t = self.doc.add_table(rows=rows, cols=cols)
-        self.emit(t._tbl)
-        format_table_structure(t, row_height=row_height)
-        for mar in list(t._tbl.iter(_qn("w:tcMar"))):     # E51: tcMar 40/40 làm Word cộng thêm ~4,5 pt/dòng
-            mar.getparent().remove(mar)
-        total = 9355
-        for gc, w in zip(t._tbl.tblGrid.findall(_qn("w:gridCol")), widths_pct):
-            gc.set(_qn("w:w"), str(round(total * w / 100)))
-        for row in t.rows:
-            for c, w in zip(row._tr.findall(_qn("w:tc")), widths_pct):
-                tcPr = c.get_or_add_tcPr()
-                old = tcPr.find(_qn("w:tcW"))
-                if old is not None:
-                    tcPr.remove(old)
-                tcW = _el("w:tcW")
-                tcW.set(_qn("w:w"), str(round(50 * w)))
-                tcW.set(_qn("w:type"), "pct")
-                tcPr.insert(0, tcW)
-        for r in t.rows[:header_rows]:
-            add_tbl_header(r)
-            for c in r.cells:
-                set_cell_shading(c, "D9D9D9")
-        t._size = size
-        t._gap = 1 if row_height >= 440 else 0
-        return t
+        return super().table(rows, cols, widths_pct, header_rows=header_rows, row_height=row_height, size=size)
 
 
 def cell_text(table, cell, text, bold=False, italic=False, align="center"):
-    from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT
-    from docx.enum.text import WD_ALIGN_PARAGRAPH
-    from docx.shared import Pt
-    for p in list(cell.paragraphs)[1:]:
-        p._p.getparent().remove(p._p)
-    p0 = cell.paragraphs[0]
-    for r in list(p0.runs):
-        r._r.getparent().remove(r._r)
-    for i, line in enumerate(text.split("\n")):
-        p = p0 if i == 0 else cell.add_paragraph()
-        p.alignment = {"center": WD_ALIGN_PARAGRAPH.CENTER, "left": WD_ALIGN_PARAGRAPH.LEFT}[align]
-        pf = p.paragraph_format
-        pf.space_before, pf.space_after, pf.line_spacing = Pt(table._gap), Pt(table._gap), 1.0
-        add_runs(p, line, table._size, bold, italic)
-    cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+    from Core.Styling.body import cell_text as _cell
+    _cell(cell, text, bold, italic, align, table._size, gap=table._gap, reset_indent=False, hl_placeholder=True,
+          full_fonts=False)
 
 
 def unshade(cell):

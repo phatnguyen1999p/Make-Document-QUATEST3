@@ -273,138 +273,18 @@ def evaluate(result, limit):
     return v <= lv
 
 
-def _set_rfonts(r):
-    r.font.name = "Times New Roman"
-    rpr = r._r.get_or_add_rPr()
-    rf = rpr.find(qn("w:rFonts"))
-    if rf is None:
-        rf = OxmlElement("w:rFonts")
-        rpr.insert(0, rf)
-    for a in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
-        rf.set(qn(a), "Times New Roman")
+# Body / cell_text / note_table / add_runs: bản chung Core/Styling/body.py (gộp với bộ dựng vi sinh 19/12/2026);
+# giữ tên cũ ở đây vì nuoc_common, build_131873, build_tag_templates nhập từ module này.
+from Core.Styling.body import (Body, cell_text, note_table, add_runs, add_mixed, keep as _keep,  # noqa: E402,F401
+                               keep_rows, set_rfonts as _set_rfonts)
 
 
-def add_runs(p, text, size, bold=False, italic=False):
-    """Ghi chữ; '^(n)' -> '(n)' chỉ số trên (AGENTS mục 3)."""
-    for i, piece in enumerate(re.split(r"\^(\(\d\))", text)):
-        if not piece:
-            continue
-        r = p.add_run(piece)
-        r.font.size, r.bold, r.italic = Pt(size), bold, italic
-        _set_rfonts(r)
-        if i % 2 == 1:
-            r.font.superscript = True
-
-
-def add_mixed(p, parts, size):
-    """parts = [(text, bold, italic), …]."""
-    for text, b, it in parts:
-        add_runs(p, text, size, b, it)
-
+def _keep_rows(tbl_el, rows):
+    keep_rows(rows)
 
 def _ptext(el):
     import unicodedata
     return unicodedata.normalize("NFC", "".join(t.text or "" for t in el.iter(qn("w:t"))))
-
-
-def _keep(p_el, lines=False):
-    pPr = p_el.get_or_add_pPr()
-    tag = "w:keepLines" if lines else "w:keepNext"
-    if pPr.find(qn(tag)) is None:
-        pPr.insert(0, OxmlElement(tag))
-
-
-def _keep_rows(tbl_el, rows):
-    for tr in rows:
-        for p_el in tr.iter(qn("w:p")):
-            _keep(p_el)
-
-
-class Body:
-    """Ghi tuần tự các khối vào trước ``anchor`` (mặc định sectPr cuối)."""
-
-    def __init__(self, doc, text_proto, size=13):
-        self.doc, self.proto, self.size = doc, text_proto, size
-        self.anchor = doc.element.body.find(qn("w:sectPr"))
-
-    def emit(self, el):
-        self.anchor.addprevious(el)
-        return el
-
-    def para(self, text="", bold=False, italic=False, keep_next=False, space_before=None, parts=None,
-             indent_cm=None, tab_cm=None, align=None):
-        el = copy.deepcopy(self.proto)
-        for ch in [c for c in el if c.tag != qn("w:pPr")]:
-            el.remove(ch)
-        self.emit(el)
-        p = Paragraph(el, self.doc._body)
-        if parts:
-            add_mixed(p, parts, self.size)
-        else:
-            add_runs(p, text, self.size, bold, italic)
-        pf = p.paragraph_format
-        pf.first_line_indent = Cm(0)
-        if indent_cm is not None:
-            pf.left_indent = Cm(indent_cm)
-        if tab_cm:
-            pf.tab_stops.add_tab_stop(Cm(tab_cm))
-        if keep_next:
-            pf.keep_with_next = True
-        if space_before is not None:
-            pf.space_before = Pt(space_before)
-        if align == "center":
-            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        return p
-
-    def table(self, rows, cols, widths_pct, header_rows=1, row_height=440):
-        t = self.doc.add_table(rows=rows, cols=cols)
-        self.emit(t._tbl)
-        format_table_structure(t, row_height=row_height)
-        for mar in list(t._tbl.iter(qn("w:tcMar"))):
-            mar.getparent().remove(mar)
-        grid = t._tbl.tblGrid
-        for gc, w in zip(grid.findall(qn("w:gridCol")), widths_pct):
-            gc.set(qn("w:w"), str(round(9355 * w / 100)))
-        for row in t.rows:
-            for c, w in zip(row._tr.findall(qn("w:tc")), widths_pct):
-                tcPr = c.get_or_add_tcPr()
-                old = tcPr.find(qn("w:tcW"))
-                if old is not None:
-                    tcPr.remove(old)
-                tcW = OxmlElement("w:tcW")
-                tcW.set(qn("w:w"), str(round(50 * w)))
-                tcW.set(qn("w:type"), "pct")
-                tcPr.insert(0, tcW)
-            add_cant_split(row)
-        for r in t.rows[:header_rows]:
-            add_tbl_header(r)
-            for c in r.cells:
-                set_cell_shading(c, "D9D9D9")
-        return t
-
-    def photo(self, path, width_cm=7.0):          # 7 cm: đủ chỗ để mục 9.2 bắt đầu cùng trang (16/11/2026)
-        t = self.doc.add_table(rows=1, cols=1)
-        self.emit(t._tbl)
-        set_table_autofit_window(t)
-        insert_image_to_cell(t.rows[0].cells[0], path, width=Cm(width_cm))
-        add_cant_split(t.rows[0])
-        return t
-
-
-def cell_text(cell, text, bold=False, italic=False, align="center", size=13):
-    for p in list(cell.paragraphs)[1:]:
-        p._p.getparent().remove(p._p)
-    p0 = cell.paragraphs[0]
-    for r in list(p0.runs):
-        r._r.getparent().remove(r._r)
-    for i, line in enumerate(str(text).split("\n")):
-        p = p0 if i == 0 else cell.add_paragraph()
-        p.alignment = {"center": WD_ALIGN_PARAGRAPH.CENTER, "left": WD_ALIGN_PARAGRAPH.LEFT}[align]
-        pf = p.paragraph_format
-        pf.space_before, pf.space_after, pf.line_spacing = Pt(1), Pt(1), 1.0
-        pf.left_indent = pf.first_line_indent = Cm(0)
-        add_runs(p, line, size, bold, italic)
-    cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
 
 
 def merge_text_runs(t, col, start):
@@ -427,65 +307,6 @@ def merge_text_runs(t, col, start):
                     p._p.getparent().remove(p._p)
             m.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
         r = e + 1
-
-
-def note_table(body, proto, lines):
-    """Bảng 'Ghi chú/Note' theo template: '(n)' ở cột ký hiệu in chỉ số trên; style 11pt nghiêng làm sau."""
-    el = copy.deepcopy(proto)
-    rows = el.findall(qn("w:tr"))
-    item = rows[-1]
-    for r in rows[1:]:
-        el.remove(r)
-    for marker, text in lines:
-        tr = copy.deepcopy(item)
-        el.append(tr)
-        for k, (tc, val) in enumerate(zip(tr.findall(qn("w:tc")), (marker, text))):
-            ps = tc.findall(qn("w:p"))
-            for extra in ps[1:]:
-                tc.remove(extra)
-            p_el = ps[0]
-            ind = p_el.find(qn("w:pPr") + "/" + qn("w:ind"))
-            if ind is not None and ind.get(qn("w:right")):  # khung mẫu thụt phải 590 twips -> ghi chú ngắt sớm, gãy
-                del ind.attrib[qn("w:right")]               # "QCVN 06-/1:2010/BYT" dù ô còn chỗ (139329, 05/12/2026)
-            runs = p_el.findall(qn("w:r"))
-            proto_r = copy.deepcopy(runs[0]) if runs else OxmlElement("w:r")
-            for ch in [c for c in p_el if c.tag != qn("w:pPr")]:
-                p_el.remove(ch)
-            r = copy.deepcopy(proto_r)
-            for c in [c for c in r if c.tag != qn("w:rPr")]:
-                r.remove(c)
-            rpr = r.find(qn("w:rPr"))
-            if rpr is None:
-                rpr = OxmlElement("w:rPr")
-                r.insert(0, rpr)
-            for va in rpr.findall(qn("w:vertAlign")):
-                rpr.remove(va)
-            if k == 0 and re.fullmatch(r"\(\d\)", val):
-                va = OxmlElement("w:vertAlign")
-                va.set(qn("w:val"), "superscript")
-                rpr.append(va)
-            t = OxmlElement("w:t")
-            t.set(qn("xml:space"), "preserve")
-            t.text = val
-            r.append(t)
-            p_el.append(r)
-    # Đoạn ngăn 1 pt giữa bảng kết quả và bảng Ghi chú: không có thì Word gộp 2 bảng (dòng tiêu đề lặp sang
-    # trang sau trên bảng Ghi chú); thu về line 20 exact, before/after 0 (AGENTS mục 15 [Note Gap])
-    gap = copy.deepcopy(body.proto)
-    for ch in [c for c in gap if c.tag != qn("w:pPr")]:
-        gap.remove(ch)
-    pPr = gap.get_or_add_pPr() if hasattr(gap, "get_or_add_pPr") else gap.find(qn("w:pPr"))
-    for sp_el in pPr.findall(qn("w:spacing")):
-        pPr.remove(sp_el)
-    sp_el = OxmlElement("w:spacing")
-    for a, v in (("w:before", "0"), ("w:after", "0"), ("w:line", "20"), ("w:lineRule", "exact")):
-        sp_el.set(qn(a), v)
-    pPr.append(sp_el)
-    _keep(gap)
-    body.emit(gap)
-    body.emit(el)
-    _keep_rows(el, el.findall(qn("w:tr"))[:-1])
-    return el
 
 
 def fake_photo(path, label):
