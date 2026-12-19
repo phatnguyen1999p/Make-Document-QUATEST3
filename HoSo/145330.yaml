@@ -100,6 +100,11 @@ cau_hinh:
   witness_vn: Nguyễn Hằng Hải – đại diện Công ty SGS Việt Nam TNHH
   witness_en: Nguyen Hang Hai – representative of SGS Vietnam Limited
   req_date: kqtn
+  # KQTN MTTN26023248 (về 18/12/2026) chỉ ghi tên mẫu "Nước thải", không ký hiệu, không niêm phong -> ghép theo thứ tự
+  # lấy mẫu trên BBLM (N1 đầu vào -> N2 đầu ra) — SUY LUẬN 19/12/2026, chờ người dùng xác nhận (AGENTS mục 13)
+  kqtn_map:
+    MTTN26023248.01: N1
+    MTTN26023248.02: N2
   highlight: ['26/11/2026', 'khu công nghiệp Thăng Long II, tỉnh Hưng Yên', 'Nguyễn Hằng Hải']
   highlight_en: ['26/11/2026', 'Thang Long II industrial park, Hung Yen province', 'Nguyen Hang Hai']
   highlight_bckq: ['26/11/2026', 'khu công nghiệp Thăng Long II, tỉnh Hưng Yên', 'Nguyễn Hằng Hải']
