@@ -116,6 +116,20 @@ Nước uống / sinh hoạt / thải / dưới đất. **Bìa** = bìa TAG củ
 
 Bảng "Ghi chú" cuối template là **khuôn định dạng** (code lấy ra rồi xóa) — sửa định dạng Ghi chú thì sửa bảng này.
 
+## 5c. TBKQ bùn thải / chất thải (`TBKQ - viet/en - bun thai.docx`) — `nuoc_common.py` (19/12/2026)
+
+Cùng bìa + khung "Nội dung thực hiện" như 5b, thêm phần **Kết quả giám định** theo QCVN 07:2025/BNNMT dạng TAG. Dùng khi
+mẫu khai `bun_thai: true` (hoặc dict `{qc: …, do_am: "86,6", nguong_ph: …}`) trong `HoSo/<6 số>.yaml`; hồ sơ không khai
+giữ cách dựng cũ. Hàng kết quả chia tự động: tên có `pH` → 9.2.1; đơn vị `mg/L` → 9.2.2; còn lại → 9.2.3 (`do_am` có
+thì quy đổi về mẫu rắn khô). Mục không có hàng bị bỏ; số mục / ký hiệu ngưỡng đánh lại theo thứ tự.
+
+| TAG | Nội dung | Nguồn |
+|---|---|---|
+| `qc` | Quy chuẩn trong Ghi chú, Đánh giá | `bun_thai.qc`, mặc định `QCVN 07:2025/BNNMT` |
+| `tc` (`muc`, `mark`, `ten`, `pp`, `kq`, `nguong`, `danh_gia`) | 9.2.1 Tính chất nguy hại (bảng `bun_tc`); `danh_gia` "không vượt" / "vượt" (EN "does not exceed" / "exceeds") | hàng pH; ngưỡng `limits` hoặc mặc định `pH ≥ 12,5 hoặc pH ≤ 2,0` |
+| `nc`, `td` (`muc`, `mark`, `dong[]` — `ten`, `pp`, `kq`, `nguong`) | 9.2.2 Nồng độ ngâm chiết (bảng `bun_nc`, mg/L), 9.2.3 Hàm lượng tuyệt đối (bảng `bun_td`, ppm); ô phương pháp giống nhau gộp dọc | hàng KQTN / `params`; ngưỡng `limits` (`lim_of`) |
+| `danh_gia[]` (`loai`, `cao`, `thap`) | Mỗi bảng thành phần một đoạn "So sánh …" + "+ Chỉ tiêu cao hơn / thấp hơn mức quy định"; chưa có kết quả → `………` | kết quả ≥ ngưỡng → "cao hơn" |
+
 ## 6. BCKQ (`BCKQ - khi nen / phong sach / bsc / fumehood.docx`) — `BCKQBuilder`
 
 Chung: `so_bc`, `kh_ten`, `kh_dia_chi`, `noi_dung_yc`, `dia_diem`, `tg_th` (thời gian chi tiết), `thiet_bi`, `nguoi_th`, `ngay_kt`, `tre_han`, `tg_tre_han`, `nn_tre_han`, `bat_thuong`, `tab_bc` (7 hoặc 6 tab), `ngay_bc`, `nguoi_bc`.

@@ -561,7 +561,13 @@ def split_merge_at(tbl, k):
 # khác giờ (member_times), hoặc khi khai `tbkq_template: false` (cấu hình / mẫu).
 # ---------------------------------------------------------------------------
 WATER_TPL = os.path.join(WORKSPACE, "Core", "Templates", "TBKQ - {} - nuoc.docx")
+BUN_TPL = os.path.join(WORKSPACE, "Core", "Templates", "TBKQ - {} - bun thai.docx")
 _MARK = {"seal": "§§ANH_NIEM_PHONG§§", "photo": "§§ANH_VI_TRI§§", "kq": "§§KET_QUA§§"}
+
+
+def _is_bun(sample):
+    """Mẫu bùn thải / chất thải dựng theo template 3 bảng QCVN 07 (khai ``bun_thai: true`` hoặc dict, 19/12/2026)."""
+    return bool(sample.get("bun_thai"))
 
 
 def _use_water_template(cfg, sample):
@@ -569,7 +575,126 @@ def _use_water_template(cfg, sample):
         return False
     if sample.get("gui_mau") or (sample.get("members") and sample.get("member_times")):
         return False
-    return os.path.isfile(WATER_TPL.format("viet")) and os.path.isfile(WATER_TPL.format("en"))
+    tpl = BUN_TPL if _is_bun(sample) else WATER_TPL
+    return os.path.isfile(tpl.format("viet")) and os.path.isfile(tpl.format("en"))
+
+
+# ---------------------------------------------------------------------------
+# Bùn thải / chất thải (QCVN 07:2025/BNNMT — AGENTS mục 8C): 9.2.1 tính chất nguy hại (pH), 9.2.2 nồng độ ngâm chiết
+# (mg/L), 9.2.3 hàm lượng tuyệt đối (ppm). Hàng kết quả chia theo tên / đơn vị: pH -> 9.2.1; mg/L -> 9.2.2; còn lại
+# -> 9.2.3. Ngưỡng theo ``limits`` (lim_of); pH mặc định "pH ≥ 12,5 hoặc pH ≤ 2,0". Khai trong mẫu:
+#   bun_thai: true | {qc: <quy chuẩn>, do_am: "86,6" (quy đổi hàm lượng tuyệt đối về mẫu rắn khô), nguong_ph: …}
+# ---------------------------------------------------------------------------
+BUN_QC = "QCVN 07:2025/BNNMT"
+BUN_PH_LIMIT = "pH ≥ 12,5 hoặc\npH ≤ 2,0"
+
+
+def _bun_en(thr):
+    return (thr or "").replace("Không quy định", "Not regulated").replace("hoặc", "or")
+
+
+def _bun_split(rows):
+    tc, nc, td = [], [], []
+    for r in rows:
+        if re.search(r"\bpH\b", r["name"]):
+            tc.append(r)
+        elif (r.get("unit") or "").replace(" ", "").lower() == "mg/l":
+            nc.append(r)
+        else:
+            td.append(r)
+    return tc, nc, td
+
+
+def _bun_over(res, thr):
+    """Kết quả >= ngưỡng CTNH ('≥ 5,0') -> True; '< LOD', chưa có kết quả, 'Không quy định' -> False."""
+    op, v = M._num(res.split("\n")[0])
+    _, lv = M._num((thr or "").lstrip("≥> "))
+    return v is not None and lv is not None and op != "<" and v >= lv
+
+
+def _bun_context(sample, rows, is_en, names_en):
+    L = (lambda vn, en: en if is_en else vn)
+    num = (lambda x: M.en_num(x) if is_en and x else x)
+    opt = sample["bun_thai"] if isinstance(sample.get("bun_thai"), dict) else {}
+    qc = opt.get("qc", BUN_QC)
+    tc, nc, td = _bun_split(rows)
+    pending = (lambda rs: any(PLACEHOLDER in r["result"] for r in rs))
+    ctx, k = dict(qc=qc, tc=None, nc=None, td=None, danh_gia=[]), 0
+
+    def name(r):
+        return names_en.get(r["name"], r["name"]) if is_en else r["name"]
+
+    if tc:
+        k += 1
+        r = tc[0]
+        thr = lim_of(sample, r["name"])
+        thr = opt.get("nguong_ph") or (BUN_PH_LIMIT if thr in ("", "-") else thr)
+        _, v = M._num(r["result"])
+        ok = None if v is None else 2.0 < v < 12.5          # ngưỡng CTNH: pH ≥ 12,5 hoặc pH ≤ 2,0
+        ctx["tc"] = dict(muc=f"9.2.{k}.", mark=f"({k})", ten=L("Tính kiềm/ tính axit (pH)", "Alkalinity/ acidity (pH)"),
+                         pp=r["method"], kq=num(r["result"]), nguong=num(L(thr, _bun_en(thr))),
+                         danh_gia=PLACEHOLDER if ok is None else
+                         L("không vượt" if ok else "vượt", "does not exceed" if ok else "exceeds"))
+    moist = opt.get("do_am")
+    for key, rs, loai in (("nc", nc, L("nồng độ ngâm chiết", "leachate concentration")),
+                          ("td", td, L("hàm lượng tuyệt đối", "absolute content"))):
+        if not rs:
+            continue
+        k += 1
+        dong = []
+        for r in rs:
+            res = r["result"]
+            if key == "td" and moist and "\n" not in res and PLACEHOLDER not in res:
+                res = M.dry_value(res, moist)
+            dong.append(dict(ten=name(r), pp=r["method"].replace(" & ", " &\n"), kq=num(res),
+                             nguong=num(L(lim_of(sample, r["name"]), _bun_en(lim_of(sample, r["name"])))), _over=_bun_over(res, lim_of(sample, r["name"]))))
+        ctx[key] = dict(muc=f"9.2.{k}.", mark=f"({k})", dong=dong)
+        hi = [x["ten"].split("\n")[0] for x in dong if x["_over"]]
+        ctx["danh_gia"].append(dict(
+            loai=loai,
+            cao=PLACEHOLDER if pending(rs) and not hi else (", ".join(hi) or "-"),
+            thap=PLACEHOLDER if pending(rs) else (L("Tất cả các chỉ tiêu", "All parameters") if not hi
+                                                  else L("các chỉ tiêu còn lại", "the remaining parameters"))))
+    return ctx
+
+
+def _finish_bun(cfg, n, sample, d, src, doc, is_en=False):
+    """Sau khi điền template bùn thải: gộp ô phương pháp, giữ hàng, bỏ nhãn bảng, kết thúc như _tbkq_results."""
+    L = (lambda vn, en: en if is_en else vn)
+    for key in ("bun_tc", "bun_nc", "bun_td"):
+        for t in find_tagged_tables(doc, key):
+            # ô có xuống dòng (ngưỡng pH, phương pháp "… &", nhóm PCB): TAG ra ngắt dòng trong một đoạn -> ghi lại bằng
+            # cell_text thành nhiều đoạn như đường cũ (QA đọc ô theo đoạn: 'hoặc' + 'pH' không dính nhau)
+            for row in t.rows[1:]:
+                for c in row.cells:
+                    ps = c._tc.findall(qn("w:p"))
+                    if len(ps) == 1 and ps[0].find(".//" + qn("w:br")) is not None:
+                        txt = "".join("\n" if el.tag == qn("w:br") else (el.text or "")
+                                      for el in ps[0].iter(qn("w:t"), qn("w:br")))
+                        jc = ps[0].find(f"{qn('w:pPr')}/{qn('w:jc')}")
+                        cell_text(c, txt, align="left" if jc is not None and jc.get(qn("w:val")) == "left" else "center")
+            trs = t._tbl.findall(qn("w:tr"))
+            if key != "bun_tc":
+                merge_same_vertical(t, 2, 1)
+                _keep_rows(t._tbl, trs[:4])
+                _keep_rows(t._tbl, trs[-2:])
+            for x in t._tbl.tblPr.findall(qn("w:tblDescription")):
+                t._tbl.tblPr.remove(x)
+    style_note_tables(doc)
+    _highlight_ph(doc)
+    highlight_text(doc, L(list(cfg.get("highlight", [])) + list(sample.get("highlight", [])),
+                          list(cfg.get("highlight_en", [])) + list(sample.get("highlight_en", []))))
+    keep_merged_groups(doc)
+    add_document_ending_line(doc)
+    appendix_total_field(doc)
+    if cfg.get("no_highlight"):
+        roots = [doc.element.body] + [hp._element for s_ in doc.sections for hp in (s_.header, s_.first_page_header)]
+        for root in roots:
+            for h in list(root.iter(qn("w:highlight"))):
+                h.getparent().remove(h)
+    doc.save(src)
+    print(f"[nuoc_common] TBKQ {L('VN', 'EN')} /{n} {sample['ky_hieu']} (bùn thải) -> {os.path.relpath(src, WORKSPACE)}")
+    return src
 
 
 def _site_photos(sample):
@@ -604,8 +729,11 @@ def _water_context(d, cfg, sample, rows, is_en):
 
 def _render_water_template(d, cfg, sample, rows, is_en):
     """Điền template nước; trả (doc, khuôn đoạn, khuôn Ghi chú, khuôn tiêu đề mục, chữ cột Chỉ tiêu)."""
-    doc = open_tag_template(WATER_TPL.format("en" if is_en else "viet"))
+    bun = _is_bun(sample)
+    doc = open_tag_template((BUN_TPL if bun else WATER_TPL).format("en" if is_en else "viet"))
     ctx, ct = _water_context(d, cfg, sample, rows, is_en)
+    if bun:
+        ctx.update(_bun_context(sample, rows, is_en, dict(cfg.get("names_en", {}), **sample.get("names_en", {}))))
     render(doc, ctx, label=f"TBKQ nước {'EN' if is_en else 'VN'}")
     strip_all_highlights(doc)
     body = doc.element.body
@@ -721,6 +849,8 @@ def build_tbkq(cfg, n, sample, rows, is_en=False):
         b = Body(doc, text_proto)
         head = make_head(b, head_proto)
         _finish_water_frame(doc, b, sample, ct_tpl, is_en)
+        if _is_bun(sample):
+            return _finish_bun(cfg, n, sample, d, src, doc, is_en)
         return _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, is_en)
     text_proto, note_proto, head_proto = appendix_protos(doc)
     b = Body(doc, text_proto)
