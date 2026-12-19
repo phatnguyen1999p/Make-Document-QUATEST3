@@ -4,8 +4,10 @@ Bộ dựng chung hồ sơ VI SINH KHÔNG KHÍ / BỀ MẶT theo khuôn TBKQ K P
 ``bo_dung: vi_sinh`` (12/12/2026). Mẫu: ``HoSo/143038.yaml`` (Opella: không khí Buck 9 vị trí + bề mặt Rodac 6 vị trí,
 mức của khách hàng, sơ đồ draw.io vẽ lại từ sơ đồ tay). Chuyển từ ``build_143038.py`` (script cũ giữ lại).
 TBKQ dựng theo template TAG `Core/Templates/TBKQ - viet/en - vi sinh.docx` (19/12/2026; `tbkq_template: false` -> đường cũ).
-Chưa gồm (vẫn script riêng): ảnh gom nhóm có chú thích (134179/2, 135843/2), bảng không cột khu vực / nấm men nấm
-mốc tách cột (137058), khí nén kèm vi sinh.
+Nhiều chỉ tiêu mỗi chỉ tiêu một cột (tổng số VSV hiếu khí / tổng số nấm men / tổng số nấm mốc — 19/12/2026): khai
+``chi_tieu_cot`` trong ``khong_khi`` / ``be_mat`` (TBKQ dựng bằng đường code, template chỉ có 1 cột).
+Chưa gồm (vẫn script riêng): ảnh gom nhóm có chú thích (134179/2, 135843/2), bảng không cột khu vực (137058), khí nén
+kèm vi sinh.
 
     python lam.py <6 số> [--pdf] [--tao-lai-so-do]
 
@@ -30,6 +32,8 @@ mốc tách cột (137058), khí nén kèm vi sinh.
     be_mat:                                          # Rodac / swab: kết quả ghi như KQTN
       kqtn, blank, muc, noi_dung, dong               # như trên
       don_vi_kqtn: CFU/ đĩa, don_vi_tbkq: CFU/25 cm², lod: "1", ghi_chu_bckq: "…"
+      chi_tieu_cot: [[VN, EN], …]                   # tùy chọn: mỗi chỉ tiêu một cột kết quả; khi đó ô kết quả của
+                                                     # dong là danh sách theo cột, muc.chap_nhan một số hoặc danh sách
     so_do:                                           # draw.io vẽ lại (Core/Tools/drawio_layout.ensure_layout)
       thu_muc: TBKQ/_diagrams/vi_tri, rong, cao, phong: {tên: [x0, y0, x1, y1]}, duong: [[[x, y], [x, y]], ...]
       khong_khi: {K1: [x, y]}, be_mat: {BM1: [[x, y], [nhãn x, nhãn y]]}, chu: {vn: [[x, y, chữ]], en: [...]}
@@ -151,34 +155,62 @@ class V:
     def value(self, kind, raw, is_en=False):
         return self.air_value(raw) if kind == "air" else self.bm_value(raw, is_en)
 
+    def cols(self, kind):
+        """Cột chỉ tiêu của bảng kết quả: ``chi_tieu_cot: [[VN, EN], …]`` (vd tổng số VSV hiếu khí / tổng số nấm men /
+        tổng số nấm mốc — mỗi chỉ tiêu một cột, ô kết quả của ``dong`` là danh sách theo cột); không khai -> 1 cột."""
+        c = self.sec(kind).get("chi_tieu_cot")
+        return [tuple(x) for x in c] if c else [self.item]
+
+    @staticmethod
+    def raws(row):
+        return list(row[5]) if isinstance(row[5], (list, tuple)) else [row[5]]
+
+    def col_limit(self, kind, j):
+        """Mức của cột j: ``muc.chap_nhan`` một số (chung mọi cột) hoặc danh sách theo cột (null = không mức)."""
+        c = self.lim(kind)["chap_nhan"]
+        return c[j] if isinstance(c, (list, tuple)) else c
+
     def results(self, kind):
-        return [self.value(kind, r[5]) for r in self.rows[kind]]
+        return [self.value(kind, x) for r in self.rows[kind] for x in self.raws(r)]
 
     def all_ok(self, kind):
         from Core.Builders.tag_context import PLACEHOLDER
-        vals = self.results(kind)
-        if any(PLACEHOLDER in v for v in vals):
+        pairs = [(self.value(kind, x), self.col_limit(kind, j)) for r in self.rows[kind]
+                 for j, x in enumerate(self.raws(r))]
+        if any(PLACEHOLDER in v for v, _ in pairs):
             return None
-        return all(num(v) <= self.lim(kind)["chap_nhan"] for v in vals)
+        return all(num(v) <= lim for v, lim in pairs if lim is not None)
 
-    def limit_text(self, kind, is_en):
-        return f"≤ {self.lim(kind)['chap_nhan']} {self.lim_unit(kind, is_en)}"
+    def limit_text(self, kind, is_en, j=0):
+        lim = self.col_limit(kind, j)
+        return f"≤ {lim} {self.lim_unit(kind, is_en)}" if lim is not None else "-"
 
     def assessment_text(self, kind, is_en):
         """Câu Đánh giá theo giới hạn chấp nhận của khách hàng — "do đại diện <tên KH> cung cấp" (AGENTS mục 3)."""
         from Core.Tools.wording import customer_source
         from Core.Builders.tag_context import verdict
-        L, data = self.lim(kind), self.rows[kind]
+        data = self.rows[kind]
         u = self.lim_unit(kind, is_en)
         codes = f"{data[0][0]} – {data[-1][0]}"
         ok = self.all_ok(kind)
+        cols = [(c, self.col_limit(kind, j)) for j, c in enumerate(self.cols(kind)) if self.col_limit(kind, j) is not None]
+        names = [c[1 if is_en else 0] for c, _ in cols]
+        names = [names[0]] + [n[0].lower() + n[1:] for n in names[1:]] if is_en else [n.lower() for n in names]
+        joined = names[0] if len(names) == 1 else ", ".join(names[:-1]) + (" and " if is_en else " và ") + names[-1]
+        if len(self.cols(kind)) == 1:       # 1 cột: câu cũ (không theo chi_tieu)
+            joined = "total aerobic plate count" if is_en else "tổng số vi sinh vật hiếu khí"
+        lims = {lim for _, lim in cols}
+        if len(lims) == 1:
+            lim_txt = f"≤ {cols[0][1]} {u}"
+        else:
+            lim_txt = (("respectively " if is_en else "lần lượt ") + "; ".join(f"≤ {lim}" for _, lim in cols) + f" {u}")
         if is_en:
             where = "in workplace air" if kind == "air" else "on surface"
-            return (f"The results of total aerobic plate count {where} at locations {codes} {verdict(ok, True)} "
-                    f"with the acceptable limit (≤ {L['chap_nhan']} {u}) {customer_source(self.client.name_en, True)}.")
+            return (f"The results of {joined[0].lower() + joined[1:]} {where} at locations {codes} {verdict(ok, True)} "
+                    f"with the acceptable limit ({lim_txt}) {customer_source(self.client.name_en, True)}.")
         where = "trong không khí" if kind == "air" else "trên bề mặt"
-        return (f"Kết quả tổng số vi sinh vật hiếu khí {where} tại các vị trí {codes} {verdict(ok, False)} với "
-                f"giới hạn chấp nhận (≤ {L['chap_nhan']} {u}) {customer_source(self.client.name_vn, False)}.")
+        return (f"Kết quả {joined} {where} tại các vị trí {codes} {verdict(ok, False)} với "
+                f"giới hạn chấp nhận ({lim_txt}) {customer_source(self.client.name_vn, False)}.")
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -506,6 +538,8 @@ _MARK_ANH, _MARK_SO_DO = "§§ANH§§", "§§SO_DO§§"
 def _use_template(v: V) -> bool:
     if not v.cfg.get("tbkq_template", True):
         return False
+    if any(len(v.cols(k)) > 1 for k in v.kinds):     # template chỉ có 1 cột kết quả -> nhiều cột dựng bằng code
+        return False
     return all(os.path.isfile(VS_TPL.format(x)) for x in ("viet", "en"))
 
 
@@ -686,21 +720,27 @@ def build_tbkq(v: V, d, is_en: bool, layout) -> str:
         if multi:
             title = f"9.2.{n + 1} {title}"
         b.para(title, bold=True, keep_next=True, space_before=6 if n else None)
-        t = b.table((3 if lim else 2) + len(data), 2, [40, 60], header_rows=2, size=13)
+        cols = v.cols(kind)
+        nc = len(cols)
+        widths = [40, 60] if nc == 1 else [25] + [75 / nc] * nc
+        t = b.table((3 if lim else 2) + len(data), 1 + nc, widths, header_rows=2, size=13)
         r0 = t.rows[0].cells
         cell_text(t, r0[0].merge(t.rows[1].cells[0]), "Sampling location" if is_en else "Vị trí lấy mẫu")
-        unit_header(t, r0[1], hdr, unit)
-        cell_text(t, t.rows[1].cells[1], item, italic=True)
-        unshade(t.rows[1].cells[1])
+        unit_header(t, r0[1].merge(r0[nc]) if nc > 1 else r0[1], hdr, unit)
+        for j, c in enumerate(cols):
+            cell_text(t, t.rows[1].cells[1 + j], item if nc == 1 else c[1 if is_en else 0], italic=True)
+            unshade(t.rows[1].cells[1 + j])
         for k, row in enumerate(data, start=2):
             cell_text(t, t.rows[k].cells[0], row[0])
-            cell_text(t, t.rows[k].cells[1], v.value(kind, row[5], is_en))
+            for j, x in enumerate(v.raws(row)):
+                cell_text(t, t.rows[k].cells[1 + j], v.value(kind, x, is_en))
         if lim:      # dòng cuối: mức quy định của khách hàng (AGENTS mục 3) — nhãn ở cột vị trí, mức ở cột kết quả
             foot = t.rows[-1].cells       # (người dùng 19/12/2026)
             cell_text(t, foot[0], "Specified limit" if is_en else "Mức quy định")
             add_runs(foot[0].paragraphs[0], "(1)", t._size)
             foot[0].paragraphs[0].runs[-1].font.superscript = True
-            cell_text(t, foot[1], v.limit_text(kind, is_en))
+            for j in range(nc):
+                cell_text(t, foot[1 + j], v.limit_text(kind, is_en, j))
         rows = t._tbl.findall(_qn("w:tr"))
         _keep_rows(rows[:4])                       # tiêu đề + 2 dòng đầu; 2 dòng cuối + Ghi chú + Đánh giá
         _keep_rows(rows[-3:])
@@ -841,14 +881,22 @@ def build_bckq(v: V, d, layout) -> str:
     b.para(dan, keep_next=True, space_before=6)
     rows = []
     names = {"air": "Tổng số vi sinh vật hiếu khí trong không khí", "bm": "Tổng số vi sinh vật hiếu khí trên bề mặt"}
-    for stt, kind in enumerate(v.kinds, start=1):
+    where = {"air": "trong không khí", "bm": "trên bề mặt"}
+    stt = 0
+    for kind in v.kinds:
         lim = v.lim(kind)
         unit = lim["don_vi"] if lim else ("CFU/m³" if kind == "air" else v.unit_bm_tb)
-        rows.append({"stt": str(stt), "ten": f"{names[kind]}, {unit}", "cha": True})
-        for r, val in zip(v.rows[kind], v.results(kind)):
-            ok = None if (not lim or PLACEHOLDER in val) else num(val) <= lim["chap_nhan"]
-            rows.append({"stt": "", "ten": f"Vị trí {r[0]}", "kq": val,
-                         "muc": v.limit_text(kind, False) if lim else "-", "dg": ok})
+        cols = v.cols(kind)
+        for j, c in enumerate(cols):          # nhiều cột chỉ tiêu (chi_tieu_cot): mỗi chỉ tiêu một nhóm
+            stt += 1
+            ten = names[kind] if len(cols) == 1 else f"{c[0]} {where[kind]}"
+            rows.append({"stt": str(stt), "ten": f"{ten}, {unit}", "cha": True})
+            cl_ = v.col_limit(kind, j) if lim else None
+            for r in v.rows[kind]:
+                val = v.value(kind, v.raws(r)[j])
+                ok = None if (cl_ is None or PLACEHOLDER in val) else num(val) <= cl_
+                rows.append({"stt": "", "ten": f"Vị trí {r[0]}", "kq": val,
+                             "muc": v.limit_text(kind, False, j) if lim else "-", "dg": ok})
     tbl = summary_table(doc, rows, has_assessment=has_lim)
     b.emit(tbl)
     if unassessed(rows):
