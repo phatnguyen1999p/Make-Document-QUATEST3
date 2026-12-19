@@ -25,7 +25,7 @@
 
 ```
 python -m Core.Tools.build_tag_templates                 # dựng tất cả từ _goc_truoc_TAG/
-python -m Core.Tools.build_tag_templates --only bckq     # khi_nen, phong_sach, tem_tu, bckq, excel
+python -m Core.Tools.build_tag_templates --only bckq     # khi_nen, phong_sach, tem_tu, bckq, excel, nuoc
 ```
 
 ## 3. Trang bìa TBKQ (header + Table 0) — chung cho mọi TBKQ
@@ -99,6 +99,22 @@ results_data = {
 ```
 
 Kết luận tự tính: bụi ≤ giới hạn; HEPA ≤ g.muc (mặc định 0,01 %, H13 0,1 %); ACH ≥ mức; nhiệt ẩm/chênh áp theo mức dạng "≤ x", "≥ x", "a - b". Ghi đè: `ket_luan_vn` / `ket_luan_en` trong từng nhóm.
+
+## 5b. TBKQ nước (`TBKQ - viet/en - nuoc.docx`) — `nuoc_common.py` (19/12/2026)
+
+Nước uống / sinh hoạt / thải / dưới đất. **Bìa** = bìa TAG của template phòng sạch (mục 3); **khung phụ lục** "Nội dung thực hiện" dạng TAG; "Kết quả giám định" (bảng kết quả, Ghi chú, Đánh giá) **vẫn do code dựng** ở chỗ đoạn `{{ ket_qua }}`. Dựng lại: `--only nuoc` (cần template phòng sạch đã dựng). Đường cũ (dựng TBKQ phòng sạch rồi xóa phụ lục) giữ cho mẫu khách gửi (`gui_mau`), mẫu cùng vị trí khác giờ (`member_times`), hoặc khi khai `tbkq_template: false` trong cấu hình / mẫu.
+
+| TAG | Nội dung | Nguồn (cấu hình nước) |
+|---|---|---|
+| `nd_chi_dinh` | "được chỉ định bởi" / "theo yêu cầu của" (chỉ bản VN) | `chi_dinh` |
+| `nd_khach` | Tên khách hàng trong câu dẫn | `client_vn` / `client_en` |
+| `mau[]` (`vi_tri`, `ky_hieu`, `chi_tieu`) | Bảng vị trí lấy mẫu (bảng `nuoc_vi_tri`), mỗi mẫu 1 dòng; cột Chỉ tiêu gộp dọc khi nhiều mẫu, căn trái khi dài > 40 ký tự | `members` hoặc mẫu; `vi_tri_en`; `ct_full` |
+| `niem_phong` (`nguoi`, `ky_hieu`, `thoi_diem`, `so_niem`) | Bảng niêm phong (bảng `nuoc_niem_phong`); trống → bỏ cả khối | `seal`, `witness_vn/en`, `time` |
+| `thong_tin_mau` | Không niêm phong: dòng "… niêm phong: -" (false → bỏ dòng) | `thong_tin_mau` |
+| `anh_niem_phong`, `anh_vi_tri`, `ket_qua` | Mã đánh dấu — code chèn ảnh niêm phong / ảnh vị trí / phần Kết quả vào đó rồi xóa đoạn | `seal_photo`, `photo` / `members[].photo`, `_tbkq_results` |
+| `ghi_chu_anh` | Ảnh chưa có: "- Hình ảnh vị trí lấy mẫu: <ghi chú>" | `photo_note` |
+
+Bảng "Ghi chú" cuối template là **khuôn định dạng** (code lấy ra rồi xóa) — sửa định dạng Ghi chú thì sửa bảng này.
 
 ## 6. BCKQ (`BCKQ - khi nen / phong sach / bsc / fumehood.docx`) — `BCKQBuilder`
 

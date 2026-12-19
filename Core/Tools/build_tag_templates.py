@@ -1647,6 +1647,112 @@ def _b_excel():
     return outs
 
 
+# ===========================================================================
+# NƯỚC (nước uống / sinh hoạt / thải / dưới đất) — bìa + khung phụ lục (người dùng yêu cầu 19/12/2026)
+# ===========================================================================
+# Bìa: lấy nguyên bìa TAG của template phòng sạch (bộ dựng nước trước đây dựng TBKQ phòng sạch rồi xóa phụ lục).
+# Phụ lục: khung "Nội dung thực hiện" (bảng vị trí, niêm phong, ảnh) dạng TAG; phần "Kết quả giám định" (bảng kết
+# quả, Ghi chú, Đánh giá — nhiều biến thể) vẫn do nuoc_common.py dựng ở chỗ đoạn {{ ket_qua }}. Bảng "Ghi chú"
+# cuối file là khuôn cho nuoc_common (lấy ra rồi xóa). Các đoạn {{ anh_vi_tri }}, {{ anh_niem_phong }}, {{ ket_qua }}
+# điền mã đánh dấu; nuoc_common chèn ảnh / kết quả vào đó rồi xóa đoạn. Định dạng bảng, đoạn dựng bằng chính hàm của
+# bộ dựng nước (build_nuoc_mau.Body, cell_text) nên giống hệt bản do code dựng.
+NUOC_SITE_COLS = [32, 18, 50]
+NUOC_SEAL_COLS = [40, 18, 20, 22]
+
+
+def _nuoc_mod():
+    import sys
+    root = os.path.dirname(CORE_DIR)
+    if root not in sys.path:
+        sys.path.insert(0, root)
+    import build_nuoc_mau
+    return build_nuoc_mau
+
+
+def build_nuoc(lang: str):
+    is_en = lang == "en"
+    M = _nuoc_mod()
+    E = (lambda en, vn: en if is_en else vn)
+    base = dst("TBKQ - en - phong sach.docx" if is_en else "TBKQ - viet - phong sach.docx")
+    if not os.path.isfile(base):
+        build_phong_sach(lang)
+    doc = docx.Document(base)
+    text_proto, note_proto, head_proto = M.appendix_protos(doc)      # xóa phụ lục phòng sạch, giữ khuôn
+    b = M.Body(doc, text_proto)
+    head = M.make_head(b, head_proto)
+
+    def mark(text):
+        el = marker_p(text)
+        b.emit(el)
+        return el
+
+    def table(widths, header, body_cells):
+        t = b.table(1 + len(body_cells), len(widths), widths)
+        for j, h in enumerate(header):
+            M.cell_text(t.rows[0].cells[j], h)
+        for i, cells in enumerate(body_cells, start=1):
+            for j, v in enumerate(cells):
+                M.cell_text(t.rows[i].cells[j], v)
+        return t
+
+    head(E("Performance content", "Nội dung thực hiện"))
+    b.para(E("- Sampling location and parameters were indicated by {{ nd_khach }}, detailed as follows:",
+             "- Vị trí lấy mẫu và chỉ tiêu thử nghiệm {{ nd_chi_dinh }} {{ nd_khach }}, cụ thể như sau:"),
+           keep_next=True)
+    t = table(NUOC_SITE_COLS,
+              E(["Sampling location", "Sampling code", "Parameter"],
+                ["Vị trí lấy mẫu", "Ký hiệu mẫu", "Chỉ tiêu thử nghiệm"]),
+              [["{%tr for m in mau %}", "", ""], ["{{ m.vi_tri }}", "{{ m.ky_hieu }}", "{{ m.chi_tieu }}"],
+               ["{%tr endfor %}", "", ""]])
+    set_tbl_desc(t._tbl, "nuoc_vi_tri")
+    M._keep_rows(t._tbl, t._tbl.findall(_TR)[:1])
+
+    seal_label = E("- Information on the sampling process and photo of sealed sample:",
+                   "- Thông tin về quá trình lấy mẫu và hình ảnh mẫu niêm phong:")
+    mark("{%p if niem_phong %}")
+    b.para(seal_label, keep_next=True, space_before=6)
+    t = table(NUOC_SEAL_COLS,
+              E(["Witness", "Sampling code", "Sampling time", "Sealing number"],
+                ["Người chứng kiến", "Ký hiệu mẫu", "Thời điểm lấy mẫu", "Số niêm phong"]),
+              [["{{ niem_phong.nguoi }}", "{{ niem_phong.ky_hieu }}", "{{ niem_phong.thoi_diem }}",
+                "{{ niem_phong.so_niem }}"]])
+    set_tbl_desc(t._tbl, "nuoc_niem_phong")
+    M._keep_rows(t._tbl, t._tbl.findall(_TR))
+    b.para("{{ anh_niem_phong }}")
+    mark("{%p elif thong_tin_mau %}")
+    b.para(seal_label + " -", space_before=6)
+    mark("{%p endif %}")
+
+    photo_label = E("- Photo of sampling location:", "- Hình ảnh vị trí lấy mẫu:")
+    mark("{%p if anh_vi_tri %}")
+    b.para(photo_label, keep_next=True, space_before=6)
+    b.para("{{ anh_vi_tri }}")
+    mark("{%p elif ghi_chu_anh %}")
+    b.para(photo_label + " {{ ghi_chu_anh }}", space_before=6)
+    mark("{%p endif %}")
+
+    kq = b.para("{{ ket_qua }}")._p                 # đoạn trơn — nuoc_common lấy làm khuôn đoạn: giữ pPr như khuôn gốc
+    for ind in kq.findall(f"{qn('w:pPr')}/{qn('w:ind')}"):
+        ind.getparent().remove(ind)
+    # Khuôn bảng Ghi chú (nuoc_common lấy ra rồi xóa): giữ dòng nhãn "Ghi chú:" + 1 dòng mục, bỏ chữ phòng sạch
+    trs = note_proto.findall(_TR)
+    for tr in trs[1:-1]:
+        note_proto.remove(tr)
+    for tc, val in zip(trs[-1].findall(_TC), ("(1)", E("Note item (format sample).", "Nội dung ghi chú (khuôn định dạng)."))):
+        ts = list(tc.iter(_T))
+        for k, t_el in enumerate(ts):
+            t_el.text = val if k == 0 else ""
+    b.emit(note_proto)
+    out = dst(f"TBKQ - {E('en', 'viet')} - nuoc.docx")
+    doc.save(out)
+    return out
+
+
+@register("nuoc")
+def _b_nuoc():
+    return [build_nuoc("vn"), build_nuoc("en")]
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Dựng template dạng TAG từ bản gốc (_goc_truoc_TAG).")
     ap.add_argument("--only", help="Danh sách nhóm, phân cách dấu phẩy: " + ", ".join(BUILDERS))
