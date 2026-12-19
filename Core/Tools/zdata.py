@@ -373,7 +373,8 @@ def main(argv=None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("lenh", choices=["kiem", "day", "keo", "chuyen"])
+    # migrate: context.py gọi sau khi khóa / mở hồ sơ (tiến trình con, tránh vòng import context ↔ zdata)
+    ap.add_argument("lenh", choices=["kiem", "day", "keo", "chuyen", "migrate"])
     ap.add_argument("codes", nargs="+")
     ap.add_argument("--ghi", action="store_true", help="ghi thật (mặc định chạy thử)")
     ap.add_argument("--de", action="store_true", help="day: ghi đè cả file Z MỚI HƠN / LỆCH (người dùng đã chọn)")
@@ -381,6 +382,9 @@ def main(argv=None) -> int:
     rc = 0
     for c in a.codes:
         code = ctx.norm_code(c)
+        if a.lenh == "migrate":
+            migrate(code)  # tự bắt lỗi, không đổi mã thoát
+            continue
         try:
             if a.lenh == "kiem":
                 print(f"[zdata] {code}: {data_dir(code)}")

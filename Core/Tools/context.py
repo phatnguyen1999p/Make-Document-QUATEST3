@@ -47,6 +47,7 @@ import os
 import re
 import secrets
 import socket
+import subprocess
 import sys
 import time
 import unicodedata
@@ -1039,14 +1040,16 @@ def main(argv=None) -> int:
 
 def _migrate(name: str, rc: int) -> int:
     """Chuyển dần data hồ sơ lên Z (AGENTS mục 17): mở / khóa được hồ sơ mà `Claude - Work\\data` trên Z chưa có
-    gì → chép YAML / script của máy này lên. Không ghi đè, không đổi mã thoát."""
-    if rc == 0:
+    gì → chép YAML / script của máy này lên. Không ghi đè, không đổi mã thoát.
+
+    Gọi `zdata.py migrate` ở tiến trình con, không import: zdata.py dựa trên context.py (đường dẫn, khóa),
+    import ngược lại tạo vòng import context ↔ zdata (19/12/2026)."""
+    if rc == 0 and os.environ.get("LAMKQ_ZDATA", "1") != "0":
+        zdata_py = os.path.join(os.path.dirname(os.path.abspath(__file__)), "zdata.py")
         try:
-            from Core.Tools import zdata
-        except ImportError:
-            sys.path.insert(0, ROOT)
-            from Core.Tools import zdata
-        zdata.migrate(norm_code(name))
+            subprocess.run([sys.executable, zdata_py, "migrate", norm_code(name)], check=False)
+        except OSError as e:
+            print(f"[zdata] {norm_code(name)}: chưa chép được data lên Z ({e})")
     return rc
 
 
