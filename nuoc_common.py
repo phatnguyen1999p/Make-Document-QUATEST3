@@ -72,6 +72,20 @@ SHORT = [
 ]
 
 
+def en_name(name, names_en):
+    """Tên EN của một hàng: tra cả chuỗi; dòng nhóm nhiều dòng ('Dư lượng PCBs\n+ PCB 101…') tra từng dòng — dòng đầu
+    theo tên nhóm, dòng '+ cấu tử' theo tên cấu tử (145330, 19/12/2026: bản EN còn tên nhóm tiếng Việt)."""
+    if name in names_en or "\n" not in name:
+        return names_en.get(name, name)
+    out = []
+    for line in name.split("\n"):
+        if line.startswith("+ "):
+            out.append("+ " + names_en.get(line[2:], names_en.get("Hàm lượng " + line[2:], line[2:])))
+        else:
+            out.append(names_en.get(line, line))
+    return "\n".join(out)
+
+
 def short_name(name):
     low = name.lower()
     for key in ("phospho hữu cơ", "chlor hữu cơ", "polychlorinated"):
@@ -128,7 +142,7 @@ def kqtn_rows(kq):
                 if c.result.strip() != "-":
                     v, lq = _kv(c)
                     names.append("+ " + re.sub(r"^Hàm lượng\s+", "", c.name))
-                    res.append(v)
+                    res.append(re.sub(r"^<\s*(?=\d)", "<\u00a0", v))   # "< 0,00005" không gãy dòng (145330, 19/12/2026)
                     loq = loq or lq
                 j += 1
             rows.append(dict(name="\n".join(names), unit=unit_fmt(r.unit), method=r.method,
@@ -623,7 +637,7 @@ def _bun_context(sample, rows, is_en, names_en):
     ctx, k = dict(qc=qc, tc=None, nc=None, td=None, danh_gia=[]), 0
 
     def name(r):
-        return names_en.get(r["name"], r["name"]) if is_en else r["name"]
+        return en_name(r["name"], names_en) if is_en else r["name"]
 
     if tc:
         k += 1
@@ -710,7 +724,7 @@ def _site_photos(sample):
 def _water_context(d, cfg, sample, rows, is_en):
     L = (lambda vn, en: en if is_en else vn)
     ctx = cover_context(d, is_en)
-    ct = ct_full(sample, rows, is_en)
+    ct = ct_full(sample, rows, is_en, dict(cfg.get("names_en", {}), **sample.get("names_en", {})))
     seal = sample.get("seal")
     ctx.update(
         nd_chi_dinh="được chỉ định bởi" if cfg.get("chi_dinh") else "theo yêu cầu của",   # form 120476 (138689)
@@ -880,7 +894,7 @@ def build_tbkq(cfg, n, sample, rows, is_en=False):
         for j, h in enumerate(L(["Vị trí lấy mẫu", "Ký hiệu mẫu", "Thời điểm lấy mẫu", "Chỉ tiêu thử nghiệm"],
                                 ["Sampling location", "Sampling code", "Sampling time", "Parameter"])):
             cell_text(t.rows[0].cells[j], h)
-        ct = ct_full(sample, rows, is_en)
+        ct = ct_full(sample, rows, is_en, dict(cfg.get("names_en", {}), **sample.get("names_en", {})))
         for i, m in enumerate(members, start=1):
             cell_text(t.cell(i, 1), m["ky_hieu"])
             cell_text(t.cell(i, 2), m["time"])
@@ -900,7 +914,7 @@ def build_tbkq(cfg, n, sample, rows, is_en=False):
         for j, h in enumerate(L(["Vị trí lấy mẫu", "Ký hiệu mẫu", "Chỉ tiêu thử nghiệm"],
                                 ["Sampling location", "Sampling code", "Parameter"])):
             cell_text(t.rows[0].cells[j], h)
-    ct = ct_full(sample, rows, is_en)
+    ct = ct_full(sample, rows, is_en, dict(cfg.get("names_en", {}), **sample.get("names_en", {})))
     for i, m in enumerate(members, start=1):
         cell_text(t.rows[i].cells[0], (m.get("vi_tri_en") if is_en else None) or m["vi_tri"])
         cell_text(t.rows[i].cells[1], m["ky_hieu"])
@@ -1088,7 +1102,7 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
         vals = {"name": r["name"], "unit": r["unit"], "method": r["method"], "result": res, "limit": lim,
                 "limit2": lim2}
         if is_en:
-            vals.update(name=names_en.get(r["name"], r["name"]), method=EN_METHOD.get(r["method"], r["method"]),
+            vals.update(name=en_name(r["name"], names_en), method=EN_METHOD.get(r["method"], r["method"]),
                         result=num(res), limit=EN_LIMIT.get(lim, num(lim)) if lim else lim)
         mk_ = lim_of(dict(limits=sample.get("limit_marks") or {}), r["name"]) if lnotes else "-"
         if mk_ != "-" and vals["limit"] and vals["limit"] != "-":
@@ -1118,8 +1132,19 @@ def _tbkq_results(cfg, n, sample, rows, d, src, doc, b, head, kind, note_proto, 
             ["limit"] if has_lim and sample.get("member_limit") else [])
     if "method" not in cols:                        # bảng không có cột phương pháp (tiếng ồn 138167)
         pass
-    elif not any(r["method"] == PLACEHOLDER for r in rows):   # phương pháp còn "………" (chưa KQTN): không gộp dọc —
-        merge_same_vertical(t, cols.index("method") + 1, 1)  # ô gộp cả bảng không tách trang được (138167)
+    elif not any(r["method"] == PLACEHOLDER for r in rows) and not any(r["group"] for r in rows):
+        merge_same_vertical(t, cols.index("method") + 1, 1)  # phương pháp còn "………" (chưa KQTN): không gộp dọc —
+                                                             # ô gộp cả bảng không tách trang được (138167)
+    elif not any(r["method"] == PLACEHOLDER for r in rows):  # có dòng nhóm (PCB, BVTV…): dòng nhóm không gộp với dòng
+        i = 0                                                # bên cạnh — ô gộp vắt qua trang làm trang sau trống ô
+        while i < len(rows):                                 # Phương pháp (145330, 19/12/2026)
+            j = i
+            while (j + 1 < len(rows) and not rows[i]["group"] and not rows[j + 1]["group"]
+                   and rows[j + 1]["method"] == rows[i]["method"]):
+                j += 1
+            if j > i:
+                merge_same_vertical(t, cols.index("method") + 1, i + 1, j + 1)
+            i = j + 1
     else:                                           # chưa KQTN: vẫn gộp các ô phương pháp giống nhau, khác "………"
         i = 0                                       # (vd "Đo tại hiện trường" pH + clo dư — người dùng 19/11/2026, 138689)
         while i < len(rows):
@@ -1407,8 +1432,18 @@ def _uniq(names):
     return out
 
 
+def _en_short(name):
+    """Tên EN gọn cho đoạn Đánh giá (như short_name bản VN): 'Iron (Fe)' -> 'Fe', 'Chemical oxygen demand (COD)' -> 'COD',
+    'Mineral oil and grease (hydrocarbon)' -> 'Mineral oil and grease'."""
+    m = re.match(r"^(.*?)\s*\(([^()]+)\)\s*$", name)
+    if not m:
+        return name
+    return m.group(2) if len(m.group(2)) <= 6 and " " not in m.group(2) else m.group(1)
+
+
 def eval_lines_en(rows, sample, names_en):
-    """Đánh giá bản EN (câu chữ theo khung người dùng 131229)."""
+    """Đánh giá bản EN (câu chữ theo khung người dùng 131229). ``danh_gia_en_gon: true`` (cfg / mẫu): tên thông số gọn
+    như bản VN (S²⁻, Fe, TSS…) — để khối Ghi chú + Đánh giá EN không dài hơn VN làm lệch trang (145330, 19/12/2026)."""
     if any(PLACEHOLDER in r["result"] for r in rows):
         return [("", "Non-compliant parameter", PLACEHOLDER), ("", "Compliant parameter", PLACEHOLDER)]
     no_eval, fail = [], []
@@ -1416,10 +1451,12 @@ def eval_lines_en(rows, sample, names_en):
         if r["group"]:
             continue
         v = evaluate(r["result"], lim_of(sample, r["name"]))
+        nm = names_en.get(r["name"], r["name"])
+        nm = _en_short(nm) if sample.get("danh_gia_en_gon") else nm
         if v is None:
-            no_eval.append(names_en.get(r["name"], r["name"]))
+            no_eval.append(nm)
         elif not v:
-            fail.append(names_en.get(r["name"], r["name"]))
+            fail.append(nm)
     no_eval, fail = _uniq(no_eval), _uniq(fail)
     lines = []
     if no_eval:
@@ -1454,15 +1491,31 @@ def eval_lines(rows, sample):
 GOP_RE = re.compile(r"\b\d+\s*(thông số|chỉ tiêu)\b", re.IGNORECASE)
 
 
-def ct_full(sample, rows, is_en=False):
+def ct_full(sample, rows, is_en=False, names_en=None):
     """Ô "Chỉ tiêu thử nghiệm": ghi đủ tên từng thông số (người dùng chốt 21/11/2026, 135225 — nước thải, nước cấp,
-    bùn thải): chi_tieu gõ gộp ("13 thông số", "10 thông số nhóm A …") hoặc trống -> danh sách theo bảng kết quả."""
+    bùn thải): chi_tieu gõ gộp ("13 thông số", "10 thông số nhóm A …") hoặc trống -> danh sách theo bảng kết quả.
+    Bản EN không có chi_tieu_en: danh sách theo tên EN (``names_en``) — trước ra tên tiếng Việt (145330, 19/12/2026)."""
     ct = (sample.get("chi_tieu_en") if is_en else None) or sample.get("chi_tieu")
     if ct and sample.get("ct_form"):                # form có đúng bộ chỉ tiêu -> giữ chữ form (AGENTS mục 13, 27/11/2026)
         return ct
     if not ct or GOP_RE.search(ct):
-        return chi_tieu_text(rows)
+        return chi_tieu_text_en(rows, names_en or {}) if is_en and not sample.get("chi_tieu_en") else chi_tieu_text(rows)
     return ct
+
+
+def chi_tieu_text_en(rows, names_en):
+    """Danh sách thông số bản EN: tên EN gọn ('Iron (Fe)' -> 'Fe'), chữ thường giữa danh sách trừ ký hiệu / vi sinh."""
+    seen = []
+    for r in rows:
+        s = _en_short(en_name(r["name"].split("\n")[0], names_en))
+        if s[:1].isupper() and s[1:2].islower() and not re.search(r"[⁰-⁹⁺⁻₀-₉]", s) and not re.match(
+                r"((?:As|Cd|Pb|Hg|Cu|Zn|Mn|Ni|Fe|Cr)(?![a-z])|Coliform|Escherichia|E\.|Salmonella|Shigella|Vibrio|Staph|Pseudo|"
+                r"Enteroc|Clostrid|Legionella|Bacillus|Gross)", s):
+            s = s[:1].lower() + s[1:]
+        if s not in seen:
+            seen.append(s)
+    txt = ", ".join(seen)
+    return txt if txt.startswith("pH") else txt[:1].upper() + txt[1:]
 
 
 def chi_tieu_text(rows):
