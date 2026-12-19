@@ -1669,7 +1669,8 @@ def _nuoc_mod():
     return build_nuoc_mau
 
 
-def build_nuoc(lang: str):
+def build_nuoc(lang: str, bun: bool = False):
+    """``bun``: template bùn thải — thêm phần "Kết quả giám định" 3 bảng QCVN 07 (_bun_results) trước {{ ket_qua }}."""
     is_en = lang == "en"
     M = _nuoc_mod()
     E = (lambda en, vn: en if is_en else vn)
@@ -1731,6 +1732,8 @@ def build_nuoc(lang: str):
     b.para(photo_label + " {{ ghi_chu_anh }}", space_before=6)
     mark("{%p endif %}")
 
+    if bun:
+        _bun_results(M, b, head, note_proto, E)
     kq = b.para("{{ ket_qua }}")._p                 # đoạn trơn — nuoc_common lấy làm khuôn đoạn: giữ pPr như khuôn gốc
     for ind in kq.findall(f"{qn('w:pPr')}/{qn('w:ind')}"):
         ind.getparent().remove(ind)
@@ -1743,14 +1746,111 @@ def build_nuoc(lang: str):
         for k, t_el in enumerate(ts):
             t_el.text = val if k == 0 else ""
     b.emit(note_proto)
-    out = dst(f"TBKQ - {E('en', 'viet')} - nuoc.docx")
+    out = dst(f"TBKQ - {E('en', 'viet')} - {'bun thai' if bun else 'nuoc'}.docx")
     doc.save(out)
     return out
 
 
+def _sup_run(p, text):
+    """Run chỉ số trên (ký hiệu ⁽ⁿ⁾ dạng TAG, vd '{{ nc.mark }}') — 13pt Times New Roman như cell_text."""
+    M = _nuoc_mod()
+    r = p.add_run(text)
+    r.font.size = Pt(13)
+    r.font.superscript = True
+    M._set_rfonts(r)
+    return r
+
+
+def _bun_results(M, b, head, note_proto, E):
+    """Bùn thải / chất thải (QCVN 07:2025/BNNMT — AGENTS mục 8C): 9.2.1 tính chất nguy hại (pH), 9.2.2 nồng độ ngâm
+    chiết, 9.2.3 hàm lượng tuyệt đối, Đánh giá cao hơn / thấp hơn mức quy định — khuôn hồ sơ ảo 999914 người dùng đã
+    xem 16/11/2026. Mục không có chỉ tiêu bị bỏ; số mục / ký hiệu ngưỡng do nuoc_common đánh theo thứ tự."""
+    vim = E("Parameters are accredited to VIMCERTS 078.", "Các thông số được chứng nhận VIMCERTS 078.")
+
+    def mark(text):
+        b.emit(marker_p(text))
+
+    def note(mark_tag, text):
+        nt = M.note_table(b, note_proto, [("●", vim), (mark_tag, text)])
+        last = nt.findall(_TR)[-1].findall(_TC)[0]
+        for r_el in last.iter(_R):                   # ký hiệu ⁽ⁿ⁾ dạng TAG: chỉ số trên như note_table làm với "(1)"
+            rpr = r_el.find(qn("w:rPr"))
+            if rpr is None:
+                rpr = OxmlElement("w:rPr")
+                r_el.insert(0, rpr)
+            va = OxmlElement("w:vertAlign")
+            va.set(qn("w:val"), "superscript")
+            rpr.append(va)
+        M._keep_rows(nt, nt.findall(_TR)[:-1])
+
+    def thr_head(cell, key, unit=""):
+        M.cell_text(cell, E("Hazardous waste threshold ", "Ngưỡng CTNH "))
+        p = cell.paragraphs[0]
+        _sup_run(p, "{{ " + key + ".mark }}")
+        if unit:
+            M.add_runs(p, f", {unit}", 13)
+
+    head(E("Inspection result", "Kết quả giám định"))
+    # 9.2.1 Tính chất nguy hại (pH)
+    mark("{%p if tc %}")
+    M.sub_head(b, "{{ tc.muc }} " + E("Hazardous property", "Tính chất nguy hại"))
+    t = b.table(2, 4, [30, 20, 14, 36])
+    for j, h in enumerate(E(["Hazardous property", "Method", "Result"], ["Tính chất nguy hại", "Phương pháp", "Kết quả"])):
+        M.cell_text(t.rows[0].cells[j], h)
+    thr_head(t.rows[0].cells[3], "tc")
+    for j, v in enumerate(["{{ tc.ten }}", "{{ tc.pp }}", "{{ tc.kq }}", "{{ tc.nguong }}"]):
+        M.cell_text(t.rows[1].cells[j], v)
+    set_tbl_desc(t._tbl, "bun_tc")
+    M._keep_rows(t._tbl, t._tbl.findall(_TR))
+    note("{{ tc.mark }}", E("Hazardous waste threshold in {{ qc }}, table 1.",
+                            "Ngưỡng chất thải nguy hại tại {{ qc }}, bảng 1."))
+    mark("{%p endif %}")
+    # 9.2.2 / 9.2.3 thành phần nguy hại
+    for key, title, unit, note_txt in (
+            ("nc", E("Leachate concentration of hazardous constituents",
+                     "Nồng độ ngâm chiết của các thành phần nguy hại"), "mg/L",
+             E("Hazardous waste threshold by leachate concentration in {{ qc }}, table 2.",
+               "Ngưỡng chất thải nguy hại tính theo nồng độ ngâm chiết tại {{ qc }}, bảng 2.")),
+            ("td", E("Absolute content of hazardous constituents",
+                     "Hàm lượng tuyệt đối của các thành phần nguy hại"), "ppm",
+             E("Hazardous waste threshold by absolute content in {{ qc }}, table 3.",
+               "Ngưỡng chất thải nguy hại tính theo hàm lượng tuyệt đối tại {{ qc }}, bảng 3."))):
+        mark("{%p if " + key + " %}")
+        M.sub_head(b, "{{ " + key + ".muc }} " + title)
+        t = b.table(4, 5, [8, 30, 30, 15, 17])
+        for j, h in enumerate(E(["No.", "Hazardous constituent", "Method", f"Result, {unit}"],
+                                ["STT", "Thành phần nguy hại", "Phương pháp", f"Kết quả, {unit}"])):
+            M.cell_text(t.rows[0].cells[j], h)
+        thr_head(t.rows[0].cells[4], key, unit)
+        M.cell_text(t.rows[1].cells[0], "{%tr for r in " + key + ".dong %}")
+        for j, v in enumerate(["{{ loop.index }}", "{{ r.ten }}", "{{ r.pp }}", "{{ r.kq }}", "{{ r.nguong }}"]):
+            M.cell_text(t.rows[2].cells[j], v, align="left" if j == 1 else "center")
+        M.cell_text(t.rows[3].cells[0], "{%tr endfor %}")
+        set_tbl_desc(t._tbl, "bun_" + key)
+        note("{{ " + key + ".mark }}", note_txt)
+        mark("{%p endif %}")
+    # Đánh giá
+    b.para(E("Assessment:", "Đánh giá:"), bold=True, keep_next=True, space_before=6)
+    mark("{%p if tc %}")
+    b.para(E("pH {{ tc.danh_gia }} the corresponding hazardous threshold specified in {{ qc }}.",
+             "Độ pH {{ tc.danh_gia }} ngưỡng nguy hại tương ứng nêu tại {{ qc }}."), keep_next=True)
+    mark("{%p endif %}")
+    mark("{%p for g in danh_gia %}")
+    b.para(E("Comparison of the test results of {{ g.loai }} of hazardous constituents with the corresponding "
+             "hazardous thresholds specified in {{ qc }}:",
+             "So sánh kết quả thử nghiệm {{ g.loai }} của các thành phần nguy hại với các ngưỡng nguy hại tương ứng "
+             "nêu tại {{ qc }}:"), keep_next=True)
+    for key, word in (("cao", E("above the regulated level", "cao hơn mức quy định")),
+                      ("thap", E("below the regulated level", "thấp hơn mức quy định"))):
+        q = b.para(parts=[(E("+ Parameters ", "+ Chỉ tiêu "), False, False), (word, True, True),
+                          ("\t: {{ g." + key + " }}", False, False)], indent_cm=0.75, tab_cm=7.5, keep_next=True)
+        M._keep(q._p, lines=True)
+    mark("{%p endfor %}")
+
+
 @register("nuoc")
 def _b_nuoc():
-    return [build_nuoc("vn"), build_nuoc("en")]
+    return [build_nuoc("vn"), build_nuoc("en"), build_nuoc("vn", bun=True), build_nuoc("en", bun=True)]
 
 
 def main(argv=None):
