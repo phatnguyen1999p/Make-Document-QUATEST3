@@ -22,7 +22,8 @@ import shutil
 import docx
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn
-from docx.shared import Pt
+from docx.shared import Pt, Cm
+from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 from ..Models.dossier import Dossier, ClientInfo, Equipment, PersonnelInfo
 from ..Styling import W_NS, update_headers, populate_cleanroom_table0, set_paragraph_text
@@ -1846,6 +1847,120 @@ def _bun_results(M, b, head, note_proto, E):
                           ("\t: {{ g." + key + " }}", False, False)], indent_cm=0.75, tab_cm=7.5, keep_next=True)
         M._keep(q._p, lines=True)
     mark("{%p endfor %}")
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# TBKQ vi sinh không khí / bề mặt (Core/Engines/vi_sinh.py — khuôn K Pack, AGENTS mục 8C, 19/12/2026): bìa phòng sạch
+# + phụ lục dạng TAG. Dựng bằng chính các hàm định dạng của bộ dựng vi_sinh (Body, cell_text, note_rows) để bản điền
+# template giống hệt đường cũ; gộp ô khu vực / nội dung, ảnh, sơ đồ, định dạng câu Đánh giá do vi_sinh làm sau khi điền.
+# ---------------------------------------------------------------------------------------------------------------------
+def build_vi_sinh(lang: str):
+    from Core.Engines import vi_sinh as VS
+    is_en = lang == "en"
+    E = (lambda en, vn: en if is_en else vn)
+    base = dst("TBKQ - en - phong sach.docx" if is_en else "TBKQ - viet - phong sach.docx")
+    if not os.path.isfile(base):
+        build_phong_sach(lang)
+    doc = docx.Document(base)
+    body_el = doc.element.body
+    kids = list(body_el)
+    sect_i = next(i for i, el in enumerate(kids)
+                  if el.tag == qn("w:p") and el.find(f"{qn('w:pPr')}/{qn('w:sectPr')}") is not None)
+    after = kids[sect_i + 1:]
+    heading = next(el for el in after if el.tag == qn("w:p")
+                   and VS._ptext(el).strip() in ("Performance content", "Nội dung thực hiện"))
+    text_proto = copy.deepcopy(heading.getnext())
+    note_proto = copy.deepcopy(next(el for el in after if VS._is_note_table(el)))
+    head_proto = copy.deepcopy(heading)
+    for el in after:
+        if el.tag != qn("w:sectPr"):
+            body_el.remove(el)
+    b = VS.Body(doc, text_proto, 13)
+
+    def head(text):
+        el = copy.deepcopy(head_proto)
+        for r in el.findall(qn("w:r"))[1:]:
+            el.remove(r)
+        el.find(qn("w:r")).find(_T).text = text
+        b.emit(el)
+        VS._keep(el)
+
+    def mark(text):
+        b.emit(marker_p(text))
+
+    head(E("Performance content", "Nội dung thực hiện"))
+    b.para(E("- Sampling location was indicated by {{ khach }}.", "- Khu vực lấy mẫu theo chỉ định của {{ khach }}."))
+    b.para(E("- Status of factory: {{ trang_thai }}", "- Trạng thái nhà xưởng: {{ trang_thai }}"))
+    b.para(E("- Performance content and code of location:", "- Nội dung thực hiện và ký hiệu vị trí:"), keep_next=True)
+    hdr = E(["Sampling area", "Sampling location", "Code of location", "Performance content"],
+            ["Khu vực lấy mẫu", "Vị trí", "Ký hiệu vị trí", "Nội dung thực hiện"])
+    t = b.table(4, 4, [27, 22, 15, 36], header_rows=1, size=13, row_height=440)
+    for j, h in enumerate(hdr):
+        VS.cell_text(t, t.rows[0].cells[j], h)
+    VS.cell_text(t, t.rows[1].cells[0], "{%tr for r in vi_tri %}")
+    for j, (val, al) in enumerate((("{{ r.khu_vuc }}", "left"), ("{{ r.vi_tri }}", "left"), ("{{ r.ky_hieu }}", "center"),
+                                   ("{{ r.noi_dung }}", "center"))):
+        VS.cell_text(t, t.rows[2].cells[j], val, align=al)
+    VS.cell_text(t, t.rows[3].cells[0], "{%tr endfor %}")
+    set_tbl_desc(t._tbl, "vs_vi_tri")
+
+    mark("{%p if anh %}")
+    b.para(E("- Photo of sampling process:", "- Hình ảnh quá trình lấy mẫu:"), keep_next=True, space_before=6)
+    b.para("{{ anh }}")
+    mark("{%p endif %}")
+    mark("{%p if so_do %}")
+    b.para(E("- Sampling location diagram:", "- Sơ đồ vị trí lấy mẫu:"), keep_next=True, space_before=6)
+    for txt, italic, keep, sb, sa in (("{{ so_do }}", False, True, 3, 0), ("{{ chu_thich_so_do }}", True, False, 3, 6)):
+        p = b.para(txt, italic=italic, keep_next=keep)
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        pf = p.paragraph_format
+        pf.left_indent = pf.first_line_indent = Cm(0)
+        pf.space_before, pf.space_after = Pt(sb), Pt(sa)
+    mark("{%p endif %}")
+
+    head(E("Inspection result", "Kết quả giám định"))
+    mark("{%p for k in khoi %}")
+    mark("{%p if loop.first %}")
+    b.para("{{ k.tieu_de }}", bold=True, keep_next=True)
+    mark("{%p else %}")
+    b.para("{{ k.tieu_de }}", bold=True, keep_next=True, space_before=6)
+    mark("{%p endif %}")
+    t = b.table(8, 2, [40, 60], header_rows=2, size=13)
+    r0 = t.rows[0].cells
+    VS.cell_text(t, r0[0].merge(t.rows[1].cells[0]), E("Sampling location", "Vị trí lấy mẫu"))
+    VS.unit_header(t, r0[1], "{{ k.cot }}", "{{ k.don_vi }}")
+    VS.cell_text(t, t.rows[1].cells[1], "{{ chi_tieu }}", italic=True)
+    VS.unshade(t.rows[1].cells[1])
+    VS.cell_text(t, t.rows[2].cells[0], "{%tr for r in k.dong %}")
+    VS.cell_text(t, t.rows[3].cells[0], "{{ r.ky_hieu }}")
+    VS.cell_text(t, t.rows[3].cells[1], "{{ r.kq }}")
+    VS.cell_text(t, t.rows[4].cells[0], "{%tr endfor %}")
+    VS.cell_text(t, t.rows[5].cells[0], "{%tr if k.muc %}")
+    foot = t.rows[6].cells[0].merge(t.rows[6].cells[1])
+    VS.cell_text(t, foot, E("Specified limit", "Mức quy định"), align="left")
+    VS.add_runs(foot.paragraphs[0], "(1)", 13)
+    foot.paragraphs[0].runs[-1].font.superscript = True
+    VS.add_runs(foot.paragraphs[0], ": {{ k.muc }}", 13)
+    VS.cell_text(t, t.rows[7].cells[0], "{%tr endif %}")
+    set_tbl_desc(t._tbl, "vs_ket_qua")
+    vilas, vias = VS.NOTES[is_en]
+    nt = b.emit(VS.note_rows(note_proto, [("●", "{{ k.ghi_chu_lod }}"), ("{%tr if k.muc %}", ""),
+                                          ("(1)", "{{ k.ghi_chu_muc }}"), ("{%tr endif %}", ""),
+                                          ("●", vilas), ("●", vias)]))
+    VS._keep_rows(nt.findall(_TR))
+    mark("{%p if k.muc %}")
+    b.para(E("Assessment:", "Đánh giá:"), bold=True, keep_next=True, space_before=6)
+    b.para("{{ k.danh_gia }}")
+    mark("{%p endif %}")
+    mark("{%p endfor %}")
+    out = dst(f"TBKQ - {E('en', 'viet')} - vi sinh.docx")
+    doc.save(out)
+    return out
+
+
+@register("vi_sinh")
+def _b_vi_sinh():
+    return [build_vi_sinh("vn"), build_vi_sinh("en")]
 
 
 @register("nuoc")

@@ -25,7 +25,7 @@
 
 ```
 python -m Core.Tools.build_tag_templates                 # dựng tất cả từ _goc_truoc_TAG/
-python -m Core.Tools.build_tag_templates --only bckq     # khi_nen, phong_sach, tem_tu, bckq, excel, nuoc
+python -m Core.Tools.build_tag_templates --only bckq     # khi_nen, phong_sach, tem_tu, bckq, excel, nuoc, vi_sinh
 ```
 
 ## 3. Trang bìa TBKQ (header + Table 0) — chung cho mọi TBKQ
@@ -129,6 +129,20 @@ thì quy đổi về mẫu rắn khô). Mục không có hàng bị bỏ; số m
 | `tc` (`muc`, `mark`, `ten`, `pp`, `kq`, `nguong`, `danh_gia`) | 9.2.1 Tính chất nguy hại (bảng `bun_tc`); `danh_gia` "không vượt" / "vượt" (EN "does not exceed" / "exceeds") | hàng pH; ngưỡng `limits` hoặc mặc định `pH ≥ 12,5 hoặc pH ≤ 2,0` |
 | `nc`, `td` (`muc`, `mark`, `dong[]` — `ten`, `pp`, `kq`, `nguong`) | 9.2.2 Nồng độ ngâm chiết (bảng `bun_nc`, mg/L), 9.2.3 Hàm lượng tuyệt đối (bảng `bun_td`, ppm); ô phương pháp giống nhau gộp dọc | hàng KQTN / `params`; ngưỡng `limits` (`lim_of`) |
 | `danh_gia[]` (`loai`, `cao`, `thap`) | Mỗi bảng thành phần một đoạn "So sánh …" + "+ Chỉ tiêu cao hơn / thấp hơn mức quy định"; chưa có kết quả → `………` | kết quả ≥ ngưỡng → "cao hơn" |
+
+## 5d. TBKQ vi sinh không khí / bề mặt (`TBKQ - viet/en - vi sinh.docx`) — `Core/Engines/vi_sinh.py` (19/12/2026)
+
+Bìa phòng sạch + phụ lục khuôn K Pack dạng TAG (`python -m Core.Tools.build_tag_templates --only vi_sinh`). Mọi hồ sơ
+`bo_dung: vi_sinh` dùng template; khai `tbkq_template: false` trong `cau_hinh` để quay lại đường cũ.
+
+| TAG | Nội dung | Nguồn (`cau_hinh`) |
+|---|---|---|
+| `khach`, `trang_thai` | "- Khu vực lấy mẫu theo chỉ định của …", "- Trạng thái nhà xưởng: …" | `client`, `trang_thai_xuong` |
+| `vi_tri[]` (`khu_vuc`, `vi_tri`, `ky_hieu`, `noi_dung`) | Bảng vị trí (`vs_vi_tri`); code gộp ô khu vực theo loại mẫu + phòng, ô nội dung theo loại mẫu | `khong_khi/be_mat.dong`, `phong`, `noi_dung` |
+| `anh`, `so_do` | Mã đánh dấu — code chèn lưới ảnh 2 cột / ảnh sơ đồ draw.io; trống → bỏ cả khối | `anh`, `so_do` |
+| `chu_thich_so_do` | Chú thích dưới sơ đồ | `so_do.chu_thich` |
+| `chi_tieu` | Hàng tiêu đề thứ hai của bảng kết quả (nghiêng) | `chi_tieu` |
+| `khoi[]` (`tieu_de`, `cot`, `don_vi`, `dong[]` — `ky_hieu`, `kq`, `muc`, `ghi_chu_lod`, `ghi_chu_muc`, `danh_gia`) | Mỗi loại mẫu một bảng kết quả (`vs_ket_qua`) + Ghi chú + Đánh giá; 2 loại thì tiêu đề đánh `9.2.n`; `muc` trống → bỏ dòng mức, ghi chú ⁽¹⁾ và Đánh giá; câu Đánh giá được in đậm nghiêng cụm *phù hợp* sau khi điền | `muc`, KQTN trong `dong` |
 
 ## 6. BCKQ (`BCKQ - khi nen / phong sach / bsc / fumehood.docx`) — `BCKQBuilder`
 
