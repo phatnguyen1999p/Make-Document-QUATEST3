@@ -142,7 +142,8 @@ Bìa phòng sạch + phụ lục khuôn K Pack dạng TAG (`python -m Core.Tools
 | `anh`, `so_do` | Mã đánh dấu — code chèn lưới ảnh 2 cột / ảnh sơ đồ draw.io; trống → bỏ cả khối | `anh`, `so_do` |
 | `chu_thich_so_do` | Chú thích dưới sơ đồ | `so_do.chu_thich` |
 | `chi_tieu` | Hàng tiêu đề thứ hai của bảng kết quả (nghiêng) | `chi_tieu` |
-| `khoi[]` (`tieu_de`, `cot`, `don_vi`, `dong[]` — `ky_hieu`, `kq`, `muc`, `ghi_chu_lod`, `ghi_chu_muc`, `danh_gia`) | Mỗi loại mẫu một bảng kết quả (`vs_ket_qua`) + Ghi chú + Đánh giá; 2 loại thì tiêu đề đánh `9.2.n`; `muc` trống → bỏ dòng mức, ghi chú ⁽¹⁾ và Đánh giá; câu Đánh giá được in đậm nghiêng cụm *phù hợp* sau khi điền | `muc`, KQTN trong `dong` |
+| `khoi[]` (`tieu_de`, `cot`, `don_vi`, `ngang`, `bang[]`, `muc`, `ghi_chu_lod`, `ghi_chu_muc`, `danh_gia`) | Mỗi loại mẫu một khối: bảng kết quả (`vs_ket_qua`) + Ghi chú + Đánh giá; 2 loại thì tiêu đề đánh `9.2.n`; `muc` trống → bỏ dòng mức, ghi chú ⁽¹⁾ và Đánh giá; câu Đánh giá được in đậm nghiêng cụm *phù hợp* sau khi điền. `ngang` → khối nằm giữa mã `§§NGANG§§` / `§§HET_NGANG§§`, code đổi thành section trang giấy ngang | `muc`, KQTN trong `dong`, `bang_nhieu_cot` |
+| `k.bang[]` (`so_cot`, `ten_cot[]`, `dong[]` — `ky_hieu`, `kq`, `kq_cot[]`; `muc`, `muc_cot[]`) | Các bảng của khối: 1 bảng, hoặc nhiều bảng ≤ 3 cột khi trên 3 chỉ tiêu trên giấy đứng (6 → 3 + 3). Template có sẵn bảng 1 – 6 cột chọn theo `so_cot`; 1 cột dùng `chi_tieu`, `kq`, `muc`; nhiều cột dùng `ten_cot[j]`, `kq_cot[j]`, `muc_cot[j]` | `chi_tieu_cot`, `bang_nhieu_cot: tach \| ngang` |
 
 ## 6. BCKQ (`BCKQ - khi nen / phong sach / bsc / fumehood.docx`) — `BCKQBuilder`
 
