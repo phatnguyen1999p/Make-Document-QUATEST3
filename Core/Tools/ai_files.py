@@ -46,10 +46,17 @@ import shutil
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-Z_ROOT = os.environ.get("LAMKQ_Z_ROOT", r"Z:\9.NV2 - MOI TRUONG\1.Ho So Moi Truong\2026")
+# Thư mục hồ sơ / thư mục con trên Z: z_folders.py (tách 19/12/2026 để so_ban_hanh dùng không phải import ai_files —
+# gỡ vòng import ai_files ↔ so_ban_hanh). Giữ tên cũ ở đây cho các module đang gọi ai_files.z_sub / z_all_folders.
+try:
+    from .z_folders import (Z_SUB_KEYS, Z_SUB_SUFFIX, _CODE_RE, _fold, _z_sub_cache,  # noqa: F401
+                            z_all_folders, z_code, z_root, z_std_name, z_sub, z_subdirs)
+except ImportError:
+    from z_folders import (Z_SUB_KEYS, Z_SUB_SUFFIX, _CODE_RE, _fold, _z_sub_cache,  # type: ignore # noqa: F401
+                           z_all_folders, z_code, z_root, z_std_name, z_sub, z_subdirs)
 # Hồ sơ MTLĐ 2026 nằm ở `<...>\1.Ho So Moi Truong\1.Môi trường lao động\2026` (AGENTS mục 0 (a), 16/12/2026)
-Z_SUBDIRS = ("", "0.VIMCERTS078", "0.1.Tân Hiệp",
-             os.path.join("..", "1.Môi trường lao động", os.path.basename(Z_ROOT)))
+Z_ROOT = z_root()
+Z_SUBDIRS = z_subdirs(Z_ROOT)
 SUBS = ("ThucHien", "TBKQ", "pdf")
 SKIP_DIRS = {"_checkpoint", "_optimized"}
 AI_PATTERNS = (
@@ -159,77 +166,6 @@ def z_folder(code: str, override: str | None = None) -> str | None:
     return main[0]
 
 
-def _fold(s: str) -> str:
-    """Bỏ dấu, viết thường, bỏ khoảng trắng: "Thực hiện" → "thuchien"."""
-    import unicodedata
-    s = unicodedata.normalize("NFD", s.replace("đ", "d").replace("Đ", "D"))
-    return re.sub(r"\s+", "", "".join(c for c in s if not unicodedata.combining(c))).lower()
-
-
-# Thư mục con trên Z do người dùng đặt sẵn với tên khác (người dùng chốt 25/11/2026):
-# tên có chữ "TBKQ" → nơi chép TBKQ; tên có "ThucHien" / "Thuc hien" / "Thực hiện" → nơi chép ThucHien.
-Z_SUB_KEYS = {"ThucHien": "thuchien", "TBKQ": "tbkq", "pdf": None}
-# Tên chuẩn trên Z (người dùng chốt 05/12/2026: "tên đường dẫn TBKQ sẽ nằm trong <Số hồ sơ> - TBKQ",
-# "BCKQ, Tinh Toán sẽ nằm trong <So ho so> - Thuc Hien").
-Z_SUB_SUFFIX = {"ThucHien": "Thuc Hien", "TBKQ": "TBKQ"}
-_z_sub_cache: dict[tuple[str, str], str | None] = {}
-_CODE_RE = re.compile(r"Q3\d{2}[A-D]\d{6}(?!\d)", re.I)
-
-
-def z_code(z: str) -> str | None:
-    """Mã hồ sơ đầy đủ (Q326D139353) lấy từ tên thư mục hồ sơ trên Z."""
-    m = _CODE_RE.search(os.path.basename(os.path.normpath(z)))
-    return m.group(0).upper() if m else None
-
-
-def z_std_name(z: str, sub: str) -> str:
-    """Tên chuẩn thư mục con trên Z: "<mã> - TBKQ", "<mã> - Thuc Hien"; pdf (hoặc không rõ mã) → `sub`."""
-    code = z_code(z)
-    suf = Z_SUB_SUFFIX.get(sub)
-    return f"{code} - {suf}" if code and suf else sub
-
-
-def z_sub(z: str, sub: str) -> str | None:
-    """Tên thư mục con **đang có** trên Z dùng cho `sub` (ThucHien / TBKQ / pdf) — chỉ đọc, không đổi tên.
-
-    Có thư mục đúng tên chuẩn ("<mã> - TBKQ", "<mã> - Thuc Hien", `pdf`) → dùng; không có thì một thư
-    mục có chữ khóa (vd "Thuc hien", "TBKQ", "THUC HIEN -") → dùng thư mục đó (`fix_z_names` đổi về tên
-    chuẩn khi chép); không có → tên chuẩn (tạo mới). Nhiều thư mục cùng khớp → None (hỏi người dùng)."""
-    k = (z, sub)
-    if k in _z_sub_cache:
-        return _z_sub_cache[k]
-    try:
-        names = [n for n in os.listdir(z) if os.path.isdir(os.path.join(z, n))]
-    except OSError:
-        names = []
-    std = z_std_name(z, sub)
-    exact = [n for n in names if n == std] or [n for n in names if n.lower() == std.lower()]
-    key = Z_SUB_KEYS.get(sub)
-    # Thư mục mang mã hồ sơ khác (vd "Q326D139367  - TBKQ" trong hồ sơ 148883) là form người dùng
-    # để làm mẫu (AGENTS mục 13) — không bao giờ là đích chép (người dùng chốt 01/12/2026).
-    m = re.search(r"(?<!\d)(\d{6})(?!\d)", os.path.basename(os.path.normpath(z)))
-    own = m.group(1) if m else None
-    other = [n for n in names if own and any(c != own for c in re.findall(r"(?<!\d)(\d{6})(?!\d)", n))]
-    loose = [n for n in names if key and key in _fold(n) and not re.search(r" \(\d+\)$", n)
-             and n not in other]
-    skipped = [n for n in names if key and key in _fold(n) and n in other]
-    if skipped and not exact:
-        print(f"  [Z Folder] {sub}: bỏ qua thư mục mang mã hồ sơ khác (form): {'; '.join(skipped)}")
-    if exact:
-        res = exact[0]
-    elif len(loose) == 1:
-        res = loose[0]
-        print(f"  [Z Folder] {sub} → dùng thư mục có sẵn trên Z: {res}")
-    elif loose:
-        res = None
-        print(f"[CRITICAL WARNING] [Z Folder] {sub}: nhiều thư mục khớp trên Z ({'; '.join(loose)}) "
-              "— không chép phần này, hỏi người dùng.")
-    else:
-        res = std
-    _z_sub_cache[k] = res
-    return res
-
-
 def z_name_issues(z: str) -> list[tuple[str, str | None, str]]:
     """(sub, tên đang có, tên chuẩn) của thư mục TBKQ / ThucHien trên Z sai tên chuẩn.
     Tên đang có = None khi nhiều thư mục cùng khớp (phải hỏi người dùng)."""
@@ -332,19 +268,6 @@ def check_z_dir(z: str, label: str = "") -> int:
         print(f"  [CLEAN] [Z Folder] {label}: " + ("; ".join(have) or "chưa có thư mục TBKQ / Thuc Hien")
               + " (thư mục chưa có sẽ tạo đúng tên khi chép)")
     return errors
-
-
-def z_all_folders() -> list[str]:
-    """Mọi thư mục hồ sơ trên Z (tên có mã Q3yyX + 6 số) dưới Z_ROOT, 0.VIMCERTS078, 0.1.Tân Hiệp."""
-    out = []
-    for sub in Z_SUBDIRS:
-        b = os.path.join(Z_ROOT, sub) if sub else Z_ROOT
-        try:
-            out += [os.path.join(b, n) for n in sorted(os.listdir(b))
-                    if _CODE_RE.search(n) and os.path.isdir(os.path.join(b, n))]
-        except OSError:
-            continue
-    return out
 
 
 def cmd_check_z(code: str, z_override: str | None) -> int:
