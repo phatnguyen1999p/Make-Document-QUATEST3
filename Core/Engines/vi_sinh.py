@@ -5,7 +5,8 @@ Bộ dựng chung hồ sơ VI SINH KHÔNG KHÍ / BỀ MẶT theo khuôn TBKQ K P
 mức của khách hàng, sơ đồ draw.io vẽ lại từ sơ đồ tay). Chuyển từ ``build_143038.py`` (script cũ giữ lại).
 TBKQ dựng theo template TAG `Core/Templates/TBKQ - viet/en - vi sinh.docx` (19/12/2026; `tbkq_template: false` -> đường cũ).
 Nhiều chỉ tiêu mỗi chỉ tiêu một cột (tổng số VSV hiếu khí / tổng số nấm men / tổng số nấm mốc — 19/12/2026): khai
-``chi_tieu_cot`` trong ``khong_khi`` / ``be_mat`` (TBKQ dựng bằng đường code, template chỉ có 1 cột).
+``chi_tieu_cot`` trong ``khong_khi`` / ``be_mat``; trên 3 chỉ tiêu: ``bang_nhieu_cot: tach`` (mặc định — tách bảng ≤ 3 cột
+trên giấy đứng) hoặc ``ngang`` (một bảng trên trang giấy ngang). Template có bảng 1 – 6 cột; rộng hơn -> đường code.
 Chưa gồm (vẫn script riêng): ảnh gom nhóm có chú thích (134179/2, 135843/2), bảng không cột khu vực (137058), khí nén
 kèm vi sinh.
 
@@ -34,6 +35,8 @@ kèm vi sinh.
       don_vi_kqtn: CFU/ đĩa, don_vi_tbkq: CFU/25 cm², lod: "1", ghi_chu_bckq: "…"
       chi_tieu_cot: [[VN, EN], …]                   # tùy chọn: mỗi chỉ tiêu một cột kết quả; khi đó ô kết quả của
                                                      # dong là danh sách theo cột, muc.chap_nhan một số hoặc danh sách
+      bang_nhieu_cot: tach | ngang                   # trên 3 chỉ tiêu: tách bảng ≤ 3 cột (giấy đứng, mặc định) hoặc
+                                                     # một bảng trên trang giấy ngang
     so_do:                                           # draw.io vẽ lại (Core/Tools/drawio_layout.ensure_layout)
       thu_muc: TBKQ/_diagrams/vi_tri, rong, cao, phong: {tên: [x0, y0, x1, y1]}, duong: [[[x, y], [x, y]], ...]
       khong_khi: {K1: [x, y]}, be_mat: {BM1: [[x, y], [nhãn x, nhãn y]]}, chu: {vn: [[x, y, chữ]], en: [...]}
@@ -50,6 +53,7 @@ import re
 from .hoso_yaml import WORKSPACE
 
 KINDS = ("air", "bm")
+SPLIT_COLS = 3          # trên 3 cột chỉ tiêu: tách bảng (giấy đứng) hoặc trang ngang — bang_nhieu_cot: tach | ngang
 KEY = {"air": "khong_khi", "bm": "be_mat"}
 _SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")
 NOTES = {False: ("Phương pháp thử nghiệm được công nhận ISO 17025 - VILAS 004.",
@@ -161,6 +165,25 @@ class V:
         c = self.sec(kind).get("chi_tieu_cot")
         return [tuple(x) for x in c] if c else [self.item]
 
+    def ngang(self, kind):
+        """Khối trên 3 chỉ tiêu, khai ``bang_nhieu_cot: ngang`` -> một bảng trên trang giấy ngang."""
+        return len(self.cols(kind)) > SPLIT_COLS and self.sec(kind).get("bang_nhieu_cot", "tach") == "ngang"
+
+    def groups(self, kind):
+        """Chỉ số cột của từng bảng: ≤ 3 cột hoặc trang ngang -> 1 bảng; còn lại tách đều mỗi bảng ≤ 3 cột
+        (6 -> 3 + 3, 5 -> 3 + 2, 4 -> 2 + 2) trên giấy đứng (``bang_nhieu_cot: tach``, mặc định)."""
+        nc = len(self.cols(kind))
+        if nc <= SPLIT_COLS or self.ngang(kind):
+            return [list(range(nc))]
+        n = -(-nc // SPLIT_COLS)
+        base, extra = divmod(nc, n)
+        out, i = [], 0
+        for g in range(n):
+            size = base + (1 if g < extra else 0)
+            out.append(list(range(i, i + size)))
+            i += size
+        return out
+
     @staticmethod
     def raws(row):
         return list(row[5]) if isinstance(row[5], (list, tuple)) else [row[5]]
@@ -195,7 +218,9 @@ class V:
         ok = self.all_ok(kind)
         cols = [(c, self.col_limit(kind, j)) for j, c in enumerate(self.cols(kind)) if self.col_limit(kind, j) is not None]
         names = [c[1 if is_en else 0] for c, _ in cols]
-        names = [names[0]] + [n[0].lower() + n[1:] for n in names[1:]] if is_en else [n.lower() for n in names]
+        def low(n):           # chỉ viết thường cụm chung (Tổng số…, Total…), giữ tên vi sinh vật (E. coli, Salmonella)
+            return n[0].lower() + n[1:] if n.split()[0] in ("Tổng", "Total") else n
+        names = [names[0]] + [low(n) for n in names[1:]] if is_en else [low(n) for n in names]
         joined = names[0] if len(names) == 1 else ", ".join(names[:-1]) + (" and " if is_en else " và ") + names[-1]
         if len(self.cols(kind)) == 1:       # 1 cột: câu cũ (không theo chi_tieu)
             joined = "total aerobic plate count" if is_en else "tổng số vi sinh vật hiếu khí"
@@ -206,7 +231,7 @@ class V:
             lim_txt = (("respectively " if is_en else "lần lượt ") + "; ".join(f"≤ {lim}" for _, lim in cols) + f" {u}")
         if is_en:
             where = "in workplace air" if kind == "air" else "on surface"
-            return (f"The results of {joined[0].lower() + joined[1:]} {where} at locations {codes} {verdict(ok, True)} "
+            return (f"The results of {low(joined)} {where} at locations {codes} {verdict(ok, True)} "
                     f"with the acceptable limit ({lim_txt}) {customer_source(self.client.name_en, True)}.")
         where = "trong không khí" if kind == "air" else "trên bề mặt"
         return (f"Kết quả {joined} {where} tại các vị trí {codes} {verdict(ok, False)} với "
@@ -533,12 +558,81 @@ def _block_spec(v: V, kind, is_en):
 # ---------------------------------------------------------------------------------------------------------------------
 VS_TPL = os.path.join(WORKSPACE, "Core", "Templates", "TBKQ - {} - vi sinh.docx")
 _MARK_ANH, _MARK_SO_DO = "§§ANH§§", "§§SO_DO§§"
+_MARK_NGANG, _MARK_HET_NGANG = "§§NGANG§§", "§§HET_NGANG§§"      # đầu / cuối khối trên trang giấy ngang
+TPL_MAX_COLS = 6        # template có bảng 1 – 6 cột; bảng rộng hơn dựng bằng đường code
+
+
+def result_widths(nc):
+    """Độ rộng cột (%) bảng kết quả: cột vị trí + nc cột chỉ tiêu (trang ngang / > 3 cột: cột vị trí hẹp hơn)."""
+    if nc == 1:
+        return [40, 60]
+    return [25] + [75 / nc] * nc if nc <= SPLIT_COLS else [16] + [84 / nc] * nc
+
+
+def _section_break(marker, sect):
+    """Kết thúc section tại marker: gắn sectPr vào đoạn liền trước (không thêm dòng trống); trước là bảng thì giữ
+    marker làm đoạn mang sectPr (xóa chữ, cao 1 pt)."""
+    prev = marker.getprevious()
+    if prev is not None and prev.tag == _qn("w:p") and prev.find(f"{_qn('w:pPr')}/{_qn('w:sectPr')}") is None:
+        prev.get_or_add_pPr().append(sect)
+        marker.getparent().remove(marker)
+        return
+    for r in marker.findall(_qn("w:r")):
+        marker.remove(r)
+    pPr = marker.get_or_add_pPr()
+    for sp in pPr.findall(_qn("w:spacing")):
+        pPr.remove(sp)
+    sp = _el("w:spacing")
+    for a, val in (("w:before", "0"), ("w:after", "0"), ("w:line", "20"), ("w:lineRule", "exact")):
+        sp.set(_qn(a), val)
+    pPr.append(sp)
+    pPr.append(sect)
+
+
+def _apply_landscape(doc):
+    """Đổi cặp mã §§NGANG§§ … §§HET_NGANG§§ thành section trang ngang (cùng header / footer / lề của phụ lục).
+    Khối ngang là phần cuối văn bản -> section cuối đổi sang ngang (không sinh trang đứng chỉ có đường kết thúc)."""
+    body = doc.element.body
+    final = body.find(_qn("w:sectPr"))
+
+    def land(sp):
+        pg = sp.find(_qn("w:pgSz"))
+        w, h = pg.get(_qn("w:w")), pg.get(_qn("w:h"))
+        if int(w) < int(h):
+            pg.set(_qn("w:w"), h)
+            pg.set(_qn("w:h"), w)
+        pg.set(_qn("w:orient"), "landscape")
+        return sp
+
+    marks = [p for p in body.findall(_qn("w:p")) if _ptext(p).strip() in (_MARK_NGANG, _MARK_HET_NGANG)]
+    for a, b in zip(marks, marks[1:]):        # hai khối ngang liền nhau -> một section ngang
+        if _ptext(a).strip() == _MARK_HET_NGANG and _ptext(b).strip() == _MARK_NGANG and a.getnext() is b:
+            body.remove(a)
+            body.remove(b)
+    for p in [p for p in body.findall(_qn("w:p")) if _ptext(p).strip() in (_MARK_NGANG, _MARK_HET_NGANG)]:
+        if _ptext(p).strip() == _MARK_NGANG:
+            _section_break(p, copy.deepcopy(final))
+            continue
+        nxt = p.getnext()
+        while nxt is not None and nxt is not final and nxt.tag == _qn("w:p") and not _ptext(nxt).strip():
+            nxt = nxt.getnext()
+        if nxt is None or nxt is final:
+            body.remove(p)
+            land(final)
+        else:
+            _section_break(p, land(copy.deepcopy(final)))
+    # chỉ section phụ lục đầu tiên đánh lại trang từ 1; các section sau (ngang / đứng tiếp) đánh tiếp
+    seps = [p.find(f"{_qn('w:pPr')}/{_qn('w:sectPr')}") for p in body.findall(_qn("w:p"))]
+    seps = [x for x in seps if x is not None][1:] + [final]          # bỏ section bìa
+    for sp in seps[1:]:
+        for pn in sp.findall(_qn("w:pgNumType")):
+            pn.attrib.pop(_qn("w:start"), None)
 
 
 def _use_template(v: V) -> bool:
     if not v.cfg.get("tbkq_template", True):
         return False
-    if any(len(v.cols(k)) > 1 for k in v.kinds):     # template chỉ có 1 cột kết quả -> nhiều cột dựng bằng code
+    if any(len(g) > TPL_MAX_COLS for k in v.kinds for g in v.groups(k)):   # bảng rộng hơn template -> đường code
         return False
     return all(os.path.isfile(VS_TPL.format(x)) for x in ("viet", "en"))
 
@@ -555,10 +649,17 @@ def _tpl_context(v: V, d, is_en: bool, layout) -> dict:
     for n, kind in enumerate(v.kinds):
         title, hdr, unit, lod_note = _block_spec(v, kind, is_en)
         lim = v.lim(kind)
+        cols = v.cols(kind)
+        kqs = [[v.value(kind, x, is_en) for x in v.raws(r)] for r in v.rows[kind]]
+        bang = [dict(so_cot=len(g), ten_cot=[cols[j][1 if is_en else 0] for j in g],
+                     dong=[dict(ky_hieu=r[0], kq=kq[g[0]] if len(cols) == 1 else "", kq_cot=[kq[j] for j in g])
+                           for r, kq in zip(v.rows[kind], kqs)],
+                     muc=v.limit_text(kind, is_en) if lim else "",
+                     muc_cot=[v.limit_text(kind, is_en, j) for j in g] if lim else [""] * len(g))
+                for g in v.groups(kind)]
         khoi.append(dict(
-            tieu_de=f"9.2.{n + 1} {title}" if multi else title, cot=hdr, don_vi=unit,
-            dong=[dict(ky_hieu=r[0], kq=v.value(kind, r[5], is_en)) for r in v.rows[kind]],
-            muc=v.limit_text(kind, is_en) if lim else "", ghi_chu_lod=lod_note,
+            tieu_de=f"9.2.{n + 1} {title}" if multi else title, cot=hdr, don_vi=unit, bang=bang,
+            ngang=v.ngang(kind), muc=v.limit_text(kind, is_en) if lim else "", ghi_chu_lod=lod_note,
             ghi_chu_muc=(f"The specified limit is {customer_source(cl.name_en, True)}." if is_en else
                          f"Mức quy định {customer_source(cl.name_vn, False)}.") if lim else "",
             danh_gia=v.assessment_text(kind, is_en) if lim else ""))
@@ -637,6 +738,7 @@ def _build_tbkq_tpl(v: V, d, is_en: bool, layout) -> str:
         if (el.tag == _qn("w:p") and prev is not None and prev.tag == _qn("w:p")
                 and _ptext(prev).strip() in ("Đánh giá:", "Assessment:")):
             set_assessment_paragraph(Paragraph(el, doc._body), _ptext(el), font_size=13, keep_next=False)
+    _apply_landscape(doc)
     _fix_cover_lists(doc)
     add_document_ending_line(doc)
     appendix_total_field(doc)
@@ -719,31 +821,37 @@ def build_tbkq(v: V, d, is_en: bool, layout) -> str:
         lim = v.lim(kind)
         if multi:
             title = f"9.2.{n + 1} {title}"
+        if v.ngang(kind):
+            b.para(_MARK_NGANG)
         b.para(title, bold=True, keep_next=True, space_before=6 if n else None)
         cols = v.cols(kind)
-        nc = len(cols)
-        widths = [40, 60] if nc == 1 else [25] + [75 / nc] * nc
-        t = b.table((3 if lim else 2) + len(data), 1 + nc, widths, header_rows=2, size=13)
-        r0 = t.rows[0].cells
-        cell_text(t, r0[0].merge(t.rows[1].cells[0]), "Sampling location" if is_en else "Vị trí lấy mẫu")
-        unit_header(t, r0[1].merge(r0[nc]) if nc > 1 else r0[1], hdr, unit)
-        for j, c in enumerate(cols):
-            cell_text(t, t.rows[1].cells[1 + j], item if nc == 1 else c[1 if is_en else 0], italic=True)
-            unshade(t.rows[1].cells[1 + j])
-        for k, row in enumerate(data, start=2):
-            cell_text(t, t.rows[k].cells[0], row[0])
-            for j, x in enumerate(v.raws(row)):
-                cell_text(t, t.rows[k].cells[1 + j], v.value(kind, x, is_en))
-        if lim:      # dòng cuối: mức quy định của khách hàng (AGENTS mục 3) — nhãn ở cột vị trí, mức ở cột kết quả
-            foot = t.rows[-1].cells       # (người dùng 19/12/2026)
-            cell_text(t, foot[0], "Specified limit" if is_en else "Mức quy định")
-            add_runs(foot[0].paragraphs[0], "(1)", t._size)
-            foot[0].paragraphs[0].runs[-1].font.superscript = True
-            for j in range(nc):
-                cell_text(t, foot[1 + j], v.limit_text(kind, is_en, j))
-        rows = t._tbl.findall(_qn("w:tr"))
-        _keep_rows(rows[:4])                       # tiêu đề + 2 dòng đầu; 2 dòng cuối + Ghi chú + Đánh giá
-        _keep_rows(rows[-3:])
+        for gi, g in enumerate(v.groups(kind)):     # > 3 chỉ tiêu, giấy đứng: tách nhiều bảng
+            if gi:
+                b.para("")
+            nc = len(g)
+            t = b.table((3 if lim else 2) + len(data), 1 + nc, result_widths(nc), header_rows=2, size=13)
+            r0 = t.rows[0].cells
+            cell_text(t, r0[0].merge(t.rows[1].cells[0]), "Sampling location" if is_en else "Vị trí lấy mẫu")
+            unit_header(t, r0[1].merge(r0[nc]) if nc > 1 else r0[1], hdr, unit)
+            for c, j in enumerate(g):
+                cell_text(t, t.rows[1].cells[1 + c], item if len(cols) == 1 else cols[j][1 if is_en else 0],
+                          italic=True)
+                unshade(t.rows[1].cells[1 + c])
+            for k, row in enumerate(data, start=2):
+                cell_text(t, t.rows[k].cells[0], row[0])
+                raws = v.raws(row)
+                for c, j in enumerate(g):
+                    cell_text(t, t.rows[k].cells[1 + c], v.value(kind, raws[j], is_en))
+            if lim:  # dòng cuối: mức quy định của khách hàng (AGENTS mục 3) — nhãn ở cột vị trí, mức ở cột kết quả
+                foot = t.rows[-1].cells   # (người dùng 19/12/2026)
+                cell_text(t, foot[0], "Specified limit" if is_en else "Mức quy định")
+                add_runs(foot[0].paragraphs[0], "(1)", t._size)
+                foot[0].paragraphs[0].runs[-1].font.superscript = True
+                for c, j in enumerate(g):
+                    cell_text(t, foot[1 + c], v.limit_text(kind, is_en, j))
+            rows = t._tbl.findall(_qn("w:tr"))
+            _keep_rows(rows[:4])                   # tiêu đề + 2 dòng đầu; 2 dòng cuối + Ghi chú + Đánh giá
+            _keep_rows(rows[-3:])
         vilas, vias = NOTES[is_en]
         lines = [("●", lod_note)]
         if lim:
@@ -751,19 +859,20 @@ def build_tbkq(v: V, d, is_en: bool, layout) -> str:
                           f"Mức quy định {customer_source(cl.name_vn, False)}."))
         nt = b.emit(note_rows(note_proto, lines + [("●", vilas), ("●", vias)]))
         _keep_rows(nt.findall(_qn("w:tr")))
-        if not lim:
-            continue
-        if assess_proto is not None:
+        if lim and assess_proto is not None:
             ah_el, as_el = copy.deepcopy(assess_proto[0]), copy.deepcopy(assess_proto[1])
             b.emit(ah_el)
             _keep(ah_el)
             b.emit(as_el)
             set_assessment_paragraph(Paragraph(as_el, doc._body), v.assessment_text(kind, is_en),
                                      font_size=13, keep_next=False)
-        else:
+        elif lim:
             b.para("Assessment:" if is_en else "Đánh giá:", bold=True, keep_next=True, space_before=6)
             set_assessment_paragraph(b.para(""), v.assessment_text(kind, is_en), font_size=13, keep_next=False)
+        if v.ngang(kind):
+            b.para(_MARK_HET_NGANG)
 
+    _apply_landscape(doc)
     _fix_cover_lists(doc)
     add_document_ending_line(doc)
     appendix_total_field(doc)

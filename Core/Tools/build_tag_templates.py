@@ -1920,29 +1920,51 @@ def build_vi_sinh(lang: str):
 
     head(E("Inspection result", "Kết quả giám định"))
     mark("{%p for k in khoi %}")
+    mark("{%p if k.ngang %}")            # khối trên trang giấy ngang (bang_nhieu_cot: ngang) — code đổi thành section
+    b.para(VS._MARK_NGANG)
+    mark("{%p endif %}")
     mark("{%p if loop.first %}")
     b.para("{{ k.tieu_de }}", bold=True, keep_next=True)
     mark("{%p else %}")
     b.para("{{ k.tieu_de }}", bold=True, keep_next=True, space_before=6)
     mark("{%p endif %}")
-    t = b.table(8, 2, [40, 60], header_rows=2, size=13)
-    r0 = t.rows[0].cells
-    VS.cell_text(t, r0[0].merge(t.rows[1].cells[0]), E("Sampling location", "Vị trí lấy mẫu"))
-    VS.unit_header(t, r0[1], "{{ k.cot }}", "{{ k.don_vi }}")
-    VS.cell_text(t, t.rows[1].cells[1], "{{ chi_tieu }}", italic=True)
-    VS.unshade(t.rows[1].cells[1])
-    VS.cell_text(t, t.rows[2].cells[0], "{%tr for r in k.dong %}")
-    VS.cell_text(t, t.rows[3].cells[0], "{{ r.ky_hieu }}")
-    VS.cell_text(t, t.rows[3].cells[1], "{{ r.kq }}")
-    VS.cell_text(t, t.rows[4].cells[0], "{%tr endfor %}")
-    VS.cell_text(t, t.rows[5].cells[0], "{%tr if k.muc %}")
-    foot = t.rows[6].cells           # nhãn ở cột vị trí, mức ở cột kết quả (người dùng 19/12/2026)
-    VS.cell_text(t, foot[0], E("Specified limit", "Mức quy định"))
-    VS.add_runs(foot[0].paragraphs[0], "(1)", 13)
-    foot[0].paragraphs[0].runs[-1].font.superscript = True
-    VS.cell_text(t, foot[1], "{{ k.muc }}")
-    VS.cell_text(t, t.rows[7].cells[0], "{%tr endif %}")
-    set_tbl_desc(t._tbl, "vs_ket_qua")
+    def result_table(nc):
+        """Bảng kết quả nc cột chỉ tiêu (1 cột: tên chỉ tiêu {{ chi_tieu }}; nhiều cột: chi_tieu_cot — 19/12/2026)."""
+        def tag(one, many, j):
+            return one if nc == 1 else "{{ " + f"{many}[{j}]" + " }}"
+        t = b.table(8, 1 + nc, VS.result_widths(nc), header_rows=2, size=13)
+        r0 = t.rows[0].cells
+        VS.cell_text(t, r0[0].merge(t.rows[1].cells[0]), E("Sampling location", "Vị trí lấy mẫu"))
+        VS.unit_header(t, r0[1].merge(r0[nc]) if nc > 1 else r0[1], "{{ k.cot }}", "{{ k.don_vi }}")
+        for j in range(nc):
+            VS.cell_text(t, t.rows[1].cells[1 + j], tag("{{ chi_tieu }}", "g.ten_cot", j), italic=True)
+            VS.unshade(t.rows[1].cells[1 + j])
+        VS.cell_text(t, t.rows[2].cells[0], "{%tr for r in g.dong %}")
+        VS.cell_text(t, t.rows[3].cells[0], "{{ r.ky_hieu }}")
+        for j in range(nc):
+            VS.cell_text(t, t.rows[3].cells[1 + j], tag("{{ r.kq }}", "r.kq_cot", j))
+        VS.cell_text(t, t.rows[4].cells[0], "{%tr endfor %}")
+        VS.cell_text(t, t.rows[5].cells[0], "{%tr if k.muc %}")
+        foot = t.rows[6].cells           # nhãn ở cột vị trí, mức ở cột kết quả (người dùng 19/12/2026)
+        VS.cell_text(t, foot[0], E("Specified limit", "Mức quy định"))
+        VS.add_runs(foot[0].paragraphs[0], "(1)", 13)
+        foot[0].paragraphs[0].runs[-1].font.superscript = True
+        for j in range(nc):
+            VS.cell_text(t, foot[1 + j], tag("{{ g.muc }}", "g.muc_cot", j))
+        VS.cell_text(t, t.rows[7].cells[0], "{%tr endif %}")
+        set_tbl_desc(t._tbl, "vs_ket_qua")
+
+    mark("{%p for g in k.bang %}")       # > 3 chỉ tiêu trên giấy đứng: nhiều bảng (vi_sinh.V.groups)
+    mark("{%p if not loop.first %}")
+    b.para("")
+    mark("{%p endif %}")
+    for nc in range(2, VS.TPL_MAX_COLS + 1):   # bảng 1 – 6 cột chọn theo g.so_cot; rộng hơn dựng bằng code
+        mark(("{%p if" if nc == 2 else "{%p elif") + f" g.so_cot == {nc} %}}")
+        result_table(nc)
+    mark("{%p else %}")
+    result_table(1)
+    mark("{%p endif %}")
+    mark("{%p endfor %}")
     vilas, vias = VS.NOTES[is_en]
     nt = b.emit(VS.note_rows(note_proto, [("●", "{{ k.ghi_chu_lod }}"), ("{%tr if k.muc %}", ""),
                                           ("(1)", "{{ k.ghi_chu_muc }}"), ("{%tr endif %}", ""),
@@ -1951,6 +1973,9 @@ def build_vi_sinh(lang: str):
     mark("{%p if k.muc %}")
     b.para(E("Assessment:", "Đánh giá:"), bold=True, keep_next=True, space_before=6)
     b.para("{{ k.danh_gia }}")
+    mark("{%p endif %}")
+    mark("{%p if k.ngang %}")
+    b.para(VS._MARK_HET_NGANG)
     mark("{%p endif %}")
     mark("{%p endfor %}")
     out = dst(f"TBKQ - {E('en', 'viet')} - vi sinh.docx")
