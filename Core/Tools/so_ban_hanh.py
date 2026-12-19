@@ -349,11 +349,13 @@ def _walk_docx(root: str, depth: int = 3):
 
 
 def _z():
+    """Hàm thư mục Z (z_all_folders, z_sub) — lấy từ z_folders, không import ai_files
+    (ai_files.cmd_copy gọi gate() của file này → tránh vòng import ai_files ↔ so_ban_hanh, 19/12/2026)."""
     try:
-        from Core.Tools import ai_files as af
+        from Core.Tools import z_folders as zf
     except ImportError:
-        import ai_files as af  # type: ignore
-    return af
+        import z_folders as zf  # type: ignore
+    return zf
 
 
 def z_folder(code: str) -> str | None:
